@@ -4,6 +4,24 @@ Formato: cada versión lista lo que el repositorio AFIRMA tras ella —
 el contrato de honestidad manda («cada commit deja el repositorio en un
 estado en que afirme exactamente lo que hace»).
 
+## Sin publicar — diciembre de 2026
+
+- **Regresiones del manual como tests reales, guarda de mutantes y
+  precondición del mapa de Victoria (PR-0b del Plan de pruebas del 29-nov).**
+  `tests/test_reg_mdr_001.py`: con tensión nula las tres implementaciones de
+  la métrica recuperan el fondo (g_tt(0) = −1; N = e^{Φ_ten} = 1; N = r/r̄ = 1),
+  y queda registrada la discrepancia D1 de normalización a primer orden
+  (1 + ζΦ/(2M_Pl) frente a 1 + Φ). `tests/test_reg_s001_002.py`: el tiempo
+  nace en S₁,₀₀₁; s_to_a(1.001) = 1/e y z = e − 1 son convención LEGACY_V32,
+  iguales con cualquier S_hoy; las tres lecturas de S₄ quedan escritas y
+  ninguna derivada; s_to_a solo se importa desde la lista blanca; las dos
+  unidades de S no se suman. `validation/controls.py` registra cada control
+  con su objetivo y sus mutantes, y `tests/test_checks_can_fail.py` exige que
+  pase con el repositorio, que lo llame y que falle con cada mutante.
+  `core.victoria.return_map` falla con A = γR·ē/m̄² ≤ 0, como
+  `lydia_exponent`: antes, con ē = −1, devolvía δ negativo sin aviso. Con
+  ē = 1 ninguna cifra cambia. Fila `regresiones-manual-y-mutantes` (interno).
+
 ## Sin publicar — noviembre de 2026
 
 - **Cascada de habilitación con direcciones latentes (R6 del plan del 11-nov;
