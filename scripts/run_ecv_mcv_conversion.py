@@ -337,6 +337,16 @@ def declared() -> dict:
 
 
 REVIEW_POINTS = [
+    ("La regla de letras del Plan de pruebas del 29-nov (PR-5) no es la de tu decisión 2",
+     "El plan propone para el contacto A con ΔBIC ≤ −6, B con |ΔBIC| < 6 y C con ΔBIC ≥ +6, con el plano (w0, wa) solo como "
+     "lectura secundaria. Este borrador sigue tu decisión 2 del 14-nov (mejora con p < 0.05 calibrada por bootstrap y región "
+     "conjunta del 95 % de (w0, wa)), porque es tu texto literal. El plan no la conocía: el acta no llegó al repositorio hasta el "
+     "2-dic. Cambiar de regla exige un acta nueva que sustituya la decisión 2. El ΔBIC (con n = 1836 puntos, ΔBIC = −T + "
+     "Δk·ln n) puede publicarse sin letra con cualquiera de las dos."),
+    ("La sensibilidad a otras supernovas que pide el plan",
+     "El plan añade Pantheon+, DESY5 y Union3 como sensibilidad, sin letra. No está aún en el instrumento. Union3 y Union3.1 "
+     "están en el repositorio. Pantheon+ figura en su manifiesto, pero sus bytes no están en este clon. DESY5 (la versión "
+     "original de DES-SN5YR) no está ingerida. Se añadiría antes de congelar si la quieres."),
     ("El cierre de halos y la conservación covariante de energía y momento",
      "Tu decisión 3 pide verificarla y deja el resultado en INDETERMINADO si no hay formulación consistente. La comprobación "
      "está en el apartado de condiciones físicas: con la ECV como vacío puro, que la conversión trace los halos obliga a un "

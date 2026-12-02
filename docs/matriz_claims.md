@@ -4,7 +4,7 @@
 
 Supuestos, derivaciones completadas, calibraciones, falsadores y huecos, en una página. Cada celda se genera desde el registro canónico (`docs/claims_registry.yaml`) y la tabla de puentes del diccionario (`docs/diccionario_puentes.md`): lo que se muestra es el registro, no una narrativa. Los estatutos siguen la fe de erratas epistemológica FE-08-2026: «interno» es una comprobación interna superada (E8), nunca demostración física.
 
-Fuente: `docs/claims_registry.yaml`, sha256 `d310d555ab1b0b20ad0d90f36d5240cd71e1c9c6351f6e7f150572db1e01c89a`; 91 filas.
+Fuente: `docs/claims_registry.yaml`, sha256 `febc5b4816fde3974c91aa62a2df86f323dc5400619f1619fbed61baf1620abf`; 92 filas.
 
 ## 1. Matriz por categoría
 
@@ -15,7 +15,7 @@ Fuente: `docs/claims_registry.yaml`, sha256 `d310d555ab1b0b20ad0d90f36d5240cd71e
 | Calibraciones: números ajustados o anclados fuera, con estatuto declarado | 4 | `funcional-masas`, `higgs-auditoria`, `wkb-calibrado`, `mapa-s-z-convencion` |
 | Preinscritos: protocolos congelados todavía sin desenlace | 1 | `sculptor-mcv-c` |
 | Resultados negativos: experimentos ejecutados con desenlace nulo o contrario, publicados como tales | 5 | `beta-extra-cribado`, `beta-candidato3-sentido-flujo`, `fp-beta-desenlace-a`, `desi-dr2-6a`, `ajustes-produccion` |
-| Huecos: huecos declarados, afirmaciones sin derivación y experimentos sin ejecutar (datos ausentes, fallo cerrado) | 8 | `decada-discriminante`, `5e-falsacion-cruzada`, `ngen-3`, `c-lieb-robinson-identificacion`, `diccionario-primordial-cosmologico`, `diccionario-unidad-S-post-florencia`, `sculptor-perfil-sigma-los`, `umbrales-retraccion-maestro` |
+| Huecos: huecos declarados, afirmaciones sin derivación y experimentos sin ejecutar (datos ausentes, fallo cerrado) | 9 | `decada-discriminante`, `5e-falsacion-cruzada`, `ngen-3`, `c-lieb-robinson-identificacion`, `diccionario-primordial-cosmologico`, `diccionario-unidad-S-post-florencia`, `ley-q-catalogo-r8`, `sculptor-perfil-sigma-los`, `umbrales-retraccion-maestro` |
 
 ## 2. Puentes del diccionario primordial → cosmológico
 
@@ -151,5 +151,6 @@ Lo que refutaría o acotaría cada claim, tal como lo declara el registro, agrup
 | `c-lieb-robinson-identificacion` | claim-no-derivado | una v_LR calculada sobre la cadena discretizada distinta de la c_eff del flujo (5.3) refutaría la identificación | — |
 | `diccionario-primordial-cosmologico` | hueco-declarado | — (no hay afirmación contrastable hasta que exista la fórmula) | results/2026-09-21_s_clock |
 | `diccionario-unidad-S-post-florencia` | hueco-declarado | — (no hay afirmación contrastable hasta que Σ̇_post y T_sellada se deriven) | results/2026-09-21_s_clock |
+| `ley-q-catalogo-r8` | experimento-no-ejecutado | cuando la preinscripción se congele, la letra C del contacto con ξ en [0, 1] (sin mejora significativa frente a Q = 0 o con una condición física incumplida). Como instrumento lo invalidaría no reproducir la Δ de PR-65, que la cuadratura y el integrador independiente discrepen, o que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete | results/2026-11-14_ecv_mcv_conversion/preregistration_draft.json |
 | `sculptor-perfil-sigma-los` | experimento-no-ejecutado | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | hueco-declarado | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
