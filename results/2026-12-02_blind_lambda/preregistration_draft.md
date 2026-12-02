@@ -1,6 +1,6 @@
 # Borrador de preinscripción — Prueba ciega de λ: la cascada de habilitación de R6 con pesos de leyes sin el 10 (T-CASC-1)
 
-**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `d3a0560d3b465385f98761799dcd9252988bd23b825cadabdb8381075b2a1824`. La aprobación del autor debe citar este sha256.
+**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `c82e98c2a5c3db68eb915d1245b509e5d9726ec0bd60e50cfe7d6bb2ee6302f9`. La aprobación del autor debe citar este sha256.
 
 **Pregunta**: Con el instrumento, las puertas, los controles y la regla de letras de la ronda 2 de R6, y los pesos del Basal y de las tres direcciones latentes dados por una ley que no contiene el 10, ¿hay tres colapsos completos, en orden, con los dos cocientes de gatillos en [7, 14] en los tres δ₀?
 

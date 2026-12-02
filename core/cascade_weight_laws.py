@@ -26,9 +26,10 @@ Estatuto: comprobación interna (E8). Ninguna ley se corre antes de congelar su 
 
 from __future__ import annotations
 
+import math
+
 from mcmc_ontology import constants as C
 
-from .enabling_cascade import cumulative_thresholds, ratios
 from .florencia import chain_generators
 from .s_clock import sextic_coupling_dimension
 
@@ -55,11 +56,21 @@ def sextic_marginality_weights() -> tuple:
 
 
 def normalize(weights) -> tuple:
+    """Reparto normalizado, con sumas exactamente redondeadas (math.fsum): el resultado no depende de la versión de
+    Python (desde 3.12, sum() compensa y cambia el último bit)."""
     w = [float(x) for x in weights]
-    if any(x < 0.0 for x in w) or sum(w) <= 0.0:
+    tot = math.fsum(w)
+    if any(x < 0.0 for x in w) or tot <= 0.0:
         raise ValueError("un reparto: pesos no negativos con suma positiva")
-    tot = sum(w)
     return tuple(x / tot for x in w)
+
+
+def nominal_thresholds(shares) -> list:
+    """Umbrales nominales: fracción acumulada al terminar V0D, V1D y V2D (como enabling_cascade.cumulative_thresholds, con
+    math.fsum para que no dependan de la versión de Python)."""
+    s = [float(x) for x in shares]
+    tot = math.fsum(s)
+    return [math.fsum(s[:k]) / tot for k in (1, 2, 3)]
 
 
 def inheritance_shares(*_args, **_kwargs):
@@ -70,7 +81,8 @@ def inheritance_shares(*_args, **_kwargs):
 
 def nominal_ratios(shares) -> list:
     """Cocientes de los umbrales nominales: 1 + s1/s0 y 1 + s2/(s0 + s1)."""
-    return ratios(cumulative_thresholds(shares))
+    c = nominal_thresholds(shares)
+    return [c[i + 1] / c[i] for i in range(len(c) - 1) if c[i] > 0.0]
 
 
 def runnable(shares) -> bool:
@@ -97,7 +109,7 @@ def laws() -> dict:
     for v in out.values():
         if v["shares"] is not None:
             v["runnable"] = runnable(v["shares"])
-            v["nominal_thresholds"] = cumulative_thresholds(v["shares"])
+            v["nominal_thresholds"] = nominal_thresholds(v["shares"])
             v["nominal_ratios"] = nominal_ratios(v["shares"])
     return out
 
