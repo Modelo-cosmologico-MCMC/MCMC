@@ -6,6 +6,24 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **La reflexión dual fija el signo: lema de no-cruce, lema de no
+  estacionariedad dual y teoremas de orientación (PR-1 del Plan de pruebas,
+  con los añadidos del 30-nov y del 2-dic).** `core/dual_reflection.py`. Si la
+  parte impar de V es ≥ 0 del lado de Ep, el mínimo global está en θ ≤ 45° y
+  P(Mp) ≥ 1/2: se cumple en 400 potenciales aleatorios propios, y con la
+  parte impar de signo cambiado los mínimos pasan al lado de Ep (en el canon,
+  de 0° a 90°). Cumplen la hipótesis ½μ²χ², las potencias pares de χ, el
+  acoplo −gφ_M²φ_E y el −gδ0²φ_Mφ_E, cuyos ángulos de la revisión de
+  H-ORIG-INT-002 se reproducen; la circulación J∇C con C = V no cambia los
+  puntos fijos; el armónico ρ⁶cos 6θ no la cumple. ΔE² = Var_s(H₊) + ‖H₋|s⟩‖²
+  a 1e-12, y el Basal cuántico en C4 reproduce la tabla del 30-nov
+  (⟨χ²⟩ = 0.1278; pendientes 0.997 y 3.000). En equilibrio ⟨X⟩_Θ ≥ 0 con
+  H = H₊ − αX; desde el fundamental de H₊ la respuesta lineal es ≥ 0 en todo σ,
+  y desde un excitado no. Siete controles nuevos con sus mutantes. Fila
+  `no-cruce-y-orientacion-dual` (interno). Comprobación interna (E8): son
+  teoremas bajo hipótesis, no un cruce ni una orientación demostrados en la
+  física.
+
 - **Regresiones del manual como tests reales, guarda de mutantes y
   precondición del mapa de Victoria (PR-0b del Plan de pruebas del 29-nov).**
   `tests/test_reg_mdr_001.py`: con tensión nula las tres implementaciones de
