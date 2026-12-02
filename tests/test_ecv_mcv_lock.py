@@ -72,7 +72,7 @@ def test_what_is_declared_is_what_the_module_does(draft):
     assert R["region"]["delta_chi2_95_2dof"] == pytest.approx(5.991464547107979)
     assert R["conditions"]["crecimiento"]["delta_chi2_max"] == pytest.approx(3.841458820694124)
     cal = I.cmb_calibration()
-    assert draft["data"]["cmb_calibration"]["factor_l_A"] == pytest.approx(cal["l_A"], rel=1e-14)
+    assert draft["data"]["cmb_calibration"]["factor_l_A"] == pytest.approx(cal["l_A"], abs=5e-13)    # publicado a 12 decimales
     assert draft["prohibitions"] == {"no_data_before_freeze": True, "no_threshold_tuning": True,
                                      "no_law_selection_by_best_fit": True, "changes_after_freeze_need_a_new_non_blind_round": True}
     assert set(draft["letter_rule"]) >= {"A", "B", "C", "INDETERMINADO"}

@@ -210,7 +210,8 @@ def declared() -> dict:
             "r_d": "r_d = 147.05·(ω_b/0.02236)^−0.13·(ω_m/0.1432)^−0.23·(N_eff/3.04)^−0.1 Mpc (Brieden, Gil-Marín y Verde 2023; "
                    "la que usa DESI), evaluada en la materia TEMPRANA; frente a CAMB 2.0.5, fuera de la suite: 0.02 % en el ancla",
             "cmb_definitions": "z* de Hu y Sugiyama; R = √Ω_m,temprana·χ(z*); l_A = π·χ(z*)/r_s(z*), r_s con c_s = c/√(3(1 + R_b))",
-            "cmb_calibration": {"anchor": cal["anchor"], "factor_R": cal["R"], "factor_l_A": cal["l_A"],
+            # a 12 decimales: la integral numérica cambia el último bit según la versión de numpy/scipy (CI con 3.10)
+            "cmb_calibration": {"anchor": cal["anchor"], "factor_R": round(cal["R"], 12), "factor_l_A": round(cal["l_A"], 12),
                                 "why": "los priors resumen el posterior ΛCDM de Planck, así que en el ΛCDM medio de Planck (H0 = "
                                        "67.27, Ω_m·h² = 0.1432, Ω_b·h² = 0.02236; Planck 2018 VI, tabla 2) deben valer sus valores "
                                        "centrales. Este código reproduce R a 3e-5 sin tocar nada, pero l_A queda un 0.275 % por "

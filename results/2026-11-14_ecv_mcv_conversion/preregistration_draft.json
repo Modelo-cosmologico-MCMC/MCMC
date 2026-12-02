@@ -4,7 +4,7 @@
   "protocol_sha256_when_drafted": {
     "cosmology/ecv_mcv_background.py": "b132fee44831b1b3fe5ccfe59e099a2bff640969b8d45250f930765e58fea765",
     "cosmology/ecv_mcv_inference.py": "5ea2841d6ae22a0841d7cb8d3c09e1939ef7b4080894d30b8600dd7cf0c8f1b0",
-    "scripts/run_ecv_mcv_conversion.py": "8f1ebdedb7226203f29a104ceceb1f4c8fe2bef93cf8ca5cc678d458d594c16a",
+    "scripts/run_ecv_mcv_conversion.py": "79f307fa64160655af1c094ce0cef3863c095ed795e7575482879ec157dab541",
     "cosmology/halo_exchange.py": "eb61cc2a035eb9ccb945942686de213e51ba0c0a3b822f48ef53fc1fad140a1f",
     "cosmology/extended_likelihoods.py": "da0033ed81ee7114dee011b2b6ba8a98a26f168754456ee1153fb1725fa33724",
     "cosmology/desi_bao.py": "f101b9423582e2f8b651a6a4c5beea0943abf9f328f18cf1f4933ee9b311dea7",
@@ -536,8 +536,8 @@
         "omega_m": 0.1432,
         "omega_b": 0.02236
       },
-      "factor_R": 0.9999695732508531,
-      "factor_l_A": 0.9972599416782186,
+      "factor_R": 0.999969573251,
+      "factor_l_A": 0.997259941678,
       "why": "los priors resumen el posterior ΛCDM de Planck, así que en el ΛCDM medio de Planck (H0 = 67.27, Ω_m·h² = 0.1432, Ω_b·h² = 0.02236; Planck 2018 VI, tabla 2) deben valer sus valores centrales. Este código reproduce R a 3e-5 sin tocar nada, pero l_A queda un 0.275 % por encima (9σ): el horizonte sonoro de quienes derivaron los priors no es el de la integral simple. Sin corregirlo, ΛCDM tendría que desplazar (Ω_m, h) para absorber el desajuste y cualquier modelo con libertad tardía mejoraría por un artefacto. Los dos factores son iguales para todos los modelos."
     },
     "sn_compression": "g(z) = 5·log10(χ/z) interpolada desde 48 nodos; exacta salvo esa interpolación (puerta: 48 frente a 96 nodos)",
