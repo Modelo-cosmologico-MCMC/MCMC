@@ -6,6 +6,22 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **Registro de hipótesis con estados por dimensión y un guion que propone
+  sin escribir (PR-0a del Plan de pruebas del 29-nov).**
+  `docs/hypotheses_registry.yaml`: quince filas, del origen (H-ORIG-0 a
+  H-ORIG-3) a la materia y la energía oscuras (H-DARK-1, H-DARK-2), el reloj
+  (H-CRON-1) y los expedientes H-ORIG-INT-002, H-ORIG-C4-001 y H-ORIG-T3-001.
+  Cada una separa el texto del autor (literal en el repositorio en tres
+  filas, externo en dos, pendiente en diez) de la forma técnica, y lleva el
+  estado por ontología, matemática, física, computación y empiria con los
+  términos del Informe de avances del 29-nov. `scripts/update_hypotheses.py`
+  valida el registro y PROPONE lo que piden las letras de
+  `results/*/analysis.json`: una letra solo toca las dimensiones declaradas,
+  la ontología nunca, y un B o un INDETERMINADO solo deja history. Hoy propone
+  dos entradas de history para H-CASC-1 (R6) y ningún cambio de estado. Vista
+  `docs/matriz_hipotesis.md` con test de no divergencia. Fila
+  `registro-de-hipotesis` (interno). Ningún estado sube.
+
 - **La reflexión dual fija el signo: lema de no-cruce, lema de no
   estacionariedad dual y teoremas de orientación (PR-1 del Plan de pruebas,
   con los añadidos del 30-nov y del 2-dic).** `core/dual_reflection.py`. Si la

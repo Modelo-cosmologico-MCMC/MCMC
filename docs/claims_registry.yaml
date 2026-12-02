@@ -3294,3 +3294,37 @@ claims:
     evidence_level: comprobación interna (E8) de teoremas demostrados bajo hipótesis; los generadores aleatorios son propios (las cifras del plan que dependen de los suyos no se reproducen); los oráculos del canon (acoplo mixto y Basal cuántico en C4) se reproducen
     status: interno
     artifact: "—"
+
+  - claim_id: registro-de-hipotesis
+    entity: Registro de hipótesis del MCMC — una fila por hipótesis abierta, con el texto del autor separado de la forma técnica y el estado por cinco dimensiones, y un guion que PROPONE, sin escribirlos, los cambios que piden las letras (PR-0a del Plan de pruebas del 29-nov, añadidos del 30-nov y del 2-dic; 2-dic-2026)
+    law: "Política B del manual del Consejo (§2 y §20, el texto del autor aparte de la forma técnica); vocabulario de estados del Informe de avances del 29-nov («Fuentes, alcance y criterios de estado»)"
+    derivation: >-
+      docs/hypotheses_registry.yaml lleva quince filas (H-ORIG-0 a H-ORIG-3,
+      H-CONV-1, H-CASC-1, H-DIM-1, H-FLOR-1, H-VIC-1, H-DARK-1, H-DARK-2,
+      H-CRON-1, H-ORIG-INT-002, H-ORIG-C4-001 y H-ORIG-T3-001), con los
+      estados de partida de la tabla por dimensión del Informe de avances del
+      29-nov y de las revisiones del 30-nov y del 2-dic; la correspondencia
+      entre las partes del informe y estos identificadores la fija esta sesión.
+      Texto del autor literal en el repositorio para tres filas
+      (docs/decisiones_autor_2026-11-13.md; un test exige que aparezca
+      literalmente), externo y declarado para dos y pendiente para diez. Seis
+      decisiones del autor pendientes (D-1 a D-6) y la opción C del 21-nov.
+      scripts/update_hypotheses.py valida el registro y propone desde las
+      letras de results/*/analysis.json. Una letra solo toca las dimensiones
+      que declara su prueba, la ontología nunca la cambia una letra, un B o
+      un INDETERMINADO solo deja history y un análisis sintético no cuenta.
+      Hoy propone dos entradas de history para H-CASC-1 (R6 ronda 1,
+      INDETERMINADO; ronda 2, A no ciega) y ningún cambio de estado. La vista
+      docs/matriz_hipotesis.md se regenera, con test de no divergencia.
+    implementation: docs/hypotheses_registry.yaml + scripts/update_hypotheses.py
+    test: tests/test_hypotheses_registry.py
+    observable: "—"
+    dataset: "—"
+    falsifier: >-
+      infraestructura, sin letra. Un texto del autor que no aparezca
+      literalmente en su fuente, un estado fuera del vocabulario, una
+      afirmación inexistente o una letra que toque la ontología o una
+      dimensión no declarada hacen fallar los tests
+    evidence_level: comprobación interna (E8) del registro y de sus reglas; ningún estado sube; ninguna cifra física nueva
+    status: interno
+    artifact: "—"
