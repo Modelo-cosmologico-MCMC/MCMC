@@ -4,7 +4,7 @@
 
 Supuestos, derivaciones completadas, calibraciones, falsadores y huecos, en una página. Cada celda se genera desde el registro canónico (`docs/claims_registry.yaml`) y la tabla de puentes del diccionario (`docs/diccionario_puentes.md`): lo que se muestra es el registro, no una narrativa. Los estatutos siguen la fe de erratas epistemológica FE-08-2026: «interno» es una comprobación interna superada (E8), nunca demostración física.
 
-Fuente: `docs/claims_registry.yaml`, sha256 `4cb2e43b90f1772ef04b07464cfa0d2160dea79978726a71a78745e13210b0f8`; 95 filas.
+Fuente: `docs/claims_registry.yaml`, sha256 `29c593b8ef293d69ad70b27679d0d09534eed6cf8e1ae4645236903006b6f0ac`; 95 filas.
 
 ## 1. Matriz por categoría
 

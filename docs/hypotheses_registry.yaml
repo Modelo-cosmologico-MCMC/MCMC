@@ -199,8 +199,10 @@ hypotheses:
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
     notes: >-
       R6 no deriva λ: la A de la ronda 2 no es ciega y solo sale con λ entre 7 y 13. La prueba ciega T-CASC-1 (PR-4) está
-      en borrador, sin congelar y sin corridas: la ley (ii), la Cadena de Álgebras, y la (iii), la marginalidad del
-      séxtico, están definidas; la (i), la herencia en cadena, está pendiente de definición. Expectativa escrita antes: C.
+      en borrador, sin congelar y sin corridas. Con la instrucción del autor del 3-dic se preparan para congelar la ley
+      (ii), la Cadena de Álgebras, y la (iii), la marginalidad del séxtico, con el peso cero de V3D leído C por
+      construcción; la (i), la herencia en cadena, queda aplazada hasta recuperar su definición original. Expectativa
+      escrita antes: C.
     tests:
       - {test_id: R6-ronda-1, kind: preinscrito, pr: "#71 (fusionado)", results_dir: results/2026-11-13_enabling_cascade,
          prereg_sha256: 9040df79900a505a8f96282d5b2a80dfc3785533820209f3fd95f713333d1286, dimensions: [], letter_effects: {}}

@@ -4,7 +4,7 @@
 
 Assumptions, completed derivations, calibrations, falsifiers and gaps, on one page. Every cell is generated from the canonical registry (`docs/claims_registry.yaml`) and the dictionary bridges table (`docs/diccionario_puentes.md`): what is shown is the registry, not a narrative. Statuses follow the epistemological errata FE-08-2026: "internal" means an internal consistency check passed (E8), never a physical demonstration. The registry is written in Spanish; the frame and the status vocabulary are translated here, and the per-claim texts are quoted verbatim in Spanish from the registry, which remains the source.
 
-Source: `docs/claims_registry.yaml`, sha256 `4cb2e43b90f1772ef04b07464cfa0d2160dea79978726a71a78745e13210b0f8`; 95 rows.
+Source: `docs/claims_registry.yaml`, sha256 `29c593b8ef293d69ad70b27679d0d09534eed6cf8e1ae4645236903006b6f0ac`; 95 rows.
 
 ## 1. Matrix by category
 
