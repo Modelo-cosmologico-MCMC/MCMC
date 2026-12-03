@@ -17,9 +17,10 @@ LETRA DE LA PRUEBA. Cada ley lleva la de R6 (la peor sobre δ₀). La de T-CASC-
 el orden A > B > INDETERMINADO > C: según el plan, una A en alguna sería la primera derivación candidata de λ; con C en
 las tres, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar.
 
-ESTADO. Borrador para la revisión del autor, como R8: la ley (i) está pendiente de definición y la lectura de un sector
-de peso cero (ley iii) es una decisión del autor. `prereg` falla cerrado mientras falte cualquiera de las dos o falte la
-aprobación. Ninguna ley se ha corrido.
+ESTADO. Borrador para la revisión del autor, versión del 3-dic (docs/instruccion_autor_2026-12-03.md): se preparan para
+congelar las leyes (ii) y (iii); la (i) queda aplazada hasta recuperar su definición original, y el peso cero de V3D en la
+(iii) se lee C por construcción, sin peso artificial. `prereg` falla cerrado sin la aprobación del autor citando el sha256
+del borrador. Ninguna ley se ha corrido.
 """
 
 from __future__ import annotations
@@ -45,12 +46,16 @@ DRAFT_MD = OUTDIR / "preregistration_draft.md"
 PREREG = OUTDIR / "preregistration.json"
 RUNS = OUTDIR / "runs"
 APPROVAL = ROOT / "docs" / "aprobacion_autor_t_casc_1.md"
+INSTRUCTION = ROOT / "docs" / "instruccion_autor_2026-12-03.md"
 R6_DIR = ROOT / "results" / "2026-11-13_enabling_cascade_round2"
 R6_PREREG_SHA = "629cf13a25d66f6187361e992d7e7f8d14a6a7742cfdd6da24023902610d5a24"
 R6_SCRIPT = ROOT / "scripts" / "run_enabling_cascade.py"
 
-LAWS_TO_FREEZE = ("herencia", "cadena", "marginalidad")
-ZERO_WEIGHT_READING = None          # decisión del autor, pendiente: "C" (sin corrida) o "INDETERMINADO"
+LAWS_TO_FREEZE = ("cadena", "marginalidad")      # instrucción del autor del 3-dic: (ii) y (iii); la (i), aplazada
+ZERO_WEIGHT_READING = "C"                        # instrucción del autor del 3-dic: C por construcción, sin peso artificial
+DEFERRED_LAWS = {"herencia": "aplazada a una ronda propia hasta recuperar su definición original (el cálculo «herencia ḡ» "
+                             "del Proyecto); no se inventan x_k, ḡ ni la conversión a pesos. Si la recupera, su rejilla de δ₀ "
+                             "debe declararse sabiendo que 1/√δ₀ = 10 en δ₀ = 0.01"}
 TEST_LETTER_ORDER = ["A", "B", "INDETERMINADO", "C"]     # la mejor de las leyes congeladas
 
 PLAN = ("«Plan de pruebas para Claude Code: de los avances a las hipótesis del MCMC» (29-nov-2026, con los añadidos del "
@@ -64,25 +69,22 @@ PLAN_TEXT = [
     "hipótesis sin derivar. Una A en alguna sería la primera derivación candidata de λ.",
 ]
 
+DECIDED = [
+    "Leyes que se congelan: (ii) y (iii). La (i) queda aplazada hasta recuperar su definición original (instrucción del autor "
+    "del 3-dic).",
+    "Sector de peso cero de la ley (iii): C por construcción, sin corrida y sin añadir un peso artificial (instrucción del "
+    "autor del 3-dic). Con W_3 = 0 la dirección q_3 es plana y no hay tercer gatillo: es la cláusula «menos de tres colapsos "
+    "completos» de la regla.",
+]
+
 REVIEW_POINTS = [
-    "Ley (i), herencia en cadena: PENDIENTE DE DEFINICIÓN. El plan la toma de un cálculo del Proyecto con guion fuera del "
-    "repositorio («herencia ḡ»). Hacen falta qué es x_k, el valor de ḡ con su fuente y cómo pasa η_(k+1) a un peso del "
-    "tramo k + 1. Sin eso no se congela; si el autor prefiere congelar (ii) y (iii) ya, la ley (i) quedaría para una ronda "
-    "aparte, que seguiría siendo ciega mientras no se corra.",
-    "Ley (i) y la rejilla: si el cociente que da es ∝ 1/√δ₀, la rejilla de R6 contiene δ₀ = 0.01, donde 1/√δ₀ = 10. El 10 "
-    "entraría por la rejilla y no por los pesos. La rejilla de esa ley debe declararse con eso a la vista.",
     "Ley (ii), correspondencia: (V0D, V1D, V2D, V3D) ↔ C(1,0), C(2,0), C(3,0), C(4,0), de dimensión 2, 4, 8 y 16, con "
     "pesos proporcionales a la dimensión. La alternativa, la forma de la decisión 7 con razón 2, da (1/8, 1/4, 1/2, 1/8) y "
     "los mismos cocientes nominales (3 y 7/3); solo cambia el peso residual de V3D.",
-    "Ley (iii), sector de peso cero: [C0] = 6 − 2d da (6, 4, 2, 0) y V3D pesa cero. El instrumento de R6 exige cuatro "
-    "pesos positivos: con W_3 = 0 la dirección q_3 es plana, no hay tercer gatillo y la puerta del estado final (hessiano "
-    "definido positivo) no puede pasar. Dos lecturas: C por construcción, sin corrida (la ley no da tercer colapso: es la "
-    "cláusula «menos de tres colapsos completos»); o INDETERMINADO (el instrumento no evalúa la ley). Un peso ε > 0 en "
-    "lugar del cero sería un número nuevo y no se propone. Recomendación: C por construcción.",
     "Ley (iii), correspondencia: la Prop. H.1 da 4:2:0 para V1D, V2D y V3D; el 6 de V0D sale de la misma fórmula con "
     "d = 0. Con otra elección para el Basal cambian los umbrales nominales, no la ausencia del tercer colapso.",
-    "Agregación: la letra de T-CASC-1 es la mejor de las leyes congeladas (una A en alguna, como dice el plan). Tres leyes "
-    "son tres oportunidades; queda declarado aquí y no se corrige.",
+    "Agregación: la letra de T-CASC-1 es la mejor de las dos leyes congeladas (una A en alguna, como dice el plan). Dos "
+    "leyes son dos oportunidades; queda declarado aquí y no se corrige.",
     "Sin brazos de sensibilidad: las leyes no tienen λ, y el barrido de la compuerta (θ_g y Δ_g) ya está publicado en R6. "
     "Si el autor lo quiere, se añade antes de congelar.",
 ]
@@ -150,15 +152,15 @@ def expectation(laws: dict) -> dict:
     """La expectativa (E13), escrita antes de congelar, con la aritmética de los umbrales nominales."""
     c, m = laws["cadena"], laws["marginalidad"]
     text = (
-        "C en las dos leyes definidas y, con lo que se sabe, en las tres. Cadena (2, 4, 8, 16): umbrales nominales "
+        "C en las dos leyes que se congelan. Cadena (2, 4, 8, 16): umbrales nominales "
         f"{', '.join(f'{x:.3f}' for x in c['nominal_thresholds'])} y cocientes {', '.join(f'{x:.2f}' for x in c['nominal_ratios'])}, "
         "lejos de [7, 14]: la Cadena duplica. En R6 los gatillos medidos se apartaron de los cocientes nominales un 3 % como "
         "mucho (11.24–11.30 y 10.12 frente a 11 y 10.09), así que la C solo cambiaría si el reloj completo se alejara del "
         "reparto mucho más que allí. Marginalidad (6, 4, 2, 0): V3D pesa cero y no hay tercer colapso posible; los dos primeros "
-        f"cocientes nominales son {', '.join(f'{x:.2f}' for x in m['nominal_ratios'])}. Es C, o INDETERMINADO según la lectura "
-        "que el autor fije para un sector de peso cero. Herencia: sin definir no hay expectativa numérica. Lo que puede "
-        "fallar y añadiría contenido son las puertas y los controles con estos repartos (el Basal pesa 6.7 % con la Cadena "
-        "frente al 0.9 % de R6). Una A en alguna ley sería la primera derivación candidata de λ.")
+        f"cocientes nominales son {', '.join(f'{x:.2f}' for x in m['nominal_ratios'])}: es C por construcción, sin corrida. "
+        "La herencia queda aplazada y no tiene expectativa. Lo que puede fallar y añadiría contenido son las puertas y los "
+        "controles de la Cadena (el Basal pesa 6.7 % con ella, frente al 0.9 % de R6): un INDETERMINADO sería el resultado "
+        "con contenido. Una A sería la primera derivación candidata de λ.")
     return {"text": text, "nominal": {k: {"nominal_thresholds": v.get("nominal_thresholds"), "nominal_ratios": v.get("nominal_ratios")}
                                       for k, v in laws.items()},
             "scale_law_reference_lambda_10": W.scale_law_reference(10.0)}
@@ -171,7 +173,10 @@ def build_draft() -> dict:
     a6 = json.loads((R6_DIR / "analysis.json").read_text(encoding="utf-8"))
     return {
         "title": "Prueba ciega de λ: la cascada de habilitación de R6 con pesos de leyes sin el 10 (T-CASC-1)",
-        "status": "BORRADOR para la revisión del autor: sin congelar y sin ninguna corrida de las leyes",
+        "status": "BORRADOR para la revisión del autor (versión del 3-dic): sin congelar y sin ninguna corrida de las leyes",
+        "author_instruction": {"file": _rel(INSTRUCTION), "sha256": _sha(INSTRUCTION),
+                               "pr4": next(ln[2:] for ln in INSTRUCTION.read_text(encoding="utf-8").splitlines()
+                                           if ln.startswith("> **PR-4:**"))},
         "hypothesis": "H-CASC-1", "test_id": "T-CASC-1", "ordered_by": PLAN, "plan_text": PLAN_TEXT,
         "question": "Con el instrumento, las puertas, los controles y la regla de letras de la ronda 2 de R6, y los pesos del "
                     "Basal y de las tres direcciones latentes dados por una ley que no contiene el 10, ¿hay tres colapsos "
@@ -187,7 +192,7 @@ def build_draft() -> dict:
             "clock": r6["declared"]["clock"], "model": r6["declared"]["model"],
             "base": blind_base(r6), "base_clock": r6["declared"]["base_clock"],
             "weights": "W_k = 4·(profundidad nominal), respecto de la T₀ MEDIDA, con el reparto de cada ley (como R6)",
-            "laws": laws, "laws_to_freeze": list(LAWS_TO_FREEZE),
+            "laws": laws, "laws_to_freeze": list(LAWS_TO_FREEZE), "deferred_laws": DEFERRED_LAWS,
             "zero_weight_reading": ZERO_WEIGHT_READING,
             "arms": {k: law_arms(r6, v["shares"]) for k, v in laws.items() if v["shares"] is not None and v["runnable"]},
             "letter_arms": r6["declared"]["letter_arms"], "gate_arms": r6["declared"]["gate_arms"],
@@ -203,14 +208,13 @@ def build_draft() -> dict:
                                        "no hay brazos de sensibilidad ni λ"},
         "expectation_E13": expectation(laws),
         "consequences_declared_before": PLAN_TEXT[2],
+        "decided": DECIDED,
         "review_points": REVIEW_POINTS,
         "what_this_cannot_decide": WHAT_THIS_CANNOT_DECIDE,
         "prohibitions": {"no_runs_before_freeze": True, "no_threshold_tuning": True, "default_clock_untouched": True,
                          "no_decade_in_weights": True, "rules_identical_to_r6": True},
         "freeze_requirements": [
             "la aprobación del autor en docs/aprobacion_autor_t_casc_1.md, citando el sha256 de este borrador",
-            "ninguna ley pendiente de definición entre las que se congelan",
-            "la lectura de un sector de peso cero fijada por el autor",
             "ninguna corrida en el directorio de resultados",
             "el borrador regenerado idéntico al aprobado; cualquier cambio posterior abre una ronda nueva, declarada no ciega"],
     }
@@ -237,8 +241,13 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
         ra = "—" if v["shares"] is None else ", ".join(f"{x:.2f}" for x in v["nominal_ratios"])
         run = "—" if v["shares"] is None else ("sí" if v["runnable"] else "no (un peso cero)")
         L.append(f"| {v['plan']} | {v['status']} | {w} | {th} | {ra} | {run} | {v['source']} |")
+    ai = doc.get("author_instruction")
     L += ["", f"Leyes que se congelan: {', '.join(D['laws_to_freeze'])}. Lectura de un sector de peso cero: "
-          f"{D['zero_weight_reading'] or 'PENDIENTE de la decisión del autor'}.", "", "## Declarado", "",
+          f"{D['zero_weight_reading'] or 'PENDIENTE de la decisión del autor'}."]
+    L += [f"- **aplazada, {k}**: {v}" for k, v in D.get("deferred_laws", {}).items()]
+    if ai:
+        L += ["", f"**Instrucción del autor del 3-dic** (`{ai['file']}`, sha256 `{ai['sha256']}`):", "", f"> {ai['pr4']}"]
+    L += ["", "## Declarado", "",
           f"- **delta0_grid**: {D['delta0_grid']}", f"- **clock**: {D['clock']}", f"- **model**: {D['model']}",
           f"- **base** (la de la ronda 2 de R6 sin λ): {json.dumps(D['base'], ensure_ascii=False)}",
           f"- **base_clock**: {json.dumps(D['base_clock'], ensure_ascii=False)}", f"- **weights**: {D['weights']}",
@@ -255,8 +264,10 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
     L += ["", "## Agregación", ""] + [f"- **{k}**: {v}" for k, v in doc["aggregation"].items()]
     L += ["", "## Expectativa (E13, escrita antes de congelar)", "", doc["expectation_E13"]["text"], "",
           "## Consecuencias declaradas antes", "", doc["consequences_declared_before"], ""]
+    if doc.get("decided"):
+        L += ["## Decidido antes de congelar", ""] + [f"- {x}" for x in doc["decided"]] + [""]
     if not frozen:
-        L += ["## Puntos de revisión para el autor", ""] + [f"{i}. {p}" for i, p in enumerate(doc["review_points"], 1)]
+        L += ["## Elecciones declaradas que conviene revisar", ""] + [f"{i}. {p}" for i, p in enumerate(doc["review_points"], 1)]
         L += ["", "## Para congelar", ""] + [f"- {x}" for x in doc["freeze_requirements"]]
     L += ["", "## Lo que no puede decidir", ""] + [f"- {x}" for x in doc["what_this_cannot_decide"]]
     return "\n".join(L) + "\n"

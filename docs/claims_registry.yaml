@@ -3337,10 +3337,11 @@ claims:
       tres leyes del plan. La Cadena de Álgebras da (2, 4, 8, 16), las
       dimensiones de C(d+1, 0), con umbrales nominales 0.067, 0.200 y 0.467 y
       cocientes 3 y 7/3. La marginalidad del séxtico da (6, 4, 2, 0); el
-      sector de V3D pesa cero y no se puede correr, y cómo se lee esa celda es
-      una decisión del autor. La herencia en cadena, η_(k+1) = ḡ·√δ₀·x_k,
-      queda pendiente de definición, porque sale de un cálculo del Proyecto
-      fuera del repositorio. Ningún reparto usa el λ del canon (test y
+      sector de V3D pesa cero y, por la instrucción del autor del 3-dic, se
+      lee C por construcción, sin corrida y sin peso artificial. La herencia
+      en cadena, η_(k+1) = ḡ·√δ₀·x_k, queda aplazada hasta recuperar su
+      definición original (un cálculo del Proyecto fuera del repositorio): se
+      congelarán (ii) y (iii). Ningún reparto usa el λ del canon (test y
       control con mutante). scripts/run_blind_lambda.py escribe el borrador
       con la regla, las puertas, los brazos y la rejilla de la ronda 2 de R6,
       leídos de su preinscripción congelada; el análisis aplica la misma
@@ -3348,8 +3349,7 @@ claims:
       dan sus mismas letras. La letra de cada ley es la peor sobre δ₀, y la
       de T-CASC-1 la mejor de las leyes. La expectativa, escrita antes, es C.
       prereg falla cerrado sin la aprobación del autor citando el sha256 del
-      borrador, con una ley pendiente o sin la lectura del peso cero; run y
-      analyze, sin preinscripción.
+      borrador; run y analyze, sin preinscripción.
     implementation: core/cascade_weight_laws.py + scripts/run_blind_lambda.py
     test: tests/test_blind_lambda.py + tests/test_checks_can_fail.py
     observable: "—"

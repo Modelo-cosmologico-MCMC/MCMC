@@ -126,18 +126,28 @@ def _sandbox(M, tmp_path, monkeypatch):
     return out
 
 
-def test_prereg_fails_closed(M, tmp_path, monkeypatch):
+def test_prereg_fails_closed_and_freezes_only_the_approved_draft(M, tmp_path, monkeypatch):
+    """En un directorio aparte: sin aprobación no congela; con el protocolo cambiado tampoco; una ley pendiente no se
+    congela; con la aprobación del sha vigente congela una vez y no sobrescribe."""
     out = _sandbox(M, tmp_path, monkeypatch)
+    assert M.LAWS_TO_FREEZE == ("cadena", "marginalidad") and M.ZERO_WEIGHT_READING == "C"     # instrucción del 3-dic
     with pytest.raises(SystemExit, match="aprobación del autor"):
         M.cmd_prereg()
-    M.APPROVAL.write_text(f"Apruebo el borrador {M._sha(out / 'preregistration_draft.json')}\n", encoding="utf-8")
+    sha = M._sha(out / "preregistration_draft.json")
+    M.APPROVAL.write_text(f"Apruebo el borrador {sha}\n", encoding="utf-8")
+    monkeypatch.setattr(M, "LAWS_TO_FREEZE", ("herencia", "cadena", "marginalidad"))
     with pytest.raises(SystemExit, match="pendientes de definición") as e:
         M.cmd_prereg()
-    assert "peso cero" in str(e.value) and "aprobación" not in str(e.value)
-    monkeypatch.setattr(M, "LAWS_TO_FREEZE", ("cadena",))              # cambiar el protocolo invalida el borrador aprobado
-    with pytest.raises(SystemExit, match="protocolo cambió"):
+    assert "protocolo cambió" in str(e.value)                          # y el borrador aprobado ya no es el vigente
+    monkeypatch.setattr(M, "LAWS_TO_FREEZE", ("cadena", "marginalidad"))
+    assert M.freeze_blockers() == []
+    M.cmd_prereg()
+    frozen = json.loads(M.PREREG.read_text(encoding="utf-8"))
+    assert frozen["status"] == "congelada" and frozen["draft_sha256"] == sha
+    assert frozen["approval"]["sha256"] == M._sha(M.APPROVAL) and frozen["declared"]["laws_to_freeze"] == ["cadena", "marginalidad"]
+    with pytest.raises(SystemExit, match="ya está congelada"):
         M.cmd_prereg()
-    assert not M.PREREG.exists()
+    assert not (OUT / "preregistration.json").exists()                  # el del repositorio sigue sin congelar
 
 
 def test_run_and_analyze_fail_closed_without_prereg(M, tmp_path, monkeypatch):

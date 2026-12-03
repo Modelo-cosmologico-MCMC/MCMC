@@ -1,6 +1,6 @@
 # Borrador de preinscripción — Prueba ciega de λ: la cascada de habilitación de R6 con pesos de leyes sin el 10 (T-CASC-1)
 
-**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `c82e98c2a5c3db68eb915d1245b509e5d9726ec0bd60e50cfe7d6bb2ee6302f9`. La aprobación del autor debe citar este sha256.
+**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `5a277fe0c0fd3b77f025f83f6aeca414c4ea8dbd06cc9e290a74273a64df785e`. La aprobación del autor debe citar este sha256.
 
 **Pregunta**: Con el instrumento, las puertas, los controles y la regla de letras de la ronda 2 de R6, y los pesos del Basal y de las tres direcciones latentes dados por una ley que no contiene el 10, ¿hay tres colapsos completos, en orden, con los dos cocientes de gatillos en [7, 14] en los tres δ₀?
 
@@ -25,7 +25,12 @@ Se reutiliza: la regla de letras, las puertas y sus tolerancias, los brazos de p
 | (ii) dimensiones de la Cadena de Álgebras (2, 4, 8, 16) | definida | 2, 4, 8, 16 | 0.067, 0.200, 0.467 | 3.00, 2.33 | sí | C(d+1, 0) para d = 0..3, dimensión 2^(d+1) (core/florencia.chain_generators; caps. 5-6) |
 | (iii) marginalidad del séxtico por dimensión (Prop. H.1) | definida | 6, 4, 2, 0 | 0.500, 0.833, 1.000 | 1.67, 1.20 | no (un peso cero) | [C0] = 6 − 2d para d = 0..3 (core/s_clock.sextic_coupling_dimension; Prop. H.1) |
 
-Leyes que se congelan: herencia, cadena, marginalidad. Lectura de un sector de peso cero: PENDIENTE de la decisión del autor.
+Leyes que se congelan: cadena, marginalidad. Lectura de un sector de peso cero: C.
+- **aplazada, herencia**: aplazada a una ronda propia hasta recuperar su definición original (el cálculo «herencia ḡ» del Proyecto); no se inventan x_k, ḡ ni la conversión a pesos. Si la recupera, su rejilla de δ₀ debe declararse sabiendo que 1/√δ₀ = 10 en δ₀ = 0.01
+
+**Instrucción del autor del 3-dic** (`docs/instruccion_autor_2026-12-03.md`, sha256 `a91d6759d91ff4ec067b4308f80521ad4006fbca4a6fdb08de601020d12edf2a`):
+
+> **PR-4:** prepara una versión que permita congelar las leyes (ii) y (iii). La ley (i) queda pendiente de recuperar su definición original. Recomiendo tratar el peso cero de V3D en la ley (iii) como C por construcción, sin añadir un peso artificial. No congeles hasta que revise el nuevo SHA-256.
 
 ## Declarado
 
@@ -84,27 +89,27 @@ Leyes que se congelan: herencia, cadena, marginalidad. Lectura de un sector de p
 
 ## Expectativa (E13, escrita antes de congelar)
 
-C en las dos leyes definidas y, con lo que se sabe, en las tres. Cadena (2, 4, 8, 16): umbrales nominales 0.067, 0.200, 0.467 y cocientes 3.00, 2.33, lejos de [7, 14]: la Cadena duplica. En R6 los gatillos medidos se apartaron de los cocientes nominales un 3 % como mucho (11.24–11.30 y 10.12 frente a 11 y 10.09), así que la C solo cambiaría si el reloj completo se alejara del reparto mucho más que allí. Marginalidad (6, 4, 2, 0): V3D pesa cero y no hay tercer colapso posible; los dos primeros cocientes nominales son 1.67, 1.20. Es C, o INDETERMINADO según la lectura que el autor fije para un sector de peso cero. Herencia: sin definir no hay expectativa numérica. Lo que puede fallar y añadiría contenido son las puertas y los controles con estos repartos (el Basal pesa 6.7 % con la Cadena frente al 0.9 % de R6). Una A en alguna ley sería la primera derivación candidata de λ.
+C en las dos leyes que se congelan. Cadena (2, 4, 8, 16): umbrales nominales 0.067, 0.200, 0.467 y cocientes 3.00, 2.33, lejos de [7, 14]: la Cadena duplica. En R6 los gatillos medidos se apartaron de los cocientes nominales un 3 % como mucho (11.24–11.30 y 10.12 frente a 11 y 10.09), así que la C solo cambiaría si el reloj completo se alejara del reparto mucho más que allí. Marginalidad (6, 4, 2, 0): V3D pesa cero y no hay tercer colapso posible; los dos primeros cocientes nominales son 1.67, 1.20: es C por construcción, sin corrida. La herencia queda aplazada y no tiene expectativa. Lo que puede fallar y añadiría contenido son las puertas y los controles de la Cadena (el Basal pesa 6.7 % con ella, frente al 0.9 % de R6): un INDETERMINADO sería el resultado con contenido. Una A sería la primera derivación candidata de λ.
 
 ## Consecuencias declaradas antes
 
 Qué alimenta. Con C en las tres, la v36 declara la Década postulado del Axioma 5, y la decisión 7 queda como hipótesis sin derivar. Una A en alguna sería la primera derivación candidata de λ.
 
-## Puntos de revisión para el autor
+## Decidido antes de congelar
 
-1. Ley (i), herencia en cadena: PENDIENTE DE DEFINICIÓN. El plan la toma de un cálculo del Proyecto con guion fuera del repositorio («herencia ḡ»). Hacen falta qué es x_k, el valor de ḡ con su fuente y cómo pasa η_(k+1) a un peso del tramo k + 1. Sin eso no se congela; si el autor prefiere congelar (ii) y (iii) ya, la ley (i) quedaría para una ronda aparte, que seguiría siendo ciega mientras no se corra.
-2. Ley (i) y la rejilla: si el cociente que da es ∝ 1/√δ₀, la rejilla de R6 contiene δ₀ = 0.01, donde 1/√δ₀ = 10. El 10 entraría por la rejilla y no por los pesos. La rejilla de esa ley debe declararse con eso a la vista.
-3. Ley (ii), correspondencia: (V0D, V1D, V2D, V3D) ↔ C(1,0), C(2,0), C(3,0), C(4,0), de dimensión 2, 4, 8 y 16, con pesos proporcionales a la dimensión. La alternativa, la forma de la decisión 7 con razón 2, da (1/8, 1/4, 1/2, 1/8) y los mismos cocientes nominales (3 y 7/3); solo cambia el peso residual de V3D.
-4. Ley (iii), sector de peso cero: [C0] = 6 − 2d da (6, 4, 2, 0) y V3D pesa cero. El instrumento de R6 exige cuatro pesos positivos: con W_3 = 0 la dirección q_3 es plana, no hay tercer gatillo y la puerta del estado final (hessiano definido positivo) no puede pasar. Dos lecturas: C por construcción, sin corrida (la ley no da tercer colapso: es la cláusula «menos de tres colapsos completos»); o INDETERMINADO (el instrumento no evalúa la ley). Un peso ε > 0 en lugar del cero sería un número nuevo y no se propone. Recomendación: C por construcción.
-5. Ley (iii), correspondencia: la Prop. H.1 da 4:2:0 para V1D, V2D y V3D; el 6 de V0D sale de la misma fórmula con d = 0. Con otra elección para el Basal cambian los umbrales nominales, no la ausencia del tercer colapso.
-6. Agregación: la letra de T-CASC-1 es la mejor de las leyes congeladas (una A en alguna, como dice el plan). Tres leyes son tres oportunidades; queda declarado aquí y no se corrige.
-7. Sin brazos de sensibilidad: las leyes no tienen λ, y el barrido de la compuerta (θ_g y Δ_g) ya está publicado en R6. Si el autor lo quiere, se añade antes de congelar.
+- Leyes que se congelan: (ii) y (iii). La (i) queda aplazada hasta recuperar su definición original (instrucción del autor del 3-dic).
+- Sector de peso cero de la ley (iii): C por construcción, sin corrida y sin añadir un peso artificial (instrucción del autor del 3-dic). Con W_3 = 0 la dirección q_3 es plana y no hay tercer gatillo: es la cláusula «menos de tres colapsos completos» de la regla.
+
+## Elecciones declaradas que conviene revisar
+
+1. Ley (ii), correspondencia: (V0D, V1D, V2D, V3D) ↔ C(1,0), C(2,0), C(3,0), C(4,0), de dimensión 2, 4, 8 y 16, con pesos proporcionales a la dimensión. La alternativa, la forma de la decisión 7 con razón 2, da (1/8, 1/4, 1/2, 1/8) y los mismos cocientes nominales (3 y 7/3); solo cambia el peso residual de V3D.
+2. Ley (iii), correspondencia: la Prop. H.1 da 4:2:0 para V1D, V2D y V3D; el 6 de V0D sale de la misma fórmula con d = 0. Con otra elección para el Basal cambian los umbrales nominales, no la ausencia del tercer colapso.
+3. Agregación: la letra de T-CASC-1 es la mejor de las dos leyes congeladas (una A en alguna, como dice el plan). Dos leyes son dos oportunidades; queda declarado aquí y no se corrige.
+4. Sin brazos de sensibilidad: las leyes no tienen λ, y el barrido de la compuerta (θ_g y Δ_g) ya está publicado en R6. Si el autor lo quiere, se añade antes de congelar.
 
 ## Para congelar
 
 - la aprobación del autor en docs/aprobacion_autor_t_casc_1.md, citando el sha256 de este borrador
-- ninguna ley pendiente de definición entre las que se congelan
-- la lectura de un sector de peso cero fijada por el autor
 - ninguna corrida en el directorio de resultados
 - el borrador regenerado idéntico al aprobado; cualquier cambio posterior abre una ronda nueva, declarada no ciega
 

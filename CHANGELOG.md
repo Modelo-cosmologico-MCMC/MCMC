@@ -31,10 +31,14 @@ estado en que afirme exactamente lo que hace»).
   regla, las puertas, los brazos y la rejilla de la ronda 2 de R6, leídos de
   su preinscripción congelada (629cf13a…). Su análisis aplica la misma
   función de celda, que da las letras publicadas de R6 sobre sus corridas.
-  Expectativa escrita antes: C. La preinscripción falla cerrado sin la
-  aprobación del autor, con la ley (i) pendiente o sin la lectura del peso
-  cero. Dos controles nuevos con mutantes. Fila `lambda-ciega-t-casc-1`
-  (experimento-no-ejecutado). R6 queda cerrado con su lectura: no deriva λ.
+  Expectativa escrita antes: C. Versión del 3-dic, con la instrucción del
+  autor (`docs/instruccion_autor_2026-12-03.md`): se congelarán (ii) y (iii),
+  con el peso cero de V3D leído C por construcción y sin peso artificial; la
+  (i) queda aplazada hasta recuperar su definición original. La preinscripción
+  solo falla cerrado ya por la aprobación del autor, que debe citar el sha256
+  del borrador nuevo. Dos controles nuevos con mutantes. Fila
+  `lambda-ciega-t-casc-1` (experimento-no-ejecutado). R6 queda cerrado con su
+  lectura: no deriva λ.
 
 - **Registro de hipótesis con estados por dimensión y un guion que propone
   sin escribir (PR-0a del Plan de pruebas del 29-nov).**
