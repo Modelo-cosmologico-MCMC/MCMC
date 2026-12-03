@@ -173,14 +173,18 @@ hypotheses:
       fisica: {estado: pendiente, detalle: "Pendiente"}
       computacion: {estado: implementada, detalle: "Implementada"}
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
-    notes: "Los ejes (1, 2, 4) son los del ejemplo del plan del 29-nov."
+    notes: >-
+      Los ejes (1, 2, 4) son los del ejemplo del plan del 29-nov. T-CONV-2 (PR-2) está en borrador, sin congelar y sin
+      corridas. Hallazgo antes de congelar: con la inclinación del canon, el reloj por defecto ya da T₀/c̄δ₀³ = 1.074,
+      1.133 y 1.304 en la rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀; la lectura la decide el
+      autor.
     tests:
       - {test_id: T-CONV-1, kind: teorema, pr: "PR-1 theory/no-crossing-lemma (#74)", dimensions: [], letter_effects: {},
          on_merge: "lema «demostrado bajo hipótesis»; las cuatro familias estáticas, «refutadas en su formulación», con una sola causa"}
-      - {test_id: T-CONV-2, kind: planificado, pr: "PR-2 theory/crossing-routes", dimensions: [matematica, computacion],
+      - {test_id: T-CONV-2, kind: preinscrito-en-borrador, pr: "PR-2 theory/crossing-routes (borrador)", dimensions: [matematica, computacion],
          letter_effects: {A: {matematica: condicional, computacion: verificada}}}
     claims: [cuarta-ecuacion-termino-angular, cuarta-ecuacion-collado, diagonal-j-requerido, vacio-2d-conversion-y-rotacion,
-             no-cruce-y-orientacion-dual]
+             no-cruce-y-orientacion-dual, rutas-de-cruce-t-conv-2]
     pending_author_decisions: [D-3, D-4]
     reopen_condition: "un brazo de PR-2 que cruce en la ventana, o la decisión D-3"
     history: []
@@ -247,8 +251,8 @@ hypotheses:
       computacion: {estado: verificada, detalle: "Verificada en el sector escalar"}
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
     tests:
-      - {test_id: T-CONV-2, kind: planificado, pr: "PR-2 theory/crossing-routes", dimensions: [], letter_effects: {}}
-    claims: [florencia, diccionario-unidad-S-post-florencia, mapa-s-z-convencion]
+      - {test_id: T-CONV-2, kind: preinscrito-en-borrador, pr: "PR-2 theory/crossing-routes (borrador)", dimensions: [], letter_effects: {}}
+    claims: [florencia, diccionario-unidad-S-post-florencia, mapa-s-z-convencion, rutas-de-cruce-t-conv-2]
     pending_author_decisions: [D-3]
     reopen_condition: "un cruce de la diagonal que fije κ (PR-2)"
     history: []

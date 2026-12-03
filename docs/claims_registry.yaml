@@ -3362,3 +3362,37 @@ claims:
     evidence_level: experimento sin ejecutar; borrador de preinscripción con candados y expectativa escrita antes (E13); comprobación interna (E8) de las leyes y de la regla
     status: experimento-no-ejecutado
     artifact: results/2026-12-02_blind_lambda/preregistration_draft.json
+
+  - claim_id: rutas-de-cruce-t-conv-2
+    entity: Las cuatro salidas del lema de no-cruce como brazos de una preinscripción (T-CONV-2 de H-CONV-1 y H-FLOR-1) — signo de la parte orientada que depende de S con ½μ²χ², cruce transitorio con J∇C, corriente no gradiente κΣ̇ê_E y θ_imp como control; BORRADOR para la revisión del autor, sin congelar y sin corridas (PR-2 del Plan de pruebas del 29-nov; 2-dic-2026)
+    law: "Prop. 3.5 (cruce de la diagonal en S ≃ 1); Def. 2.2 (reflexión dual) y el lema de no-cruce (PR-1); Teo. 4.5 (Monotonía); Def. 3.3 y Prop. 3.4 (Tensión Primordial, T₀ = c̄δ₀³); H4 del Ap. J (disparador de Florencia)"
+    derivation: >-
+      core/crossing_routes.py da el detector de cruces de θ = π/4 (primer
+      cruce hacia arriba; el regreso se publica), la lectura de Florencia (S
+      del cambio de signo de ρ²·cos 2θ), las opciones del reloj S de cada
+      brazo y la regla de letras. A exige un valor de la única escala del
+      brazo, el mismo en los tres δ₀, con el cruce en [0.95, 1.05], la
+      identidad de la Monotonía con trabajo, la salida hacia Mp y T₀ dentro
+      de la tolerancia; B, cruce fuera de la ventana, con dos escalas o con
+      otra condición fallida; C, sin cruce; INDETERMINADO, puertas
+      numéricas. scripts/run_crossing_routes.py escribe el borrador, con
+      mallas de f_× (brazo a, con A = 1 fija), |J| y κ̂, rejilla δ₀ = 0.003,
+      0.01 y 0.0554, y letra por brazo; el brazo a lleva la marca «pendiente
+      de D-4», y la letra de T-CONV-2 es la mejor de b y c. Hallazgo antes
+      de congelar: con la inclinación del canon, el reloj por defecto ya da
+      T₀/c̄δ₀³ = 1.074, 1.133 y 1.304, y el criterio literal del 10 %
+      impediría la A en dos δ₀ sea cual sea el brazo; se propone medir T₀
+      respecto del reloj por defecto, y lo decide el autor. prereg falla
+      cerrado sin la aprobación y sin esa lectura; run y analyze, sin
+      preinscripción. La regla se comprueba sobre corridas sintéticas.
+    implementation: core/crossing_routes.py + scripts/run_crossing_routes.py
+    test: tests/test_crossing_routes.py + tests/test_checks_can_fail.py
+    observable: "—"
+    dataset: "—"
+    falsifier: >-
+      la propia prueba, tras congelar. A en b o c daría a H-CONV-1 un
+      mecanismo y fijaría κ; C o B en ambos deja la Prop. 3.5 para la D-3 («se
+      acerca con residuo» o definición)
+    evidence_level: experimento sin ejecutar; borrador de preinscripción con candados y expectativa escrita antes (E13); comprobación interna (E8) del detector y de la regla
+    status: experimento-no-ejecutado
+    artifact: results/2026-12-02_crossing_routes/preregistration_draft.json

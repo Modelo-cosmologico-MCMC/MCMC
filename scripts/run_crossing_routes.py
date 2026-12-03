@@ -1,0 +1,367 @@
+#!/usr/bin/env python
+"""Las cuatro salidas del lema de no-cruce (T-CONV-2 de H-CONV-1 y H-FLOR-1; PR-2 del Plan de pruebas del 29-nov-2026):
+¿cruza alguna ruta la diagonal θ = π/4 en S = 1 ± 0.05 con una sola escala, en los tres δ₀?
+
+    python scripts/run_crossing_routes.py draft     # BORRADOR de la preinscripción: no congela y no corre ningún brazo
+    python scripts/run_crossing_routes.py prereg    # congela; exige la aprobación del autor citando el sha256 del borrador
+    python scripts/run_crossing_routes.py run       # corre los brazos congelados; falla cerrado sin preinscripción
+    python scripts/run_crossing_routes.py analyze   # letra por brazo; falla cerrado sin preinscripción
+
+Brazos (core/crossing_routes.py): a, parte orientada con signo que depende de S más ½μ²χ² (letra marcada «pendiente de
+D-4»); b, cruce transitorio con J∇C; c, corriente no gradiente κ·Σ̇·ê_E; d, θ_imp como definición (control, sin letra).
+Criterio común del plan, letras por brazo y lectura sin letra para Florencia (S del cambio de signo de ρ²·cos 2θ).
+
+ESTADO. Borrador para la revisión del autor, como R8 y PR-4: hay decisiones de lectura abiertas (la tolerancia de T₀,
+la A fija del brazo a, la agregación) y `prereg` falla cerrado sin la aprobación. Ningún brazo se ha corrido.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from core import crossing_routes as X  # noqa: E402
+from core.s_clock import DECLARED_FORMS, ClockConfig, SClock  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTDIR = ROOT / "results" / "2026-12-02_crossing_routes"
+DRAFT = OUTDIR / "preregistration_draft.json"
+DRAFT_MD = OUTDIR / "preregistration_draft.md"
+PREREG = OUTDIR / "preregistration.json"
+RUNS = OUTDIR / "runs"
+APPROVAL = ROOT / "docs" / "aprobacion_autor_t_conv_2.md"
+
+DELTA0_GRID = [0.003, 0.01, 0.0554]
+SCALE_GRIDS = {
+    "a": [float(x) for x in np.round(np.linspace(0.50, 1.00, 26), 4)],          # f_×: donde η_eff cambia de signo
+    "b": [float(x) for x in np.round(np.geomspace(0.5, 20.0, 25), 5)],          # |J| de J∇C (C = V)
+    "c": [float(x) for x in np.round(np.geomspace(0.05, 20.0, 25), 5)],         # κ̂ de la corriente de conversión
+}
+ANGULAR_A_ARM_A = 1.0          # A fija del término ½μ²χ² en el brazo a: el término vale T₀ en el anillo del vacío
+T0_REFERENCE = None            # decisión del autor, pendiente: "default_clock" (propuesta) o "law" (literal del plan)
+RULES = {
+    "S_window": [0.95, 1.05],
+    "tol_identity": 1e-6,
+    "T0_rel_tol": 0.10,
+    "letters": {"A": "un valor de la única escala del brazo, el mismo en los tres δ₀, cruza θ = π/4 en la ventana y cumple "
+                     "la identidad de la Monotonía con trabajo, la salida hacia Mp y T₀ dentro de la tolerancia",
+                "B": "cruza fuera de la ventana, o con un valor distinto de la escala en cada δ₀ (dos escalas), o sin alguna otra "
+                     "condición del criterio común",
+                "C": "ninguna corrida del brazo cruza θ = π/4",
+                "INDETERMINADO": "alguna puerta numérica (identidad > tol_identity, descenso sin terminar, divergencia) o "
+                                 "falta alguna corrida"},
+    "crossing": "el primer cruce hacia arriba de θ = π/4 (interpolación lineal en S); un cruce transitorio cuenta, y se "
+                "publica si vuelve",
+    "monotonia_form": "S = (W − ΔF)/Θ cuando los acoplos fluyen: en el reloj, la identidad S = f − f₀ + (W_J + W_conv + "
+                      "W_tilt)/T₀ a tol_identity (Θ ≡ T₀, ΔF ≡ ΔV). Es puerta numérica",
+    "mp_exit": "P(Mp) > 0.5 a la salida de S₀: en el reloj clásico la salida es determinista por el rayo θ_nuc = 0 y la "
+               "inclinación inicial η₀ > 0, así que se comprueba como θ_nuc < π/4 (P(Mp) = 1)",
+    "per_arm": "letra por brazo con la regla; el brazo a lleva la marca «pendiente de D-4»",
+    "global": "la de T-CONV-2 es la mejor de los brazos b y c (A > B > INDETERMINADO > C); el brazo a se publica aparte",
+    "control_d": "θ_imp(S) = (π/4)·min(1, S/S_diag), S_diag = S_V3D: el detector debe dar el cruce en S_diag; sin letra",
+    "florencia_without_letter": "S en que ρ²·cos 2θ cambia de signo en cada corrida (candidato a disparador de Florencia, "
+                                "H4 del Ap. J); si no hay cruce, no hay disparador",
+}
+PLAN = ("«Plan de pruebas para Claude Code: de los avances a las hipótesis del MCMC» (29-nov-2026, con los añadidos del "
+        "30-nov y del 2-dic), PR-2 theory/crossing-routes: T-CONV-2, las cuatro salidas del lema (H-CONV-1, H-FLOR-1)")
+PLAN_TEXT = [
+    "Criterio común, congelado antes de correr. Cruce de θ = π/4 con S en [0,95; 1,05], una sola escala calibrada, Monotonía "
+    "en la forma S = (W − ΔF)/Θ cuando los acoplos fluyen, P(Mp) > 0,5 a la salida de S₀ y T₀ dentro del 10 % de c̄δ₀³. "
+    "Rejilla δ₀ ∈ {0,003; 0,01; 0,0554}.",
+    "Letras. A: un brazo a–c cumple todo en los tres δ₀. B: cruza fuera de la ventana o con dos escalas. C: ningún brazo "
+    "cruza. INDETERMINADO: puertas numéricas. Letra por brazo; el brazo a lleva la marca «pendiente de D-4».",
+    "Lectura sin letra para Florencia. Publicar el S en que ⟨γ_S⟩ = ρ²·cos 2θ cambia de signo: es el candidato natural al "
+    "disparador de Florencia (H4 del Ap. J). Si no hay cruce, no hay disparador.",
+    "Qué alimenta. A en b o c da a H-CONV-1 un mecanismo y fija κ, la entrada que falta a la unidad de S tras Florencia (E3 "
+    "de core/s_post_unit). C en todos lleva la Prop. 3.5 a definición (decisión D-3).",
+]
+KNOWN_BEFORE = [
+    "lema de no-cruce (PR-1): con la parte impar ≥ 0 del lado de Ep el estado final queda del lado de Mp; ½μ²χ², los "
+    "términos angulares pares, el acoplo mixto y J∇C con C = V cumplen sus hipótesis",
+    "vacío 2D (22-sep, results/2026-09-22_vacuum_2d, desenlace INDETERMINADO): en el piloto, la corriente de conversión cruza "
+    "solo con κ̂ ≥ 2 (S 0.81 y 0.66) y vuelve al polo; la rotación de la inclinación con un empujón |J| = 0.1 cruza en "
+    "S = 0.880 para f_× ≤ 0.8 y no cruza para f_× ≥ 0.9",
+    "§3.25: con C = V, J∇C cruza solo si |J| ≥ |J|_min (≈ 1.36–1.39 para δ₀ = 0.003–0.03), el cruce tiene un S máximo < 1 y "
+    "subir |J| lo adelanta",
+    "término angular (23-oct, results/2026-10-23_angular_term): con η fija ninguna A de la ventana [t/4, 1 + t/√2] cruza; "
+    "con A = 1 el vacío 2D queda a 0.026 rad de la diagonal en δ₀ = 0.003",
+    "plan del 29-nov: los intentos que rompen el lema cruzaron solo de forma transitoria, en S = 0.75–0.93, y volvieron al polo",
+]
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _rel(p: Path) -> str:
+    p = Path(p)
+    return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
+
+
+def _git_head() -> str:
+    return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+
+
+def default_clock_T0_over_law() -> dict:
+    """T₀/c̄δ₀³ del reloj por defecto (sin ningún brazo) en la rejilla: se mide antes de congelar, sin correr el flujo."""
+    out = {}
+    for d in DELTA0_GRID:
+        c = SClock(ClockConfig(delta0=d))
+        out[str(d)] = round(float(c.T0 / c.T0_law), 6)
+    return out
+
+
+def review_points(t0: dict) -> list:
+    return [
+        "T₀ dentro del 10 % de c̄δ₀³: con la inclinación del canon, el reloj por defecto SIN ningún brazo ya da T₀/c̄δ₀³ = "
+        + ", ".join(f"{v:.4f} (δ₀ = {k})" for k, v in t0.items())
+        + ". Leído al pie de la letra, el criterio impediría la A en δ₀ = 0.01 y 0.0554 sea cual sea el brazo. Propuesta: medir "
+        "la T₀ de cada corrida respecto de la del reloj por defecto en el mismo δ₀ (que el brazo no deforme la Tensión "
+        "Primordial más de un 10 %). La otra lectura es la literal. Sin la decisión no se congela.",
+        "Brazo a, dos números: f_× (donde η_eff = η₀·(1 − f/f_×) cambia de signo) es su única escala calibrada, y la A del "
+        "término ½μ²χ² se fija en 1 (el término vale T₀ en el anillo del vacío; está dentro de la ventana [t/4, 1 + t/√2] del "
+        "23-oct). Si el autor considera que A también se calibra, el brazo tiene dos escalas y su techo es B.",
+        "Brazo a, u(S): el reloj usa f del paisaje de referencia, no S; en el flujo de gradiente S = f − f₀ + W/T₀. Además, el "
+        "mínimo cruza la diagonal cuando η_eff = 0, es decir en f = f_×: con f_× cerca de 1 el cruce puede caer en la "
+        "ventana por construcción. Es la razón de la marca «pendiente de D-4»: el signo de la parte orientada cambia a mano.",
+        "Cruce transitorio: cuenta el primer cruce hacia arriba, vuelva o no (brazo b: «la Prop. 3.5 dice cruza, no termina "
+        "en»). El regreso se publica sin letra.",
+        "Monotonía con trabajo: se lee como la identidad S = f − f₀ + (W_J + W_conv + W_tilt)/T₀ que el reloj ya comprueba "
+        "(Θ ≡ T₀, ΔF ≡ ΔV), como puerta numérica.",
+        "P(Mp) > 0.5 a la salida: en el reloj clásico la salida es determinista (rayo θ_nuc = 0 con η₀ > 0), así que se cumple "
+        "por construcción. La salida cuántica es la de PR-3.",
+        "Otra condición fallida con cruce en la ventana (T₀, salida): se lee B. El plan no lo escribe.",
+        "Agregación: la letra de T-CONV-2 es la mejor de b y c; el brazo a se publica con su marca y no entra hasta la D-4.",
+        "Mallas de la escala: f_× en [0.5, 1] (26 valores), |J| en [0.5, 20] y κ̂ en [0.05, 20] (25 valores, geométricas), en "
+        "la línea de las del vacío 2D. Una escala «única» es un valor de la malla común a los tres δ₀.",
+    ]
+
+
+def expectation() -> str:
+    return ("Ninguna A en b ni en c: por lo ya publicado, J∇C y la corriente de conversión cruzan de forma transitoria antes "
+            "de la ventana (S ≈ 0.66–0.93) y vuelven al polo. Se espera B en b y en c si cruzan en los tres δ₀, y C en algún "
+            "δ₀ donde la escala de la malla no baste. En el brazo a el cruce sigue al cambio de signo de η_eff en f = f_×, así "
+            "que con f_× cerca de 1 puede caer en la ventana por construcción: una A ahí no sería un mecanismo, y por eso queda "
+            "pendiente de la D-4. Si la lectura de T₀ es la literal, ningún brazo puede dar A en δ₀ = 0.01 y 0.0554. Con C o B "
+            "en b y c, la Prop. 3.5 queda para la D-3 («se acerca con residuo» o definición)")
+
+
+def build_draft() -> dict:
+    t0 = default_clock_T0_over_law()
+    return {
+        "title": "Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)",
+        "status": "BORRADOR para la revisión del autor: sin congelar y sin ninguna corrida de los brazos",
+        "hypotheses": ["H-CONV-1", "H-FLOR-1"], "test_id": "T-CONV-2", "ordered_by": PLAN, "plan_text": PLAN_TEXT,
+        "question": "¿Cruza alguno de los brazos a–c la diagonal θ = π/4 en S ∈ [0.95, 1.05] con una sola escala, la misma en "
+                    "los tres δ₀, cumpliendo la Monotonía con trabajo, la salida hacia Mp y la tolerancia de T₀?",
+        "declared": {
+            "delta0_grid": DELTA0_GRID,
+            "clock": "reloj por defecto (core/s_clock.py): rayo θ_nuc = 0, punto de escape, acoplos fijos, con la inclinación "
+                     "(ē = 1), G = 1, d_sigma_hat = 5e-4; cada brazo añade sus opciones",
+            "arms": {
+                "a": {"breaks": "el signo fijo", "options": "tilt_cross_f = f_× (η_eff = η₀·(1 − f/f_×)) y angular_A = A",
+                      "scale": "f_×", "scale_grid": SCALE_GRIDS["a"], "fixed": {"angular_A": ANGULAR_A_ARM_A},
+                      "mark": "pendiente de D-4"},
+                "b": {"breaks": "que el estado final sea el que cuenta", "options": "J_circ = |J|, circulation_C = 'V'",
+                      "scale": "|J|", "scale_grid": SCALE_GRIDS["b"], "fixed": {}},
+                "c": {"breaks": "que la dinámica sea de gradiente", "options": "kappa_conv = κ̂ (κ = κ̂·ρ₊/T₀)",
+                      "scale": "κ̂", "scale_grid": SCALE_GRIDS["c"], "fixed": {}},
+                "d": {"breaks": "todo (control, sin letra)", "options": "perfil θ_imp(S) = (π/4)·min(1, S/S_diag), S_diag = S_V3D",
+                      "form": DECLARED_FORMS["theta_imposed"]},
+            },
+            "T0_reference": T0_REFERENCE,
+            "default_clock_T0_over_law": t0,
+            "budget": f"{sum(len(v) for v in SCALE_GRIDS.values())} valores × {len(DELTA0_GRID)} δ₀ = "
+                      f"{sum(len(v) for v in SCALE_GRIDS.values()) * len(DELTA0_GRID)} corridas del reloj",
+        },
+        "rules": RULES,
+        "known_before_freeze": KNOWN_BEFORE,
+        "pre_freeze_checks": "sin correr ningún brazo: las configuraciones de los tres brazos se construyen en los tres δ₀ (el "
+                             "reloj encuentra punto de escape con A = 1), el detector da el cruce de θ_imp en S_diag, y T₀/c̄δ₀³ "
+                             "del reloj por defecto se mide en la rejilla",
+        "expectation_E13": expectation(),
+        "consequences_declared_before": PLAN_TEXT[3],
+        "review_points": review_points(t0),
+        "what_this_cannot_decide": [
+            "que un brazo sea el mecanismo del tratado: la letra dice si sitúa el cruce con una escala, no si es verdadero",
+            "el signo de la parte orientada a lo largo de S (D-4): el brazo a lo cambia a mano",
+            "la sede cuántica de la salida de S₀ (PR-3)",
+            "nada observable: recorrido interno del reloj (E8)"],
+        "prohibitions": {"no_runs_before_freeze": True, "no_threshold_tuning": True, "default_clock_untouched": True},
+        "freeze_requirements": [
+            "la aprobación del autor en docs/aprobacion_autor_t_conv_2.md, citando el sha256 de este borrador",
+            "la lectura de la tolerancia de T₀ fijada por el autor",
+            "ninguna corrida en el directorio de resultados",
+            "el borrador regenerado idéntico al aprobado; cualquier cambio posterior abre una ronda nueva, declarada no ciega"],
+    }
+
+
+def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
+    D = doc["declared"]
+    head = (f"Congelada {doc['frozen_utc']} en el commit `{doc['code_commit'][:9]}`, ANTES de ninguna corrida. sha256 de "
+            f"`preregistration.json`: `{sha}`." if frozen else
+            f"**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `{sha}`. La aprobación del autor "
+            "debe citar este sha256.")
+    L = [f"# {'Preinscripción' if frozen else 'Borrador de preinscripción'} — {doc['title']}", "", head, "",
+         f"**Pregunta**: {doc['question']}", "", f"**Encargo**: {doc['ordered_by']}.", ""]
+    L += [f"> {t}" + ("\n>" if i < len(doc["plan_text"]) - 1 else "") for i, t in enumerate(doc["plan_text"])]
+    L += ["", "## Brazos", "", "| brazo | qué rompe del lema | opciones del reloj | escala | malla | fijo | marca |", "|---|---|---|---|---|---|---|"]
+    for k, a in D["arms"].items():
+        grid = a.get("scale_grid")
+        g = "—" if grid is None else f"{len(grid)} valores en [{min(grid):g}, {max(grid):g}]"
+        cells = [k, a["breaks"], a["options"], a.get("scale", "—"), g,
+                 json.dumps(a.get("fixed", {}), ensure_ascii=False) if a.get("fixed") else "—", a.get("mark", "—")]
+        L.append("| " + " | ".join(str(x).replace("|", "\\|") for x in cells) + " |")
+    L += ["", f"- **delta0_grid**: {D['delta0_grid']}", f"- **clock**: {D['clock']}",
+          f"- **T₀/c̄δ₀³ del reloj por defecto (medido antes de congelar)**: {D['default_clock_T0_over_law']}",
+          f"- **referencia de T₀**: {D['T0_reference'] or 'PENDIENTE de la decisión del autor'}", f"- **presupuesto**: {D['budget']}",
+          "", "## Reglas", ""]
+    for k, v in doc["rules"].items():
+        if isinstance(v, dict):
+            L += [f"- **{k}**:"] + [f"    - {kk}: {vv}" for kk, vv in v.items()]
+        else:
+            L.append(f"- **{k}**: {v}")
+    L += ["", "## Lo que ya se sabe (no es ciego en todo)", ""] + [f"- {x}" for x in doc["known_before_freeze"]]
+    L += ["", "## Comprobaciones antes de congelar", "", doc["pre_freeze_checks"] + ".",
+          "", "## Expectativa (E13, escrita antes de congelar)", "", doc["expectation_E13"] + ".",
+          "", "## Consecuencias declaradas antes", "", doc["consequences_declared_before"], ""]
+    if not frozen:
+        L += ["## Puntos de revisión para el autor", ""] + [f"{i}. {p}" for i, p in enumerate(doc["review_points"], 1)]
+        L += ["", "## Para congelar", ""] + [f"- {x}" for x in doc["freeze_requirements"]]
+    L += ["", "## Lo que no puede decidir", ""] + [f"- {x}" for x in doc["what_this_cannot_decide"]]
+    return "\n".join(L) + "\n"
+
+
+def cmd_draft(_args=None) -> int:
+    if PREREG.exists():
+        raise SystemExit("FALLO CERRADO: la preinscripción ya está congelada; el borrador queda como estaba")
+    doc = build_draft()
+    OUTDIR.mkdir(parents=True, exist_ok=True)
+    DRAFT.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    sha = _sha(DRAFT)
+    DRAFT_MD.write_text(render_md(doc, sha), encoding="utf-8")
+    print(f"borrador: {_rel(DRAFT)} sha256 {sha}")
+    return 0
+
+
+def freeze_blockers() -> list:
+    out = []
+    if PREREG.exists():
+        out.append(f"la preinscripción ya está congelada (sha256 {_sha(PREREG)})")
+    if RUNS.exists() and any(RUNS.rglob("*.json")):
+        out.append("hay corridas: la preinscripción se congela antes de correr")
+    if not DRAFT.exists():
+        out.append("falta el borrador")
+    else:
+        if json.dumps(build_draft(), ensure_ascii=False, indent=2) + "\n" != DRAFT.read_text(encoding="utf-8"):
+            out.append("el borrador del disco no es el que da el generador: el protocolo cambió tras escribirlo")
+        if not APPROVAL.exists() or _sha(DRAFT) not in APPROVAL.read_text(encoding="utf-8"):
+            out.append(f"falta la aprobación del autor ({_rel(APPROVAL)}) citando el sha256 del borrador")
+    if T0_REFERENCE not in ("default_clock", "law"):
+        out.append("falta la lectura del autor para la tolerancia de T₀")
+    return out
+
+
+def cmd_prereg(_args=None) -> int:
+    blockers = freeze_blockers()
+    if blockers:
+        raise SystemExit("FALLO CERRADO: " + "; ".join(blockers))
+    doc = json.loads(DRAFT.read_text(encoding="utf-8"))
+    doc.update({"status": "congelada", "frozen_utc": datetime.now(timezone.utc).isoformat(), "code_commit": _git_head(),
+                "draft_sha256": _sha(DRAFT), "approval": {"file": _rel(APPROVAL), "sha256": _sha(APPROVAL)}})
+    PREREG.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    sha = _sha(PREREG)
+    (OUTDIR / "preregistration.md").write_text(render_md(doc, sha, frozen=True), encoding="utf-8")
+    print(f"preinscripción congelada: {_rel(PREREG)} sha256 {sha}")
+    return 0
+
+
+def _load_prereg() -> tuple:
+    if not PREREG.exists():
+        raise SystemExit("FALLO CERRADO: falta la preinscripción congelada de las rutas de cruce")
+    return json.loads(PREREG.read_text(encoding="utf-8")), _sha(PREREG)
+
+
+def cmd_run(_args=None) -> int:
+    pre, psha = _load_prereg()
+    D = pre["declared"]
+    for arm in X.ARMS_WITH_LETTER:
+        A = D["arms"][arm]
+        (RUNS / arm).mkdir(parents=True, exist_ok=True)
+        for d0 in D["delta0_grid"]:
+            path = RUNS / arm / f"d{d0}.json"
+            if path.exists():
+                continue
+            rows, t0 = [], time.time()
+            for s in A["scale_grid"]:
+                kw = X.arm_clock_kwargs(arm, s, A["fixed"].get("angular_A"))
+                r = X.extract(SClock(ClockConfig(delta0=d0, **kw)).run())
+                rows.append({"delta0": d0, "scale": s, **r})
+            path.write_text(json.dumps({"preregistration_sha256": psha, "arm": arm, "delta0": d0, "rows": rows,
+                                        "wall_s": round(time.time() - t0, 1), "code_commit": _git_head()},
+                                       ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"  {arm}/{path.name}: cruzan {sum(r['crossed'] for r in rows)}/{len(rows)}", flush=True)
+    return 0
+
+
+def _t0_reference_rows(rows: list, D: dict) -> list:
+    """Con la lectura «default_clock», T₀ de cada corrida se compara con la del reloj por defecto en su δ₀."""
+    if D["T0_reference"] != "default_clock":
+        return rows
+    ref = D["default_clock_T0_over_law"]
+    return [dict(r, T0_over_law=r["T0_over_law"] / ref[str(r["delta0"])]) for r in rows]
+
+
+def cmd_analyze(_args=None) -> int:
+    pre, psha = _load_prereg()
+    D, R = pre["declared"], pre["rules"]
+    letters, detail = {}, {}
+    for arm in X.ARMS_WITH_LETTER:
+        rows = []
+        for d0 in D["delta0_grid"]:
+            p = RUNS / arm / f"d{d0}.json"
+            if p.exists():
+                rec = json.loads(p.read_text(encoding="utf-8"))
+                if rec["preregistration_sha256"] != psha:
+                    raise SystemExit(f"FALLO CERRADO: {arm}/{p.name} se corrió con otra preinscripción")
+                rows += rec["rows"]
+        rules = dict(R, scale_grid=D["arms"][arm]["scale_grid"])
+        L = X.arm_letter(_t0_reference_rows(rows, D), rules, D["delta0_grid"])
+        letters[arm] = L["letter"]
+        detail[arm] = {**L, "mark": D["arms"][arm].get("mark"),
+                       "florencia_sign_changes": [{"delta0": r["delta0"], "scale": r["scale"], "S": r["florencia_sign_changes_S"]}
+                                                  for r in rows if r["florencia_sign_changes_S"]]}
+    S = np.linspace(0.0, 1.2, 12001)
+    control_d = X.first_up_crossing(S, X.theta_imposed(S, X.s_seal_v3d()))
+    letter = X.best_letter([letters["b"], letters["c"]])
+    doc = {"test_id": "T-CONV-2", "prereg_sha256": psha, "code_commit": _git_head(),
+           "analyzed_utc": datetime.now(timezone.utc).isoformat(), "letter": letter, "letters_by_arm": letters,
+           "arm_a_mark": "pendiente de D-4", "control_d_S_crossing": control_d, "detail": detail,
+           "reading": "comprobación interna (E8): A en b o c daría a H-CONV-1 un mecanismo y fijaría κ; C o B en ambos deja la "
+                      "Prop. 3.5 para la D-3"}
+    (OUTDIR / "analysis.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"T-CONV-2: {letter}; por brazo: {letters} (a: pendiente de D-4); control d: S = {control_d}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for c in ("draft", "prereg", "run", "analyze"):
+        sub.add_parser(c)
+    args = ap.parse_args(argv)
+    return {"draft": cmd_draft, "prereg": cmd_prereg, "run": cmd_run, "analyze": cmd_analyze}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
