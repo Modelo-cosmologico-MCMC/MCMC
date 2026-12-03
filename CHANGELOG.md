@@ -25,9 +25,21 @@ estado en que afirme exactamente lo que hace»).
   la corrección de Holm. `scripts/run_ecv_mcv_conversion.py` no congela sin
   la aprobación escrita del autor que cite el sha256 del borrador, y no corre
   sin la preinscripción. El borrador
-  (`results/2026-11-14_ecv_mcv_conversion/preregistration_draft.md`) señala que
-  la regla ΔBIC del Plan de pruebas difiere de la decisión 2. Fila
-  `ley-q-catalogo-r8` (experimento-no-ejecutado). Lo escrito el 14-nov se
+  (`results/2026-11-14_ecv_mcv_conversion/preregistration_draft.md`) va en su
+  versión del 3-dic, con la instrucción del autor
+  (`docs/instruccion_autor_2026-12-03.md`):
+  - rige la decisión 2, y el ΔBIC del plan se publica como diagnóstico
+    secundario sin letra;
+  - Union3 (en el repositorio, verificado), Pantheon+ (con sus bytes
+    verificados) y DES-SN5YR (no ingerido) son sensibilidades sin letra que no
+    bloquean el contraste principal;
+  - `scripts/check_cmb_compression_camb.py` compara el CMB comprimido con
+    CAMB 2.0.5 en 33 puntos. El desajuste no varía con la expansión tardía
+    (≤ 0.001σ), pero llega a 0.102σ en l_A en las esquinas ±3σ de ω_b y ω_m,
+    por encima de la tolerancia de 0.1σ fijada antes: la comprobación no pasa
+    por 0.002σ y queda como punto de revisión.
+
+  Fila `ley-q-catalogo-r8` (experimento-no-ejecutado). Lo escrito el 14-nov se
   perdió con el contenedor antes de subirse y se ha reconstruido; el ensayo
   sintético reproduce las cifras de entonces.
 

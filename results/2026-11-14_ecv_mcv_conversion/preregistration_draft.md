@@ -14,6 +14,9 @@ Si una ley de conversión entre la ECV y la MCV, con sus constantes en el domini
   - 2: A, B, C e INDETERMINADO por mejora significativa frente a ΛCDM y compatibilidad con la región conjunta del 95 % de (w0, wa); la significación se calibra para la relación real entre los modelos.
   - 3: cierre principal de las perturbaciones, la conversión traza los halos (δQ = Q·δ_M); el homogéneo, sensibilidad sin letra.
   - 4: el borrador se revisa antes de congelar; después, commit con sha256 y solo entonces los datos.
+- Instrucción del 3-dic, `docs/instruccion_autor_2026-12-03.md` (sha256 `a91d6759d91f…`), instrucción de protocolo del autor (no un acta ontológica): confirma la decisión 2 como regla de letras, el ΔBIC como diagnóstico secundario sin letra y las sensibilidades a otras supernovas sin letra:
+
+  > **R8:** conserva mi Decisión 2 del 14 de noviembre: mejora estadística con p < 0,05, compatibilidad conjunta al 95 % y cumplimiento de las condiciones físicas. ΔBIC será un diagnóstico secundario sin letra. Pantheon+, DESY5 y Union3 pueden figurar como sensibilidades sin letra, sujetas a la disponibilidad y verificación de sus datos.
 
 ## 3. El modelo
 
@@ -94,6 +97,14 @@ Si una ley de conversión entre la ECV y la MCV, con sus constantes en el domini
 
 **Física temprana.** hipótesis declarada: la conversión actúa solo a z < z_ini = 6, así que r_d, z* y r_s(z*) son los de la física estándar con la materia temprana.
 
+**El CMB comprimido frente a CAMB** (`results/2026-11-14_ecv_mcv_conversion/cmb_compression_vs_camb.json`, sha256 `6bf37ab915ea…`, CAMB 2.0.5, 33 puntos). Variación del desajuste respecto del ancla: máx 0.0004σ en R y 0.1018σ en l_A (tolerancia 0.1σ: NO pasa); frente a la expansión tardía y h, 0.0009σ; solo ω_b, 0.0903σ; solo ω_m, 0.0111σ.
+
+**Sensibilidad a otras supernovas (sin letra).**
+
+- **union3:** Union3 (UNITY; Rubin et al. 2023): 22 nodos de μ(z) con su covarianza inversa (la matriz del fichero lo es: su diagonal va de 12 a 5648 mag⁻²); entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se publica como no disponible.
+- **pantheonplus:** Pantheon+ (Scolnic et al. 2022; Brout et al. 2022): covarianza STAT+SYS, zHD > 0.01 y sin los calibradores de SH0ES (IS_CALIBRATOR = 1); entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se publica como no disponible.
+- **desy5:** DES-SN5YR original (DES Collaboration 2024): no ingerido en el repositorio, sin manifiesto; entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se publica como no disponible.
+
 ## 7. Estadística
 
 - **Ajuste:** mínimos cuadrados con cotas sobre el vector blanqueado, desde 3 puntos de partida (una constante) o 5 (dos); parámetros comunes (Ω_m, h, ω_b) más las constantes del brazo, o (w0, wa) en la referencia
@@ -160,6 +171,8 @@ Alcance: la letra es del contacto, con ξ ∈ [0, 1]; los secundarios llevan la 
 - **Sensibilidad a los datos:** sin el bloque del CMB (h queda como calibración libre de la escala de las BAO; ω_b fijo en el ancla).
 - **Sensibilidad a la configuración del catálogo** (solo el contacto): Press–Schechter; M_min = 1e6; M_min = 1e10; k = 2; cierre lineal; afueras: capa del borde; afueras: entorno; c = 10; tasas de hoy; z_ini = 20.
 - **Control fenomenológico:** la conversión constante: su ajuste y su proyección, sin bootstrap.
+- **Diagnósticos:** ΔBIC = −T + Δk·ln n frente a Q0, con n el número de datos de la combinación principal (BAO + supernovas + CMB) y Δk la diferencia de parámetros libres; diagnóstico secundario: no cambia ninguna letra (instrucción del autor del 3-dic).
+- **Otras supernovas:** con cada conjunto alternativo de supernovas en lugar de DES-Dovekie (mismas BAO y mismo CMB), si al correr sus bytes coinciden con el sha256 de su manifiesto: T, ΔBIC y la distancia de la proyección del contacto a la región del 95 % propia de ese conjunto; sin letra, sin bootstrap y sin bloquear el contraste principal (un conjunto no disponible se publica como tal).
 
 ## 12. Segunda etapa
 
@@ -186,19 +199,24 @@ Cuando DESI publique el resultado de su sondeo completo, se aplicará esta misma
 
 ## 15. Puntos que conviene revisar antes de congelar
 
-1. **La regla de letras del Plan de pruebas del 29-nov (PR-5) no es la de tu decisión 2.** El plan propone para el contacto A con ΔBIC ≤ −6, B con |ΔBIC| < 6 y C con ΔBIC ≥ +6, con el plano (w0, wa) solo como lectura secundaria. Este borrador sigue tu decisión 2 del 14-nov (mejora con p < 0.05 calibrada por bootstrap y región conjunta del 95 % de (w0, wa)), porque es tu texto literal. El plan no la conocía: el acta no llegó al repositorio hasta el 2-dic. Cambiar de regla exige un acta nueva que sustituya la decisión 2. El ΔBIC (con n = 1836 puntos, ΔBIC = −T + Δk·ln n) puede publicarse sin letra con cualquiera de las dos.
-2. **La sensibilidad a otras supernovas que pide el plan.** El plan añade Pantheon+, DESY5 y Union3 como sensibilidad, sin letra. No está aún en el instrumento. Union3 y Union3.1 están en el repositorio. Pantheon+ figura en su manifiesto, pero sus bytes no están en este clon. DESY5 (la versión original de DES-SN5YR) no está ingerida. Se añadiría antes de congelar si la quieres.
-3. **El cierre de halos y la conservación covariante de energía y momento.** Tu decisión 3 pide verificarla y deja el resultado en INDETERMINADO si no hay formulación consistente. La comprobación está en el apartado de condiciones físicas: con la ECV como vacío puro, que la conversión trace los halos obliga a un déficit de ECV ligado a cada halo, y solo es viable si ese déficit es una estructura compensada alrededor del halo y no un campo suave (un campo suave daría una fuerza que crece como k²). Adopto esa formulación como hipótesis declarada y evalúo estabilidad y crecimiento con sus dos variantes (déficit ligado y reservorio); si discrepan, INDETERMINADO. Si no aceptas la formulación de halo compensado, por tu propia regla la letra del contacto sería INDETERMINADO con cualquier dato.
-4. **La calibración del CMB comprimido.** Sin los factores del ancla de Planck, l_A sale un 0.275 % alto (9σ) y cualquier modelo con libertad tardía mejoraría a ΛCDM por un artefacto. Los factores (R: 0.99997; l_A: 0.99726) usan H0 = 67.27, Ω_m·h² = 0.1432 y Ω_b·h² = 0.02236 de la tabla 2 de Planck 2018 VI; CAMB 2.0.5 reproduce con esos tres números r_drag = 147.05, r_* = 144.39 y 100θ* = 1.04109. Conviene que confirmes esas cifras.
-5. **El CMB comprimido que ya tenía el repositorio.** Al validar encontré que cosmology/extended_likelihoods.py integra la distancia a z* con trapecios en 3000 puntos lineales en z y la sobrestima un 0.17 % (5.7σ en l_A), además del desajuste de definición anterior. R8 no lo usa ni lo toca. Afecta a los ajustes anteriores con ese bloque y lo dejo señalado como tarea aparte.
-6. **La condición de crecimiento.** Es relativa al control: χ²_fσ8(brazo) − χ²_fσ8(Q0) ≤ 3.84, con la compilación de 11 puntos del repositorio (errores diagonales) y σ8 fijada por la amplitud primordial del fiducial de Planck. Una condición absoluta dependería de si la propia compilación está en tensión con ΛCDM.
-7. **La condición de estabilidad.** Fuente efectiva de la gravedad positiva y ritmo de crecimiento en (0, 2] en todo [0, z_ini].
-8. **La proyección al plano y su fidelidad.** Si el w0waCDM no reproduce al brazo a mejor que χ² = 1, decide el criterio directo frente al mejor w0waCDM.
-9. **El bootstrap.** 2000 réplicas con todos los brazos; si el p del contacto cae entre 0.03 y 0.07, 20 000 réplicas con el control y el contacto, y decide ese valor.
-10. **La familia de secundarios.** 26 brazos (9 leyes sueltas menos E4, el barrido con condensación y 17 combinaciones de dos sentidos), corregidos con Holm.
-11. **La puerta del punto publicado.** Si (−0.803, −0.72) queda fuera de la región del 95 % propia, INDETERMINADO: el CMB comprimido de Planck 2018 no sería equivalente a la combinación publicada.
-12. **El primer orden en la ley y z_ini = 6.** Los perfiles son los de PR-65 en el fondo fiducial; z_ini = 20 va como sensibilidad.
-13. **La segunda etapa.** La misma regla, con el instrumento congelado, cuando DESI publique su resultado final.
+**Decidido el 3-dic (instrucción del autor).**
+
+- **La regla de letras.** Rige tu decisión 2 del 14-nov: mejora con p < 0.05 calibrada por bootstrap, región conjunta del 95 % de (w0, wa) y condiciones físicas. La regla del plan del 29-nov (ΔBIC ≤ −6, |ΔBIC| < 6, ΔBIC ≥ +6) no la sustituye: el ΔBIC = −T + Δk·ln n (n = 1836 datos) se publica para cada brazo como diagnóstico secundario, sin letra (instrucción del 3-dic).
+- **La sensibilidad a otras supernovas.** Union3, Pantheon+ y DES-SN5YR sustituyen a DES-Dovekie con las mismas BAO y el mismo CMB, sin letra, sin bootstrap y sin bloquear el contraste principal (instrucción del 3-dic). Para cada una se publican T, el ΔBIC y la distancia de la proyección del contacto a la región del 95 % propia. Cada conjunto entra solo si al correr sus bytes coinciden con su manifiesto. Union3 está en el repositorio y verificado: 22 nodos de μ(z) con su covarianza inversa. Pantheon+ se baja con scripts/download_data.py pantheon y sus sha256 están fijados; en este clon no están sus bytes. Se usa con zHD > 0.01 y sin los calibradores de SH0ES. DES-SN5YR original no está ingerido: sin manifiesto con versión, bytes y sha256 queda fuera.
+
+**Por revisar.**
+
+1. **El cierre de halos y la conservación covariante de energía y momento.** Tu decisión 3 pide verificarla y deja el resultado en INDETERMINADO si no hay formulación consistente. La comprobación está en el apartado de condiciones físicas: con la ECV como vacío puro, que la conversión trace los halos obliga a un déficit de ECV ligado a cada halo, y solo es viable si ese déficit es una estructura compensada alrededor del halo y no un campo suave (un campo suave daría una fuerza que crece como k²). Adopto esa formulación como hipótesis declarada y evalúo estabilidad y crecimiento con sus dos variantes (déficit ligado y reservorio); si discrepan, INDETERMINADO. Si no aceptas la formulación de halo compensado, por tu propia regla la letra del contacto sería INDETERMINADO con cualquier dato.
+2. **La calibración del CMB comprimido, comprobada con CAMB.** Sin los factores del ancla de Planck, l_A sale un 0.275 % alto (9σ) y cualquier modelo con libertad tardía mejoraría a ΛCDM por un artefacto. Los factores (R: 0.99997; l_A: 0.99726) usan H0 = 67.27, Ω_m·h² = 0.1432 y Ω_b·h² = 0.02236 de la tabla 2 de Planck 2018 VI. La calibración en el ancla supone que el desajuste de definición es constante; CAMB 2.0.5 (scripts/check_cmb_compression_camb.py, mismos supuestos de fondo) lo comprueba en 33 puntos: 27 ΛCDM a ±3σ del ancla en (ω_m, ω_b, h) y 6 w0waCDM. Frente a la libertad tardía (w0waCDM y h) el desajuste no varía: ≤ 0.001σ. Varía con ω_b (±0.09σ a ±3σ) y algo con ω_m (±0.01σ): en las esquinas llega a 0.102σ en l_A, por encima de la tolerancia de 0.1σ fijada antes de mirar, así que la comprobación NO pasa, por 0.002σ. Esa dependencia es la misma para todos los modelos (comparten la física temprana y ω_b tiene su propio prior). Dos opciones: (a) aceptar el instrumento con la comprobación publicada; (b) añadir al factor de l_A una corrección de primer orden en ω_b y ω_m sacada de CAMB, que cambia el instrumento y exige un borrador nuevo. Recomiendo (a): lo que podía sesgar el contraste a favor del contacto es la respuesta a la expansión tardía, y es nula.
+3. **El CMB comprimido que ya tenía el repositorio.** Al validar encontré que cosmology/extended_likelihoods.py integra la distancia a z* con trapecios en 3000 puntos lineales en z y la sobrestima un 0.17 % (5.7σ en l_A), además del desajuste de definición anterior. R8 no lo usa ni lo toca. Afecta a los ajustes anteriores con ese bloque y lo dejo señalado como tarea aparte.
+4. **La condición de crecimiento.** Es relativa al control: χ²_fσ8(brazo) − χ²_fσ8(Q0) ≤ 3.84, con la compilación de 11 puntos del repositorio (errores diagonales) y σ8 fijada por la amplitud primordial del fiducial de Planck. Una condición absoluta dependería de si la propia compilación está en tensión con ΛCDM.
+5. **La condición de estabilidad.** Fuente efectiva de la gravedad positiva y ritmo de crecimiento en (0, 2] en todo [0, z_ini].
+6. **La proyección al plano y su fidelidad.** Si el w0waCDM no reproduce al brazo a mejor que χ² = 1, decide el criterio directo frente al mejor w0waCDM.
+7. **El bootstrap.** 2000 réplicas con todos los brazos; si el p del contacto cae entre 0.03 y 0.07, 20 000 réplicas con el control y el contacto, y decide ese valor.
+8. **La familia de secundarios.** 26 brazos (9 leyes sueltas menos E4, el barrido con condensación y 17 combinaciones de dos sentidos), corregidos con Holm.
+9. **La puerta del punto publicado.** Si (−0.803, −0.72) queda fuera de la región del 95 % propia, INDETERMINADO: el CMB comprimido de Planck 2018 no sería equivalente a la combinación publicada.
+10. **El primer orden en la ley y z_ini = 6.** Los perfiles son los de PR-65 en el fondo fiducial; z_ini = 20 va como sensibilidad.
+11. **La segunda etapa.** La misma regla, con el instrumento congelado, cuando DESI publique su resultado final.
 
 ## 16. Cómo se congela
 

@@ -47,10 +47,13 @@ PROFILES = OUT / "profiles.json"
 DECISION_8 = ROOT / "docs" / "decisiones_autor_2026-11-13.md"
 DECISIONS_R8 = ROOT / "docs" / "decisiones_autor_2026-11-14_r8.md"
 APPROVAL = ROOT / "docs" / "aprobacion_autor_r8.md"
+INSTRUCTION = ROOT / "docs" / "instruccion_autor_2026-12-03.md"
+CAMB_CHECK = OUT / "cmb_compression_vs_camb.json"
 PROTOCOL_FILES = ["cosmology/ecv_mcv_background.py", "cosmology/ecv_mcv_inference.py", "scripts/run_ecv_mcv_conversion.py",
                   "cosmology/halo_exchange.py", "cosmology/extended_likelihoods.py", "cosmology/desi_bao.py",
                   "cosmology/dovekie_sn.py", "dynamics/ecv_exchange.py", "dynamics/ecv_border.py", "scripts/download_data.py"]
-DATA_MANIFESTS = ["data/manifests/desi_dr2_bao.json", "data/manifests/des_dovekie.json"]
+DATA_MANIFESTS = ["data/manifests/desi_dr2_bao.json", "data/manifests/des_dovekie.json", "data/manifests/union3.json",
+                  "data/manifests/pantheonplus.json"]
 PUBLISHED = {"w0": -0.803, "wa": -0.72, "source": "DES-Dovekie + DESI DR2 + CMB, tal como lo cita el informe del 5-nov-2026"}
 ALTERNATIVES = {"Press–Schechter": {"mass_function": "PS"}, "M_min = 1e6": {"M_min": 1e6}, "M_min = 1e10": {"M_min": 1e10},
                 "k = 2": {"k": 2.0}, "cierre lineal": {"closure": "lineal"}, "afueras: capa del borde": {"outskirts": "codigo"},
@@ -77,6 +80,15 @@ RULES = {
     },
     "region_grid": {"n": 41, "half_width_sigma": 4.0},
     "extension": {"hi": 20.0, "hi_with_sweep": 1.9, "scan_points": 25},
+    "diagnostics_without_letter": {
+        "delta_BIC": "ΔBIC = −T + Δk·ln n frente a Q0, con n el número de datos de la combinación principal (BAO + supernovas + "
+                     "CMB) y Δk la diferencia de parámetros libres; diagnóstico secundario: no cambia ninguna letra (instrucción "
+                     "del autor del 3-dic)",
+        "sn_sensitivity": "con cada conjunto alternativo de supernovas en lugar de DES-Dovekie (mismas BAO y mismo CMB), si al "
+                          "correr sus bytes coinciden con el sha256 de su manifiesto: T, ΔBIC y la distancia de la proyección del "
+                          "contacto a la región del 95 % propia de ese conjunto; sin letra, sin bootstrap y sin bloquear el "
+                          "contraste principal (un conjunto no disponible se publica como tal)",
+    },
 }
 
 
@@ -147,6 +159,33 @@ def arms_table() -> dict:
                      for a in cat["arms"]], "equivalent": cat["equivalent"]}
 
 
+def camb_check_summary() -> dict | None:
+    """Resumen de la verificación del CMB comprimido frente a CAMB (scripts/check_cmb_compression_camb.py; CAMB no está en
+    el CI, así que el resumen se lee del JSON escrito y su sha256 queda en el borrador)."""
+    if not CAMB_CHECK.exists():
+        return None
+    d = _read(CAMB_CHECK)
+    a, pts = d["anchor"], d["points"]
+
+    def at_anchor(r, key):
+        return abs(r[key] - a[key]) < 1e-12
+
+    late = [r for r in pts if r["family"] == "w0waCDM" or (at_anchor(r, "omega_m") and at_anchor(r, "omega_b"))]
+    wb = [r for r in pts if r["family"] == "ΛCDM" and at_anchor(r, "omega_m") and at_anchor(r, "h")]
+    wm = [r for r in pts if r["family"] == "ΛCDM" and at_anchor(r, "omega_b") and at_anchor(r, "h")]
+    return {"file": _rel(CAMB_CHECK), "sha256": _sha(CAMB_CHECK), "camb_version": d["camb_version"], "n_points": len(pts),
+            "tolerance_sigma": d["tolerance_sigma"], "worst_sigma": {k: round(v, 4) for k, v in d["worst_sigma"].items()},
+            "pass": bool(d["pass"]),
+            "late_time_and_h_max_sigma": round(max(max(abs(r["dR_sigma"]), abs(r["dlA_sigma"])) for r in late), 4),
+            "omega_b_only_max_sigma": round(max(abs(r["dlA_sigma"]) for r in wb), 4),
+            "omega_m_only_max_sigma": round(max(abs(r["dlA_sigma"]) for r in wm), 4),
+            "anchor_ratio_code_over_camb": {k: round(v, 6) for k, v in d["anchor_ratio_code_over_camb"].items()}}
+
+
+def instruction_paragraph(tag: str) -> str:
+    return next(ln[2:] for ln in INSTRUCTION.read_text(encoding="utf-8").splitlines() if ln.startswith(f"> **{tag}:**"))
+
+
 def declared() -> dict:
     cal = I.cmb_calibration()
     table = arms_table()
@@ -168,6 +207,11 @@ def declared() -> dict:
                                "3: cierre principal de las perturbaciones, la conversión traza los halos (δQ = Q·δ_M); el homogéneo, "
                                "sensibilidad sin letra",
                                "4: el borrador se revisa antes de congelar; después, commit con sha256 y solo entonces los datos"]},
+            "instruction_3dic": {"file": "docs/instruccion_autor_2026-12-03.md", "sha256": _sha(INSTRUCTION),
+                                 "r8": instruction_paragraph("R8"),
+                                 "note": "instrucción de protocolo del autor (no un acta ontológica): confirma la decisión 2 como "
+                                         "regla de letras, el ΔBIC como diagnóstico secundario sin letra y las sensibilidades a "
+                                         "otras supernovas sin letra"},
         },
         "model": {
             "background": ["ρ̇_M + 3Hρ_M = +Q,  ρ̇_E = −Q,  Q = q(z)·H·ρ_E; bariones (∝ a⁻³) y radiación (∝ a⁻⁴) conservados aparte",
@@ -223,6 +267,10 @@ def declared() -> dict:
                               "96 nodos)",
             "early_physics": "hipótesis declarada: la conversión actúa solo a z < z_ini = 6, así que r_d, z* y r_s(z*) son los de "
                              "la física estándar con la materia temprana",
+            "cmb_check_vs_camb": camb_check_summary(),
+            "sn_sensitivity": {k: {"what": v["what"], "manifest": v["manifest"],
+                                   "rule": "entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se "
+                                           "publica como no disponible"} for k, v in I.SN_SENSITIVITY.items()},
         },
         "statistics": {
             "fit": "mínimos cuadrados con cotas sobre el vector blanqueado, desde 3 puntos de partida (una constante) o 5 (dos); "
@@ -303,6 +351,8 @@ def declared() -> dict:
             "sensitivity": {"closure": "cierre homogéneo", "data": "sin el bloque del CMB (h queda como calibración libre de la "
                             "escala de las BAO; ω_b fijo en el ancla)", "setups": dict(ALTERNATIVES)},
             "phenomenological_control": "la conversión constante: su ajuste y su proyección, sin bootstrap",
+            "diagnostics": "el ΔBIC de cada brazo frente a Q0 y la sensibilidad a otras supernovas (reglas, "
+                           "diagnostics_without_letter)",
         },
         "stage_2": "Cuando DESI publique el resultado de su sondeo completo, se aplicará esta misma regla con el instrumento "
                    "congelado: con la verosimilitud pública si existe o, si no, con la media y la covarianza publicadas de (w0, wa) "
@@ -337,17 +387,22 @@ def declared() -> dict:
     }
 
 
+DECIDED_3DIC = [
+    ("La regla de letras",
+     "Rige tu decisión 2 del 14-nov: mejora con p < 0.05 calibrada por bootstrap, región conjunta del 95 % de (w0, wa) y "
+     "condiciones físicas. La regla del plan del 29-nov (ΔBIC ≤ −6, |ΔBIC| < 6, ΔBIC ≥ +6) no la sustituye: el ΔBIC = −T + "
+     "Δk·ln n (n = 1836 datos) se publica para cada brazo como diagnóstico secundario, sin letra (instrucción del 3-dic)."),
+    ("La sensibilidad a otras supernovas",
+     "Union3, Pantheon+ y DES-SN5YR sustituyen a DES-Dovekie con las mismas BAO y el mismo CMB, sin letra, sin bootstrap y sin "
+     "bloquear el contraste principal (instrucción del 3-dic). Para cada una se publican T, el ΔBIC y la distancia de la "
+     "proyección del contacto a la región del 95 % propia. Cada conjunto entra solo si al correr sus bytes coinciden con su "
+     "manifiesto. Union3 está en el repositorio y verificado: 22 nodos de μ(z) con su covarianza inversa. Pantheon+ se baja "
+     "con scripts/download_data.py pantheon y sus sha256 están fijados; en este clon no están sus bytes. Se usa con zHD > 0.01 "
+     "y sin los calibradores de SH0ES. DES-SN5YR original no está ingerido: sin manifiesto con versión, bytes y sha256 queda "
+     "fuera."),
+]
+
 REVIEW_POINTS = [
-    ("La regla de letras del Plan de pruebas del 29-nov (PR-5) no es la de tu decisión 2",
-     "El plan propone para el contacto A con ΔBIC ≤ −6, B con |ΔBIC| < 6 y C con ΔBIC ≥ +6, con el plano (w0, wa) solo como "
-     "lectura secundaria. Este borrador sigue tu decisión 2 del 14-nov (mejora con p < 0.05 calibrada por bootstrap y región "
-     "conjunta del 95 % de (w0, wa)), porque es tu texto literal. El plan no la conocía: el acta no llegó al repositorio hasta el "
-     "2-dic. Cambiar de regla exige un acta nueva que sustituya la decisión 2. El ΔBIC (con n = 1836 puntos, ΔBIC = −T + "
-     "Δk·ln n) puede publicarse sin letra con cualquiera de las dos."),
-    ("La sensibilidad a otras supernovas que pide el plan",
-     "El plan añade Pantheon+, DESY5 y Union3 como sensibilidad, sin letra. No está aún en el instrumento. Union3 y Union3.1 "
-     "están en el repositorio. Pantheon+ figura en su manifiesto, pero sus bytes no están en este clon. DESY5 (la versión "
-     "original de DES-SN5YR) no está ingerida. Se añadiría antes de congelar si la quieres."),
     ("El cierre de halos y la conservación covariante de energía y momento",
      "Tu decisión 3 pide verificarla y deja el resultado en INDETERMINADO si no hay formulación consistente. La comprobación "
      "está en el apartado de condiciones físicas: con la ECV como vacío puro, que la conversión trace los halos obliga a un "
@@ -355,11 +410,18 @@ REVIEW_POINTS = [
      "campo suave (un campo suave daría una fuerza que crece como k²). Adopto esa formulación como hipótesis declarada y evalúo "
      "estabilidad y crecimiento con sus dos variantes (déficit ligado y reservorio); si discrepan, INDETERMINADO. Si no aceptas "
      "la formulación de halo compensado, por tu propia regla la letra del contacto sería INDETERMINADO con cualquier dato."),
-    ("La calibración del CMB comprimido",
+    ("La calibración del CMB comprimido, comprobada con CAMB",
      "Sin los factores del ancla de Planck, l_A sale un 0.275 % alto (9σ) y cualquier modelo con libertad tardía mejoraría a "
      "ΛCDM por un artefacto. Los factores (R: 0.99997; l_A: 0.99726) usan H0 = 67.27, Ω_m·h² = 0.1432 y Ω_b·h² = 0.02236 de la "
-     "tabla 2 de Planck 2018 VI; CAMB 2.0.5 reproduce con esos tres números r_drag = 147.05, r_* = 144.39 y 100θ* = 1.04109. "
-     "Conviene que confirmes esas cifras."),
+     "tabla 2 de Planck 2018 VI. La calibración en el ancla supone que el desajuste de definición es constante; CAMB 2.0.5 "
+     "(scripts/check_cmb_compression_camb.py, mismos supuestos de fondo) lo comprueba en 33 puntos: 27 ΛCDM a ±3σ del ancla en "
+     "(ω_m, ω_b, h) y 6 w0waCDM. Frente a la libertad tardía (w0waCDM y h) el desajuste no varía: ≤ 0.001σ. Varía con ω_b "
+     "(±0.09σ a ±3σ) y algo con ω_m (±0.01σ): en las esquinas llega a 0.102σ en l_A, por encima de la tolerancia de 0.1σ fijada "
+     "antes de mirar, así que la comprobación NO pasa, por 0.002σ. Esa dependencia es la misma para todos los modelos (comparten "
+     "la física temprana y ω_b tiene su propio prior). Dos opciones: (a) aceptar el instrumento con la comprobación publicada; "
+     "(b) añadir al factor de l_A una corrección de primer orden en ω_b y ω_m sacada de CAMB, que cambia el instrumento y exige "
+     "un borrador nuevo. Recomiendo (a): lo que podía sesgar el contraste a favor del contacto es la respuesta a la expansión "
+     "tardía, y es nula."),
     ("El CMB comprimido que ya tenía el repositorio",
      "Al validar encontré que cosmology/extended_likelihoods.py integra la distancia a z* con trapecios en 3000 puntos "
      "lineales en z y la sobrestima un 0.17 % (5.7σ en l_A), además del desajuste de definición anterior. R8 no lo usa ni lo "
@@ -398,6 +460,9 @@ def render_md(doc: dict, sha: str | None) -> str:
           f"{doc['author_decisions']['decision_8']['summary']}.",
           f"- Decisiones 1 a 4 de R8 (14-nov), `{doc['author_decisions']['r8']['file']}` (sha256 `{doc['author_decisions']['r8']['sha256'][:12]}…`):"]
     L += [f"  - {s}." for s in doc["author_decisions"]["r8"]["summary"]]
+    ins = doc["author_decisions"].get("instruction_3dic")
+    if ins:
+        L += [f"- Instrucción del 3-dic, `{ins['file']}` (sha256 `{ins['sha256'][:12]}…`), {ins['note']}:", "", f"  > {ins['r8']}"]
     m = doc["model"]
     L += ["", "## 3. El modelo", "", "**El fondo.**", ""] + [f"- {s}" for s in m["background"]]
     L += ["", f"**El contacto.** {m['contact']}", "", f"**Los perfiles.** {m['profiles']}. Configuración: " +
@@ -420,6 +485,16 @@ def render_md(doc: dict, sha: str | None) -> str:
           f"**Calibración del CMB.** {dt['cmb_calibration']['why']} Factores: R × {dt['cmb_calibration']['factor_R']:.6f}, "
           f"l_A × {dt['cmb_calibration']['factor_l_A']:.6f}.", "", f"**Supernovas.** {dt['sn_compression']}.", "",
           f"**Física temprana.** {dt['early_physics']}.", ""]
+    cc = dt.get("cmb_check_vs_camb")
+    if cc:
+        L += [f"**El CMB comprimido frente a CAMB** (`{cc['file']}`, sha256 `{cc['sha256'][:12]}…`, CAMB {cc['camb_version']}, "
+              f"{cc['n_points']} puntos). Variación del desajuste respecto del ancla: máx {cc['worst_sigma']['R']}σ en R y "
+              f"{cc['worst_sigma']['l_A']}σ en l_A (tolerancia {cc['tolerance_sigma']}σ: {'pasa' if cc['pass'] else 'NO pasa'}); "
+              f"frente a la expansión tardía y h, {cc['late_time_and_h_max_sigma']}σ; solo ω_b, {cc['omega_b_only_max_sigma']}σ; "
+              f"solo ω_m, {cc['omega_m_only_max_sigma']}σ.", ""]
+    L += ["**Sensibilidad a otras supernovas (sin letra).**", ""]
+    L += [f"- **{k}:** {v['what']}; {v['rule']}." for k, v in dt["sn_sensitivity"].items()]
+    L += [""]
     st = doc["statistics"]
     L += ["## 7. Estadística", ""] + [f"- **{k}:** {v}" for k, v in (
         ("Ajuste", st["fit"]), ("Estadístico", st["statistic"]), ("Calibración", st["calibration"]), ("Principal", st["principal"]),
@@ -445,13 +520,16 @@ def render_md(doc: dict, sha: str | None) -> str:
     L += ["## 11. Sin letra", "", f"- **Extensión exploratoria:** {nl['extension']}",
           f"- **Sensibilidad al cierre:** {nl['sensitivity']['closure']}.", f"- **Sensibilidad a los datos:** {nl['sensitivity']['data']}.",
           "- **Sensibilidad a la configuración del catálogo** (solo el contacto): " + "; ".join(nl["sensitivity"]["setups"]) + ".",
-          f"- **Control fenomenológico:** {nl['phenomenological_control']}.", "",
+          f"- **Control fenomenológico:** {nl['phenomenological_control']}.",
+          f"- **Diagnósticos:** {R['diagnostics_without_letter']['delta_BIC']}.",
+          f"- **Otras supernovas:** {R['diagnostics_without_letter']['sn_sensitivity']}.", "",
           "## 12. Segunda etapa", "", doc["stage_2"], "",
           "## 13. Lo que se sabe antes de congelar", ""] + [f"- {s}" for s in doc["known_before_freeze"]]
     L += ["", f"**Expectativa declarada.** {doc['declared_expectation']}", "", "## 14. Lo que no afirmará", ""] + [f"- {s}" for s in doc["not_claimed"]]
     if not frozen:
-        L += ["", "## 15. Puntos que conviene revisar antes de congelar", ""]
-        L += [f"{i}. **{t}.** {body}" for i, (t, body) in enumerate(REVIEW_POINTS, 1)]
+        L += ["", "## 15. Puntos que conviene revisar antes de congelar", "", "**Decidido el 3-dic (instrucción del autor).**", ""]
+        L += [f"- **{t}.** {body}" for t, body in DECIDED_3DIC]
+        L += ["", "**Por revisar.**", ""] + [f"{i}. **{t}.** {body}" for i, (t, body) in enumerate(REVIEW_POINTS, 1)]
         L += ["", "## 16. Cómo se congela", "",
               "Tu aprobación se guarda literal en `docs/aprobacion_autor_r8.md`, citando el sha256 de `preregistration_draft.json`. "
               "Entonces `python scripts/run_ecv_mcv_conversion.py prereg` comprueba que ni el protocolo ni lo declarado han cambiado "
@@ -639,8 +717,31 @@ def step_extension(profiles: dict, models: dict, fits: dict, design, target, rul
     return out
 
 
-def step_sensitivity(models: dict, fits: dict, design, target, growth: dict, rules: dict, alternatives: dict) -> dict:
-    """Sin letra, solo el contacto: otras configuraciones del catálogo y los datos sin el bloque del CMB."""
+def step_sn_alternative(models: dict, alt: dict) -> dict:
+    """Sin letra: el contacto, el control y la referencia con otro conjunto de supernovas (mismas BAO y mismo CMB). Un
+    conjunto no disponible se publica como tal y no bloquea nada."""
+    if "design" not in alt:
+        return {"available": False, "status": alt.get("status")}
+    d_alt, t_alt = alt["design"], alt["target"]
+    f0 = I.fit_model(models["Q0"], d_alt, t_alt)
+    fc = I.fit_model(models["CPL"], d_alt, t_alt)
+    fa = I.fit_model(models["arms"]["Tc+E2"], d_alt, t_alt)
+    bg = models["arms"]["Tc+E2"].background(fa.p)
+    proj = I.project_to_cpl(bg, models["CPL"], d_alt) if bg.admissible else None
+    T = f0.chi2 - fa.chi2
+    n = int(sum(d_alt.n_points.values()))
+    return {"available": True, "status": alt.get("status"), "label": d_alt.label, "n_points": d_alt.n_points,
+            "Q0": f0.as_dict(), "CPL": fc.as_dict(), "Tc+E2": fa.as_dict(), "T": T, "delta_BIC": I.delta_bic(T, len(fa.p), len(f0.p), n),
+            "cpl_best": {"w0": float(fc.p[3]), "wa": float(fc.p[4])},
+            "distance_lcdm": I.region_distance(models["CPL"], d_alt, t_alt, fc, -1.0, 0.0), "projection": proj,
+            "distance": I.region_distance(models["CPL"], d_alt, t_alt, fc, proj["w0"], proj["wa"])
+            if proj and proj["ok"] and proj["w0"] + proj["wa"] < 0.0 else None}
+
+
+def step_sensitivity(models: dict, fits: dict, design, target, growth: dict, rules: dict, alternatives: dict,
+                     sn_alternatives: dict | None = None) -> dict:
+    """Sin letra, solo el contacto: otras configuraciones del catálogo, los datos sin el bloque del CMB y otros conjuntos de
+    supernovas."""
     contact = B.catalogue_arms()["arms"][0]
     out, table = {"setups": {}}, None
     for name, kw in alternatives.items():
@@ -662,6 +763,7 @@ def step_sensitivity(models: dict, fits: dict, design, target, growth: dict, rul
     fa = I.fit_model(models["arms"]["Tc+E2"], d2, target, fixed=fixed)
     out["without_cmb"] = {"Q0": f0.as_dict(), "CPL": fc.as_dict(), "Tc+E2": fa.as_dict(), "T": f0.chi2 - fa.chi2,
                           "distance_direct": fa.chi2 - fc.chi2, "distance_lcdm": f0.chi2 - fc.chi2}
+    out["sn"] = {name: step_sn_alternative(models, alt) for name, alt in (sn_alternatives or {}).items()}
     return out
 
 
@@ -704,7 +806,8 @@ def pipeline(ctx: dict) -> None:
                                                              for k, v in boot["T"].items()}})
     _write(runs / "06_extension.json", {**head, "extension": step_extension(ctx["profiles"], models, fits, design, target, rules,
                                                                             ctx.get("extension_arms"))})
-    _write(runs / "07_sensitivity.json", {**head, **step_sensitivity(models, fits, design, target, growth, rules, ctx["alternatives"])})
+    _write(runs / "07_sensitivity.json", {**head, **step_sensitivity(models, fits, design, target, growth, rules, ctx["alternatives"],
+                                                                       ctx.get("sn_alternatives"))})
 
 
 def cmd_run(args) -> int:
@@ -725,9 +828,18 @@ def cmd_run(args) -> int:
     growth = {**growth_design(), "fs8": growth_observed()}
     nodes_check = {"chi2_48": I.fit_model(q0, design, target["w"]).chi2 + target["sn_const"],
                    "chi2_96": I.fit_model(q0, design2, target2["w"]).chi2 + target2["sn_const"]}
+    sn_alternatives = {}
+    for name in I.SN_SENSITIVITY:                                    # sin letra; solo con bytes verificados
+        st = I.sn_dataset_status(name)
+        if st["available"]:
+            d_alt = I.sn_alternative_design(design, name, rules["gates"]["sn_nodes"][0])
+            sn_alternatives[name] = {"status": st, "design": d_alt, "target": I.sn_alternative_target(d_alt, name, PREREG)["w"]}
+        else:
+            sn_alternatives[name] = {"status": st}
     pipeline({"design": design, "target": target["w"], "growth": growth, "profiles": stored, "rules": rules, "runs": OUT / "runs",
               "sha": sha, "B": rules["bootstrap"]["B"], "B_extended": rules["bootstrap"]["principal_extension"]["B"],
               "workers": args.workers, "arm_names": None, "synthetic": False, "alternatives": ALTERNATIVES,
+              "sn_alternatives": sn_alternatives,
               "sn_nodes_check": {**nodes_check, "profiles_max_diff": diff}})
     print("corrida completa; ejecuta «analyze»")
     return 0
@@ -761,9 +873,20 @@ def cmd_dry_run(args) -> int:
     fs8 = B.f_sigma8(g, np.array(gd["z"]), B.fiducial_growth_today()) + rng.normal(0.0, 1.0, len(gd["z"])) * np.array(gd["sigma"])
     arm_names = args.arms.split(",") if args.arms else None
     alternatives = {k: ALTERNATIVES[k] for k in (args.alternatives.split(",") if args.alternatives else [])}
+    # otro conjunto sintético de supernovas para recorrer la sensibilidad; generador aparte, para no mover lo anterior
+    rng_alt = np.random.default_rng([args.seed, 1])
+    alt = I.synthetic_parts(args.seed + 1, n_sn=80)
+    d_alt = I.make_design("sintético (supernovas alternativas)", parts["bao_z"], parts["bao_kind"], parts["bao_cov"], alt["sn_zHD"],
+                          alt["sn_W"], parts["cmb_sigma"], 24, {"kind": "sintético", "seed": args.seed + 1})
+    y_alt = (5.0 * np.log10(bg.chi_of_z(alt["sn_zHD"]) / alt["sn_zHD"]) + 43.1
+             + rng_alt.multivariate_normal(np.zeros(len(alt["sn_zHD"])), alt["sn_cov"]))
+    t_alt = I.target_from_values(d_alt, bao_values, y_alt, alt["sn_W"], cmb_values)["w"]
+    sn_alternatives = {"sintético": {"status": {"available": True, "reason": "ensayo sintético"}, "design": d_alt, "target": t_alt},
+                       "desy5": {"status": I.sn_dataset_status("desy5")}}
     pipeline({"design": design, "target": target, "growth": {**gd, "fs8": [float(v) for v in fs8]}, "profiles": law_profiles(Setup()),
               "rules": rules, "runs": out / "runs", "sha": "ENSAYO-SINTETICO", "B": args.B, "B_extended": args.B, "workers": args.workers,
               "arm_names": arm_names, "synthetic": True, "calibration_B": args.calibration_B, "alternatives": alternatives,
+              "sn_alternatives": sn_alternatives,
               "extension_arms": arm_names})
     _write(out / "rules.json", rules)
     analyze(out, rules, "ENSAYO-SINTETICO", synthetic=True)
@@ -863,7 +986,18 @@ def analyze(out: Path, rules: dict, sha: str, synthetic: bool = False) -> dict:
                                    for k, v in R["extension"]["extension"].items()},
            "sensitivity_no_letter": {"setups": {k: {kk: v.get(kk) for kk in ("params", "T", "distance", "delta_today")}
                                                 for k, v in R["sensitivity"]["setups"].items()},
-                                     "without_cmb": {k: R["sensitivity"]["without_cmb"][k] for k in ("T", "distance_direct", "distance_lcdm")}}}
+                                     "without_cmb": {k: R["sensitivity"]["without_cmb"][k] for k in ("T", "distance_direct", "distance_lcdm")},
+                                     "sn": {k: {kk: v.get(kk) for kk in ("available", "status", "n_points", "T", "delta_BIC", "cpl_best",
+                                                                         "distance_lcdm", "distance")}
+                                            for k, v in R["sensitivity"].get("sn", {}).items()}}}
+    n_total = int(sum(R["design"]["design"]["n_points"].values()))
+    k0 = len(fits["Q0"]["params"])
+    doc["delta_bic_diagnostic"] = {
+        "n": n_total, "formula": "ΔBIC = −T + Δk·ln n frente a Q0",
+        "note": "diagnóstico secundario sin letra (instrucción del autor del 3-dic): no cambia ninguna letra",
+        "by_model": {k: {"k": len(f["params"]), "delta_k": len(f["params"]) - k0, "T": fits["Q0"]["chi2"] - f["chi2"],
+                         "delta_BIC": I.delta_bic(fits["Q0"]["chi2"] - f["chi2"], len(f["params"]), k0, n_total)}
+                     for k, f in fits.items() if k != "Q0"}}
     _write(out / "analysis.json", doc)
     (out / "analysis.md").write_text(render_analysis(doc, arms, fits), encoding="utf-8")
     return doc
@@ -899,6 +1033,21 @@ def render_analysis(doc: dict, arms: dict, fits: dict) -> str:
     L += ["", "| configuración (contacto) | T | distancia | Δ |", "|---|---|---|---|"]
     L += [f"| {k} | {num(v['T'])} | {num(v['distance'], '{:.2f}')} | {num(v['delta_today'], '{:+.4f}')} |"
           for k, v in doc["sensitivity_no_letter"]["setups"].items()]
+    dbic = doc.get("delta_bic_diagnostic")
+    if dbic:
+        L += ["", f"## Diagnóstico sin letra: ΔBIC frente a Q0 (n = {dbic['n']})", "", dbic["note"] + ".", "",
+              "| modelo | Δk | T | ΔBIC |", "|---|---|---|---|"]
+        L += [f"| {k} | {v['delta_k']} | {v['T']:+.3f} | {v['delta_BIC']:+.2f} |" for k, v in dbic["by_model"].items()]
+    sn = doc["sensitivity_no_letter"].get("sn") or {}
+    if sn:
+        L += ["", "## Otras supernovas (sin letra)", "", "| conjunto | disponible | T | ΔBIC | distancia de la proyección | distancia de ΛCDM |",
+              "|---|---|---|---|---|---|"]
+        for k, v in sn.items():
+            if not v.get("available"):
+                L.append(f"| {k} | no: {(v.get('status') or {}).get('reason', '—')} | — | — | — | — |")
+            else:
+                L.append(f"| {k} | sí | {num(v['T'])} | {num(v['delta_BIC'], '{:+.2f}')} | {num(v['distance'], '{:.2f}')} | "
+                         f"{num(v['distance_lcdm'], '{:.2f}')} |")
     return "\n".join(L) + "\n"
 
 

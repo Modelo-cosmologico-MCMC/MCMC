@@ -3,8 +3,8 @@
   "generator": "scripts/run_ecv_mcv_conversion.py draft",
   "protocol_sha256_when_drafted": {
     "cosmology/ecv_mcv_background.py": "b132fee44831b1b3fe5ccfe59e099a2bff640969b8d45250f930765e58fea765",
-    "cosmology/ecv_mcv_inference.py": "5ea2841d6ae22a0841d7cb8d3c09e1939ef7b4080894d30b8600dd7cf0c8f1b0",
-    "scripts/run_ecv_mcv_conversion.py": "79f307fa64160655af1c094ce0cef3863c095ed795e7575482879ec157dab541",
+    "cosmology/ecv_mcv_inference.py": "9210a4db9479517aa50f7e20167dc02b24a72cdb745589f754060fc2f3059720",
+    "scripts/run_ecv_mcv_conversion.py": "da013d6f79fbcfb57661036feee97116ce920351c06b19d8f3e6719a89fd9e25",
     "cosmology/halo_exchange.py": "eb61cc2a035eb9ccb945942686de213e51ba0c0a3b822f48ef53fc1fad140a1f",
     "cosmology/extended_likelihoods.py": "da0033ed81ee7114dee011b2b6ba8a98a26f168754456ee1153fb1725fa33724",
     "cosmology/desi_bao.py": "f101b9423582e2f8b651a6a4c5beea0943abf9f328f18cf1f4933ee9b311dea7",
@@ -30,6 +30,12 @@
         "3: cierre principal de las perturbaciones, la conversión traza los halos (δQ = Q·δ_M); el homogéneo, sensibilidad sin letra",
         "4: el borrador se revisa antes de congelar; después, commit con sha256 y solo entonces los datos"
       ]
+    },
+    "instruction_3dic": {
+      "file": "docs/instruccion_autor_2026-12-03.md",
+      "sha256": "a91d6759d91ff4ec067b4308f80521ad4006fbca4a6fdb08de601020d12edf2a",
+      "r8": "**R8:** conserva mi Decisión 2 del 14 de noviembre: mejora estadística con p < 0,05, compatibilidad conjunta al 95 % y cumplimiento de las condiciones físicas. ΔBIC será un diagnóstico secundario sin letra. Pantheon+, DESY5 y Union3 pueden figurar como sensibilidades sin letra, sujetas a la disponibilidad y verificación de sus datos.",
+      "note": "instrucción de protocolo del autor (no un acta ontológica): confirma la decisión 2 como regla de letras, el ΔBIC como diagnóstico secundario sin letra y las sensibilidades a otras supernovas sin letra"
     }
   },
   "model": {
@@ -526,7 +532,9 @@
     },
     "manifests": {
       "data/manifests/desi_dr2_bao.json": "abe133a6d2990d13cea39dbcc30f8e6ddef31c45def95bb5c1a183b95a32a790",
-      "data/manifests/des_dovekie.json": "765fbb0503f4d43fcc5281b8c8429c255f9e2fa39b3ed2149b8ff87d6f15eb3a"
+      "data/manifests/des_dovekie.json": "765fbb0503f4d43fcc5281b8c8429c255f9e2fa39b3ed2149b8ff87d6f15eb3a",
+      "data/manifests/union3.json": "5d0a7a029036c6178b98ae049bb19bfc5035cb14c31d6e4a359bcaafe3821ccc",
+      "data/manifests/pantheonplus.json": "6a3ee16c265b31d7a1296d1e7f1f5202eb4371786b9f156dea46b6eddb69a8f3"
     },
     "r_d": "r_d = 147.05·(ω_b/0.02236)^−0.13·(ω_m/0.1432)^−0.23·(N_eff/3.04)^−0.1 Mpc (Brieden, Gil-Marín y Verde 2023; la que usa DESI), evaluada en la materia TEMPRANA; frente a CAMB 2.0.5, fuera de la suite: 0.02 % en el ancla",
     "cmb_definitions": "z* de Hu y Sugiyama; R = √Ω_m,temprana·χ(z*); l_A = π·χ(z*)/r_s(z*), r_s con c_s = c/√(3(1 + R_b))",
@@ -541,7 +549,43 @@
       "why": "los priors resumen el posterior ΛCDM de Planck, así que en el ΛCDM medio de Planck (H0 = 67.27, Ω_m·h² = 0.1432, Ω_b·h² = 0.02236; Planck 2018 VI, tabla 2) deben valer sus valores centrales. Este código reproduce R a 3e-5 sin tocar nada, pero l_A queda un 0.275 % por encima (9σ): el horizonte sonoro de quienes derivaron los priors no es el de la integral simple. Sin corregirlo, ΛCDM tendría que desplazar (Ω_m, h) para absorber el desajuste y cualquier modelo con libertad tardía mejoraría por un artefacto. Los dos factores son iguales para todos los modelos."
     },
     "sn_compression": "g(z) = 5·log10(χ/z) interpolada desde 48 nodos; exacta salvo esa interpolación (puerta: 48 frente a 96 nodos)",
-    "early_physics": "hipótesis declarada: la conversión actúa solo a z < z_ini = 6, así que r_d, z* y r_s(z*) son los de la física estándar con la materia temprana"
+    "early_physics": "hipótesis declarada: la conversión actúa solo a z < z_ini = 6, así que r_d, z* y r_s(z*) son los de la física estándar con la materia temprana",
+    "cmb_check_vs_camb": {
+      "file": "results/2026-11-14_ecv_mcv_conversion/cmb_compression_vs_camb.json",
+      "sha256": "6bf37ab915ea6ffacc6cbd60b80a622c67b22b2b282c6255853e783be3b8ceb8",
+      "camb_version": "2.0.5",
+      "n_points": 33,
+      "tolerance_sigma": 0.1,
+      "worst_sigma": {
+        "R": 0.0004,
+        "l_A": 0.1018
+      },
+      "pass": false,
+      "late_time_and_h_max_sigma": 0.0009,
+      "omega_b_only_max_sigma": 0.0903,
+      "omega_m_only_max_sigma": 0.0111,
+      "anchor_ratio_code_over_camb": {
+        "R": 1.000004,
+        "l_A": 0.998207
+      }
+    },
+    "sn_sensitivity": {
+      "union3": {
+        "what": "Union3 (UNITY; Rubin et al. 2023): 22 nodos de μ(z) con su covarianza inversa (la matriz del fichero lo es: su diagonal va de 12 a 5648 mag⁻²)",
+        "manifest": "data/manifests/union3.json",
+        "rule": "entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se publica como no disponible"
+      },
+      "pantheonplus": {
+        "what": "Pantheon+ (Scolnic et al. 2022; Brout et al. 2022): covarianza STAT+SYS, zHD > 0.01 y sin los calibradores de SH0ES (IS_CALIBRATOR = 1)",
+        "manifest": "data/manifests/pantheonplus.json",
+        "rule": "entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se publica como no disponible"
+      },
+      "desy5": {
+        "what": "DES-SN5YR original (DES Collaboration 2024): no ingerido en el repositorio, sin manifiesto",
+        "manifest": null,
+        "rule": "entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se publica como no disponible"
+      }
+    }
   },
   "statistics": {
     "fit": "mínimos cuadrados con cotas sobre el vector blanqueado, desde 3 puntos de partida (una constante) o 5 (dos); parámetros comunes (Ω_m, h, ω_b) más las constantes del brazo, o (w0, wa) en la referencia",
@@ -627,7 +671,8 @@
         }
       }
     },
-    "phenomenological_control": "la conversión constante: su ajuste y su proyección, sin bootstrap"
+    "phenomenological_control": "la conversión constante: su ajuste y su proyección, sin bootstrap",
+    "diagnostics": "el ΔBIC de cada brazo frente a Q0 y la sensibilidad a otras supernovas (reglas, diagnostics_without_letter)"
   },
   "stage_2": "Cuando DESI publique el resultado de su sondeo completo, se aplicará esta misma regla con el instrumento congelado: con la verosimilitud pública si existe o, si no, con la media y la covarianza publicadas de (w0, wa) y las proyecciones calculadas con el nuevo diseño. Entrará como una preinscripción nueva que cite esta.",
   "known_before_freeze": [
@@ -736,6 +781,10 @@
       "hi": 20.0,
       "hi_with_sweep": 1.9,
       "scan_points": 25
+    },
+    "diagnostics_without_letter": {
+      "delta_BIC": "ΔBIC = −T + Δk·ln n frente a Q0, con n el número de datos de la combinación principal (BAO + supernovas + CMB) y Δk la diferencia de parámetros libres; diagnóstico secundario: no cambia ninguna letra (instrucción del autor del 3-dic)",
+      "sn_sensitivity": "con cada conjunto alternativo de supernovas en lugar de DES-Dovekie (mismas BAO y mismo CMB), si al correr sus bytes coinciden con el sha256 de su manifiesto: T, ΔBIC y la distancia de la proyección del contacto a la región del 95 % propia de ese conjunto; sin letra, sin bootstrap y sin bloquear el contraste principal (un conjunto no disponible se publica como tal)"
     }
   }
 }

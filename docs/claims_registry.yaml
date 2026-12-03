@@ -1955,9 +1955,17 @@ claims:
       wa/(1 + w0) = −0.77 y −1.06 para w0 = −0.90 y −0.803; calibración del
       CMB, l_A × 0.99726 (R sin cambio a 3e-5). El instrumento se escribió el
       14-nov, se perdió con el contenedor antes de subirse y se reconstruyó el
-      2-dic; el ensayo sintético reproduce las cifras de entonces.
-    implementation: cosmology/ecv_mcv_background.py + cosmology/ecv_mcv_inference.py + scripts/run_ecv_mcv_conversion.py
-    test: tests/test_ecv_mcv_background.py + tests/test_ecv_mcv_inference.py + tests/test_ecv_mcv_lock.py
+      2-dic; el ensayo sintético reproduce las cifras de entonces. Con la
+      instrucción del autor del 3-dic, rige la decisión 2, el ΔBIC = −T +
+      Δk·ln n se publica sin letra y Union3, Pantheon+ y DES-SN5YR son
+      sensibilidades sin letra que solo entran con sus bytes verificados
+      contra su manifiesto (Union3 lo está; Pantheon+ no tiene sus bytes en
+      este clon; DES-SN5YR no está ingerido). Frente a CAMB 2.0.5 en 33
+      puntos, el desajuste del CMB comprimido no varía con la expansión
+      tardía (≤ 0.001σ) y llega a 0.102σ en l_A en las esquinas ±3σ de ω_b y
+      ω_m (tolerancia 0.1σ: no pasa por 0.002σ).
+    implementation: cosmology/ecv_mcv_background.py + cosmology/ecv_mcv_inference.py + scripts/run_ecv_mcv_conversion.py + scripts/check_cmb_compression_camb.py
+    test: tests/test_ecv_mcv_background.py + tests/test_ecv_mcv_inference.py + tests/test_ecv_mcv_lock.py + tests/test_ecv_mcv_sensitivity.py
     observable: "BAO de DESI DR2, supernovas de DES-Dovekie y CMB comprimido de Planck 2018, ninguno consultado; fσ8 de la compilación del repositorio como condición"
     dataset: "— (ningún valor observado leído: del experimento real solo covarianzas y redshifts; observed_target falla cerrado sin la preinscripción congelada)"
     falsifier: >-
@@ -1966,7 +1974,7 @@ claims:
       física incumplida). Como instrumento lo invalidaría no reproducir la Δ
       de PR-65, que la cuadratura y el integrador independiente discrepen, o
       que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete
-    evidence_level: "instrumento sin datos (E8), sin congelar: la preinscripción espera la revisión del autor (decisión 4); la regla de letras del Plan de pruebas del 29-nov (ΔBIC) difiere de la decisión 2 y queda como punto de revisión"
+    evidence_level: "instrumento sin datos (E8), sin congelar: la preinscripción espera la revisión del autor (decisión 4); rige la decisión 2 y el ΔBIC es un diagnóstico sin letra (instrucción del 3-dic); la comprobación del CMB comprimido frente a CAMB no pasa por 0.002σ y queda como punto de revisión"
     status: experimento-no-ejecutado
     artifact: results/2026-11-14_ecv_mcv_conversion/preregistration_draft.json
 

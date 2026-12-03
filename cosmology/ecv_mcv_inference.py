@@ -198,6 +198,123 @@ def observed_target(design: Design, prereg_path: Path) -> dict:
     return target_from_values(design, values, y, load_dovekie_inv_cov("STAT+SYS"), [CMB_OBS[k][0] for k in ("R", "l_A", "omega_b")])
 
 
+# ------------------------------------------------------------------ supernovas alternativas (sensibilidad sin letra)
+# Instrucción del autor del 3-dic (docs/instruccion_autor_2026-12-03.md): Pantheon+, DESY5 y Union3 «pueden figurar como
+# sensibilidades sin letra, sujetas a la disponibilidad y verificación de sus datos». Cada conjunto sustituye al bloque de
+# DES-Dovekie con las mismas BAO y el mismo CMB. Solo entra si sus bytes coinciden con el sha256 que fija su manifiesto.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SN_SENSITIVITY = {
+    "union3": {"what": "Union3 (UNITY; Rubin et al. 2023): 22 nodos de μ(z) con su covarianza inversa (la matriz del fichero "
+                       "lo es: su diagonal va de 12 a 5648 mag⁻²)",
+               "manifest": "data/manifests/union3.json", "dir": "data/raw/union3", "files": ["mu_mat_union3_cosmo=2_mu.fits"]},
+    "pantheonplus": {"what": "Pantheon+ (Scolnic et al. 2022; Brout et al. 2022): covarianza STAT+SYS, zHD > 0.01 y sin los "
+                             "calibradores de SH0ES (IS_CALIBRATOR = 1)",
+                     "manifest": "data/manifests/pantheonplus.json", "dir": "data/pantheon",
+                     "files": ["PantheonPlusSH0ES.dat", "PantheonPlusSH0ES_STATSYS.cov"], "z_min": 0.01},
+    "desy5": {"what": "DES-SN5YR original (DES Collaboration 2024): no ingerido en el repositorio, sin manifiesto",
+              "manifest": None, "dir": None, "files": []},
+}
+
+
+def sn_dataset_status(name: str, root: Path = REPO_ROOT) -> dict:
+    """Si un conjunto alternativo puede entrar: manifiesto presente y bytes que coinciden con sus sha256."""
+    import hashlib
+    import json
+    meta = SN_SENSITIVITY[name]
+    if not meta["manifest"]:
+        return {"available": False, "reason": "no ingerido: falta un manifiesto con versión, bytes y sha256"}
+    man_path = Path(root) / meta["manifest"]
+    if not man_path.exists():
+        return {"available": False, "reason": f"falta el manifiesto {meta['manifest']}"}
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+    pinned = {f["file"]: f["sha256"] for f in man.get("files", [])}
+    out = {"manifest": meta["manifest"], "version": man.get("version"), "files": {}}
+    for f in meta["files"]:
+        path = Path(root) / meta["dir"] / f
+        if f not in pinned:
+            return {**out, "available": False, "reason": f"el manifiesto no fija {f}"}
+        if not path.exists():
+            return {**out, "available": False, "reason": f"faltan los bytes de {f} en este clon"}
+        if hashlib.sha256(path.read_bytes()).hexdigest() != pinned[f]:
+            return {**out, "available": False, "reason": f"{f} no coincide con el sha256 de su manifiesto"}
+        out["files"][f] = pinned[f]
+    return {**out, "available": True, "reason": "bytes verificados contra el manifiesto"}
+
+
+def _union3_matrix(root: Path) -> np.ndarray:
+    from astropy.io import fits
+    return np.asarray(fits.getdata(Path(root) / "data/raw/union3/mu_mat_union3_cosmo=2_mu.fits"), dtype=float)
+
+
+def _pantheon_table(root: Path) -> tuple:
+    rows = (Path(root) / "data/pantheon/PantheonPlusSH0ES.dat").read_text(encoding="utf-8").splitlines()
+    header = rows[0].split()
+    return header, [ln.split() for ln in rows[1:] if ln.strip()]
+
+
+def _pantheon_mask(header: list, data: list, z_min: float) -> np.ndarray:
+    z = np.array([float(r[header.index("zHD")]) for r in data])
+    cal = np.array([int(float(r[header.index("IS_CALIBRATOR")])) for r in data])
+    return (z > z_min) & (cal == 0)
+
+
+def sn_alternative_parts(name: str, root: Path = REPO_ROOT) -> dict:
+    """El diseño de un conjunto alternativo: z (CMB y heliocéntrico) y la covarianza inversa. Sin valores: el lector
+    descarta μ sin usarla, como repo_design hace con DES-Dovekie."""
+    st = sn_dataset_status(name, root)
+    if not st["available"]:
+        raise ValueError(f"{name}: {st['reason']}")
+    if name == "union3":
+        m = _union3_matrix(root)
+        z = m[0, 1:].copy()
+        return {"zHD": z, "zHEL": z.copy(), "W": m[1:, 1:].copy(), "n_sn": int(len(z))}
+    if name == "pantheonplus":
+        header, data = _pantheon_table(root)
+        keep = _pantheon_mask(header, data, SN_SENSITIVITY[name]["z_min"])
+        raw = np.loadtxt(Path(root) / "data/pantheon/PantheonPlusSH0ES_STATSYS.cov")
+        n = int(raw[0])
+        if n != len(data):
+            raise ValueError("pantheonplus: la covarianza no tiene el tamaño de la tabla")
+        cov = raw[1:].reshape(n, n)[np.ix_(keep, keep)]
+        z = np.array([float(r[header.index("zHD")]) for r in data])[keep]
+        zh = np.array([float(r[header.index("zHEL")]) for r in data])[keep]
+        return {"zHD": z, "zHEL": zh, "W": np.linalg.inv(cov), "n_sn": int(keep.sum())}
+    raise ValueError(f"{name}: sin lector")
+
+
+def sn_alternative_design(base: Design, name: str, n_nodes: int = 48, root: Path = REPO_ROOT) -> Design:
+    """El diseño de la combinación con el conjunto alternativo en lugar de DES-Dovekie: mismas BAO y mismo CMB."""
+    from dataclasses import replace
+    parts = sn_alternative_parts(name, root)
+    nodes, A, to_b = compress_sn(parts["zHD"], parts["W"], n_nodes)
+    return replace(base, label=f"{base.label} — sensibilidad: {name} en lugar de DES-Dovekie", sn_nodes=nodes, sn_A=A,
+                   sn_to_b=to_b, sn_n=parts["n_sn"], provenance={**base.provenance, "sn": SN_SENSITIVITY[name]["what"],
+                                                                   "sn_sensitivity": name})
+
+
+def sn_alternative_target(design: Design, name: str, prereg_path: Path, root: Path = REPO_ROOT) -> dict:
+    """El vector observado con el conjunto alternativo. FALLA CERRADO sin la preinscripción congelada."""
+    if not Path(prereg_path).exists():
+        raise SystemExit(f"FALLO CERRADO: no existe la preinscripción congelada {prereg_path}; los datos no se leen")
+    parts = sn_alternative_parts(name, root)
+    if name == "union3":
+        mu = _union3_matrix(root)[1:, 0]
+    else:
+        header, data = _pantheon_table(root)
+        keep = _pantheon_mask(header, data, SN_SENSITIVITY[name]["z_min"])
+        mu = np.array([float(r[header.index("MU_SH0ES")]) for r in data])[keep]
+    y = mu - 5.0 * np.log10(parts["zHD"] * (1.0 + parts["zHEL"]))
+    from cosmology.desi_bao import load_desi_dr2_all
+    _z, _kinds, values, _bins, _cov = load_desi_dr2_all()
+    return target_from_values(design, values, y, parts["W"], [CMB_OBS[k][0] for k in ("R", "l_A", "omega_b")])
+
+
+def delta_bic(T: float, k_arm: int, k_null: int, n: int) -> float:
+    """ΔBIC del brazo frente al control Q0: (χ²_brazo + k_brazo·ln n) − (χ²_Q0 + k_Q0·ln n) = −T + Δk·ln n. Diagnóstico
+    secundario sin letra (instrucción del autor del 3-dic): la regla de letras es la de la decisión 2."""
+    return float(-T + (k_arm - k_null) * math.log(n))
+
+
 # ------------------------------------------------------------------ el vector teórico
 def _cmb_raw(bg: Background) -> tuple:
     """(R, l_A, z*) con las definiciones de este código: z* de Hu y Sugiyama, R = √Ω_m,temprana·χ(z*), l_A = π·χ(z*)/r_s(z*)."""
@@ -568,8 +685,9 @@ def assign_letter(calibration_ok: bool, p: float | None, significant: bool | Non
 
 
 __all__ = ["ArmModel", "BIG", "CHI2_95_2DOF", "COMMON", "CPLModel", "ConstantConversionModel", "Design", "Fit", "LETTER_ORDER",
-           "Model", "NoConversionModel", "PLANCK_ANCHOR", "ShapeModel", "assign_letter", "block_chi2", "bootstrap_null",
-           "cmb_calibration", "compress_sn", "cpl_profile", "fit_model", "gauss_newton_covariance", "growth_checks",
-           "growth_condition", "holm", "make_design", "multistart_spread", "observed_target", "p_value", "project_to_cpl",
-           "r_drag_mpc", "region_distance", "repo_design", "synthetic_design", "synthetic_parts", "target_from_values",
+           "Model", "NoConversionModel", "PLANCK_ANCHOR", "SN_SENSITIVITY", "ShapeModel", "assign_letter", "block_chi2",
+           "bootstrap_null", "cmb_calibration", "compress_sn", "cpl_profile", "delta_bic", "fit_model", "gauss_newton_covariance",
+           "growth_checks", "growth_condition", "holm", "make_design", "multistart_spread", "observed_target", "p_value",
+           "project_to_cpl", "r_drag_mpc", "region_distance", "repo_design", "sn_alternative_design", "sn_alternative_parts",
+           "sn_alternative_target", "sn_dataset_status", "synthetic_design", "synthetic_parts", "target_from_values",
            "theory_blocks", "whiten", "whitened_theory", "without_cmb"]
