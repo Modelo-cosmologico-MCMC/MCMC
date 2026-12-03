@@ -11,8 +11,10 @@ Brazos (core/crossing_routes.py): a, parte orientada con signo que depende de S 
 D-4»); b, cruce transitorio con J∇C; c, corriente no gradiente κ·Σ̇·ê_E; d, θ_imp como definición (control, sin letra).
 Criterio común del plan, letras por brazo y lectura sin letra para Florencia (S del cambio de signo de ρ²·cos 2θ).
 
-ESTADO. Borrador para la revisión del autor, como R8 y PR-4: hay decisiones de lectura abiertas (la tolerancia de T₀,
-la A fija del brazo a, la agregación) y `prereg` falla cerrado sin la aprobación. Ningún brazo se ha corrido.
+ESTADO. Borrador para la revisión del autor, versión del 3-dic (docs/instruccion_autor_2026-12-03.md): angular_A = 1 fija;
+el criterio de T₀ compara cada corrida con el reloj por defecto en su δ₀, y la desviación respecto de la ley canónica
+c̄δ₀³ se publica aparte. La D-4 sigue abierta. `prereg` falla cerrado sin la aprobación del autor citando el sha256 del
+borrador. Ningún brazo se ha corrido.
 """
 
 from __future__ import annotations
@@ -40,6 +42,7 @@ DRAFT_MD = OUTDIR / "preregistration_draft.md"
 PREREG = OUTDIR / "preregistration.json"
 RUNS = OUTDIR / "runs"
 APPROVAL = ROOT / "docs" / "aprobacion_autor_t_conv_2.md"
+INSTRUCTION = ROOT / "docs" / "instruccion_autor_2026-12-03.md"
 
 DELTA0_GRID = [0.003, 0.01, 0.0554]
 SCALE_GRIDS = {
@@ -47,12 +50,17 @@ SCALE_GRIDS = {
     "b": [float(x) for x in np.round(np.geomspace(0.5, 20.0, 25), 5)],          # |J| de J∇C (C = V)
     "c": [float(x) for x in np.round(np.geomspace(0.05, 20.0, 25), 5)],         # κ̂ de la corriente de conversión
 }
-ANGULAR_A_ARM_A = 1.0          # A fija del término ½μ²χ² en el brazo a: el término vale T₀ en el anillo del vacío
-T0_REFERENCE = None            # decisión del autor, pendiente: "default_clock" (propuesta) o "law" (literal del plan)
+ANGULAR_A_ARM_A = 1.0          # A fija del término ½μ²χ² en el brazo a, sin calibrar (instrucción del autor del 3-dic)
+T0_REFERENCE = "default_clock"  # instrucción del autor del 3-dic: criterio frente al reloj por defecto; la ley, aparte
 RULES = {
     "S_window": [0.95, 1.05],
     "tol_identity": 1e-6,
     "T0_rel_tol": 0.10,
+    "T0_criterion": "T₀ de cada corrida frente a la del reloj por defecto en su δ₀: |cociente − 1| ≤ T0_rel_tol (que el brazo "
+                    "no deforme la Tensión Primordial más de un 10 %)",
+    "T0_published_without_letter": "la desviación de T₀ respecto de la ley canónica c̄δ₀³ se publica aparte en cada corrida; "
+                                   "el reloj por defecto ya se aparta de ella (inclinación del canon), y cumplir el criterio "
+                                   "no es cumplir la ley canónica",
     "letters": {"A": "un valor de la única escala del brazo, el mismo en los tres δ₀, cruza θ = π/4 en la ventana y cumple "
                      "la identidad de la Monotonía con trabajo, la salida hacia Mp y T₀ dentro de la tolerancia",
                 "B": "cruza fuera de la ventana, o con un valor distinto de la escala en cada δ₀ (dos escalas), o sin alguna otra "
@@ -121,16 +129,20 @@ def default_clock_T0_over_law() -> dict:
     return out
 
 
+def decided(t0: dict) -> list:
+    """Lo que fija la instrucción del autor del 3-dic."""
+    return [
+        "T₀: el criterio compara la T₀ de cada corrida con la del reloj por defecto en su δ₀ (≤ 10 %), y la desviación "
+        "respecto de la ley canónica c̄δ₀³ se publica aparte. El reloj por defecto ya da T₀/c̄δ₀³ = "
+        + ", ".join(f"{v:.4f} (δ₀ = {k})" for k, v in t0.items())
+        + ": con la lectura literal ningún brazo podría dar A en δ₀ = 0.01 y 0.0554 (instrucción del autor del 3-dic).",
+        "Brazo a: angular_A = 1 fija, sin calibrar; su única escala calibrada es f_× (instrucción del autor del 3-dic). La D-4 "
+        "sigue abierta y ninguna letra la decide.",
+    ]
+
+
 def review_points(t0: dict) -> list:
     return [
-        "T₀ dentro del 10 % de c̄δ₀³: con la inclinación del canon, el reloj por defecto SIN ningún brazo ya da T₀/c̄δ₀³ = "
-        + ", ".join(f"{v:.4f} (δ₀ = {k})" for k, v in t0.items())
-        + ". Leído al pie de la letra, el criterio impediría la A en δ₀ = 0.01 y 0.0554 sea cual sea el brazo. Propuesta: medir "
-        "la T₀ de cada corrida respecto de la del reloj por defecto en el mismo δ₀ (que el brazo no deforme la Tensión "
-        "Primordial más de un 10 %). La otra lectura es la literal. Sin la decisión no se congela.",
-        "Brazo a, dos números: f_× (donde η_eff = η₀·(1 − f/f_×) cambia de signo) es su única escala calibrada, y la A del "
-        "término ½μ²χ² se fija en 1 (el término vale T₀ en el anillo del vacío; está dentro de la ventana [t/4, 1 + t/√2] del "
-        "23-oct). Si el autor considera que A también se calibra, el brazo tiene dos escalas y su techo es B.",
         "Brazo a, u(S): el reloj usa f del paisaje de referencia, no S; en el flujo de gradiente S = f − f₀ + W/T₀. Además, el "
         "mínimo cruza la diagonal cuando η_eff = 0, es decir en f = f_×: con f_× cerca de 1 el cruce puede caer en la "
         "ventana por construcción. Es la razón de la marca «pendiente de D-4»: el signo de la parte orientada cambia a mano.",
@@ -152,15 +164,19 @@ def expectation() -> str:
             "de la ventana (S ≈ 0.66–0.93) y vuelven al polo. Se espera B en b y en c si cruzan en los tres δ₀, y C en algún "
             "δ₀ donde la escala de la malla no baste. En el brazo a el cruce sigue al cambio de signo de η_eff en f = f_×, así "
             "que con f_× cerca de 1 puede caer en la ventana por construcción: una A ahí no sería un mecanismo, y por eso queda "
-            "pendiente de la D-4. Si la lectura de T₀ es la literal, ningún brazo puede dar A en δ₀ = 0.01 y 0.0554. Con C o B "
-            "en b y c, la Prop. 3.5 queda para la D-3 («se acerca con residuo» o definición)")
+            "pendiente de la D-4. La desviación de T₀ respecto de c̄δ₀³ (7–30 % ya en el reloj por defecto) se publica aparte y "
+            "no es un cumplimiento de la ley canónica. Con C o B en b y c, la Prop. 3.5 queda para la D-3 («se acerca con "
+            "residuo» o definición)")
 
 
 def build_draft() -> dict:
     t0 = default_clock_T0_over_law()
     return {
         "title": "Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)",
-        "status": "BORRADOR para la revisión del autor: sin congelar y sin ninguna corrida de los brazos",
+        "status": "BORRADOR para la revisión del autor (versión del 3-dic): sin congelar y sin ninguna corrida de los brazos",
+        "author_instruction": {"file": _rel(INSTRUCTION), "sha256": _sha(INSTRUCTION),
+                               "pr2": next(ln[2:] for ln in INSTRUCTION.read_text(encoding="utf-8").splitlines()
+                                           if ln.startswith("> **PR-2:**"))},
         "hypotheses": ["H-CONV-1", "H-FLOR-1"], "test_id": "T-CONV-2", "ordered_by": PLAN, "plan_text": PLAN_TEXT,
         "question": "¿Cruza alguno de los brazos a–c la diagonal θ = π/4 en S ∈ [0.95, 1.05] con una sola escala, la misma en "
                     "los tres δ₀, cumpliendo la Monotonía con trabajo, la salida hacia Mp y la tolerancia de T₀?",
@@ -191,6 +207,7 @@ def build_draft() -> dict:
                              "del reloj por defecto se mide en la rejilla",
         "expectation_E13": expectation(),
         "consequences_declared_before": PLAN_TEXT[3],
+        "decided": decided(t0),
         "review_points": review_points(t0),
         "what_this_cannot_decide": [
             "que un brazo sea el mecanismo del tratado: la letra dice si sitúa el cruce con una escala, no si es verdadero",
@@ -200,7 +217,6 @@ def build_draft() -> dict:
         "prohibitions": {"no_runs_before_freeze": True, "no_threshold_tuning": True, "default_clock_untouched": True},
         "freeze_requirements": [
             "la aprobación del autor en docs/aprobacion_autor_t_conv_2.md, citando el sha256 de este borrador",
-            "la lectura de la tolerancia de T₀ fijada por el autor",
             "ninguna corrida en el directorio de resultados",
             "el borrador regenerado idéntico al aprobado; cualquier cambio posterior abre una ronda nueva, declarada no ciega"],
     }
@@ -224,8 +240,12 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
         L.append("| " + " | ".join(str(x).replace("|", "\\|") for x in cells) + " |")
     L += ["", f"- **delta0_grid**: {D['delta0_grid']}", f"- **clock**: {D['clock']}",
           f"- **T₀/c̄δ₀³ del reloj por defecto (medido antes de congelar)**: {D['default_clock_T0_over_law']}",
-          f"- **referencia de T₀**: {D['T0_reference'] or 'PENDIENTE de la decisión del autor'}", f"- **presupuesto**: {D['budget']}",
-          "", "## Reglas", ""]
+          f"- **referencia de T₀ para el criterio**: {D['T0_reference'] or 'PENDIENTE de la decisión del autor'} (la desviación "
+          "respecto de c̄δ₀³ se publica aparte)", f"- **presupuesto**: {D['budget']}"]
+    ai = doc.get("author_instruction")
+    if ai:
+        L += ["", f"**Instrucción del autor del 3-dic** (`{ai['file']}`, sha256 `{ai['sha256']}`):", "", f"> {ai['pr2']}"]
+    L += ["", "## Reglas", ""]
     for k, v in doc["rules"].items():
         if isinstance(v, dict):
             L += [f"- **{k}**:"] + [f"    - {kk}: {vv}" for kk, vv in v.items()]
@@ -235,8 +255,10 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
     L += ["", "## Comprobaciones antes de congelar", "", doc["pre_freeze_checks"] + ".",
           "", "## Expectativa (E13, escrita antes de congelar)", "", doc["expectation_E13"] + ".",
           "", "## Consecuencias declaradas antes", "", doc["consequences_declared_before"], ""]
+    if doc.get("decided"):
+        L += ["## Decidido antes de congelar", ""] + [f"- {x}" for x in doc["decided"]] + [""]
     if not frozen:
-        L += ["## Puntos de revisión para el autor", ""] + [f"{i}. {p}" for i, p in enumerate(doc["review_points"], 1)]
+        L += ["## Elecciones declaradas que conviene revisar", ""] + [f"{i}. {p}" for i, p in enumerate(doc["review_points"], 1)]
         L += ["", "## Para congelar", ""] + [f"- {x}" for x in doc["freeze_requirements"]]
     L += ["", "## Lo que no puede decidir", ""] + [f"- {x}" for x in doc["what_this_cannot_decide"]]
     return "\n".join(L) + "\n"
@@ -314,12 +336,20 @@ def cmd_run(_args=None) -> int:
     return 0
 
 
-def _t0_reference_rows(rows: list, D: dict) -> list:
-    """Con la lectura «default_clock», T₀ de cada corrida se compara con la del reloj por defecto en su δ₀."""
-    if D["T0_reference"] != "default_clock":
-        return rows
+def _with_t0_measures(rows: list, D: dict) -> list:
+    """Cada corrida lleva las dos medidas de T₀: frente a la ley canónica (T0_over_law, como sale del reloj) y frente al
+    reloj por defecto en su δ₀ (T0_over_default_clock). El criterio usa la que fija la preinscripción."""
     ref = D["default_clock_T0_over_law"]
-    return [dict(r, T0_over_law=r["T0_over_law"] / ref[str(r["delta0"])]) for r in rows]
+    return [dict(r, T0_over_default_clock=r["T0_over_law"] / ref[str(r["delta0"])]) for r in rows]
+
+
+def _t0_summary(rows: list) -> dict:
+    if not rows:
+        return {}
+    law = [r["T0_over_law"] - 1.0 for r in rows]
+    ref = [r["T0_over_default_clock"] - 1.0 for r in rows]
+    return {"deviation_from_law": [min(law), max(law)], "change_vs_default_clock": [min(ref), max(ref)],
+            "note": "cumplir el criterio frente al reloj por defecto no es cumplir la ley canónica c̄δ₀³"}
 
 
 def cmd_analyze(_args=None) -> int:
@@ -335,10 +365,12 @@ def cmd_analyze(_args=None) -> int:
                 if rec["preregistration_sha256"] != psha:
                     raise SystemExit(f"FALLO CERRADO: {arm}/{p.name} se corrió con otra preinscripción")
                 rows += rec["rows"]
-        rules = dict(R, scale_grid=D["arms"][arm]["scale_grid"])
-        L = X.arm_letter(_t0_reference_rows(rows, D), rules, D["delta0_grid"])
+        rules = dict(R, scale_grid=D["arms"][arm]["scale_grid"],
+                     T0_field="T0_over_default_clock" if D["T0_reference"] == "default_clock" else "T0_over_law")
+        rows = _with_t0_measures(rows, D)
+        L = X.arm_letter(rows, rules, D["delta0_grid"])
         letters[arm] = L["letter"]
-        detail[arm] = {**L, "mark": D["arms"][arm].get("mark"),
+        detail[arm] = {**L, "mark": D["arms"][arm].get("mark"), "T0": _t0_summary(rows),
                        "florencia_sign_changes": [{"delta0": r["delta0"], "scale": r["scale"], "S": r["florencia_sign_changes_S"]}
                                                   for r in rows if r["florencia_sign_changes_S"]]}
     S = np.linspace(0.0, 1.2, 12001)

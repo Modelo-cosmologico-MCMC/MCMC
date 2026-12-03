@@ -124,18 +124,33 @@ def _sandbox(M, tmp_path, monkeypatch):
     return out
 
 
-def test_prereg_fails_closed(M, tmp_path, monkeypatch):
+def test_prereg_fails_closed_and_freezes_only_the_approved_draft(M, tmp_path, monkeypatch):
+    """En un directorio aparte: sin aprobación no congela; cambiar la lectura de T₀ invalida el borrador aprobado; con la
+    aprobación del sha vigente congela una vez y no sobrescribe."""
     out = _sandbox(M, tmp_path, monkeypatch)
+    assert M.T0_REFERENCE == "default_clock" and M.ANGULAR_A_ARM_A == 1.0                  # instrucción del autor del 3-dic
     with pytest.raises(SystemExit, match="aprobación del autor"):
         M.cmd_prereg()
-    M.APPROVAL.write_text(f"Apruebo {M._sha(out / 'preregistration_draft.json')}\n", encoding="utf-8")
-    with pytest.raises(SystemExit, match="tolerancia de T₀") as e:
-        M.cmd_prereg()
-    assert "aprobación" not in str(e.value)
-    monkeypatch.setattr(M, "T0_REFERENCE", "default_clock")              # decidir sin regenerar invalida el borrador aprobado
+    sha = M._sha(out / "preregistration_draft.json")
+    M.APPROVAL.write_text(f"Apruebo {sha}\n", encoding="utf-8")
+    monkeypatch.setattr(M, "T0_REFERENCE", "law")
     with pytest.raises(SystemExit, match="protocolo cambió"):
         M.cmd_prereg()
-    assert not M.PREREG.exists()
+    monkeypatch.setattr(M, "T0_REFERENCE", "default_clock")
+    assert M.freeze_blockers() == []
+    M.cmd_prereg()
+    frozen = json.loads(M.PREREG.read_text(encoding="utf-8"))
+    assert frozen["status"] == "congelada" and frozen["draft_sha256"] == sha and frozen["declared"]["T0_reference"] == "default_clock"
+    with pytest.raises(SystemExit, match="ya está congelada"):
+        M.cmd_prereg()
+    assert not (OUT / "preregistration.json").exists()                  # el del repositorio sigue sin congelar
+
+
+def test_T0_criterion_uses_the_declared_reference_and_the_law_deviation_is_kept_apart():
+    """Una corrida que no deforma T₀ respecto del reloj por defecto pasa el criterio aunque se aparte un 30 % de c̄δ₀³."""
+    r = _row(0.0554, 1.0, 1.0, T0_over_law=1.30, T0_over_default_clock=1.0)
+    assert X.cell_ok(r, dict(RULES, T0_field="T0_over_default_clock"))["T0_within"]
+    assert not X.cell_ok(r, dict(RULES, T0_field="T0_over_law"))["T0_within"]
 
 
 def test_run_and_analyze_fail_closed_without_prereg(M, tmp_path, monkeypatch):
@@ -167,6 +182,9 @@ def test_analysis_on_synthetic_frozen_runs(M, tmp_path, monkeypatch):
     a = json.loads((out / "analysis.json").read_text(encoding="utf-8"))
     assert a["letters_by_arm"] == {"a": "B", "b": "A", "c": "C"} and a["letter"] == "A"
     assert a["control_d_S_crossing"] == pytest.approx(1.0, abs=1e-6) and a["arm_a_mark"] == "pendiente de D-4"
+    t0 = a["detail"]["b"]["T0"]                                          # las dos medidas de T₀, publicadas aparte
+    assert t0["change_vs_default_clock"] == pytest.approx([0.0, 0.0], abs=1e-12)
+    assert t0["deviation_from_law"] == pytest.approx([min(ref.values()) - 1.0, max(ref.values()) - 1.0], abs=1e-12)
     spec = importlib.util.spec_from_file_location("update_hypotheses", REPO / "scripts" / "update_hypotheses.py")
     U = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(U)

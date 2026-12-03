@@ -176,8 +176,9 @@ hypotheses:
     notes: >-
       Los ejes (1, 2, 4) son los del ejemplo del plan del 29-nov. T-CONV-2 (PR-2) está en borrador, sin congelar y sin
       corridas. Hallazgo antes de congelar: con la inclinación del canon, el reloj por defecto ya da T₀/c̄δ₀³ = 1.074,
-      1.133 y 1.304 en la rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀; la lectura la decide el
-      autor.
+      1.133 y 1.304 en la rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀. Con la instrucción del
+      autor del 3-dic, el criterio compara T₀ con el reloj por defecto y la desviación respecto de c̄δ₀³ se publica
+      aparte; angular_A = 1 queda fija en el brazo a. La D-4 sigue abierta.
     tests:
       - {test_id: T-CONV-1, kind: teorema, pr: "PR-1 theory/no-crossing-lemma (#74)", dimensions: [], letter_effects: {},
          on_merge: "lema «demostrado bajo hipótesis»; las cuatro familias estáticas, «refutadas en su formulación», con una sola causa"}

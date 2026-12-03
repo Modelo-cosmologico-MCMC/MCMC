@@ -1,6 +1,6 @@
 # Borrador de preinscripción — Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)
 
-**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `30bebbf5865e3292d82035749f2449bfd07ad2eec65d1ba3028c48e2910e2472`. La aprobación del autor debe citar este sha256.
+**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `540f624a35e8b55c3242869cdf19adcf45e8017c33333c116376dfb0e8a11a83`. La aprobación del autor debe citar este sha256.
 
 **Pregunta**: ¿Cruza alguno de los brazos a–c la diagonal θ = π/4 en S ∈ [0.95, 1.05] con una sola escala, la misma en los tres δ₀, cumpliendo la Monotonía con trabajo, la salida hacia Mp y la tolerancia de T₀?
 
@@ -26,14 +26,20 @@
 - **delta0_grid**: [0.003, 0.01, 0.0554]
 - **clock**: reloj por defecto (core/s_clock.py): rayo θ_nuc = 0, punto de escape, acoplos fijos, con la inclinación (ē = 1), G = 1, d_sigma_hat = 5e-4; cada brazo añade sus opciones
 - **T₀/c̄δ₀³ del reloj por defecto (medido antes de congelar)**: {'0.003': 1.073709, '0.01': 1.133323, '0.0554': 1.304339}
-- **referencia de T₀**: PENDIENTE de la decisión del autor
+- **referencia de T₀ para el criterio**: default_clock (la desviación respecto de c̄δ₀³ se publica aparte)
 - **presupuesto**: 76 valores × 3 δ₀ = 228 corridas del reloj
+
+**Instrucción del autor del 3-dic** (`docs/instruccion_autor_2026-12-03.md`, sha256 `a91d6759d91ff4ec067b4308f80521ad4006fbca4a6fdb08de601020d12edf2a`):
+
+> **PR-2:** mantén `angular_A = 1` fijo y registra tanto la variación relativa de T₀ frente al reloj por defecto como su desviación respecto de la ley canónica. La D-4 permanece abierta.
 
 ## Reglas
 
 - **S_window**: [0.95, 1.05]
 - **tol_identity**: 1e-06
 - **T0_rel_tol**: 0.1
+- **T0_criterion**: T₀ de cada corrida frente a la del reloj por defecto en su δ₀: |cociente − 1| ≤ T0_rel_tol (que el brazo no deforme la Tensión Primordial más de un 10 %)
+- **T0_published_without_letter**: la desviación de T₀ respecto de la ley canónica c̄δ₀³ se publica aparte en cada corrida; el reloj por defecto ya se aparta de ella (inclinación del canon), y cumplir el criterio no es cumplir la ley canónica
 - **letters**:
     - A: un valor de la única escala del brazo, el mismo en los tres δ₀, cruza θ = π/4 en la ventana y cumple la identidad de la Monotonía con trabajo, la salida hacia Mp y T₀ dentro de la tolerancia
     - B: cruza fuera de la ventana, o con un valor distinto de la escala en cada δ₀ (dos escalas), o sin alguna otra condición del criterio común
@@ -61,28 +67,30 @@ sin correr ningún brazo: las configuraciones de los tres brazos se construyen e
 
 ## Expectativa (E13, escrita antes de congelar)
 
-Ninguna A en b ni en c: por lo ya publicado, J∇C y la corriente de conversión cruzan de forma transitoria antes de la ventana (S ≈ 0.66–0.93) y vuelven al polo. Se espera B en b y en c si cruzan en los tres δ₀, y C en algún δ₀ donde la escala de la malla no baste. En el brazo a el cruce sigue al cambio de signo de η_eff en f = f_×, así que con f_× cerca de 1 puede caer en la ventana por construcción: una A ahí no sería un mecanismo, y por eso queda pendiente de la D-4. Si la lectura de T₀ es la literal, ningún brazo puede dar A en δ₀ = 0.01 y 0.0554. Con C o B en b y c, la Prop. 3.5 queda para la D-3 («se acerca con residuo» o definición).
+Ninguna A en b ni en c: por lo ya publicado, J∇C y la corriente de conversión cruzan de forma transitoria antes de la ventana (S ≈ 0.66–0.93) y vuelven al polo. Se espera B en b y en c si cruzan en los tres δ₀, y C en algún δ₀ donde la escala de la malla no baste. En el brazo a el cruce sigue al cambio de signo de η_eff en f = f_×, así que con f_× cerca de 1 puede caer en la ventana por construcción: una A ahí no sería un mecanismo, y por eso queda pendiente de la D-4. La desviación de T₀ respecto de c̄δ₀³ (7–30 % ya en el reloj por defecto) se publica aparte y no es un cumplimiento de la ley canónica. Con C o B en b y c, la Prop. 3.5 queda para la D-3 («se acerca con residuo» o definición).
 
 ## Consecuencias declaradas antes
 
 Qué alimenta. A en b o c da a H-CONV-1 un mecanismo y fija κ, la entrada que falta a la unidad de S tras Florencia (E3 de core/s_post_unit). C en todos lleva la Prop. 3.5 a definición (decisión D-3).
 
-## Puntos de revisión para el autor
+## Decidido antes de congelar
 
-1. T₀ dentro del 10 % de c̄δ₀³: con la inclinación del canon, el reloj por defecto SIN ningún brazo ya da T₀/c̄δ₀³ = 1.0737 (δ₀ = 0.003), 1.1333 (δ₀ = 0.01), 1.3043 (δ₀ = 0.0554). Leído al pie de la letra, el criterio impediría la A en δ₀ = 0.01 y 0.0554 sea cual sea el brazo. Propuesta: medir la T₀ de cada corrida respecto de la del reloj por defecto en el mismo δ₀ (que el brazo no deforme la Tensión Primordial más de un 10 %). La otra lectura es la literal. Sin la decisión no se congela.
-2. Brazo a, dos números: f_× (donde η_eff = η₀·(1 − f/f_×) cambia de signo) es su única escala calibrada, y la A del término ½μ²χ² se fija en 1 (el término vale T₀ en el anillo del vacío; está dentro de la ventana [t/4, 1 + t/√2] del 23-oct). Si el autor considera que A también se calibra, el brazo tiene dos escalas y su techo es B.
-3. Brazo a, u(S): el reloj usa f del paisaje de referencia, no S; en el flujo de gradiente S = f − f₀ + W/T₀. Además, el mínimo cruza la diagonal cuando η_eff = 0, es decir en f = f_×: con f_× cerca de 1 el cruce puede caer en la ventana por construcción. Es la razón de la marca «pendiente de D-4»: el signo de la parte orientada cambia a mano.
-4. Cruce transitorio: cuenta el primer cruce hacia arriba, vuelva o no (brazo b: «la Prop. 3.5 dice cruza, no termina en»). El regreso se publica sin letra.
-5. Monotonía con trabajo: se lee como la identidad S = f − f₀ + (W_J + W_conv + W_tilt)/T₀ que el reloj ya comprueba (Θ ≡ T₀, ΔF ≡ ΔV), como puerta numérica.
-6. P(Mp) > 0.5 a la salida: en el reloj clásico la salida es determinista (rayo θ_nuc = 0 con η₀ > 0), así que se cumple por construcción. La salida cuántica es la de PR-3.
-7. Otra condición fallida con cruce en la ventana (T₀, salida): se lee B. El plan no lo escribe.
-8. Agregación: la letra de T-CONV-2 es la mejor de b y c; el brazo a se publica con su marca y no entra hasta la D-4.
-9. Mallas de la escala: f_× en [0.5, 1] (26 valores), |J| en [0.5, 20] y κ̂ en [0.05, 20] (25 valores, geométricas), en la línea de las del vacío 2D. Una escala «única» es un valor de la malla común a los tres δ₀.
+- T₀: el criterio compara la T₀ de cada corrida con la del reloj por defecto en su δ₀ (≤ 10 %), y la desviación respecto de la ley canónica c̄δ₀³ se publica aparte. El reloj por defecto ya da T₀/c̄δ₀³ = 1.0737 (δ₀ = 0.003), 1.1333 (δ₀ = 0.01), 1.3043 (δ₀ = 0.0554): con la lectura literal ningún brazo podría dar A en δ₀ = 0.01 y 0.0554 (instrucción del autor del 3-dic).
+- Brazo a: angular_A = 1 fija, sin calibrar; su única escala calibrada es f_× (instrucción del autor del 3-dic). La D-4 sigue abierta y ninguna letra la decide.
+
+## Elecciones declaradas que conviene revisar
+
+1. Brazo a, u(S): el reloj usa f del paisaje de referencia, no S; en el flujo de gradiente S = f − f₀ + W/T₀. Además, el mínimo cruza la diagonal cuando η_eff = 0, es decir en f = f_×: con f_× cerca de 1 el cruce puede caer en la ventana por construcción. Es la razón de la marca «pendiente de D-4»: el signo de la parte orientada cambia a mano.
+2. Cruce transitorio: cuenta el primer cruce hacia arriba, vuelva o no (brazo b: «la Prop. 3.5 dice cruza, no termina en»). El regreso se publica sin letra.
+3. Monotonía con trabajo: se lee como la identidad S = f − f₀ + (W_J + W_conv + W_tilt)/T₀ que el reloj ya comprueba (Θ ≡ T₀, ΔF ≡ ΔV), como puerta numérica.
+4. P(Mp) > 0.5 a la salida: en el reloj clásico la salida es determinista (rayo θ_nuc = 0 con η₀ > 0), así que se cumple por construcción. La salida cuántica es la de PR-3.
+5. Otra condición fallida con cruce en la ventana (T₀, salida): se lee B. El plan no lo escribe.
+6. Agregación: la letra de T-CONV-2 es la mejor de b y c; el brazo a se publica con su marca y no entra hasta la D-4.
+7. Mallas de la escala: f_× en [0.5, 1] (26 valores), |J| en [0.5, 20] y κ̂ en [0.05, 20] (25 valores, geométricas), en la línea de las del vacío 2D. Una escala «única» es un valor de la malla común a los tres δ₀.
 
 ## Para congelar
 
 - la aprobación del autor en docs/aprobacion_autor_t_conv_2.md, citando el sha256 de este borrador
-- la lectura de la tolerancia de T₀ fijada por el autor
 - ninguna corrida en el directorio de resultados
 - el borrador regenerado idéntico al aprobado; cualquier cambio posterior abre una ronda nueva, declarada no ciega
 

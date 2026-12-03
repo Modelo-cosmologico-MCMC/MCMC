@@ -16,9 +16,12 @@ estado en que afirme exactamente lo que hace»).
   `scripts/run_crossing_routes.py` escribe el borrador, con el brazo a
   marcado «pendiente de D-4». Hallazgo antes de congelar: con la inclinación
   del canon, el reloj por defecto ya da T₀/c̄δ₀³ = 1.074, 1.133 y 1.304 en la
-  rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀; la
-  lectura la decide el autor. La preinscripción falla cerrado sin su
-  aprobación y sin esa lectura. Dos controles nuevos con mutantes. Fila
+  rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀.
+  Versión del 3-dic, con la instrucción del autor: el criterio compara T₀ con
+  el reloj por defecto y la desviación respecto de c̄δ₀³ se publica aparte;
+  angular_A = 1 queda fija y la D-4 sigue abierta. La preinscripción solo
+  falla cerrado ya por la aprobación del autor, que debe citar el sha256 del
+  borrador nuevo. Dos controles nuevos con mutantes. Fila
   `rutas-de-cruce-t-conv-2` (experimento-no-ejecutado).
 
 - **Prueba ciega de λ en borrador (PR-4 del Plan de pruebas del 29-nov):

@@ -3381,10 +3381,11 @@ claims:
       de D-4», y la letra de T-CONV-2 es la mejor de b y c. Hallazgo antes
       de congelar: con la inclinación del canon, el reloj por defecto ya da
       T₀/c̄δ₀³ = 1.074, 1.133 y 1.304, y el criterio literal del 10 %
-      impediría la A en dos δ₀ sea cual sea el brazo; se propone medir T₀
-      respecto del reloj por defecto, y lo decide el autor. prereg falla
-      cerrado sin la aprobación y sin esa lectura; run y analyze, sin
-      preinscripción. La regla se comprueba sobre corridas sintéticas.
+      impediría la A en dos δ₀ sea cual sea el brazo. Con la instrucción del
+      autor del 3-dic, el criterio compara T₀ con el reloj por defecto y la
+      desviación respecto de c̄δ₀³ se publica aparte; angular_A = 1 queda
+      fija. prereg falla cerrado sin la aprobación del autor; run y analyze,
+      sin preinscripción. La regla se comprueba sobre corridas sintéticas.
     implementation: core/crossing_routes.py + scripts/run_crossing_routes.py
     test: tests/test_crossing_routes.py + tests/test_checks_can_fail.py
     observable: "—"

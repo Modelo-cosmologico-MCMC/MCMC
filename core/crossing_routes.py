@@ -94,12 +94,13 @@ def extract(out: dict) -> dict:
 
 
 def cell_ok(r: dict, rules: dict) -> dict:
-    """Las condiciones del criterio común para una corrida (sin la de la escala única, que es entre δ₀)."""
+    """Las condiciones del criterio común para una corrida (sin la de la escala única, que es entre δ₀). La tolerancia de
+    T₀ se aplica al campo que fija la preinscripción (rules["T0_field"]: frente al reloj por defecto o frente a la ley)."""
     lo, hi = rules["S_window"]
     return {"crosses_in_window": r["S_first_up"] is not None and lo <= r["S_first_up"] <= hi,
             "identity": r["identity_max_abs_diff"] <= rules["tol_identity"],
             "mp_exit": r["theta_nuc"] < THETA_DIAGONAL,
-            "T0_within": abs(r["T0_over_law"] - 1.0) <= rules["T0_rel_tol"]}
+            "T0_within": abs(r[rules.get("T0_field", "T0_over_law")] - 1.0) <= rules["T0_rel_tol"]}
 
 
 def gate_failures(rows: list, rules: dict) -> list:
