@@ -3,8 +3,8 @@
   "generator": "scripts/run_ecv_mcv_conversion.py draft",
   "protocol_sha256_when_drafted": {
     "cosmology/ecv_mcv_background.py": "b132fee44831b1b3fe5ccfe59e099a2bff640969b8d45250f930765e58fea765",
-    "cosmology/ecv_mcv_inference.py": "dece5f5f79c2a39314e475e9207f4de85d0ff6a51c59445937741163ca072940",
-    "scripts/run_ecv_mcv_conversion.py": "bfaeca5b333203970570d16b72cd5cf5368cf9c71dd8ce770e62faae6b3ede9e",
+    "cosmology/ecv_mcv_inference.py": "e546468f143712c8a5c4128a38fc76bcc711d7b3c31eb676268a7c1c7a4cb0dd",
+    "scripts/run_ecv_mcv_conversion.py": "05ef004a7d8e443609abffae640676998390b4ef9c2696745bf2fb5223b186b8",
     "cosmology/halo_exchange.py": "eb61cc2a035eb9ccb945942686de213e51ba0c0a3b822f48ef53fc1fad140a1f",
     "cosmology/extended_likelihoods.py": "da0033ed81ee7114dee011b2b6ba8a98a26f168754456ee1153fb1725fa33724",
     "cosmology/desi_bao.py": "f101b9423582e2f8b651a6a4c5beea0943abf9f328f18cf1f4933ee9b311dea7",
@@ -12,7 +12,7 @@
     "dynamics/ecv_exchange.py": "9088ad3880f822cabda49c4ed41621b026304e62e501afab869c1a641a3aca01",
     "dynamics/ecv_border.py": "d6789bdc8be7cc1ed3023b68bb6c0e7fbe55dbf14f9c274bcf51ae3502e9031d",
     "scripts/download_data.py": "4ed4c4cf9ec252c18e135b028449c560faf7ac5a428db895a205663e607d8b35",
-    "docs/seleccion_tecnica_r8_b_2026-12-05.md": "b25047099f8017367eeb0b6528967cd447beef1ead69ee8085f17703b4dbb833",
+    "docs/seleccion_tecnica_r8_b_2026-12-05.md": "bef4f2788cf879764ecbca802c8b38bf93208f64b93f4e8b95a0f91cb2d649aa",
     "results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json": "4ca7756e3b0a62acec5ad7d5b22690a3ec82e8e33e890b6de75771d200385b66"
   },
   "title": "R8 — el catálogo de conversión ECV–MCV frente a DESI DR2 + DES-Dovekie + CMB",
@@ -20,9 +20,11 @@
   "author_decisions": {
     "selection_r8b": {
       "file": "docs/seleccion_tecnica_r8_b_2026-12-05.md",
-      "sha256": "b25047099f8017367eeb0b6528967cd447beef1ead69ee8085f17703b4dbb833",
+      "sha256": "bef4f2788cf879764ecbca802c8b38bf93208f64b93f4e8b95a0f91cb2d649aa",
       "literal": "Procede con la opción R8 B",
-      "scope": "selección para preparar borrador nuevo; no es aprobación para congelar ni ejecutar"
+      "confirmation_to_claude_code": "Vuelve a realizarlo y procede con la opción r8B",
+      "scope": "selección para preparar borrador nuevo; no es aprobación para congelar ni ejecutar",
+      "custody": "la primera frase la registró la sesión que abrió la PR #79; la segunda la escribió el autor en la sesión de Claude Code el 5-dic. Solo esas dos frases son del autor"
     },
     "decision_8": {
       "file": "docs/decisiones_autor_2026-11-13.md",
@@ -588,10 +590,13 @@
       "a_m": 0.000814304555,
       "tolerance_sigma": 0.1,
       "max_sigma_validation": 0.001983773,
+      "max_sigma_validation_R": 0.000418216,
       "pass": true,
       "historical_pass": false,
       "historical_max_sigma": 0.101794804,
-      "source": "CAMB 2.0.5; 27 puntos de entrenamiento, 74 de validación; sin datos observacionales"
+      "source": "CAMB 2.0.5; 27 puntos de entrenamiento, 74 de validación; sin datos observacionales",
+      "validated_domain": "±3σ de (ω_m, ω_b, h) alrededor del ancla de Planck (σ = 0.0013, 0.00015 y 0.006), y w0waCDM en las esquinas ±3σ de (ω_b, ω_m); fuera de ese dominio el factor extrapola (en las esquinas a ±4σ, 0.003σ, sin puerta)",
+      "reading": "comprobación interna (E8): consistencia numérica de la compresión con CAMB, con sus mismos supuestos de fondo, dentro del dominio validado; no es una validación cosmológica independiente"
     },
     "sn_sensitivity": {
       "union3": {
@@ -705,7 +710,9 @@
     "PR-65: con ξ entre 0.1 y 1 el contacto cambia la materia de hoy entre −0.6 % y +4.5 %.",
     "Del experimento real se han usado las covarianzas y los redshifts (el diseño), y los valores centrales del CMB comprimido junto con el ΛCDM medio de Planck para fijar la definición de l_A.",
     "NO se ha ajustado ninguna ley del catálogo a un dato, ni se ha hecho el ajuste w0waCDM propio, ni se ha trazado el lugar de ninguna ley en el plano. El instrumento se ha probado con datos sintéticos; los brazos del catálogo, solo sobre nulos sintéticos (un ΛCDM con ruido).",
-    "En uno de esos ensayos el ruido llevó al contacto a su cota, ξ = 1, y su proyección quedó en (w0, wa) ≈ (−0.97, −0.03): es la única proyección de una ley del catálogo que se ha visto, y concuerda con la expectativa que ya daba PR-65. No se ha cambiado nada después de verla."
+    "En uno de esos ensayos el ruido llevó al contacto a su cota, ξ = 1, y su proyección quedó en (w0, wa) ≈ (−0.97, −0.03): es la única proyección de una ley del catálogo que se ha visto, y concuerda con la expectativa que ya daba PR-65. No se ha cambiado nada después de verla.",
+    "R8-B (5-dic): la comprobación de 33 puntos con la compresión anterior sigue en pass = false (0.1018σ frente a 0.1σ). El factor de primer orden de l_A se ajustó a sus 27 puntos ΛCDM y, en 74 puntos nuevos de CAMB, queda en 0.0020σ con la misma tolerancia. Son cálculos de teoría, sin datos.",
+    "Para decidir entre R8-A y R8-B se ajustaron Q0, el contacto y w0waCDM a 100 conjuntos SINTÉTICOS de Q0 (diseño del ensayo, ningún valor observado): la elección de la compresión movió la T del contacto como mucho 0.0052 y los mejores ajustes menos de 7·10⁻⁵ en Ω_m y h. No se ha mirado ninguna letra con datos."
   ],
   "declared_expectation": "Con ξ ≤ 1 el contacto mueve la materia menos de un 5 %; para llegar a w0 ≈ −0.8 haría falta convertir del orden de la mitad de la materia de hoy. Se espera C para el contacto.",
   "not_claimed": [

@@ -1,7 +1,13 @@
-# R8 — la puerta del CMB comprimido: el fallo y las alternativas para la decisión del autor
+# R8 — la puerta del CMB comprimido: el fallo, las alternativas y la elegida (R8-B)
 
-Lo pide el punto 2 de la orden de continuación del 5-dic (`docs/orden_continuacion_2026-12-05.md`). Nada de este
-directorio cambia el instrumento, el borrador de R8 ni la comprobación publicada, y nada lee un dato observado.
+Lo pidió el punto 2 de la orden de continuación del 5-dic (`docs/orden_continuacion_2026-12-05.md`). Nada de este
+directorio cambia la comprobación publicada, y nada lee un dato observado.
+
+**Decisión del autor (5-dic): R8-B.** Las frases literales están en `docs/seleccion_tecnica_r8_b_2026-12-05.md`:
+«Procede con la opción R8 B» y, a Claude Code, «Vuelve a realizarlo y procede con la opción r8B». El factor de primer
+orden ya está en el instrumento (`cosmology/ecv_mcv_inference.py`, `cmb_first_order_factor`), y el borrador de R8 se
+regeneró con un sha256 nuevo, que es el que el autor tiene que aprobar para congelar. Nada se ha congelado ni contrastado
+con datos. R8-A y R8-C quedan descritas abajo como las alternativas que no se eligieron.
 
 ## El fallo, tal como está
 
@@ -11,19 +17,20 @@ directorio cambia el instrumento, el borrador de R8 ni la comprobación publicad
   respecto del ancla. El peor punto da |Δl_A| = 0.101794804459σ, por encima de ella en 0.001794804459σ, así que
   **`pass = false`**.
 - **Lo que no se toca.** El umbral no cambia y la puerta no se marca como superada.
-- **El borrador.** El de R8 (`../preregistration_draft.json`, sha256
-  `2b9beebdbcecfdbfba78441dbf124e2aeb0a8646e34c799cd2a7b8e756062522`) cita esa comprobación con su `pass = false`. Ni
-  él ni los ficheros de su protocolo han cambiado, y un test lo comprueba.
+- **El borrador.** Cuando se prepararon las alternativas, el de R8 (sha256
+  `2b9beebdbcecfdbfba78441dbf124e2aeb0a8646e34c799cd2a7b8e756062522`) citaba esa comprobación con su `pass = false`.
+  El borrador nuevo, con R8-B, la sigue citando igual y cita además la de R8-B.
 - **De dónde viene el desajuste.** De ω_b (±0.09σ a ±3σ) y algo de ω_m (±0.01σ). La expansión tardía y h no lo mueven
   (≤ 0.001σ).
 
 ## Las alternativas
 
-Cada una está identificada por los sha256 de lo que se aprueba. Son opciones para el autor, no decisiones.
+Cada una estaba identificada por los sha256 de lo que se aprobaría. El autor eligió R8-B.
 
-### R8-A — aceptar la desviación documentada
+### R8-A — aceptar la desviación documentada (no elegida)
 
-- **Qué se aprueba.** El borrador vigente tal cual (sha256 `2b9beebd…`), con la comprobación publicada en `pass = false`.
+- **Qué se habría aprobado.** El borrador anterior tal cual (sha256 `2b9beebd…`), con la comprobación publicada en
+  `pass = false`.
 - **El *waiver*.** Va explícito en la aprobación (`docs/aprobacion_autor_r8.md`). No cambia ni el código ni el borrador.
 - **Impacto esperado.** `impacto_sintetico.json` (sha256 `3446fcb4dd39a5930758efc5254ed038449f39c008c357f94fef4241e0560925`;
   guion `scripts/impact_cmb_compression_synthetic.py`). Son 100 conjuntos sintéticos de Q0: 20 semillas y ω_b de la
@@ -39,7 +46,7 @@ Cada una está identificada por los sha256 de lo que se aprueba. Son opciones pa
   declarado aquí».
 - **Datos no consultados.** Ninguno: ni BAO, ni supernovas, ni el CMB observado, ni fσ8.
 
-### R8-B — corregir la compresión con un primer orden en ω_b y ω_m
+### R8-B — corregir la compresión con un primer orden en ω_b y ω_m (elegida el 5-dic)
 
 - **La corrección.** `cmb_first_order_vs_camb.json` (sha256 `4ca7756e3b0a62acec5ad7d5b22690a3ec82e8e33e890b6de75771d200385b66`;
   guion `scripts/check_cmb_first_order_camb.py`):
@@ -57,17 +64,27 @@ Cada una está identificada por los sha256 de lo que se aprueba. Son opciones pa
   - Sin ella, en los mismos puntos: 0.1020σ.
   - En las esquinas a ±4σ, sin puerta: 0.0030σ.
 - **Qué exige.** Cambia el instrumento (`cosmology/ecv_mcv_inference.py`, fichero del protocolo), así que regenera el
-  borrador de R8 con un sha256 nuevo, que el autor tendría que aprobar. **No está hecho**: se haría en un PR aparte si
-  el autor elige R8-B.
+  borrador de R8 con un sha256 nuevo, que el autor tiene que aprobar. **Hecho en la PR #79**:
+  - el factor se aplica en `theory_blocks` a la materia temprana ω_m,early, la que ve el CMB;
+  - un test exige que el instrumento reproduzca a 1e-12 la l_A comparada con CAMB en los 115 puntos;
+  - el control `R8B/first-order-lA` falla con sus tres mutantes: sin el factor, con la materia de hoy y con el signo de
+    a_b invertido.
+- **Su alcance.** Es consistencia numérica con CAMB, con sus mismos supuestos de fondo, en ±3σ de (ω_m, ω_b, h)
+  alrededor del ancla; no es una validación cosmológica independiente. Fuera de ese dominio el factor extrapola.
 - **Lo que no cambia.** La comprobación publicada sigue en `pass = false`. R8-B añade una comprobación nueva y no la
   sustituye.
 
-### R8-C — una verosimilitud del CMB de mayor fidelidad
+### R8-C — una verosimilitud del CMB de mayor fidelidad (no elegida)
 
 Sería una sensibilidad sin letra que no cambia letras a posteriori. No está preparada: el repositorio no tiene ninguna
 verosimilitud de Planck sin comprimir ni sus datos.
 
 ## Qué hace falta del autor
 
-Elegir R8-A, R8-B o R8-C, y escribir la aprobación que cite el sha256 correspondiente. Hasta entonces nada se congela y
+Revisar el borrador nuevo de R8 (`../preregistration_draft.md`) y, si lo apruebas, escribir la aprobación en
+`docs/aprobacion_autor_r8.md` citando el sha256 de `../preregistration_draft.json`. Hasta entonces nada se congela y
 nada se contrasta con datos.
+
+**El guion de impacto.** `scripts/impact_cmb_compression_synthetic.py` se adaptó al instrumento con R8-B: la compresión
+publicada se obtiene ahora fijando el factor a 1. Recalculado así, reproduce el JSON publicado salvo 2·10⁻¹⁰ en T, que
+se deben al orden de las multiplicaciones. El JSON publicado no se reescribe.

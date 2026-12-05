@@ -115,13 +115,17 @@ def test_cmb_check_against_camb_is_cited_by_the_draft_and_reads_as_written():
 ALT = OUT / "alternativas_puerta_cmb"
 
 
-def test_published_cmb_gate_and_r8_draft_are_untouched():
-    """El fallo se publica tal cual: pass = false con 0.1018σ, el borrador de R8 sigue siendo el de sha 2b9beebd… y ningún
-    fichero de su protocolo ha cambiado desde que se escribió (así que las alternativas no lo tocan)."""
+def test_published_cmb_gate_stays_false_and_the_draft_cites_it_beside_r8b():
+    """El fallo se publica tal cual (pass = false con 0.1018σ) y el borrador, que desde la selección del autor del 5-dic
+    lleva R8-B, cita las dos comprobaciones por su sha256. Ningún fichero de su protocolo ha cambiado desde que se escribió,
+    y los guiones de la comprobación y del ensayo sintético no son del protocolo."""
     d = json.loads((OUT / "cmb_compression_vs_camb.json").read_text(encoding="utf-8"))
     assert d["pass"] is False and d["tolerance_sigma"] == 0.1 and d["worst_sigma"]["l_A"] == pytest.approx(0.10179480445913214, abs=1e-12)
-    assert _sha(OUT / "preregistration_draft.json") == "2b9beebdbcecfdbfba78441dbf124e2aeb0a8646e34c799cd2a7b8e756062522"
     draft = json.loads((OUT / "preregistration_draft.json").read_text(encoding="utf-8"))
+    assert draft["data"]["cmb_check_vs_camb"]["sha256"] == _sha(OUT / "cmb_compression_vs_camb.json")
+    assert draft["data"]["cmb_check_vs_camb"]["pass"] is False
+    r8b = draft["data"]["cmb_correction_r8b"]
+    assert r8b["sha256"] == _sha(OUT / "alternativas_puerta_cmb" / "cmb_first_order_vs_camb.json") and r8b["historical_pass"] is False
     assert {f: _sha(REPO / f) for f in draft["protocol_sha256_when_drafted"]} == draft["protocol_sha256_when_drafted"]
     for script in ("check_cmb_first_order_camb.py", "impact_cmb_compression_synthetic.py"):
         assert f"scripts/{script}" not in draft["protocol_sha256_when_drafted"]

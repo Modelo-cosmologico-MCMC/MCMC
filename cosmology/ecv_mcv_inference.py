@@ -341,6 +341,10 @@ def cmb_calibration() -> dict:
 # Ajustada exclusivamente sobre los 27 puntos LCDM del diagnóstico publicado.
 # Las 74 configuraciones independientes V1/V2 son la validación externa al ajuste,
 # NO datos cosmológicos observados. R permanece intacto.
+# Alcance: consistencia numérica con CAMB, con sus mismos supuestos de fondo, en ±3σ de (ω_m, ω_b, h) alrededor del
+# ancla (a ±4σ, 0.003σ); no es una validación cosmológica independiente. Fuera de ese dominio el factor extrapola.
+# Los coeficientes son los de results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json
+# (un test exige que coincidan exactamente).
 CMB_FIRST_ORDER = {
     "a_b": 0.05955477961170529,
     "a_m": 0.0008143045553429399,
@@ -365,7 +369,8 @@ def cmb_first_order_factor(omega_m_early: float, omega_b: float) -> float:
 
 def theory_blocks(bg: Background, design: Design) -> dict:
     """Los tres bloques sin blanquear: BAO (en el orden del diseño), g(z) = 5·log10(χ/z) en los nodos y (R, l_A, ω_b), estos
-    dos con la calibración de cmb_calibration."""
+    dos con la calibración de cmb_calibration; l_A lleva además el factor de primer orden de R8-B (cmb_first_order_factor)
+    en ω_b y en la materia temprana ω_m,early, la que ve el CMB, no la de hoy."""
     rd = r_drag_mpc(bg.omega_b, bg.omega_m_early)
     dh0 = C_KMS / (100.0 * bg.h)
     chi, E = bg.chi_of_z(design.bao_z), bg.E_of_z(design.bao_z)

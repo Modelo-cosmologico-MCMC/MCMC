@@ -2,6 +2,19 @@
 
 **Texto literal del autor:** «Procede con la opción R8 B».
 
+**Confirmación literal del autor a Claude Code (5-dic-2026):** «Vuelve a realizarlo y procede con la opción r8B».
+
+**Custodia de las dos frases.**
+
+- **La primera** la registró la sesión que abrió la PR #79, y aquí se conserva tal cual. Respondía a la pregunta final
+  del informe del Consejo H-REPO-008: «¿Apruebas elegir R8-B para preparar ese nuevo borrador, sin congelarlo ni
+  ejecutar todavía R8?».
+- **La segunda** la escribió el autor en la sesión de Claude Code, junto con ese informe, después de la revisión de la
+  PR #79.
+- **Qué es del autor.** Solo las dos frases entre comillas. El alcance, las exclusiones y la base documental que siguen
+  los redactaron las sesiones que prepararon el borrador: reflejan la pregunta que el autor contestó, pero no son
+  palabras suyas.
+
 **Alcance de la decisión:** autoriza preparar una nueva versión de la preinscripción R8 incorporando una corrección de primer orden al bloque CMB comprimido, validada previamente frente a CAMB 2.0.5. La respuesta se produce después de la presentación de las alternativas R8-A/B/C y de la pregunta explícita sobre preparar R8-B **sin congelarlo ni ejecutar R8**.
 
 **No equivale a:** aprobar el futuro borrador y su SHA-256, congelar una preinscripción, consultar los vectores observacionales, ejecutar R8 ni cambiar las letras A/B/C/INDETERMINADO establecidas el 14-nov-2026.
