@@ -47,3 +47,24 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-DARK-2` | dia-de-bytes | planificado | PR-S (rama mcv/pr-s-sparc-instrument) y Sculptor | empiria |
 | `H-CRON-1` | dia-de-bytes | planificado | PR-S (letras del escalón) | empiria |
 | `H-ORIG-T3-001` | T-ORIG-3a | exploratorio | H3 del 23-nov: historias con registro intrínseco (criterios a congelar antes) | ninguna |
+
+## Vocabulario: extensiones sobre la lista del 29-nov
+
+Lo que significa cada extensión es el detalle literal de las celdas que la usan; el §24 del manual v0.7 no está en el repositorio y no se le atribuye ninguna definición.
+
+| dimensión | término | celdas que lo usan (detalle literal) |
+|---|---|---|
+| ontologia | condicional | `H-CRON-1`: «Condicional» |
+| ontologia | sustituida | sin uso como estado |
+| matematica | demostrada | `H-FLOR-1`: «Demostrada como álgebra; giro declarado, no disparado» |
+| matematica | refutada en su formulación | sin uso como estado |
+| matematica | calibrada | sin uso como estado |
+| matematica | ilustrativa | sin uso como estado |
+| fisica | sin contenido propio | `H-ORIG-0`: «Sin contenido físico propio» |
+| fisica | equivalente | `H-DARK-2`: «Equivalente a SIDM» |
+| fisica | no aplica | sin uso como estado |
+| computacion | no requerida | `H-ORIG-0`: «No requerida» |
+| computacion | no implementada | `H-ORIG-1.C1c`: «No implementada» |
+| computacion | hueco declarado | sin uso como estado |
+| computacion | implementada fuera del repositorio | `H-ORIG-1.C1b`: «Implementada fuera del repositorio» |
+| empiria | no aplica | sin uso como estado |

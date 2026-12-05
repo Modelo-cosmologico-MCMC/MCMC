@@ -55,12 +55,49 @@ def _status_errors(where: str, status: dict, vocab: dict) -> list:
     return errs
 
 
+def vocabulary_usage(reg: dict) -> dict:
+    """Las celdas de estado que usan cada término, por dimensión: {dim: {término: [«H-…» o «H-….componente»]}}."""
+    out = {d: {} for d in DIMENSIONS}
+    for h in reg.get("hypotheses", []):
+        hid = h.get("hypothesis_id", "?")
+        cells = [(hid, h.get("status") or {})] + [(f"{hid}.{n}", c.get("status") or {}) for n, c in (h.get("components") or {}).items()]
+        for where, status in cells:
+            for dim, cell in status.items():
+                if isinstance(cell, dict):
+                    out.setdefault(dim, {}).setdefault(cell.get("estado"), []).append(where)
+    return out
+
+
+def _vocabulary_doc_errors(reg: dict) -> list:
+    """La documentación de las extensiones de vocabulario (orden del 5-dic, punto 1): todo término fuera de la base está
+    documentado como extensión, y las celdas que se declaran para cada extensión son las que la usan en el registro."""
+    base, ext = reg.get("vocabulary_base"), reg.get("vocabulary_extensions")
+    if base is None and ext is None:
+        return []
+    base, ext, vocab, usage, errs = base or {}, ext or {}, reg.get("vocabulary", {}), vocabulary_usage(reg), []
+    for dim in DIMENSIONS:
+        b, e, v = list(base.get(dim, [])), dict(ext.get(dim) or {}), list(vocab.get(dim, []))
+        if not set(b) <= set(v):
+            errs.append(f"vocabulary_base.{dim}: términos fuera del vocabulario {sorted(set(b) - set(v))}")
+        undocumented = [t for t in v if t not in b and t not in e]
+        if undocumented:
+            errs.append(f"vocabulary_extensions.{dim}: extensiones sin documentar {undocumented}")
+        for term, doc in e.items():
+            if term in b or term not in v:
+                errs.append(f"vocabulary_extensions.{dim}: «{term}» no es una extensión del vocabulario")
+            elif sorted((doc or {}).get("used_by", [])) != sorted(usage[dim].get(term, [])):
+                errs.append(f"vocabulary_extensions.{dim}.{term}: used_by no coincide con el registro "
+                            f"({sorted(usage[dim].get(term, []))})")
+    return errs
+
+
 def validate(reg: dict, root: Path = ROOT) -> list:
     """Errores de esquema, vocabulario, citas y reglas. Lista vacía = registro válido."""
     errs = []
     vocab = reg.get("vocabulary", {})
     if set(vocab) != set(DIMENSIONS):
         errs.append("el vocabulario debe cubrir exactamente las cinco dimensiones")
+    errs += _vocabulary_doc_errors(reg)
     claims = {c["claim_id"] for c in yaml.safe_load((root / "docs" / "claims_registry.yaml").read_text(encoding="utf-8"))["claims"]}
     decisions = set(reg.get("pending_author_decisions", {}))
     ids = [h.get("hypothesis_id") for h in reg.get("hypotheses", [])]
@@ -173,6 +210,23 @@ def render_matrix(reg: dict) -> str:
     L += ["", "## Pruebas registradas", "", "| hipótesis | prueba | tipo | PR | dimensiones que toca su letra |", "|---|---|---|---|---|"]
     L += [f"| `{h['hypothesis_id']}` | {t['test_id']} | {t['kind']} | {t['pr']} | {', '.join(t.get('dimensions', [])) or 'ninguna'} |"
           for h in reg["hypotheses"] for t in h["tests"]]
+    ext = reg.get("vocabulary_extensions")
+    if ext:
+        detail = {}
+        for h in reg["hypotheses"]:
+            for where, status in [(h["hypothesis_id"], h["status"])] + [(f"{h['hypothesis_id']}.{n}", c["status"])
+                                                                         for n, c in (h.get("components") or {}).items()]:
+                for dim, cell in status.items():
+                    detail[(dim, where)] = cell["detalle"]
+        L += ["", "## Vocabulario: extensiones sobre la lista del 29-nov", "",
+              "Lo que significa cada extensión es el detalle literal de las celdas que la usan; el §24 del manual v0.7 no está "
+              "en el repositorio y no se le atribuye ninguna definición.", "",
+              "| dimensión | término | celdas que lo usan (detalle literal) |", "|---|---|---|"]
+        for dim in DIMENSIONS:
+            for term, doc in (ext.get(dim) or {}).items():
+                used = (doc or {}).get("used_by", [])
+                cells = "; ".join(f"`{w}`: «{detail[(dim, w)]}»" for w in used) or "sin uso como estado"
+                L.append(f"| {dim} | {term} | {cells} |")
     return "\n".join(L) + "\n"
 
 

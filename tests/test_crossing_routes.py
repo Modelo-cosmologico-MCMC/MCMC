@@ -185,6 +185,14 @@ def test_analysis_on_synthetic_frozen_runs(M, tmp_path, monkeypatch):
     t0 = a["detail"]["b"]["T0"]                                          # las dos medidas de T₀, publicadas aparte
     assert t0["change_vs_default_clock"] == pytest.approx([0.0, 0.0], abs=1e-12)
     assert t0["deviation_from_law"] == pytest.approx([min(ref.values()) - 1.0, max(ref.values()) - 1.0], abs=1e-12)
+    # y corrida a corrida (orden del 5-dic, punto 4): la desviación absoluta de c̄δ₀³ al lado de la variación de la puerta
+    grid_b = doc["declared"]["arms"]["b"]["scale_grid"]
+    assert t0["criterion_field"] == "T0_over_default_clock" and len(t0["cells"]) == len(grid_b) * len(ref)
+    for c in t0["cells"]:
+        assert c["deviation_from_law"] == pytest.approx(ref[str(c["delta0"])] - 1.0, abs=1e-12)
+        assert c["abs_deviation_from_law"] == pytest.approx(abs(c["deviation_from_law"]), abs=1e-15)
+        assert c["change_vs_default_clock"] == pytest.approx(0.0, abs=1e-12) and c["T0_criterion_ok"]
+    assert max(c["abs_deviation_from_law"] for c in t0["cells"]) > 0.10      # pasa la puerta sin cumplir la ley: se ven las dos
     spec = importlib.util.spec_from_file_location("update_hypotheses", REPO / "scripts" / "update_hypotheses.py")
     U = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(U)

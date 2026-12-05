@@ -111,6 +111,17 @@ def test_draft_on_disk_is_the_generated_one(M):
     assert sha in (OUT / "preregistration_draft.md").read_text(encoding="utf-8")
 
 
+def test_scope_note_of_law_iii_is_in_the_document_and_not_in_the_json(M):
+    """Punto 3 de la orden del 5-dic: la nota de alcance va literal en el documento y deja el JSON (y su sha256) igual."""
+    note = M.scope_note()
+    assert note.startswith("`[C0]=0` en d=3 significa acoplamiento adimensional y NO C0=0.")
+    assert f"añadir nota matemática: {note}" in M.ORDER_5DIC.read_text(encoding="utf-8")
+    assert note in (OUT / "preregistration_draft.md").read_text(encoding="utf-8")
+    assert "NO C0=0" not in (OUT / "preregistration_draft.json").read_text(encoding="utf-8")
+    assert M._sha(OUT / "preregistration_draft.json") == "5a277fe0c0fd3b77f025f83f6aeca414c4ea8dbd06cc9e290a74273a64df785e"
+    assert W.laws()["marginalidad"]["weights"] == [6.0, 4.0, 2.0, 0.0] and M.ZERO_WEIGHT_READING == "C"
+
+
 def test_still_blind_nothing_frozen_nothing_run():
     assert not (OUT / "preregistration.json").exists() and not (OUT / "runs").exists()
     assert not (OUT / "analysis.json").exists()

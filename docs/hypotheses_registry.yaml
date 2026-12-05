@@ -35,6 +35,48 @@ vocabulary_source: >-
   implementada, hueco declarado e implementada fuera del repositorio en computación; no aplica en empiria). La
   definición del §24 del manual del Consejo no está en el repositorio.
 
+# Extensiones de vocabulario documentadas (orden de continuación del 5-dic, punto 1; docs/orden_continuacion_2026-12-05.md).
+# vocabulary_base es la lista del Informe de avances del 29-nov que cita vocabulary_source. Cada término de `vocabulary`
+# fuera de ella es una extensión y lleva las celdas que hoy lo usan como estado: scripts/update_hypotheses.py exige que
+# esas listas coincidan con el registro y que no haya extensiones sin documentar. Ningún estado cambia, ningún término se
+# quita y no se escribe ninguna definición: lo que significa cada extensión es el detalle literal de sus celdas (la vista
+# docs/matriz_hipotesis.md los reúne).
+vocabulary_base:
+  ontologia: [definida, ambigua, contradictoria]
+  matematica: [demostrada bajo hipótesis, condicional, incompleta, refutada]
+  fisica: [consistente, pendiente, incompatible]
+  computacion: [sin ejecutar, implementada, test sintético, verificada, reproducida]
+  empiria: [sin contrastar, compatible, favorecida, excluida]
+
+vocabulary_extensions:
+  ontologia:
+    condicional: {used_by: [H-CRON-1]}
+    sustituida: {used_by: []}
+  matematica:
+    demostrada: {used_by: [H-FLOR-1]}
+    refutada en su formulación: {used_by: []}
+    calibrada: {used_by: []}
+    ilustrativa: {used_by: []}
+  fisica:
+    sin contenido propio: {used_by: [H-ORIG-0]}
+    equivalente: {used_by: [H-DARK-2]}
+    no aplica: {used_by: []}
+  computacion:
+    no requerida: {used_by: [H-ORIG-0]}
+    no implementada: {used_by: [H-ORIG-1.C1c]}
+    hueco declarado: {used_by: []}
+    implementada fuera del repositorio: {used_by: [H-ORIG-1.C1b]}
+  empiria:
+    no aplica: {used_by: []}
+
+vocabulary_manual_v07:
+  section: "§24 del manual del Consejo Científico MCMC v0.7 (estados oficiales por cinco dimensiones)"
+  available: false
+  note: >-
+    El texto del §24 no está en el repositorio ni en el paquete del 5-dic (el informe del Consejo dice haberlo leído,
+    pero no lo adjunta). Sin él no se puede decir qué extensiones recoge el manual y cuáles son propias del registro, así
+    que la comparación término a término queda pendiente de su texto. Mientras tanto, ninguna definición se le atribuye.
+
 pending_author_decisions:
   D-1: "¿En qué sede vive la inestabilidad de S₀: Basal con cima, S₀ cuántico no estacionario o Basal cuantizado?"
   D-2: "¿PP y AP son dos lugares del soporte o dos estados internos de un mismo punto?"
@@ -104,7 +146,10 @@ hypotheses:
           fisica: {estado: pendiente, detalle: "Pendiente"}
           computacion: {estado: no implementada, detalle: "No implementada"}
           empiria: {estado: sin contrastar, detalle: "No contrastada"}
-    notes: "Se trabaja con la opción A de la D-6 (el estado sin forma deja de serlo) mientras el autor no decida."
+    notes: >-
+      Se trabaja con la opción A de la D-6 (el estado sin forma deja de serlo) mientras el autor no decida. T-ORIG-1
+      (PR-3) no se monta hasta recuperar los guiones originales y publicar sus sha256 (orden de continuación del 5-dic,
+      punto 5; docs/procedencia_pr3.md).
     tests:
       - {test_id: T-ORIG-1, kind: planificado, pr: "PR-3 origin/s0-bench", dimensions: [matematica, computacion],
          letter_effects: {A: {matematica: demostrada bajo hipótesis, computacion: verificada}}}
@@ -130,7 +175,8 @@ hypotheses:
       Revisión del 2-dic: en equilibrio, ⟨χ⟩_Θ ≥ 0 es teorema bajo dos hipótesis (parte par simétrica e inclinación
       −αχ con α > 0); desde el fundamental de H₊, ⟨χ⟩(σ) ≥ 0 a primer orden; en dinámica cerrada desde S₀ vale en media,
       no en cada instante. La medida con P(Mp) sigue siendo numérica. Nada sube de estado. Los dos teoremas quedan
-      implementados, con sus mutantes, en PR-1 (#74).
+      implementados, con sus mutantes, en PR-1 (#74). T-ORIG-1 (PR-3) espera los guiones originales
+      (docs/procedencia_pr3.md).
     tests:
       - {test_id: T-ORIG-1, kind: planificado, pr: "PR-3 origin/s0-bench", dimensions: [matematica, computacion],
          letter_effects: {A: {matematica: demostrada bajo hipótesis, computacion: verificada}}}
@@ -178,7 +224,8 @@ hypotheses:
       corridas. Hallazgo antes de congelar: con la inclinación del canon, el reloj por defecto ya da T₀/c̄δ₀³ = 1.074,
       1.133 y 1.304 en la rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀. Con la instrucción del
       autor del 3-dic, el criterio compara T₀ con el reloj por defecto y la desviación respecto de c̄δ₀³ se publica
-      aparte; angular_A = 1 queda fija en el brazo a. La D-4 sigue abierta.
+      aparte; angular_A = 1 queda fija en el brazo a. La D-4 sigue abierta. Con la orden del 5-dic (punto 4), el
+      análisis publica las dos medidas juntas, corrida a corrida; la puerta y el borrador no cambian.
     tests:
       - {test_id: T-CONV-1, kind: teorema, pr: "PR-1 theory/no-crossing-lemma (#74)", dimensions: [], letter_effects: {},
          on_merge: "lema «demostrado bajo hipótesis»; las cuatro familias estáticas, «refutadas en su formulación», con una sola causa"}
@@ -207,7 +254,9 @@ hypotheses:
       en borrador, sin congelar y sin corridas. Con la instrucción del autor del 3-dic se preparan para congelar la ley
       (ii), la Cadena de Álgebras, y la (iii), la marginalidad del séxtico, con el peso cero de V3D leído C por
       construcción; la (i), la herencia en cadena, queda aplazada hasta recuperar su definición original. Expectativa
-      escrita antes: C.
+      escrita antes: C. Nota de alcance (orden de continuación del 5-dic, punto 3; en el documento del borrador, no en su
+      JSON, cuyo sha256 no cambia): [C0] = 0 en d = 3 significa acoplamiento adimensional y no C0 = 0; la regla
+      (6, 4, 2, 0) es una ponderación elegida y su C por construcción refuta solo esa ponderación dentro del instrumento.
     tests:
       - {test_id: R6-ronda-1, kind: preinscrito, pr: "#71 (fusionado)", results_dir: results/2026-11-13_enabling_cascade,
          prereg_sha256: 9040df79900a505a8f96282d5b2a80dfc3785533820209f3fd95f713333d1286, dimensions: [], letter_effects: {}}
@@ -297,7 +346,9 @@ hypotheses:
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
     notes: >-
       Las decisiones 1 a 4 de R8 (14-nov) están en docs/decisiones_autor_2026-11-14_r8.md. La preinscripción de R8 está
-      en borrador (versión del 3-dic, con la instrucción del autor), sin congelar y sin datos.
+      en borrador (versión del 3-dic, con la instrucción del autor), sin congelar y sin datos. La comprobación del CMB
+      comprimido frente a CAMB sigue en pass = false; las alternativas R8-A y R8-B para la decisión del autor están en
+      results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb (orden de continuación del 5-dic, punto 2).
     tests:
       - {test_id: T-DARK-1, kind: preinscrito-en-borrador, pr: "#72 (R8, borrador)", dimensions: [empiria],
          letter_effects: {A: {empiria: favorecida}, C: {empiria: excluida}}}

@@ -1,0 +1,83 @@
+{
+  "what": "Procedencia del control nulo de memoria intrínseca, importado del paquete del Consejo del 5-dic-2026 (orden de continuación, punto 6) como experimento sin letra, fuera del canon y del instrumento oficial",
+  "package": {
+    "file": "MCMC_Avances_Repo_y_Memoria_Intrinseca_2026-12-05.zip",
+    "sha256": "e7d8bfef2289ea26c143940a7353d264bf7f0310a1b2dd20721588a3bbec1522",
+    "received": "subido por el autor a la sesión de Claude Code el 5-dic-2026, sin texto propio",
+    "manifest": "MANIFIESTO_SHA256.json del paquete (fecha 2026-12-05): los nueve ficheros coinciden con él"
+  },
+  "files": [
+    {
+      "package_path": "src/intrinsic_memory.py",
+      "bytes": 4829,
+      "sha256": "d0d006856007cf2f4e8897251ab5fcd08210ca26728ba7dbd2706e03570b4d5c",
+      "repo_path": "experiments/memoria_intrinseca/intrinsic_memory.py",
+      "change": "una línea en blanco entre «from math import comb» e «import numpy as np» (orden de importaciones del lint); nada más: quitándola se recupera el sha256 del paquete (lo comprueba un test)"
+    },
+    {
+      "package_path": "tests/test_intrinsic_memory.py",
+      "bytes": 6260,
+      "sha256": "dbdd2dc038dd6b0b1ed5c96603456a0ba5bb3e35c40dc9b221d3d4dc7d7f84bf",
+      "repo_path": "tests/test_intrinsic_memory.py",
+      "change": "las 23 funciones (líneas 16 a 153 del original) van sin tocar, y un test comprueba el sha256 de ese tramo (e8de1cc8e825edbfa0e095193427d95b71b3330f87afdaf66338a79b97bb3a24); cambia la importación del módulo y se añaden después las pruebas del repositorio"
+    },
+    {
+      "package_path": "scripts/run_intrinsic_memory.py",
+      "bytes": 3376,
+      "sha256": "85b508bea66e949df1ea7360bb7cca6dd19737e8fee8da94a100e6f6b003e982",
+      "repo_path": "scripts/run_intrinsic_memory.py",
+      "change": "las mismas cuentas y el mismo JSON. Cambia dónde vive el módulo y dónde escribe, y se ordenan las importaciones. Por defecto solo compara con el JSON publicado; lo sobrescribe con --write"
+    },
+    {
+      "package_path": "results/memory_mode_exploratory.json",
+      "bytes": 6023,
+      "sha256": "93d70953f6389504a6aca37215eef5f96a6f3fd4c2762a884b4f588c2b5f83f3",
+      "repo_path": "results/2026-12-05_memoria_intrinseca/memory_mode_exploratory.json",
+      "change": "copiado tal cual (generado con Python 3.13.5 y NumPy 2.3.5)"
+    },
+    {
+      "package_path": "results/pytest.txt",
+      "bytes": 99,
+      "sha256": "a51231201896be1b16e8b2477462909a9de921f08019fb717dd066bc9f48f8b5",
+      "repo_path": null,
+      "change": "no se copia: dice «56 passed», y aquí se reproduce"
+    },
+    {
+      "package_path": "results/reference_torig1_pytest.txt",
+      "bytes": 99,
+      "sha256": "4fd8662f447796bdd563f48a18c31af3d5b57c73b5b65e256baaa2e4059ab2f3",
+      "repo_path": null,
+      "change": "no se copia: dice «26 passed» del prototipo externo T-ORIG-1, que no está en el repositorio ni en el paquete (docs/procedencia_pr3.md)"
+    },
+    {
+      "package_path": "docs/INSTRUCCIONES_CLAUDE_CODE.md",
+      "bytes": 2789,
+      "sha256": "8f353389497655f231088c420cee684039c2c2376fa24f5bc2161882e5488e19",
+      "repo_path": "docs/orden_continuacion_2026-12-05.md",
+      "change": "copiada literalmente tras una cabecera de custodia"
+    },
+    {
+      "package_path": "docs/PROVENIENCIA_PR3.md",
+      "bytes": 1098,
+      "sha256": "be53b48b473a0f6effce7f2156b8655aa6f2f541d88d6b408a196439b467009a",
+      "repo_path": "docs/procedencia_pr3.md",
+      "change": "copiada literalmente tras una cabecera de custodia"
+    },
+    {
+      "package_path": "INFORME_H_REPO_007_Y_H_ORIG_REG_001.md",
+      "bytes": 19281,
+      "sha256": "de937bf5adc5f6170814e4dad2fb68d91dda8423e4b05d33a6bdbf72ceb99f8d",
+      "repo_path": null,
+      "change": "no se copia: es el informe del Consejo, con recomendaciones que no son decisiones del autor (como el del 3-dic). El README del experimento cita de él solo lo que el código implementa y los tests comprueban"
+    }
+  ],
+  "verified_here": {
+    "environment": {
+      "python": "3.11.18",
+      "numpy": "2.4.6"
+    },
+    "package_suite_as_received": "56 passed, en una copia aislada del paquete (python -I)",
+    "package_script_as_received": "reproduce el JSON publicado bit a bit; solo cambia el bloque environment"
+  },
+  "status": "sin letra: sin preinscripción ni análisis, y fuera de los registros de hipótesis y de afirmaciones. Lo que afirma es una comprobación interna (E8) de un modelo auxiliar: σ no es tiempo físico y nada aquí genera un soporte 0D"
+}

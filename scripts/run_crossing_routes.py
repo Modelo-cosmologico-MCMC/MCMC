@@ -343,12 +343,20 @@ def _with_t0_measures(rows: list, D: dict) -> list:
     return [dict(r, T0_over_default_clock=r["T0_over_law"] / ref[str(r["delta0"])]) for r in rows]
 
 
-def _t0_summary(rows: list) -> dict:
+def _t0_summary(rows: list, rules: dict) -> dict:
+    """Las dos medidas de T₀ juntas: el intervalo de cada una y, por corrida (δ₀, escala), la desviación absoluta respecto
+    de la ley canónica c̄δ₀³ al lado de la variación frente al reloj por defecto, que es la que usa la puerta (orden de
+    continuación del 5-dic, punto 4: la puerta no cambia; la ley se publica también corrida a corrida)."""
     if not rows:
         return {}
     law = [r["T0_over_law"] - 1.0 for r in rows]
     ref = [r["T0_over_default_clock"] - 1.0 for r in rows]
+    cells = [{"delta0": r["delta0"], "scale": r["scale"], "T0_over_law": r["T0_over_law"],
+              "deviation_from_law": r["T0_over_law"] - 1.0, "abs_deviation_from_law": abs(r["T0_over_law"] - 1.0),
+              "change_vs_default_clock": r["T0_over_default_clock"] - 1.0, "T0_criterion_ok": X.cell_ok(r, rules)["T0_within"]}
+             for r in sorted(rows, key=lambda r: (r["delta0"], r["scale"]))]
     return {"deviation_from_law": [min(law), max(law)], "change_vs_default_clock": [min(ref), max(ref)],
+            "criterion_field": rules.get("T0_field", "T0_over_law"), "cells": cells,
             "note": "cumplir el criterio frente al reloj por defecto no es cumplir la ley canónica c̄δ₀³"}
 
 
@@ -370,7 +378,7 @@ def cmd_analyze(_args=None) -> int:
         rows = _with_t0_measures(rows, D)
         L = X.arm_letter(rows, rules, D["delta0_grid"])
         letters[arm] = L["letter"]
-        detail[arm] = {**L, "mark": D["arms"][arm].get("mark"), "T0": _t0_summary(rows),
+        detail[arm] = {**L, "mark": D["arms"][arm].get("mark"), "T0": _t0_summary(rows, rules),
                        "florencia_sign_changes": [{"delta0": r["delta0"], "scale": r["scale"], "S": r["florencia_sign_changes_S"]}
                                                   for r in rows if r["florencia_sign_changes_S"]]}
     S = np.linspace(0.0, 1.2, 12001)

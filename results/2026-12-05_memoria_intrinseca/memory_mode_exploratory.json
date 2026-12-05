@@ -1,0 +1,239 @@
+{
+  "title": "Exploratory null model for internal memory: finite closed dual with N internal modes",
+  "date": "2026-12-05",
+  "status": "synthetic, post-hoc exploratory; no frozen preregistration or cosmological data",
+  "not_mcmc_canon": true,
+  "source_commit_for_integrated_repo": "fc3c3115ed813deae640cc40631685cca29386de",
+  "definitions": {
+    "H_dephasing": "-eta Z_s + g Z_s sum_k Z_k",
+    "eta_delta": "delta**3 (illustrative e_bar=1)",
+    "g_delta": "delta**3 (auxiliary ansatz g_bar=1)",
+    "sigma": "ordering parameter, not physical time",
+    "memory_count": "internal Hilbert factors, not spatial locations"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5"
+  },
+  "fixed_exposure": {
+    "g": 0.2,
+    "sigma": 2.0,
+    "g_sigma": 0.4,
+    "eta": 0.18
+  },
+  "dephasing": [
+    {
+      "N": 0,
+      "coherence_modulus": 1.0,
+      "I_R": 0.6593846719714731,
+      "orientation_Z": 0.0,
+      "entropy_reduced_nats": -0.0,
+      "purity_reduced": 1.0,
+      "coherence_at_exact_revival": 1.0,
+      "full_global_swap_defect": 0.6593846719714731,
+      "generator_odd_strength": 0.18
+    },
+    {
+      "N": 1,
+      "coherence_modulus": 0.6967067093471654,
+      "I_R": 0.4593977250032051,
+      "orientation_Z": 0.0,
+      "entropy_reduced_nats": 0.4255547592869223,
+      "purity_reduced": 0.7427001194246778,
+      "coherence_at_exact_revival": 1.0,
+      "full_global_swap_defect": 0.8518485962239797,
+      "generator_odd_strength": 0.26907248094147423
+    },
+    {
+      "N": 2,
+      "coherence_modulus": 0.48540023884935557,
+      "I_R": 0.320065477268557,
+      "orientation_Z": 0.0,
+      "entropy_reduced_nats": 0.5702136877279991,
+      "purity_reduced": 0.6178066959375057,
+      "coherence_at_exact_revival": 1.0,
+      "full_global_swap_defect": 0.9310362602305765,
+      "generator_odd_strength": 0.3352610922848042
+    },
+    {
+      "N": 4,
+      "coherence_modulus": 0.23561339187501146,
+      "I_R": 0.15535985911359057,
+      "orientation_Z": 0.0,
+      "entropy_reduced_nats": 0.6651276530194419,
+      "purity_reduced": 0.5277568352154238,
+      "coherence_at_exact_revival": 1.0,
+      "full_global_swap_defect": 0.9841864738924971,
+      "generator_odd_strength": 0.4386342439892262
+    },
+    {
+      "N": 8,
+      "coherence_modulus": 0.05551367043084771,
+      "I_R": 0.036604863366976985,
+      "orientation_Z": 0.0,
+      "entropy_reduced_nats": 0.6916055043394003,
+      "purity_reduced": 0.5015408838023524,
+      "coherence_at_exact_revival": 1.0,
+      "full_global_swap_defect": 0.9991286946221744,
+      "generator_odd_strength": 0.5936328831862332
+    },
+    {
+      "N": 16,
+      "coherence_modulus": 0.0030817676047047763,
+      "I_R": 0.002032070321120571,
+      "orientation_Z": 0.0,
+      "entropy_reduced_nats": 0.6931424319066442,
+      "purity_reduced": 0.5000047486457847,
+      "coherence_at_exact_revival": 1.0,
+      "full_global_swap_defect": 0.9999973160055083,
+      "generator_odd_strength": 0.8200000000000001
+    },
+    {
+      "N": 32,
+      "coherence_modulus": 9.49729156940781e-06,
+      "I_R": 6.262368486111407e-06,
+      "orientation_Z": 0.0,
+      "entropy_reduced_nats": 0.6931471805148461,
+      "purity_reduced": 0.5000000000450993,
+      "coherence_at_exact_revival": 1.0,
+      "full_global_swap_defect": 0.9999999999745093,
+      "generator_odd_strength": 1.145600279329575
+    }
+  ],
+  "mixed_orientation": [
+    {
+      "N": 0,
+      "sigma": 1.0,
+      "Z_mean": 0.21498572550228645
+    },
+    {
+      "N": 0,
+      "sigma": 3.0,
+      "Z_mean": 0.6607154745172994
+    },
+    {
+      "N": 0,
+      "sigma": 7.0,
+      "Z_mean": 0.49144494404822325
+    },
+    {
+      "N": 0,
+      "sigma": 10.0,
+      "Z_mean": 0.08535881267219039
+    },
+    {
+      "N": 2,
+      "sigma": 1.0,
+      "Z_mean": 0.20172381578699994
+    },
+    {
+      "N": 2,
+      "sigma": 3.0,
+      "Z_mean": 0.33551291741859535
+    },
+    {
+      "N": 2,
+      "sigma": 7.0,
+      "Z_mean": 0.2931642133173382
+    },
+    {
+      "N": 2,
+      "sigma": 10.0,
+      "Z_mean": 0.25125813965027743
+    },
+    {
+      "N": 4,
+      "sigma": 1.0,
+      "Z_mean": 0.20181448526844126
+    },
+    {
+      "N": 4,
+      "sigma": 3.0,
+      "Z_mean": 0.352586677027233
+    },
+    {
+      "N": 4,
+      "sigma": 7.0,
+      "Z_mean": 0.3472937299584398
+    },
+    {
+      "N": 4,
+      "sigma": 10.0,
+      "Z_mean": 0.18945860771499792
+    },
+    {
+      "N": 8,
+      "sigma": 1.0,
+      "Z_mean": 0.2018589807150986
+    },
+    {
+      "N": 8,
+      "sigma": 3.0,
+      "Z_mean": 0.35988200721729785
+    },
+    {
+      "N": 8,
+      "sigma": 7.0,
+      "Z_mean": 0.3542449251878027
+    },
+    {
+      "N": 8,
+      "sigma": 10.0,
+      "Z_mean": 0.17921877128856253
+    },
+    {
+      "N": 16,
+      "sigma": 1.0,
+      "Z_mean": 0.20188102411466863
+    },
+    {
+      "N": 16,
+      "sigma": 3.0,
+      "Z_mean": 0.36328260449750505
+    },
+    {
+      "N": 16,
+      "sigma": 7.0,
+      "Z_mean": 0.35710406722462806
+    },
+    {
+      "N": 16,
+      "sigma": 10.0,
+      "Z_mean": 0.17729524001263863
+    }
+  ],
+  "perfect_scales": [
+    {
+      "delta": 0.0,
+      "eta": 0.0,
+      "g": 0.0,
+      "perfect_at_zero": true
+    },
+    {
+      "delta": 0.003,
+      "eta": 2.7e-08,
+      "g": 2.7e-08,
+      "perfect_at_zero": false
+    },
+    {
+      "delta": 0.01,
+      "eta": 1.0000000000000002e-06,
+      "g": 1.0000000000000002e-06,
+      "perfect_at_zero": false
+    },
+    {
+      "delta": 0.0554,
+      "eta": 0.00017003146399999997,
+      "g": 0.00017003146399999997,
+      "perfect_at_zero": false
+    }
+  ],
+  "analytical_facts": {
+    "D_N": "cos(2*g*sigma)**N",
+    "P_M": "1/2 for all sigma, n under pure dephasing",
+    "recoherence": "abs(D_N) = 1 at sigma=pi/(2*g) for all finite N",
+    "global_purity": "1 under closed unitary evolution",
+    "noncommuting_Z_small_sigma": "2*Delta*eta*sigma**2 + O(sigma**4) for N=0",
+    "no_0D_generation": "No operator of geometric incidence is specified; result does not constitute 0D."
+  }
+}

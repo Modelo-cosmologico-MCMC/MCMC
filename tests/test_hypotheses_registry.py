@@ -84,6 +84,34 @@ def test_vocabulary_and_claims_are_enforced(reg):
     assert any("inexistentes" in e for e in U.validate(bad))
 
 
+def test_vocabulary_extensions_are_documented_with_the_cells_that_use_them(reg):
+    """Orden del 5-dic, punto 1: la base es la lista del 29-nov, cada extensión está documentada con sus celdas y ningún
+    estado cambia. Con un registro mutado (extensión sin documentar o celdas que no coinciden) la validación falla."""
+    base = {"ontologia": ["definida", "ambigua", "contradictoria"],
+            "matematica": ["demostrada bajo hipótesis", "condicional", "incompleta", "refutada"],
+            "fisica": ["consistente", "pendiente", "incompatible"],
+            "computacion": ["sin ejecutar", "implementada", "test sintético", "verificada", "reproducida"],
+            "empiria": ["sin contrastar", "compatible", "favorecida", "excluida"]}
+    assert reg["vocabulary_base"] == base
+    for dim in U.DIMENSIONS:                                            # cada término es de la base o una extensión
+        assert sorted(reg["vocabulary"][dim]) == sorted(base[dim] + list(reg["vocabulary_extensions"][dim]))
+    used = {(d, t): doc["used_by"] for d, e in reg["vocabulary_extensions"].items() for t, doc in e.items() if doc["used_by"]}
+    assert used == {("ontologia", "condicional"): ["H-CRON-1"], ("matematica", "demostrada"): ["H-FLOR-1"],
+                    ("fisica", "sin contenido propio"): ["H-ORIG-0"], ("fisica", "equivalente"): ["H-DARK-2"],
+                    ("computacion", "no requerida"): ["H-ORIG-0"], ("computacion", "no implementada"): ["H-ORIG-1.C1c"],
+                    ("computacion", "implementada fuera del repositorio"): ["H-ORIG-1.C1b"]}
+    assert reg["vocabulary_manual_v07"]["available"] is False           # el §24 no está: nada se le atribuye
+    bad = copy.deepcopy(reg)
+    bad["vocabulary"]["fisica"].append("plausible")
+    assert any("sin documentar" in e for e in U.validate(bad))
+    bad = copy.deepcopy(reg)
+    _row(bad, "H-CRON-1")["status"]["ontologia"]["estado"] = "definida"
+    assert any("used_by no coincide" in e for e in U.validate(bad))
+    bad = copy.deepcopy(reg)
+    bad["vocabulary_extensions"]["empiria"]["compatible"] = {"used_by": []}
+    assert any("no es una extensión" in e for e in U.validate(bad))
+
+
 def test_r6_letters_are_proposed_as_history_only(reg):
     props = {(p["hypothesis_id"], p["test_id"]): p for p in U.propose(reg)}
     r1, r2 = props[("H-CASC-1", "R6-ronda-1")], props[("H-CASC-1", "R6-ronda-2")]

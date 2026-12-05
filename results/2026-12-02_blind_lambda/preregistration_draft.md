@@ -32,6 +32,12 @@ Leyes que se congelan: cadena, marginalidad. Lectura de un sector de peso cero: 
 
 > **PR-4:** prepara una versión que permita congelar las leyes (ii) y (iii). La ley (i) queda pendiente de recuperar su definición original. Recomiendo tratar el peso cero de V3D en la ley (iii) como C por construcción, sin añadir un peso artificial. No congeles hasta que revise el nuevo SHA-256.
 
+**Nota de alcance de la ley (iii)** (orden de continuación del 5-dic, punto 3, `docs/orden_continuacion_2026-12-05.md`). No forma parte del JSON ni cambia su sha256: la ley, los pesos, los criterios y la lectura C del peso cero quedan como están.
+
+> `[C0]=0` en d=3 significa acoplamiento adimensional y NO C0=0. La regla de pesos `(6,4,2,0)` es una ponderación elegida; su C por construcción refuta solo esa ponderación dentro del instrumento.
+
+Una ponderación que conserve un peso positivo en V3D sería otra ley, en una ronda nueva declarada no ciega, y no una corrección de la (iii).
+
 ## Declarado
 
 - **delta0_grid**: [0.003, 0.01, 0.0554]
