@@ -448,5 +448,67 @@ CONTROLS = CONTROLS + (
             (("cocientes invertidos", _inverted_ratios),)),
 )
 
+# ------------------------------------------------------------------ PR-2: rutas de cruce (T-CONV-2)
+def _check_first_crossing(first_up_crossing):
+    """El detector da el cruce de θ_imp en S_diag, el PRIMER cruce hacia arriba de un perfil que sube y vuelve, y nada
+    en un perfil que no llega a la diagonal."""
+    import numpy as np
+
+    from core.crossing_routes import theta_imposed
+    S = np.linspace(0.0, 1.2, 12001)
+    th = 0.9 * np.sin(math.pi * S / 1.2)
+    want = 1.2 / math.pi * math.asin(math.pi / 4 / 0.9)
+    return (abs(first_up_crossing(S, theta_imposed(S, 1.0)) - 1.0) < 1e-6 and abs(first_up_crossing(S, th) - want) < 1e-6
+            and first_up_crossing(S, 0.5 * np.ones_like(S)) is None)
+
+
+def _last_crossing(S, theta, level=math.pi / 4):
+    """Mutante: el último cruce, en cualquier sentido."""
+    from core.crossing_routes import crossings
+    cr = crossings(S, theta, level)
+    return cr[-1]["S"] if cr else None
+
+
+def _synthetic_routes():
+    grid = [0.003, 0.01, 0.0554]
+    rules = {"S_window": [0.95, 1.05], "tol_identity": 1e-6, "T0_rel_tol": 0.10, "scale_grid": [1.0, 2.0]}
+
+    def row(d, s, S_up):
+        return {"delta0": d, "scale": s, "crossed": S_up is not None, "S_first_up": S_up, "identity_max_abs_diff": 1e-12,
+                "theta_nuc": 0.0, "T0_over_law": 1.0, "finished": True, "diverged": False}
+    two = {0.003: 1.0, 0.01: 2.0, 0.0554: 1.0}
+    return grid, rules, {"two_scales": [row(d, s, 1.0 if s == two[d] else 0.8) for d in grid for s in (1.0, 2.0)],
+                         "one_scale": [row(d, s, 1.0 if s == 2.0 else 0.8) for d in grid for s in (1.0, 2.0)],
+                         "none": [row(d, s, None) for d in grid for s in (1.0, 2.0)]}
+
+
+def _check_arm_letter(arm_letter):
+    """Regla de un brazo: A solo con una escala común a los tres δ₀; dos escalas, B; sin cruce, C."""
+    grid, rules, cases = _synthetic_routes()
+    return (arm_letter(cases["one_scale"], rules, grid)["letter"] == "A"
+            and arm_letter(cases["two_scales"], rules, grid)["letter"] == "B"
+            and arm_letter(cases["none"], rules, grid)["letter"] == "C")
+
+
+def _letter_without_common_scale(rows, rules, grid):
+    """Mutante: A si la ventana se alcanza en cada δ₀, aunque sea con valores distintos de la escala."""
+    from core.crossing_routes import arm_letter
+    L = arm_letter(rows, rules, grid)
+    if L["letter"] == "B" and all(L.get("in_window_by_delta0", {}).get(d) for d in grid):
+        return dict(L, letter="A")
+    return L
+
+
+CONTROLS = CONTROLS + (
+    Control("PR2/first-crossing", "H-CONV-1",
+            "el detector de cruces da S_diag en θ_imp (brazo d) y el primer cruce hacia arriba de un cruce transitorio",
+            "core.crossing_routes.first_up_crossing", _check_first_crossing,
+            (("el último cruce, en cualquier sentido", _last_crossing),)),
+    Control("PR2/arm-letter", "H-CONV-1",
+            "la letra A de un brazo exige un solo valor de su escala para los tres δ₀; con dos escalas es B",
+            "core.crossing_routes.arm_letter", _check_arm_letter,
+            (("A con un valor distinto por δ₀", _letter_without_common_scale),)),
+)
+
 __all__ = ["CONTROLS", "Control", "S_TO_A_WHITELIST", "python_corpus", "resolve", "run_check", "s_to_a_importers",
            "sums_of_the_two_s_units", "text_corpus", "unqualified_null_metric"]

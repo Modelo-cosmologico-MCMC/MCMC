@@ -6,6 +6,24 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **Rutas de cruce de la diagonal en borrador (PR-2 del Plan de pruebas del
+  29-nov): las cuatro salidas del lema de no-cruce como brazos de una
+  preinscripción, sin congelar y sin corridas.** `core/crossing_routes.py`:
+  detector del primer cruce de θ = π/4, lectura de Florencia (cambio de
+  signo de ρ²·cos 2θ), opciones del reloj S por brazo (a, signo de la parte
+  orientada que depende de S con ½μ²χ²; b, J∇C; c, corriente κΣ̇ê_E; d, θ_imp
+  como control) y regla de letras: A con una sola escala común a los tres δ₀.
+  `scripts/run_crossing_routes.py` escribe el borrador, con el brazo a
+  marcado «pendiente de D-4». Hallazgo antes de congelar: con la inclinación
+  del canon, el reloj por defecto ya da T₀/c̄δ₀³ = 1.074, 1.133 y 1.304 en la
+  rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀.
+  Versión del 3-dic, con la instrucción del autor: el criterio compara T₀ con
+  el reloj por defecto y la desviación respecto de c̄δ₀³ se publica aparte;
+  angular_A = 1 queda fija y la D-4 sigue abierta. La preinscripción solo
+  falla cerrado ya por la aprobación del autor, que debe citar el sha256 del
+  borrador nuevo. Dos controles nuevos con mutantes. Fila
+  `rutas-de-cruce-t-conv-2` (experimento-no-ejecutado).
+
 - **Prueba ciega de λ en borrador (PR-4 del Plan de pruebas del 29-nov):
   la cascada de R6 con pesos de leyes que no contienen el 10, sin congelar y
   sin corridas.** `core/cascade_weight_laws.py`: la Cadena de Álgebras da
