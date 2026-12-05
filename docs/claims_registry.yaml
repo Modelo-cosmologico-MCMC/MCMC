@@ -1963,8 +1963,14 @@ claims:
       este clon; DES-SN5YR no está ingerido). Frente a CAMB 2.0.5 en 33
       puntos, el desajuste del CMB comprimido no varía con la expansión
       tardía (≤ 0.001σ) y llega a 0.102σ en l_A en las esquinas ±3σ de ω_b y
-      ω_m (tolerancia 0.1σ: no pasa por 0.002σ).
-    implementation: cosmology/ecv_mcv_background.py + cosmology/ecv_mcv_inference.py + scripts/run_ecv_mcv_conversion.py + scripts/check_cmb_compression_camb.py
+      ω_m (tolerancia 0.1σ: no pasa por 0.002σ). Esa comprobación sigue en
+      pass = false. Para la decisión del autor (orden de continuación del
+      5-dic, punto 2) hay dos alternativas preparadas, que no tocan el borrador
+      ni su protocolo. R8-A acepta la desviación: en 100 ensayos sintéticos,
+      la elección de la compresión mueve T del contacto como mucho 0.005. R8-B
+      añade al factor de l_A un primer orden en ω_b y ω_m, que en 74 puntos
+      nuevos de CAMB queda en 0.002σ (pasa); adoptarla cambiaría el borrador.
+    implementation: cosmology/ecv_mcv_background.py + cosmology/ecv_mcv_inference.py + scripts/run_ecv_mcv_conversion.py + scripts/check_cmb_compression_camb.py + scripts/check_cmb_first_order_camb.py + scripts/impact_cmb_compression_synthetic.py
     test: tests/test_ecv_mcv_background.py + tests/test_ecv_mcv_inference.py + tests/test_ecv_mcv_lock.py + tests/test_ecv_mcv_sensitivity.py
     observable: "BAO de DESI DR2, supernovas de DES-Dovekie y CMB comprimido de Planck 2018, ninguno consultado; fσ8 de la compilación del repositorio como condición"
     dataset: "— (ningún valor observado leído: del experimento real solo covarianzas y redshifts; observed_target falla cerrado sin la preinscripción congelada)"
@@ -3401,7 +3407,12 @@ claims:
       dan sus mismas letras. La letra de cada ley es la peor sobre δ₀, y la
       de T-CASC-1 la mejor de las leyes. La expectativa, escrita antes, es C.
       prereg falla cerrado sin la aprobación del autor citando el sha256 del
-      borrador; run y analyze, sin preinscripción.
+      borrador; run y analyze, sin preinscripción. Nota de alcance de la orden
+      de continuación del 5-dic (punto 3), en el documento del borrador y no
+      en su JSON, cuyo sha256 no cambia: [C0] = 0 en d = 3 significa
+      acoplamiento adimensional y no C0 = 0; la regla (6, 4, 2, 0) es una
+      ponderación elegida, y su C por construcción refuta solo esa
+      ponderación dentro del instrumento.
     implementation: core/cascade_weight_laws.py + scripts/run_blind_lambda.py
     test: tests/test_blind_lambda.py + tests/test_checks_can_fail.py
     observable: "—"
@@ -3437,7 +3448,11 @@ claims:
       autor del 3-dic, el criterio compara T₀ con el reloj por defecto y la
       desviación respecto de c̄δ₀³ se publica aparte; angular_A = 1 queda
       fija. prereg falla cerrado sin la aprobación del autor; run y analyze,
-      sin preinscripción. La regla se comprueba sobre corridas sintéticas.
+      sin preinscripción. La regla se comprueba sobre corridas sintéticas. El
+      análisis publica también, corrida a corrida, la desviación de T₀
+      respecto de c̄δ₀³ al lado de la variación frente al reloj por defecto
+      que usa la puerta (orden de continuación del 5-dic, punto 4); el
+      borrador no cambia.
     implementation: core/crossing_routes.py + scripts/run_crossing_routes.py
     test: tests/test_crossing_routes.py + tests/test_checks_can_fail.py
     observable: "—"

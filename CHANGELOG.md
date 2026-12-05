@@ -6,6 +6,50 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **Orden de continuación del 5-dic: acciones preparatorias sin congelar,
+  alternativas para la puerta del CMB comprimido y el control nulo de
+  memoria intrínseca como experimento sin letra.**
+  `docs/orden_continuacion_2026-12-05.md` copia literalmente la orden que
+  traía el paquete del Consejo, que el autor subió sin texto propio (sha256
+  del paquete `e7d8bfef…`). Su redacción técnica no se atribuye al autor.
+  Nada se congela, nada se contrasta con datos y ninguna letra se asigna.
+  - **Vocabulario (punto 1).** `docs/hypotheses_registry.yaml` separa la
+    lista base del 29-nov de sus 14 extensiones, 7 en uso y 7 sin uso. Cada
+    extensión lleva las celdas que la usan, y el validador exige que
+    coincidan. El §24 del manual v0.7 no está en el repositorio ni en el
+    paquete, así que la comparación queda pendiente y no se le atribuye
+    ninguna definición. Ningún estado cambia.
+  - **CMB comprimido (punto 2).** La comprobación frente a CAMB sigue en
+    pass = false (0.1018σ frente a 0.1σ), y el borrador de R8 (`2b9beebd…`)
+    y su protocolo no cambian.
+    - R8-B añade al factor de l_A un primer orden en ω_b y ω_m, ajustado a
+      los 27 puntos publicados. En 74 puntos nuevos de CAMB queda en 0.0020σ
+      y pasa. El primer diseño de la validación repetía dos puntos del
+      entrenamiento, y se corrigió al detectarlo un test.
+    - Para R8-A, 100 ensayos sintéticos: la elección de la compresión mueve
+      la T del contacto como mucho 0.0052.
+    - Ninguno de los dos lee un dato observado. Los dos esperan la decisión
+      del autor (`results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/`).
+  - **T-CASC-1 (punto 3).** La nota de alcance de la ley (iii) va literal
+    en el documento del borrador. El JSON y su sha256 (`5a277fe0…`) no
+    cambian.
+  - **T-CONV-2 (punto 4).** El análisis publica, corrida a corrida, la
+    desviación de T₀ respecto de c̄δ₀³ junto a la variación frente al reloj
+    por defecto que usa la puerta. El borrador (`540f624a…`) no cambia.
+  - **PR-3 (punto 5).** `docs/procedencia_pr3.md` registra que los cuatro
+    guiones originales y el cálculo «herencia ḡ» no están. PR-3 no se monta
+    hasta tener sus bytes y sus sha256.
+  - **Memoria intrínseca (punto 6).** `experiments/memoria_intrinseca/`
+    queda fuera de los paquetes instalados y de los registros. Contiene:
+    - el módulo del paquete, con una línea en blanco de diferencia;
+    - su suite de 56 casos, sin tocar;
+    - ocho controles con mutante;
+    - la evolución cerrada comprobada frente a exp(−iσH);
+    - el JSON publicado, que el guion reproduce (aquí, bit a bit).
+
+    Es una comprobación interna (E8) de un modelo auxiliar: σ no es tiempo
+    físico y no se genera ningún soporte 0D.
+
 - **R8, el catálogo de conversión ECV–MCV frente a DESI DR2, DES-Dovekie y el
   CMB comprimido (PR-5 del Plan de pruebas del 29-nov): instrumento y
   preinscripción en borrador, sin congelar ni datos.**

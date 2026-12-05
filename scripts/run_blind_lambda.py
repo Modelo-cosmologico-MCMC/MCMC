@@ -47,6 +47,7 @@ PREREG = OUTDIR / "preregistration.json"
 RUNS = OUTDIR / "runs"
 APPROVAL = ROOT / "docs" / "aprobacion_autor_t_casc_1.md"
 INSTRUCTION = ROOT / "docs" / "instruccion_autor_2026-12-03.md"
+ORDER_5DIC = ROOT / "docs" / "orden_continuacion_2026-12-05.md"
 R6_DIR = ROOT / "results" / "2026-11-13_enabling_cascade_round2"
 R6_PREREG_SHA = "629cf13a25d66f6187361e992d7e7f8d14a6a7742cfdd6da24023902610d5a24"
 R6_SCRIPT = ROOT / "scripts" / "run_enabling_cascade.py"
@@ -109,6 +110,16 @@ def _rel(p: Path) -> str:
 
 def _git_head() -> str:
     return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+
+
+def scope_note() -> str | None:
+    """La nota matemática del punto 3 de la orden de continuación del 5-dic, leída literalmente. Es una observación de
+    alcance: va en el documento y en los registros, NO en el JSON del borrador, cuyo sha256 no cambia (la ley, los pesos,
+    los criterios y la lectura C del peso cero quedan como están)."""
+    if not ORDER_5DIC.exists():
+        return None
+    line = next(ln for ln in ORDER_5DIC.read_text(encoding="utf-8").splitlines() if ln.startswith("3. T-CASC-1:"))
+    return line.split("añadir nota matemática: ", 1)[1]
 
 
 def r6_frozen() -> dict:
@@ -247,6 +258,13 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
     L += [f"- **aplazada, {k}**: {v}" for k, v in D.get("deferred_laws", {}).items()]
     if ai:
         L += ["", f"**Instrucción del autor del 3-dic** (`{ai['file']}`, sha256 `{ai['sha256']}`):", "", f"> {ai['pr4']}"]
+    note = scope_note()
+    if note:
+        L += ["", f"**Nota de alcance de la ley (iii)** (orden de continuación del 5-dic, punto 3, `{_rel(ORDER_5DIC)}`). No forma "
+              "parte del JSON ni cambia su sha256: la ley, los pesos, los criterios y la lectura C del peso cero quedan como "
+              "están.", "", f"> {note}", "",
+              "Una ponderación que conserve un peso positivo en V3D sería otra ley, en una ronda nueva declarada no ciega, y no "
+              "una corrección de la (iii)."]
     L += ["", "## Declarado", "",
           f"- **delta0_grid**: {D['delta0_grid']}", f"- **clock**: {D['clock']}", f"- **model**: {D['model']}",
           f"- **base** (la de la ronda 2 de R6 sin λ): {json.dumps(D['base'], ensure_ascii=False)}",

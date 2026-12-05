@@ -109,3 +109,57 @@ def test_cmb_check_against_camb_is_cited_by_the_draft_and_reads_as_written():
     assert cc["sha256"] == _sha(check) and cc["pass"] == d["pass"]
     late = [r for r in d["points"] if r["family"] == "w0waCDM"]
     assert max(max(abs(r["dR_sigma"]), abs(r["dlA_sigma"])) for r in late) < 0.01     # la expansión tardía no mueve el desajuste
+
+
+# ------------------------------------------------------------------ orden de continuación del 5-dic, punto 2
+ALT = OUT / "alternativas_puerta_cmb"
+
+
+def test_published_cmb_gate_and_r8_draft_are_untouched():
+    """El fallo se publica tal cual: pass = false con 0.1018σ, el borrador de R8 sigue siendo el de sha 2b9beebd… y ningún
+    fichero de su protocolo ha cambiado desde que se escribió (así que las alternativas no lo tocan)."""
+    d = json.loads((OUT / "cmb_compression_vs_camb.json").read_text(encoding="utf-8"))
+    assert d["pass"] is False and d["tolerance_sigma"] == 0.1 and d["worst_sigma"]["l_A"] == pytest.approx(0.10179480445913214, abs=1e-12)
+    assert _sha(OUT / "preregistration_draft.json") == "2b9beebdbcecfdbfba78441dbf124e2aeb0a8646e34c799cd2a7b8e756062522"
+    draft = json.loads((OUT / "preregistration_draft.json").read_text(encoding="utf-8"))
+    assert {f: _sha(REPO / f) for f in draft["protocol_sha256_when_drafted"]} == draft["protocol_sha256_when_drafted"]
+    for script in ("check_cmb_first_order_camb.py", "impact_cmb_compression_synthetic.py"):
+        assert f"scripts/{script}" not in draft["protocol_sha256_when_drafted"]
+
+
+def _alt_module():
+    spec = importlib.util.spec_from_file_location("check_cmb_first_order_camb", REPO / "scripts" / "check_cmb_first_order_camb.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_first_order_alternative_reads_as_written():
+    """R8-B: el ajuste se rehace desde la comprobación publicada, los puntos de validación no son de entrenamiento y la
+    puerta (la misma tolerancia de 0.1σ) se lee de las cifras escritas."""
+    A = _alt_module()
+    d = json.loads((ALT / "cmb_first_order_vs_camb.json").read_text(encoding="utf-8"))
+    assert d["published_check"]["sha256"] == _sha(OUT / "cmb_compression_vs_camb.json") and d["published_check"]["pass"] is False
+    fit = A.fit_first_order(json.loads((OUT / "cmb_compression_vs_camb.json").read_text(encoding="utf-8")))
+    assert d["correction"]["a_b"] == pytest.approx(fit["a_b"], rel=1e-9) and d["correction"]["a_m"] == pytest.approx(fit["a_m"], rel=1e-9)
+    key = lambda r: (round(r["omega_m"], 9), round(r["omega_b"], 9), round(r["h"], 9), r["w0"], r["wa"])   # noqa: E731
+    train = {key(r) for r in d["points"]["training_33"]}
+    val = d["points"]["V1"] + d["points"]["V2"]
+    assert len(val) == 74 and not {key(r) for r in val} & train                   # validación con puntos nuevos
+    gate = max(max(abs(r["dR_sigma"]), abs(r["dlA_sigma_first_order"])) for r in val)
+    assert gate == pytest.approx(d["gate_max_sigma"]) and d["pass"] == (gate <= 0.1) and d["declared_before"]["tolerance_sigma"] == 0.1
+    for name, rows in d["points"].items():
+        assert d["summary"][name]["l_A_first_order"] == pytest.approx(max(abs(r["dlA_sigma_first_order"]) for r in rows))
+        assert d["summary"][name]["l_A_published"] == pytest.approx(max(abs(r["dlA_sigma_published"]) for r in rows))
+    assert max(abs(r["dlA_sigma_published"]) for r in val) > 0.1                    # sin la corrección, tampoco pasa aquí
+
+
+def test_synthetic_impact_reads_as_written():
+    d = json.loads((ALT / "impacto_sintetico.json").read_text(encoding="utf-8"))
+    assert d["first_order_check"]["sha256"] == _sha(ALT / "cmb_first_order_vs_camb.json")
+    assert d["summary"]["n"] == len(d["rows"]) == 100 and d["summary"]["all_fits_ok"]
+    assert d["summary"]["max_abs_dT"] == pytest.approx(max(abs(r["T_first_order"] - r["T_published"]) for r in d["rows"]))
+    assert d["summary"]["max_abs_dT_CPL"] == pytest.approx(max(abs(r["dT_CPL"]) for r in d["rows"]))
+    readme = (ALT / "README.md").read_text(encoding="utf-8")
+    for f in ("cmb_first_order_vs_camb.json", "impacto_sintetico.json"):
+        assert _sha(ALT / f) in readme, f
