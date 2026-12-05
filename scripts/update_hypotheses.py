@@ -91,6 +91,54 @@ def _vocabulary_doc_errors(reg: dict) -> list:
     return errs
 
 
+MANUAL_RELATIONS = ("igual", "el §24 añade una condición", "el registro añade un matiz", "palabra distinta",
+                    "sin correspondencia automática")
+NO_CORRESPONDENCE = "sin correspondencia automática"
+
+
+def _manual_correspondence_errors(reg: dict, root: Path = ROOT) -> list:
+    """La correspondencia del vocabulario con los estados del §24 del manual v0.7: una entrada por término del registro;
+    cada estado citado es del §24 y está en su transcripción; «sin correspondencia automática», y solo ella, no apunta a
+    ningún estado; y todo estado del §24 tiene algún término del registro que le corresponde. No cambia ningún estado."""
+    m = reg.get("vocabulary_manual_v07") or {}
+    if not m.get("available"):
+        return []
+    errs, vocab = [], reg.get("vocabulary", {})
+    states, corr = m.get("states") or {}, m.get("correspondence") or {}
+    src = root / str(m.get("source", ""))
+    text = src.read_text(encoding="utf-8").lower() if src.is_file() else ""
+    if not text:
+        errs.append(f"vocabulary_manual_v07: no existe la transcripción del §24 ({m.get('source')})")
+    for dim in DIMENSIONS:
+        st, c, v = list(states.get(dim, [])), dict(corr.get(dim) or {}), list(vocab.get(dim, []))
+        errs += [f"vocabulary_manual_v07.states.{dim}: «{x}» no está en {m.get('source')}" for x in st if text and x.lower() not in text]
+        if sorted(c) != sorted(v):
+            errs.append(f"vocabulary_manual_v07.correspondence.{dim}: no cubre exactamente el vocabulario "
+                        f"({sorted(set(v) ^ set(c))})")
+        for term, e in c.items():
+            rel, target = (e or {}).get("relacion"), (e or {}).get("manual")
+            if rel not in MANUAL_RELATIONS:
+                errs.append(f"vocabulary_manual_v07.correspondence.{dim}.{term}: relación «{rel}» desconocida")
+            elif (target is None) != (rel == NO_CORRESPONDENCE):
+                errs.append(f"vocabulary_manual_v07.correspondence.{dim}.{term}: el estado del §24 y la relación no casan")
+            elif target is not None and target not in st:
+                errs.append(f"vocabulary_manual_v07.correspondence.{dim}.{term}: «{target}» no es un estado del §24")
+        orphans = [x for x in st if x not in {(e or {}).get("manual") for e in c.values()}]
+        if orphans:
+            errs.append(f"vocabulary_manual_v07.{dim}: estados del §24 sin término del registro {orphans}")
+    return errs
+
+
+def cells_without_manual_correspondence(reg: dict) -> list:
+    """Las celdas de estado cuyo término no tiene correspondencia automática en el §24: [(celda, dimensión, término)]."""
+    m = reg.get("vocabulary_manual_v07") or {}
+    if not m.get("available"):
+        return []
+    usage = vocabulary_usage(reg)
+    return [(where, dim, term) for dim in DIMENSIONS for term, e in ((m.get("correspondence") or {}).get(dim) or {}).items()
+            if (e or {}).get("manual") is None for where in usage[dim].get(term, [])]
+
+
 def validate(reg: dict, root: Path = ROOT) -> list:
     """Errores de esquema, vocabulario, citas y reglas. Lista vacía = registro válido."""
     errs = []
@@ -98,6 +146,7 @@ def validate(reg: dict, root: Path = ROOT) -> list:
     if set(vocab) != set(DIMENSIONS):
         errs.append("el vocabulario debe cubrir exactamente las cinco dimensiones")
     errs += _vocabulary_doc_errors(reg)
+    errs += _manual_correspondence_errors(reg, root)
     claims = {c["claim_id"] for c in yaml.safe_load((root / "docs" / "claims_registry.yaml").read_text(encoding="utf-8"))["claims"]}
     decisions = set(reg.get("pending_author_decisions", {}))
     ids = [h.get("hypothesis_id") for h in reg.get("hypotheses", [])]
@@ -219,14 +268,30 @@ def render_matrix(reg: dict) -> str:
                 for dim, cell in status.items():
                     detail[(dim, where)] = cell["detalle"]
         L += ["", "## Vocabulario: extensiones sobre la lista del 29-nov", "",
-              "Lo que significa cada extensión es el detalle literal de las celdas que la usan; el §24 del manual v0.7 no está "
-              "en el repositorio y no se le atribuye ninguna definición.", "",
+              "Lo que significa cada extensión es el detalle literal de las celdas que la usan; su correspondencia con los "
+              "estados del §24 del manual v0.7 está en la sección siguiente.", "",
               "| dimensión | término | celdas que lo usan (detalle literal) |", "|---|---|---|"]
         for dim in DIMENSIONS:
             for term, doc in (ext.get(dim) or {}).items():
                 used = (doc or {}).get("used_by", [])
                 cells = "; ".join(f"`{w}`: «{detail[(dim, w)]}»" for w in used) or "sin uso como estado"
                 L.append(f"| {dim} | {term} | {cells} |")
+    m = reg.get("vocabulary_manual_v07") or {}
+    if m.get("available"):
+        usage = vocabulary_usage(reg)
+        L += ["", "## Vocabulario: correspondencia con el §24 del manual v0.7", "",
+              f"Estados del §24 según `{m['source']}` (transcripción del informe del Consejo H-REPO-008). Se conserva el "
+              "vocabulario histórico y ningún estado cambia: la tabla dice a qué estado del §24 corresponde cada término y "
+              "cómo.", "", "| dimensión | término del registro | estado del §24 | relación | celdas que lo usan |", "|---|---|---|---|---|"]
+        for dim in DIMENSIONS:
+            for term, e in (m["correspondence"].get(dim) or {}).items():
+                used = ", ".join(f"`{w}`" for w in usage[dim].get(term, [])) or "—"
+                note = f" ({e['nota']})" if e.get("nota") else ""
+                L.append(f"| {dim} | {term} | {e['manual'] or '—'} | {e['relacion']}{note} | {used} |")
+        pending = cells_without_manual_correspondence(reg)
+        L += ["", "**Celdas cuyo estado no tiene correspondencia automática en el §24** (siguen como están hasta que el autor "
+                  "decida):", ""]
+        L += [f"- `{w}`, {dim}: {term}" for w, dim, term in pending] or ["- ninguna"]
     return "\n".join(L) + "\n"
 
 

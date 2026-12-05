@@ -79,5 +79,5 @@
     "package_suite_as_received": "56 passed, en una copia aislada del paquete (python -I)",
     "package_script_as_received": "reproduce el JSON publicado bit a bit; solo cambia el bloque environment"
   },
-  "status": "sin letra: sin preinscripción ni análisis, y fuera de los registros de hipótesis y de afirmaciones. Lo que afirma es una comprobación interna (E8) de un modelo auxiliar: σ no es tiempo físico y nada aquí genera un soporte 0D"
+  "status": "sin letra: sin preinscripción ni análisis y sin fila en el registro de afirmaciones; desde el 5-dic, a petición del autor, enlazado a H-ORIG-T3-001 como prueba sin letra (T-ORIG-3a-control-nulo). Lo que afirma es una comprobación interna (E8) de un modelo auxiliar: σ no es tiempo físico y nada aquí genera un soporte 0D"
 }

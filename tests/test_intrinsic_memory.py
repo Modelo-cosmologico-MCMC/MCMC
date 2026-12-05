@@ -274,8 +274,14 @@ def test_provenance_records_the_package_and_the_changes():
 
 
 def test_no_letter_and_outside_the_canon():
-    """Sin preinscripción ni análisis (el registro de hipótesis no puede leer letra) y sin fila en los registros."""
+    """Sin preinscripción ni análisis (el registro de hipótesis no puede leer letra) y sin fila en el registro de
+    afirmaciones. Desde el 5-dic, a petición del autor, va enlazado a H-ORIG-T3-001 solo como prueba sin letra: sin
+    dimensiones, sin efectos de letra y sin directorio de resultados."""
+    import yaml
     assert not (OUT / "preregistration.json").exists() and not (OUT / "analysis.json").exists()
-    for reg in ("hypotheses_registry.yaml", "claims_registry.yaml"):
-        text = (REPO / "docs" / reg).read_text(encoding="utf-8")
-        assert "memoria_intrinseca" not in text and "intrinsic_memory" not in text, reg
+    claims = (REPO / "docs" / "claims_registry.yaml").read_text(encoding="utf-8")
+    assert "memoria_intrinseca" not in claims and "intrinsic_memory" not in claims
+    reg = yaml.safe_load((REPO / "docs" / "hypotheses_registry.yaml").read_text(encoding="utf-8"))
+    linked = [(h["hypothesis_id"], t) for h in reg["hypotheses"] for t in h["tests"] if "memoria_intrinseca" in str(t.get("pr"))]
+    assert [hid for hid, _ in linked] == ["H-ORIG-T3-001"]
+    assert all(t["dimensions"] == [] and t["letter_effects"] == {} and "results_dir" not in t for _, t in linked)

@@ -7,8 +7,10 @@ importado por el punto 6 de la orden de continuación (`docs/orden_continuacion_
 
 **Estado.**
 
-- **Sin letra.** No tiene preinscripción ni análisis, y no tiene fila en el registro de hipótesis ni en el de
-  afirmaciones. Un test (`tests/test_intrinsic_memory.py`) lo comprueba.
+- **Sin letra.** No tiene preinscripción ni análisis, ni fila en el registro de afirmaciones.
+- **Enlazado a H-ORIG-T3-001.** El autor pidió el 5-dic «enlaza la memoria intrínseca». Va en
+  `docs/hypotheses_registry.yaml` como prueba `T-ORIG-3a-control-nulo`, sin dimensiones ni efectos de letra, con una
+  nota que resume lo que muestra y lo que no. Un test (`tests/test_intrinsic_memory.py`) lo comprueba.
 - **Fuera del canon.** Su despiece en N modos es un supuesto de modelización: no es una geometría ni una derivación
   de los modos q_k.
 - **Qué afirma.** Es una comprobación interna (E8) de un modelo auxiliar, con ħ = 1 auxiliar.

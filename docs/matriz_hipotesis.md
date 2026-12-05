@@ -47,10 +47,11 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-DARK-2` | dia-de-bytes | planificado | PR-S (rama mcv/pr-s-sparc-instrument) y Sculptor | empiria |
 | `H-CRON-1` | dia-de-bytes | planificado | PR-S (letras del escalón) | empiria |
 | `H-ORIG-T3-001` | T-ORIG-3a | exploratorio | H3 del 23-nov: historias con registro intrínseco (criterios a congelar antes) | ninguna |
+| `H-ORIG-T3-001` | T-ORIG-3a-control-nulo | control-nulo-sin-letra | #78 (experiments/memoria_intrinseca) | ninguna |
 
 ## Vocabulario: extensiones sobre la lista del 29-nov
 
-Lo que significa cada extensión es el detalle literal de las celdas que la usan; el §24 del manual v0.7 no está en el repositorio y no se le atribuye ninguna definición.
+Lo que significa cada extensión es el detalle literal de las celdas que la usan; su correspondencia con los estados del §24 del manual v0.7 está en la sección siguiente.
 
 | dimensión | término | celdas que lo usan (detalle literal) |
 |---|---|---|
@@ -68,3 +69,51 @@ Lo que significa cada extensión es el detalle literal de las celdas que la usan
 | computacion | hueco declarado | sin uso como estado |
 | computacion | implementada fuera del repositorio | `H-ORIG-1.C1b`: «Implementada fuera del repositorio» |
 | empiria | no aplica | sin uso como estado |
+
+## Vocabulario: correspondencia con el §24 del manual v0.7
+
+Estados del §24 según `docs/manual_v07_seccion_24.md` (transcripción del informe del Consejo H-REPO-008). Se conserva el vocabulario histórico y ningún estado cambia: la tabla dice a qué estado del §24 corresponde cada término y cómo.
+
+| dimensión | término del registro | estado del §24 | relación | celdas que lo usan |
+|---|---|---|---|---|
+| ontologia | definida | definido | igual | `H-ORIG-0`, `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-2`, `H-CONV-1`, `H-CASC-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
+| ontologia | ambigua | ambiguo | igual | `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-3`, `H-DIM-1`, `H-ORIG-INT-002` |
+| ontologia | contradictoria | contradictorio | igual | — |
+| ontologia | condicional | — | sin correspondencia automática (en el §24, «condicional» es un estado de la matemática, no de la ontología) | `H-CRON-1` |
+| ontologia | sustituida | — | sin correspondencia automática | — |
+| matematica | demostrada bajo hipótesis | demostrado bajo hipótesis | igual | `H-ORIG-0`, `H-ORIG-1.C1a`, `H-ORIG-2`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001` |
+| matematica | condicional | condicional | igual | `H-ORIG-1`, `H-ORIG-1.C1b`, `H-ORIG-3`, `H-CASC-1`, `H-DIM-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2` |
+| matematica | incompleta | incompleto | igual | `H-ORIG-1.C1c`, `H-CONV-1`, `H-ORIG-T3-001` |
+| matematica | refutada | refutado | igual | — |
+| matematica | demostrada | — | sin correspondencia automática (el §24 no tiene «demostrado» sin hipótesis y pide no convertir automáticamente en demostraciones lo que los tratados clasifican así) | `H-FLOR-1` |
+| matematica | refutada en su formulación | — | sin correspondencia automática (el §24 tiene «refutado», sin el matiz de la formulación) | — |
+| matematica | calibrada | — | sin correspondencia automática | — |
+| matematica | ilustrativa | — | sin correspondencia automática | — |
+| fisica | consistente | consistente en dominio delimitado | el §24 añade una condición (el detalle de la celda tendría que delimitar el dominio) | — |
+| fisica | pendiente | pendiente | igual | `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-2`, `H-ORIG-3`, `H-CONV-1`, `H-CASC-1`, `H-DIM-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
+| fisica | incompatible | inconsistente | palabra distinta | — |
+| fisica | sin contenido propio | — | sin correspondencia automática (condición de aplicabilidad, no un grado de evidencia) | `H-ORIG-0` |
+| fisica | equivalente | — | sin correspondencia automática | `H-DARK-2` |
+| fisica | no aplica | — | sin correspondencia automática (condición de aplicabilidad) | — |
+| computacion | sin ejecutar | — | sin correspondencia automática (el §24 tiene «no implementado», que no es lo mismo que implementado y sin ejecutar) | — |
+| computacion | no requerida | — | sin correspondencia automática (condición de aplicabilidad) | `H-ORIG-0` |
+| computacion | no implementada | no implementado | igual | `H-ORIG-1.C1c` |
+| computacion | hueco declarado | — | sin correspondencia automática | — |
+| computacion | implementada | implementado | igual | `H-ORIG-1`, `H-ORIG-3`, `H-CONV-1`, `H-DIM-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2`, `H-CRON-1` |
+| computacion | implementada fuera del repositorio | implementado | el registro añade un matiz | `H-ORIG-1.C1b` |
+| computacion | test sintético | test sintético | igual | `H-ORIG-1.C1a`, `H-ORIG-2`, `H-CASC-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
+| computacion | verificada | verificado | igual | `H-FLOR-1` |
+| computacion | reproducida | reproducido independientemente | el §24 añade una condición | — |
+| empiria | sin contrastar | no contrastado | igual | `H-ORIG-0`, `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-2`, `H-ORIG-3`, `H-CONV-1`, `H-CASC-1`, `H-DIM-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
+| empiria | compatible | compatible en datos examinados | el §24 añade una condición | — |
+| empiria | favorecida | favorecido en comparación definida | el §24 añade una condición | — |
+| empiria | excluida | excluido bajo condiciones definidas | el §24 añade una condición | — |
+| empiria | no aplica | — | sin correspondencia automática (condición de aplicabilidad) | — |
+
+**Celdas cuyo estado no tiene correspondencia automática en el §24** (siguen como están hasta que el autor decida):
+
+- `H-CRON-1`, ontologia: condicional
+- `H-FLOR-1`, matematica: demostrada
+- `H-ORIG-0`, fisica: sin contenido propio
+- `H-DARK-2`, fisica: equivalente
+- `H-ORIG-0`, computacion: no requerida

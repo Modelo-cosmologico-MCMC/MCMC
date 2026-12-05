@@ -100,7 +100,7 @@ def test_vocabulary_extensions_are_documented_with_the_cells_that_use_them(reg):
                     ("fisica", "sin contenido propio"): ["H-ORIG-0"], ("fisica", "equivalente"): ["H-DARK-2"],
                     ("computacion", "no requerida"): ["H-ORIG-0"], ("computacion", "no implementada"): ["H-ORIG-1.C1c"],
                     ("computacion", "implementada fuera del repositorio"): ["H-ORIG-1.C1b"]}
-    assert reg["vocabulary_manual_v07"]["available"] is False           # el §24 no está: nada se le atribuye
+    assert reg["vocabulary_manual_v07"]["available"] is True            # la tabla del §24 (informe H-REPO-008), desde el 5-dic
     bad = copy.deepcopy(reg)
     bad["vocabulary"]["fisica"].append("plausible")
     assert any("sin documentar" in e for e in U.validate(bad))
@@ -110,6 +110,46 @@ def test_vocabulary_extensions_are_documented_with_the_cells_that_use_them(reg):
     bad = copy.deepcopy(reg)
     bad["vocabulary_extensions"]["empiria"]["compatible"] = {"used_by": []}
     assert any("no es una extensión" in e for e in U.validate(bad))
+
+
+def test_vocabulary_corresponds_to_the_states_of_section_24(reg):
+    """Cada término del registro lleva su estado del §24 y la relación; los estados del §24 son los de su transcripción y
+    todos tienen término; ningún estado cambia. Con un registro mutado la validación falla."""
+    m = reg["vocabulary_manual_v07"]
+    text = (REPO / m["source"]).read_text(encoding="utf-8")
+    assert "«Evidencia por dimensiones, sin nota global engañosa»" in text and "| Computación | No implementado" in text
+    assert m["states"]["fisica"] == ["consistente en dominio delimitado", "pendiente", "inconsistente"]
+    c = m["correspondence"]
+    assert {d: sorted(c[d]) for d in U.DIMENSIONS} == {d: sorted(reg["vocabulary"][d]) for d in U.DIMENSIONS}
+    assert c["computacion"]["no implementada"] == {"manual": "no implementado", "relacion": "igual"}     # extensión que el §24 recoge
+    assert c["empiria"]["compatible"]["relacion"] == "el §24 añade una condición"
+    assert c["matematica"]["demostrada"]["manual"] is None                                         # no se convierte en demostración
+    assert U.cells_without_manual_correspondence(reg) == [
+        ("H-CRON-1", "ontologia", "condicional"), ("H-FLOR-1", "matematica", "demostrada"),
+        ("H-ORIG-0", "fisica", "sin contenido propio"), ("H-DARK-2", "fisica", "equivalente"),
+        ("H-ORIG-0", "computacion", "no requerida")]
+    bad = copy.deepcopy(reg)
+    bad["vocabulary_manual_v07"]["correspondence"]["matematica"]["demostrada"] = {"manual": "demostrado", "relacion": "igual"}
+    assert any("no es un estado del §24" in e for e in U.validate(bad))
+    bad = copy.deepcopy(reg)
+    del bad["vocabulary_manual_v07"]["correspondence"]["fisica"]["equivalente"]
+    assert any("no cubre exactamente el vocabulario" in e for e in U.validate(bad))
+    bad = copy.deepcopy(reg)
+    bad["vocabulary_manual_v07"]["correspondence"]["fisica"]["incompatible"] = {"manual": None, "relacion": "palabra distinta"}
+    assert any("no casan" in e for e in U.validate(bad))
+    bad = copy.deepcopy(reg)
+    bad["vocabulary_manual_v07"]["states"]["empiria"].append("probado sin condiciones")
+    assert any("no está en docs/manual_v07_seccion_24.md" in e for e in U.validate(bad))
+
+
+def test_intrinsic_memory_is_linked_without_letter(reg):
+    """El control nulo de memoria intrínseca va enlazado a H-ORIG-T3-001 como prueba sin letra: no toca dimensiones, no
+    tiene efectos de letra ni directorio de resultados que el guion pueda leer."""
+    h = _row(reg, "H-ORIG-T3-001")
+    t = next(t for t in h["tests"] if t["test_id"] == "T-ORIG-3a-control-nulo")
+    assert t["dimensions"] == [] and t["letter_effects"] == {} and "results_dir" not in t
+    assert "experiments/memoria_intrinseca" in t["pr"] and "experiments/memoria_intrinseca" in h["notes"]
+    assert not [p for p in U.propose(reg) if p["hypothesis_id"] == "H-ORIG-T3-001"]
 
 
 def test_r6_letters_are_proposed_as_history_only(reg):

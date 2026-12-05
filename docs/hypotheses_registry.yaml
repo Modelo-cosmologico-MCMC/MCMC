@@ -33,7 +33,7 @@ vocabulary_source: >-
   revisiones usan fuera de esa lista (condicional y sustituida en ontología; demostrada, calibrada, refutada en su
   formulación e ilustrativa en matemática; sin contenido propio, equivalente y no aplica en física; no requerida, no
   implementada, hueco declarado e implementada fuera del repositorio en computación; no aplica en empiria). La
-  definición del §24 del manual del Consejo no está en el repositorio.
+  correspondencia con los estados del §24 del manual del Consejo v0.7 está en vocabulary_manual_v07.
 
 # Extensiones de vocabulario documentadas (orden de continuación del 5-dic, punto 1; docs/orden_continuacion_2026-12-05.md).
 # vocabulary_base es la lista del Informe de avances del 29-nov que cita vocabulary_source. Cada término de `vocabulary`
@@ -70,12 +70,68 @@ vocabulary_extensions:
     no aplica: {used_by: []}
 
 vocabulary_manual_v07:
-  section: "§24 del manual del Consejo Científico MCMC v0.7 (estados oficiales por cinco dimensiones)"
-  available: false
+  section: "§24 del manual del Consejo Científico MCMC v0.7, «Evidencia por dimensiones, sin nota global engañosa»"
+  available: true
+  source: docs/manual_v07_seccion_24.md
   note: >-
-    El texto del §24 no está en el repositorio ni en el paquete del 5-dic (el informe del Consejo dice haberlo leído,
-    pero no lo adjunta). Sin él no se puede decir qué extensiones recoge el manual y cuáles son propias del registro, así
-    que la comparación término a término queda pendiente de su texto. Mientras tanto, ninguna definición se le atribuye.
+    Los estados del §24 son los de la tabla que transcribe el informe del Consejo H-REPO-008 (5-dic), pegada por el autor
+    en la sesión de Claude Code con el pedido «Completa el vocabulario con el §24 y enlaza la memoria intrínseca». El
+    texto íntegro del §24 no está en el repositorio. Se conserva el vocabulario histórico, ningún estado cambia y no se
+    crean equivalencias: cada término del registro lleva su correspondencia con el §24 y la relación entre los dos
+    (igual; el §24 añade una condición; el registro añade un matiz; palabra distinta; sin correspondencia automática).
+    Las celdas cuyo término no tiene correspondencia automática quedan como están hasta que el autor decida; scripts/
+    update_hypotheses.py las lista en la vista.
+  states:
+    ontologia: [definido, ambiguo, contradictorio]
+    matematica: [demostrado bajo hipótesis, condicional, incompleto, refutado]
+    fisica: [consistente en dominio delimitado, pendiente, inconsistente]
+    computacion: [no implementado, implementado, test sintético, verificado, reproducido independientemente]
+    empiria: [no contrastado, compatible en datos examinados, favorecido en comparación definida, excluido bajo condiciones definidas]
+  correspondence:
+    ontologia:
+      definida: {manual: definido, relacion: igual}
+      ambigua: {manual: ambiguo, relacion: igual}
+      contradictoria: {manual: contradictorio, relacion: igual}
+      condicional: {manual: null, relacion: sin correspondencia automática,
+                    nota: "en el §24, «condicional» es un estado de la matemática, no de la ontología"}
+      sustituida: {manual: null, relacion: sin correspondencia automática}
+    matematica:
+      demostrada bajo hipótesis: {manual: demostrado bajo hipótesis, relacion: igual}
+      condicional: {manual: condicional, relacion: igual}
+      incompleta: {manual: incompleto, relacion: igual}
+      refutada: {manual: refutado, relacion: igual}
+      demostrada: {manual: null, relacion: sin correspondencia automática,
+                   nota: "el §24 no tiene «demostrado» sin hipótesis y pide no convertir automáticamente en demostraciones lo que los tratados clasifican así"}
+      refutada en su formulación: {manual: null, relacion: sin correspondencia automática,
+                                   nota: "el §24 tiene «refutado», sin el matiz de la formulación"}
+      calibrada: {manual: null, relacion: sin correspondencia automática}
+      ilustrativa: {manual: null, relacion: sin correspondencia automática}
+    fisica:
+      consistente: {manual: consistente en dominio delimitado, relacion: el §24 añade una condición,
+                    nota: "el detalle de la celda tendría que delimitar el dominio"}
+      pendiente: {manual: pendiente, relacion: igual}
+      incompatible: {manual: inconsistente, relacion: palabra distinta}
+      sin contenido propio: {manual: null, relacion: sin correspondencia automática,
+                             nota: "condición de aplicabilidad, no un grado de evidencia"}
+      equivalente: {manual: null, relacion: sin correspondencia automática}
+      no aplica: {manual: null, relacion: sin correspondencia automática, nota: "condición de aplicabilidad"}
+    computacion:
+      sin ejecutar: {manual: null, relacion: sin correspondencia automática,
+                     nota: "el §24 tiene «no implementado», que no es lo mismo que implementado y sin ejecutar"}
+      no requerida: {manual: null, relacion: sin correspondencia automática, nota: "condición de aplicabilidad"}
+      no implementada: {manual: no implementado, relacion: igual}
+      hueco declarado: {manual: null, relacion: sin correspondencia automática}
+      implementada: {manual: implementado, relacion: igual}
+      implementada fuera del repositorio: {manual: implementado, relacion: el registro añade un matiz}
+      test sintético: {manual: test sintético, relacion: igual}
+      verificada: {manual: verificado, relacion: igual}
+      reproducida: {manual: reproducido independientemente, relacion: el §24 añade una condición}
+    empiria:
+      sin contrastar: {manual: no contrastado, relacion: igual}
+      compatible: {manual: compatible en datos examinados, relacion: el §24 añade una condición}
+      favorecida: {manual: favorecido en comparación definida, relacion: el §24 añade una condición}
+      excluida: {manual: excluido bajo condiciones definidas, relacion: el §24 añade una condición}
+      no aplica: {manual: null, relacion: sin correspondencia automática, nota: "condición de aplicabilidad"}
 
 pending_author_decisions:
   D-1: "¿En qué sede vive la inestabilidad de S₀: Basal con cima, S₀ cuántico no estacionario o Basal cuantizado?"
@@ -467,8 +523,17 @@ hypotheses:
     closure: en reconstrucción
     acceptance_gates:
       - "los once criterios del §13 del informe de T-ORIG-3: pendientes de copiar, no están en el repositorio ni en la revisión"
+    notes: >-
+      Control negativo exploratorio enlazado a petición del autor del 5-dic («enlaza la memoria intrínseca»):
+      experiments/memoria_intrinseca, importado por el punto 6 de la orden de continuación del 5-dic. En ese modelo
+      auxiliar cerrado (un modo central y N modos internos, σ como parámetro de orden y no como tiempo físico), la coherencia
+      reducida cae como cos^N(2gσ) y puede perderse casi entera, pero vuelve exactamente en σ = π/(2g) con todo N finito; el
+      desfase diagonal no orienta las poblaciones y nada constituye un soporte 0D. Descarta, dentro del modelo, el desfase
+      puro como registro persistente; no demuestra un colapso irreversible. Sin letra, sin preinscripción y sin cambiar
+      ningún estado.
     tests:
       - {test_id: T-ORIG-3a, kind: exploratorio, pr: "H3 del 23-nov: historias con registro intrínseco (criterios a congelar antes)", dimensions: [], letter_effects: {}}
+      - {test_id: T-ORIG-3a-control-nulo, kind: control-nulo-sin-letra, pr: "#78 (experiments/memoria_intrinseca)", dimensions: [], letter_effects: {}}
     claims: []
     pending_author_decisions: [D-2]
     reopen_condition: "interferencia M/E < 0,05 desde algún N* con registro intrínseco, sin retocar umbrales"
