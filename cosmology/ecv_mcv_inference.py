@@ -337,6 +337,32 @@ def cmb_calibration() -> dict:
             "anchor": dict(PLANCK_ANCHOR)}
 
 
+# R8-B: corrección de primer orden validada frente a CAMB 2.0.5.
+# Ajustada exclusivamente sobre los 27 puntos LCDM del diagnóstico publicado.
+# Las 74 configuraciones independientes V1/V2 son la validación externa al ajuste,
+# NO datos cosmológicos observados. R permanece intacto.
+CMB_FIRST_ORDER = {
+    "a_b": 0.05955477961170529,
+    "a_m": 0.0008143045553429399,
+    "omega_b_anchor": PLANCK_ANCHOR["omega_b"],
+    "omega_m_anchor": PLANCK_ANCHOR["omega_m"],
+}
+
+
+def cmb_first_order_factor(omega_m_early: float, omega_b: float) -> float:
+    """Factor relativo de l_A de R8-B, igual a 1 en el ancla.
+
+    omega_m_early es la densidad física de materia ANTES de la conversión,
+    no la materia actual. Esta función no altera R ni omega_b.
+    """
+    factor = (1.0
+              + CMB_FIRST_ORDER["a_b"] * (omega_b - CMB_FIRST_ORDER["omega_b_anchor"])
+              + CMB_FIRST_ORDER["a_m"] * (omega_m_early - CMB_FIRST_ORDER["omega_m_anchor"]))
+    if not math.isfinite(factor) or factor <= 0.0:
+        raise ValueError("Corrección CMB R8-B fuera de su dominio físico")
+    return float(factor)
+
+
 def theory_blocks(bg: Background, design: Design) -> dict:
     """Los tres bloques sin blanquear: BAO (en el orden del diseño), g(z) = 5·log10(χ/z) en los nodos y (R, l_A, ω_b), estos
     dos con la calibración de cmb_calibration."""
@@ -357,7 +383,9 @@ def theory_blocks(bg: Background, design: Design) -> dict:
     sn = 5.0 * np.log10(bg.chi_of_z(design.sn_nodes) / design.sn_nodes)
     cal = cmb_calibration()
     R, lA, z_star = _cmb_raw(bg)
-    return {"bao": bao, "sn": sn, "cmb": np.array([cal["R"] * R, cal["l_A"] * lA, bg.omega_b]), "z_star": z_star, "r_d": rd}
+    return {"bao": bao, "sn": sn,
+            "cmb": np.array([cal["R"] * R, cal["l_A"] * cmb_first_order_factor(bg.omega_m_early, bg.omega_b) * lA,
+                             bg.omega_b]), "z_star": z_star, "r_d": rd}
 
 
 def whiten(blocks: dict, design: Design) -> np.ndarray:

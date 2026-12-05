@@ -3,19 +3,27 @@
   "generator": "scripts/run_ecv_mcv_conversion.py draft",
   "protocol_sha256_when_drafted": {
     "cosmology/ecv_mcv_background.py": "b132fee44831b1b3fe5ccfe59e099a2bff640969b8d45250f930765e58fea765",
-    "cosmology/ecv_mcv_inference.py": "9210a4db9479517aa50f7e20167dc02b24a72cdb745589f754060fc2f3059720",
-    "scripts/run_ecv_mcv_conversion.py": "da013d6f79fbcfb57661036feee97116ce920351c06b19d8f3e6719a89fd9e25",
+    "cosmology/ecv_mcv_inference.py": "dece5f5f79c2a39314e475e9207f4de85d0ff6a51c59445937741163ca072940",
+    "scripts/run_ecv_mcv_conversion.py": "bfaeca5b333203970570d16b72cd5cf5368cf9c71dd8ce770e62faae6b3ede9e",
     "cosmology/halo_exchange.py": "eb61cc2a035eb9ccb945942686de213e51ba0c0a3b822f48ef53fc1fad140a1f",
     "cosmology/extended_likelihoods.py": "da0033ed81ee7114dee011b2b6ba8a98a26f168754456ee1153fb1725fa33724",
     "cosmology/desi_bao.py": "f101b9423582e2f8b651a6a4c5beea0943abf9f328f18cf1f4933ee9b311dea7",
     "cosmology/dovekie_sn.py": "1c989fc08c32c8a01d799ea88a6d618cca6a4d8991f2097e8c7bb34afa710f5f",
     "dynamics/ecv_exchange.py": "9088ad3880f822cabda49c4ed41621b026304e62e501afab869c1a641a3aca01",
     "dynamics/ecv_border.py": "d6789bdc8be7cc1ed3023b68bb6c0e7fbe55dbf14f9c274bcf51ae3502e9031d",
-    "scripts/download_data.py": "4ed4c4cf9ec252c18e135b028449c560faf7ac5a428db895a205663e607d8b35"
+    "scripts/download_data.py": "4ed4c4cf9ec252c18e135b028449c560faf7ac5a428db895a205663e607d8b35",
+    "docs/seleccion_tecnica_r8_b_2026-12-05.md": "b25047099f8017367eeb0b6528967cd447beef1ead69ee8085f17703b4dbb833",
+    "results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json": "4ca7756e3b0a62acec5ad7d5b22690a3ec82e8e33e890b6de75771d200385b66"
   },
   "title": "R8 — el catálogo de conversión ECV–MCV frente a DESI DR2 + DES-Dovekie + CMB",
   "what": "Si una ley de conversión entre la ECV y la MCV, con sus constantes en el dominio declarado, explica mejor que ΛCDM la expansión medida y queda dentro de la región que los datos prefieren en el plano (w0, wa), sin romper la conservación, la positividad de las densidades, la estabilidad ni el crecimiento.",
   "author_decisions": {
+    "selection_r8b": {
+      "file": "docs/seleccion_tecnica_r8_b_2026-12-05.md",
+      "sha256": "b25047099f8017367eeb0b6528967cd447beef1ead69ee8085f17703b4dbb833",
+      "literal": "Procede con la opción R8 B",
+      "scope": "selección para preparar borrador nuevo; no es aprobación para congelar ni ejecutar"
+    },
     "decision_8": {
       "file": "docs/decisiones_autor_2026-11-13.md",
       "sha256": "f947e1aa4fd565abf0c50f246cc2d8fee4f1940dc58505b84aa19353f1e234be",
@@ -568,6 +576,22 @@
         "R": 1.000004,
         "l_A": 0.998207
       }
+    },
+    "cmb_correction_r8b": {
+      "selected": "R8-B",
+      "file": "results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json",
+      "sha256": "4ca7756e3b0a62acec5ad7d5b22690a3ec82e8e33e890b6de75771d200385b66",
+      "camb_version": "2.0.5",
+      "training_points": 27,
+      "validation_points": 74,
+      "a_b": 0.059554779612,
+      "a_m": 0.000814304555,
+      "tolerance_sigma": 0.1,
+      "max_sigma_validation": 0.001983773,
+      "pass": true,
+      "historical_pass": false,
+      "historical_max_sigma": 0.101794804,
+      "source": "CAMB 2.0.5; 27 puntos de entrenamiento, 74 de validación; sin datos observacionales"
     },
     "sn_sensitivity": {
       "union3": {
