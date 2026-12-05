@@ -388,5 +388,65 @@ CONTROLS = CONTROLS + (
             (("parte orientada con δ0² en vez de δ0³", _c4_with_delta_squared),)),
 )
 
+# ------------------------------------------------------------------ PR-4: leyes de pesos sin el 10 (T-CASC-1)
+def _check_laws_without_the_decade(laws):
+    """Los repartos de las leyes de la prueba ciega son los declarados y no cambian si cambia el λ del canon."""
+    from mcmc_ontology import constants as C
+    old = C.LAMBDA_DECADE
+    try:
+        C.LAMBDA_DECADE = 7.0
+        a = laws()
+        C.LAMBDA_DECADE = 13.0
+        b = laws()
+    finally:
+        C.LAMBDA_DECADE = old
+
+    def shares(L):
+        return {k: v["shares"] for k, v in L.items()}
+    chain = [x / 30.0 for x in (2, 4, 8, 16)]
+    marg = [x / 12.0 for x in (6, 4, 2, 0)]
+    return (shares(a) == shares(b) and a["herencia"]["shares"] is None
+            and all(abs(x - y) < 1e-15 for x, y in zip(a["cadena"]["shares"], chain))
+            and all(abs(x - y) < 1e-15 for x, y in zip(a["marginalidad"]["shares"], marg)))
+
+
+def _laws_with_the_decade():
+    """Mutante: la Cadena con la ley de escala de R6 y el λ del canon."""
+    from core import cascade_weight_laws as W
+    from core.enabling_cascade import scale_law_shares
+    from mcmc_ontology import constants as C
+    out = W.laws()
+    out["cadena"] = dict(out["cadena"], shares=list(scale_law_shares(C.LAMBDA_DECADE)))
+    return out
+
+
+def _check_nominal_ratios(nominal_ratios):
+    """Cocientes nominales: 1 + λ y λ + 1/(1 + λ) con la ley de escala (la expectativa escrita de R6); 3 y 7/3 con la Cadena."""
+    from core.enabling_cascade import scale_law_shares
+    for lam in (5.0, 10.0, 20.0):
+        r = nominal_ratios(scale_law_shares(lam))
+        if abs(r[0] - (1.0 + lam)) > 1e-12 or abs(r[1] - (lam + 1.0 / (1.0 + lam))) > 1e-12:
+            return False
+    r = nominal_ratios((2, 4, 8, 16))
+    return abs(r[0] - 3.0) < 1e-12 and abs(r[1] - 7.0 / 3.0) < 1e-12
+
+
+def _inverted_ratios(shares):
+    """Mutante: cocientes al revés, c_k/c_(k+1)."""
+    from core.cascade_weight_laws import nominal_ratios
+    return [1.0 / x for x in nominal_ratios(shares)]
+
+
+CONTROLS = CONTROLS + (
+    Control("PR4/laws-without-the-decade", "H-CASC-1",
+            "las leyes de la prueba ciega de λ dan los repartos declarados, (2, 4, 8, 16) y (6, 4, 2, 0), sin el λ del canon",
+            "core.cascade_weight_laws.laws", _check_laws_without_the_decade,
+            (("la Cadena con la ley de escala y λ = 10", _laws_with_the_decade),)),
+    Control("PR4/nominal-ratios", "H-CASC-1",
+            "los cocientes nominales de un reparto son 1 + s1/s0 y 1 + s2/(s0 + s1): 1 + λ y λ + 1/(1 + λ) con la ley de escala",
+            "core.cascade_weight_laws.nominal_ratios", _check_nominal_ratios,
+            (("cocientes invertidos", _inverted_ratios),)),
+)
+
 __all__ = ["CONTROLS", "Control", "S_TO_A_WHITELIST", "python_corpus", "resolve", "run_check", "s_to_a_importers",
            "sums_of_the_two_s_units", "text_corpus", "unqualified_null_metric"]

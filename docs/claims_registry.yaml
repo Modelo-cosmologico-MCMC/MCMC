@@ -3328,3 +3328,37 @@ claims:
     evidence_level: comprobación interna (E8) del registro y de sus reglas; ningún estado sube; ninguna cifra física nueva
     status: interno
     artifact: "—"
+
+  - claim_id: lambda-ciega-t-casc-1
+    entity: Prueba ciega de λ (T-CASC-1 de H-CASC-1) — la cascada de habilitación de R6 con pesos de leyes que no contienen el 10, con la misma regla de letras; BORRADOR de preinscripción para la revisión del autor, sin congelar y sin corridas (PR-4 del Plan de pruebas del 29-nov; 2-dic-2026)
+    law: "Prop. 8.1 (Ley de la Década, λ = 10 calibrado); decisión 7 del autor del 13-nov (docs/decisiones_autor_2026-11-13.md); caps. 5-6 (Cadena de Álgebras, C(d+1, 0)); Prop. H.1 (marginalidad del séxtico, [C0] = 6 − 2d); preinscripción de la ronda 2 de R6 (629cf13a…)"
+    derivation: >-
+      core/cascade_weight_laws.py da los repartos (V0D, V1D, V2D, V3D) de las
+      tres leyes del plan. La Cadena de Álgebras da (2, 4, 8, 16), las
+      dimensiones de C(d+1, 0), con umbrales nominales 0.067, 0.200 y 0.467 y
+      cocientes 3 y 7/3. La marginalidad del séxtico da (6, 4, 2, 0); el
+      sector de V3D pesa cero y, por la instrucción del autor del 3-dic, se
+      lee C por construcción, sin corrida y sin peso artificial. La herencia
+      en cadena, η_(k+1) = ḡ·√δ₀·x_k, queda aplazada hasta recuperar su
+      definición original (un cálculo del Proyecto fuera del repositorio): se
+      congelarán (ii) y (iii). Ningún reparto usa el λ del canon (test y
+      control con mutante). scripts/run_blind_lambda.py escribe el borrador
+      con la regla, las puertas, los brazos y la rejilla de la ronda 2 de R6,
+      leídos de su preinscripción congelada; el análisis aplica la misma
+      función de celda, comprobada sobre las corridas públicas de R6, que
+      dan sus mismas letras. La letra de cada ley es la peor sobre δ₀, y la
+      de T-CASC-1 la mejor de las leyes. La expectativa, escrita antes, es C.
+      prereg falla cerrado sin la aprobación del autor citando el sha256 del
+      borrador; run y analyze, sin preinscripción.
+    implementation: core/cascade_weight_laws.py + scripts/run_blind_lambda.py
+    test: tests/test_blind_lambda.py + tests/test_checks_can_fail.py
+    observable: "—"
+    dataset: "—"
+    falsifier: >-
+      la propia prueba, tras congelar. Una A en alguna ley sería la primera
+      derivación candidata de λ dentro del modelo efectivo de R6; con C en
+      todas, la Década queda como postulado del Axioma 5 y la decisión 7 como
+      hipótesis sin derivar
+    evidence_level: experimento sin ejecutar; borrador de preinscripción con candados y expectativa escrita antes (E13); comprobación interna (E8) de las leyes y de la regla
+    status: experimento-no-ejecutado
+    artifact: results/2026-12-02_blind_lambda/preregistration_draft.json

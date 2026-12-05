@@ -40,7 +40,7 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-CONV-1` | T-CONV-2 | planificado | PR-2 theory/crossing-routes | matematica, computacion |
 | `H-CASC-1` | R6-ronda-1 | preinscrito | #71 (fusionado) | ninguna |
 | `H-CASC-1` | R6-ronda-2 | preinscrito-no-ciego | #71 (fusionado) | ninguna |
-| `H-CASC-1` | T-CASC-1 | planificado | PR-4 clock/cascade-close-and-blind-lambda | matematica |
+| `H-CASC-1` | T-CASC-1 | preinscrito-en-borrador | PR-4 clock/cascade-close-and-blind-lambda (borrador) | matematica |
 | `H-DIM-1` | T-DIM-1 | planificado | PR-6 pregeometry/dimensional-growth (espera la D-2) | matematica |
 | `H-FLOR-1` | T-CONV-2 | planificado | PR-2 theory/crossing-routes | ninguna |
 | `H-DARK-1` | T-DARK-1 | preinscrito-en-borrador | #72 (R8, borrador) | empiria |

@@ -6,6 +6,25 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **Prueba ciega de λ en borrador (PR-4 del Plan de pruebas del 29-nov):
+  la cascada de R6 con pesos de leyes que no contienen el 10, sin congelar y
+  sin corridas.** `core/cascade_weight_laws.py`: la Cadena de Álgebras da
+  (2, 4, 8, 16), con cocientes nominales 3 y 7/3; la marginalidad del
+  séxtico (Prop. H.1) da (6, 4, 2, 0), con V3D a peso cero; la herencia en
+  cadena queda pendiente de definición (sale de un cálculo del Proyecto fuera
+  del repositorio). `scripts/run_blind_lambda.py` escribe el borrador con la
+  regla, las puertas, los brazos y la rejilla de la ronda 2 de R6, leídos de
+  su preinscripción congelada (629cf13a…). Su análisis aplica la misma
+  función de celda, que da las letras publicadas de R6 sobre sus corridas.
+  Expectativa escrita antes: C. Versión del 3-dic, con la instrucción del
+  autor (`docs/instruccion_autor_2026-12-03.md`): se congelarán (ii) y (iii),
+  con el peso cero de V3D leído C por construcción y sin peso artificial; la
+  (i) queda aplazada hasta recuperar su definición original. La preinscripción
+  solo falla cerrado ya por la aprobación del autor, que debe citar el sha256
+  del borrador nuevo. Dos controles nuevos con mutantes. Fila
+  `lambda-ciega-t-casc-1` (experimento-no-ejecutado). R6 queda cerrado con su
+  lectura: no deriva λ.
+
 - **Registro de hipótesis con estados por dimensión y un guion que propone
   sin escribir (PR-0a del Plan de pruebas del 29-nov).**
   `docs/hypotheses_registry.yaml`: quince filas, del origen (H-ORIG-0 a
