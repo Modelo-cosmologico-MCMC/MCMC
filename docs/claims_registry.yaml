@@ -3253,3 +3253,44 @@ claims:
     evidence_level: comprobación interna (E8) del código y de sus guardas; ninguna cifra física nueva
     status: interno
     artifact: "—"
+
+  - claim_id: no-cruce-y-orientacion-dual
+    entity: La reflexión dual Mp ↔ Ep fija el signo — lema de no-cruce estático, lema de no estacionariedad dual y los dos teoremas de orientación (equilibrio y respuesta lineal desde el fundamental), con el Basal cuántico en C4 (PR-1 del Plan de pruebas del 29-nov, añadidos del 30-nov y del 2-dic; 2-dic-2026)
+    law: "Def. 2.2 (reflexión dual); ec. 3.1 (Potencial Basal con la inclinación −ηχ); Prop. 3.5 (cruce de la diagonal); revisiones de H-ORIG-NEC-001 (30-nov), H-ORIG-INT-002 (30-nov) y H-ORIG-C4-001 / T-ORIG-3 (2-dic)"
+    derivation: >-
+      core/dual_reflection.py. Lema de no-cruce, si la parte impar de V es ≥ 0
+      en todo el lado de Ep, V(Rp) ≤ V(p) allí, el mínimo global está en θ ≤
+      45° y el estado de Gibbs tiene P(Mp) ≥ 1/2. Se comprueba en 400
+      potenciales aleatorios propios (semilla 20261129), sin ningún mínimo más
+      allá de la diagonal (θ máximo 39.18° con este generador; el 44.07° del
+      plan sale de otro), sin violaciones en 8000 puntos y con P(Mp) ≥ 1/2. Con
+      la parte impar de signo cambiado los mínimos pasan al lado de Ep, y en el
+      canon saltan de 0° a 90°. Cumplen la hipótesis ½μ²χ² del término
+      angular, las potencias pares de χ, el acoplo −g·φ_M²·φ_E y el acoplo
+      −g·δ0²·φ_M·φ_E (par, −(g/2)δ0²ρ² + gδ0²χ²), cuyos ángulos con g = 1.5 y
+      100 se reproducen (44.411 / 43.925 / 42.470° y 44.995 / 44.992 /
+      44.980°). La circulación J∇C con C = V conserva los puntos fijos y la
+      bajada a ritmo −|∇V|². El armónico ρ⁶·cos 6θ es impar y cambia de signo
+      del lado de Ep, así que el lema no lo cubre. Pico de x^a·y^b en tan²θ =
+      b/a (35.264°, 45°, 54.736°). Lema de no estacionariedad dual, ΔE² =
+      Var_s(H₊) + ‖H₋|s⟩‖² con ‖H₋|s⟩‖ = ‖[H, R]|s⟩‖/2, a 1e-12 en 300
+      generadores (semilla 20261130). El Basal cuántico en C4 (ħ²/K = 1,
+      paredes reflectantes) reproduce la tabla del 30-nov, ⟨χ²⟩ = 0.1278 y
+      pendientes 0.997 y 3.000. Teorema de orientación en equilibrio, ⟨X⟩_Θ ≥ 0
+      para H = H₊ − αX en 300 generadores (semilla 20261202); el mutante con
+      un impar escondido en la parte par da siempre negativo. Desde el
+      fundamental de H₊ la respuesta lineal es ≥ 0 en todo σ y coincide con la
+      evolución numérica a 1e-6; desde un excitado el signo no está
+      garantizado. Siete controles nuevos en validation/controls.py, cada uno
+      con sus mutantes.
+    implementation: core/dual_reflection.py + validation/controls.py
+    test: tests/test_dual_reflection.py + tests/test_checks_can_fail.py
+    observable: "—"
+    dataset: "—"
+    falsifier: >-
+      teoremas, sin letra. Un potencial con parte impar ≥ 0 del lado de Ep
+      cuyo mínimo global cayera en θ > 45°, o un generador con H₊ par y X
+      impar con ⟨X⟩_Θ < 0, retirarían el lema o el teorema
+    evidence_level: comprobación interna (E8) de teoremas demostrados bajo hipótesis; los generadores aleatorios son propios (las cifras del plan que dependen de los suyos no se reproducen); los oráculos del canon (acoplo mixto y Basal cuántico en C4) se reproducen
+    status: interno
+    artifact: "—"

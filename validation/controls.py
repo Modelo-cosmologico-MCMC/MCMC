@@ -235,5 +235,158 @@ CONTROLS = (
 )
 
 
+
+# ------------------------------------------------------------------ PR-1: reflexión dual, no-cruce y orientación
+_PR1_DELTAS = (0.003, 0.01, 0.0554)
+
+
+def _check_no_crossing_canon(V0fn) -> bool:
+    """Con la inclinación del canon (parte impar −ηχ ≥ 0 del lado de Ep), el mínimo global está en θ ≤ 45° y V(Rp) ≤ V(p)."""
+    import numpy as np
+
+    from core import dual_reflection as D
+    rng = np.random.default_rng(11)
+    for d in _PR1_DELTAS:
+        def V(x, y, d=d):
+            return V0fn(np.sqrt(x * x + y * y), (x - y) / math.sqrt(2.0), d)
+        x, y = D.e_side_points(200, 2.0 * math.sqrt(d), rng)
+        if D.lemma_violation(V, x, y) > 0.0 or D.global_min_angle(V, 3.0 * math.sqrt(d), polish=False)["theta_deg"] > 45.0:
+            return False
+    return True
+
+
+def _check_mixed_coupling(split) -> bool:
+    import numpy as np
+    rng = np.random.default_rng(2)
+    p, q = rng.uniform(0, 1, 100), rng.uniform(0, 1, 100)
+    term, sep = split(1.5, 0.01, p, q)
+    return bool(np.max(np.abs(term - sep)) <= 1e-18)
+
+
+def _random_pairs(seed: int, k: int):
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(k):
+        n = int(rng.integers(4, 13))
+        perm = np.arange(n)
+        m = int(rng.integers(1, n // 2 + 1))
+        idx = rng.permutation(n)[:2 * m]
+        for a, b in zip(idx[:m], idx[m:]):
+            perm[a], perm[b] = b, a
+        P = np.eye(n)[perm]
+        A, B = rng.normal(size=(n, n)), rng.normal(size=(n, n))
+        A, B = 0.5 * (A + A.T), 0.5 * (B + B.T)
+        out.append((perm, 0.5 * (A + P @ A @ P), 0.5 * (B - P @ B @ P), rng.uniform(0.05, 1.5), 10.0 ** rng.uniform(-1.5, 0.5)))
+    return out
+
+
+def _check_nonstationarity(split) -> bool:
+    import numpy as np
+    rng = np.random.default_rng(4)
+    for perm, Hp, Xo, _, _ in _random_pairs(3, 30):
+        s = rng.normal(size=len(perm))
+        s = s + s[perm]
+        out = split(Hp + Xo, perm, s)
+        if out["identity_error"] > 1e-12 * max(1.0, out["dE2"]) or abs(math.sqrt(out["minus_norm_sq"]) - out["commutator_half"]) > 1e-12:
+            return False
+    return True
+
+
+def _nonstationarity_without_the_split(H, R, s):
+    """Mutante: Var_s calculada con H entero en vez de con su parte par."""
+    from core.dual_reflection import nonstationarity_split
+    out = dict(nonstationarity_split(H, R, s))
+    out["var_plus"] = out["dE2"]
+    out["identity_error"] = abs(out["dE2"] - out["var_plus"] - out["minus_norm_sq"])
+    return out
+
+
+def _check_gibbs_orientation(orient) -> bool:
+    return all(orient(Hp, Xo, a, T) >= 0.0 for _, Hp, Xo, a, T in _random_pairs(5, 30))
+
+
+def _check_linear_response(resp) -> bool:
+    import numpy as np
+
+    from core.dual_reflection import evolved_expectation
+    sigma = np.linspace(0.0, 15.0, 31)
+    for _, Hp, Xo, _, _ in _random_pairs(6, 8):
+        v0 = np.linalg.eigh(Hp)[1][:, 0]
+        a = 1e-5
+        num = 0.5 * (evolved_expectation(Hp - a * Xo, Xo, v0, sigma) - evolved_expectation(Hp + a * Xo, Xo, v0, sigma))
+        form = resp(Hp, Xo, sigma, alpha=a)
+        if np.min(form) < -1e-18 or np.max(np.abs(num - form)) > 1e-6 * np.max(np.abs(form)):
+            return False
+    return True
+
+
+def _check_monomial_peaks(peak) -> bool:
+    return abs(peak(2, 1) - 35.2644) < 1e-4 and abs(peak(1, 1) - 45.0) < 1e-12 and abs(peak(1, 2) - 54.7356) < 1e-4
+
+
+_C4_CACHE = {}
+
+
+def _c4_state():
+    if not _C4_CACHE:
+        from core.dual_reflection import c4_ground_state, c4_quantum_basal
+        mesh = c4_quantum_basal(90)
+        _C4_CACHE["mesh"], _C4_CACHE["s"] = mesh, c4_ground_state(mesh)[1]
+    return _C4_CACHE["mesh"], _C4_CACHE["s"]
+
+
+def _check_c4_table(nonstat) -> bool:
+    """La tabla del Basal cuántico en C4 de la revisión del 30-nov (malla de 90; la de 130 coincide a 3e-4)."""
+    mesh, s = _c4_state()
+    table = {0.001: (1.143e-3, 3.57e-10), 0.01: (1.140e-2, 3.57e-7), 0.0554: (6.244e-2, 6.08e-5)}
+    for d, (neutral, oriented) in table.items():
+        out = nonstat(mesh, s, d)
+        if abs(out["dE_neutral"] / neutral - 1.0) > 1.5e-3 or abs(out["oriented_norm"] / oriented - 1.0) > 3e-3:
+            return False
+    return abs(out["chi2"] - 0.1278) < 3e-4
+
+
+def _c4_with_delta_squared(mesh, s, delta0):
+    """Mutante: la parte orientada con δ0² en vez de δ0³."""
+    from core.dual_reflection import c4_nonstationarity
+    out = dict(c4_nonstationarity(mesh, s, delta0))
+    out["oriented_norm"] = out["oriented_norm"] / delta0
+    return out
+
+
+CONTROLS = CONTROLS + (
+    Control("PR1/no-crossing-canon", "H-CONV-1",
+            "lema de no-cruce: con la inclinación del canon el mínimo global queda en θ ≤ 45° y V(Rp) ≤ V(p) del lado de Ep",
+            "core.basal.V0", _check_no_crossing_canon,
+            (("inclinación con el signo cambiado", lambda rho, chi, delta0, **k: __import__("core.basal", fromlist=["V0"]).V0(rho, -chi, delta0)),)),
+    Control("PR1/mixed-coupling", "H-CONV-1",
+            "el acoplo mixto −gδ0²φ_Mφ_E es par: −(g/2)δ0²ρ² + gδ0²χ²",
+            "core.dual_reflection.mixed_coupling_split", _check_mixed_coupling,
+            (("coeficiente g/2 en el término de χ²", lambda g, d, p, q: (-g * d * d * p * q,
+                                                                          -0.5 * g * d * d * (p * p + q * q) + 0.5 * g * d * d * ((p - q) ** 2 / 2))),)),
+    Control("PR1/nonstationarity", "H-ORIG-1",
+            "lema de no estacionariedad dual: ΔE² = Var_s(H₊) + ‖H₋|s⟩‖² y ‖H₋|s⟩‖ = ‖[H, R]|s⟩‖/2",
+            "core.dual_reflection.nonstationarity_split", _check_nonstationarity,
+            (("Var_s con H entero en vez de H₊", _nonstationarity_without_the_split),)),
+    Control("PR1/gibbs-orientation", "H-ORIG-2",
+            "teorema de orientación en equilibrio: ⟨X⟩_Θ ≥ 0 con H = H₊ − αX, α ≥ 0",
+            "core.dual_reflection.gibbs_orientation", _check_gibbs_orientation,
+            (("signo de α cambiado", lambda Hp, X, a, T: __import__("core.dual_reflection", fromlist=["gibbs_orientation"]).gibbs_orientation(Hp, X, -a, T)),)),
+    Control("PR1/linear-response", "H-ORIG-2",
+            "desde el fundamental de H₊, ⟨χ⟩(σ) = 2αΣ|χ_n0|²(1 − cos ω_nσ)/ω_n ≥ 0 a primer orden",
+            "core.dual_reflection.linear_response_from_ground", _check_linear_response,
+            (("sin el factor 2", lambda Hp, X, s, alpha=1.0, state=0: 0.5 * __import__("core.dual_reflection", fromlist=["x"]).linear_response_from_ground(Hp, X, s, alpha=alpha, state=state)),
+             ("desde el primer excitado", lambda Hp, X, s, alpha=1.0, state=0: __import__("core.dual_reflection", fromlist=["x"]).linear_response_from_ground(Hp, X, s, alpha=alpha, state=1)))),
+    Control("PR1/monomial-peaks", "H-CONV-1",
+            "el pico de x^a·y^b sobre un círculo está en tan²θ = b/a: 35.264°, 45° y 54.736°",
+            "core.dual_reflection.monomial_peak_angle", _check_monomial_peaks,
+            (("tanθ = b/a, sin la raíz", lambda a, b: math.degrees(math.atan(b / a))),)),
+    Control("PR1/c4-table", "H-ORIG-1",
+            "el Basal cuántico en C4 reproduce la tabla de la revisión del 30-nov (ΔE neutra y ‖H₋|s⟩‖ = δ0³√⟨χ²⟩, ⟨χ²⟩ = 0.1278)",
+            "core.dual_reflection.c4_nonstationarity", _check_c4_table,
+            (("parte orientada con δ0² en vez de δ0³", _c4_with_delta_squared),)),
+)
+
 __all__ = ["CONTROLS", "Control", "S_TO_A_WHITELIST", "python_corpus", "resolve", "run_check", "s_to_a_importers",
            "sums_of_the_two_s_units", "text_corpus", "unqualified_null_metric"]
