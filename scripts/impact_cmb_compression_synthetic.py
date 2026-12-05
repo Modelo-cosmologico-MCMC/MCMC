@@ -3,7 +3,7 @@
 pide la alternativa R8-A (aceptar la desviación documentada) y lo que el revisor V del informe del 5-dic echa en falta:
 dónde cae el ajuste en el espacio de parámetros.
 
-    python scripts/impact_cmb_compression_synthetic.py [--seeds 20]     # un par de minutos; escribe el JSON y el informe
+    python scripts/impact_cmb_compression_synthetic.py [--seeds 20] [--out-dir DIR]   # un par de minutos; JSON e informe
 
 QUÉ HACE. No lee ningún valor observado: usa el diseño sintético del ensayo de R8 (I.synthetic_parts), y no corre el flujo
 de R8 ni su bootstrap.
@@ -12,8 +12,10 @@ de R8 ni su bootstrap.
    (alternativas_puerta_cmb/cmb_first_order_vs_camb.json).
 2. Usa cinco verdades: el ancla de Planck y ω_b a ±2σ y ±3σ de su prior, que es donde el desajuste de la compresión
    publicada cambia. Para cada verdad toma `--seeds` semillas.
-3. Analiza cada conjunto dos veces, con la compresión publicada (factores constantes, el instrumento del borrador) y con
-   la de R8-B.
+3. Analiza cada conjunto dos veces, con la compresión publicada (factores constantes) y con la de R8-B. Desde la
+   selección del 5-dic el instrumento ya lleva el factor de R8-B, así que la publicada se obtiene fijando ese factor a 1
+   mientras dura el análisis. El JSON publicado se escribió antes, con el factor añadido por fuera: las dos formas dan las
+   mismas cuentas salvo el orden de las multiplicaciones.
 4. Ajusta en cada análisis Q0, el contacto Tc+E2 (ξ ∈ [0, 1]) y el w0waCDM, y anota T = χ²(Q0) − χ²(contacto),
    T_CPL = χ²(Q0) − χ²(w0waCDM) y los parámetros del mejor ajuste.
 
@@ -57,22 +59,15 @@ def _sha(p: Path) -> str:
 
 
 @contextlib.contextmanager
-def first_order_compression(coef: dict, anchor: dict):
-    """Sustituye, mientras dura, el bloque del CMB de I.theory_blocks por el de R8-B: l_A por el factor de primer orden en
-    ω_b y en la materia temprana ω_m (la que ve el CMB). Al salir, el instrumento queda como estaba."""
-    original = I.theory_blocks
-
-    def blocks(bg, design):
-        out = original(bg, design)
-        cmb = np.array(out["cmb"], dtype=float)
-        cmb[1] *= 1.0 + coef["a_b"] * (bg.omega_b - anchor["omega_b"]) + coef["a_m"] * (bg.omega_m_early - anchor["omega_m"])
-        return {**out, "cmb": cmb}
-
-    I.theory_blocks = blocks
+def published_compression():
+    """La compresión publicada (factores constantes del ancla) mientras dura: el factor de primer orden de R8-B, que el
+    instrumento lleva desde la selección del 5-dic, se fija a 1. Al salir, el instrumento queda como estaba."""
+    original = I.cmb_first_order_factor
+    I.cmb_first_order_factor = lambda omega_m_early, omega_b: 1.0
     try:
         yield
     finally:
-        I.theory_blocks = original
+        I.cmb_first_order_factor = original
 
 
 def synthetic_target(models, parts, design, truth, rng):
@@ -96,11 +91,15 @@ def analyse(models, design, target) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seeds", type=int, default=20)
+    ap.add_argument("--out-dir", default=str(ALT), help="dónde escribir el JSON y el informe (por defecto, junto a R8-B)")
     args = ap.parse_args(argv)
+    out_dir = Path(args.out_dir)
     R = _r8()
     assert R.I is I                                     # el mismo módulo: el cambio temporal le llega al guion
     fo = json.loads(FIRST_ORDER.read_text(encoding="utf-8"))
     coef, anchor = fo["correction"], fo["anchor"]
+    if (coef["a_b"], coef["a_m"]) != (I.CMB_FIRST_ORDER["a_b"], I.CMB_FIRST_ORDER["a_m"]):
+        raise SystemExit("FALLO CERRADO: el instrumento no lleva los coeficientes de la comprobación de R8-B")
     models = R.build_models(R.law_profiles(R.Setup()), arm_names=["Tc+E2"])
     sigma_wb = I.CMB_OBS["omega_b"][1]
     rows = []
@@ -111,11 +110,10 @@ def main(argv=None) -> int:
             parts = I.synthetic_parts(seed)
             design = I.make_design("sintético", parts["bao_z"], parts["bao_kind"], parts["bao_cov"], parts["sn_zHD"], parts["sn_W"],
                                    parts["cmb_sigma"], 24, {"kind": "sintético", "seed": seed})
-            with first_order_compression(coef, anchor):
-                target = synthetic_target(models, parts, design, truth, np.random.default_rng([seed, 20261205]))
-            published = analyse(models, design, target)
-            with first_order_compression(coef, anchor):
-                corrected = analyse(models, design, target)
+            target = synthetic_target(models, parts, design, truth, np.random.default_rng([seed, 20261205]))   # con R8-B
+            with published_compression():
+                published = analyse(models, design, target)
+            corrected = analyse(models, design, target)
             dp = {m: {k: corrected["fits"][m]["params"][k] - published["fits"][m]["params"][k] for k in ("Omega_m", "h", "omega_b")
                       if k in published["fits"][m]["params"]} for m in ("Q0", "Tc+E2")}
             rows.append({"omega_b_shift_prior_sigma": shift, "seed": seed, "T_published": published["T"], "T_first_order": corrected["T"],
@@ -141,9 +139,10 @@ def main(argv=None) -> int:
                "model": "Q0 en el ancla de Planck con ω_b desplazado", "omega_b_shift_prior_sigma": list(OMEGA_B_SHIFTS_PRIOR_SIGMA),
                "sigma_omega_b_prior": sigma_wb, "data_compression": "la de R8-B"},
            "seeds": args.seeds, "summary": summary, "rows": rows}
-    ALT.mkdir(parents=True, exist_ok=True)
-    JSON_OUT.write_text(json.dumps(R._plain(doc), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    sha = _sha(JSON_OUT)
+    json_out, md_out = out_dir / JSON_OUT.name, out_dir / MD_OUT.name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_out.write_text(json.dumps(R._plain(doc), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    sha = _sha(json_out)
     L = ["# R8 — impacto del CMB comprimido sobre el estadístico, con datos sintéticos", "",
          f"sha256 del JSON: `{sha}`. Sin letra y sin ningún valor observado: datos sintéticos de Q0 con el CMB de R8-B, "
          "analizados con la compresión publicada y con la de R8-B.", "",
@@ -158,7 +157,7 @@ def main(argv=None) -> int:
           f"{r['T_CPL_published']:.4f} | {r['T_CPL_first_order']:.4f} |" for r in rows]
     L += ["", "Diagnóstico sin letra para la decisión entre R8-A y R8-B. Un ΔT pequeño frente al umbral del bootstrap dice que, "
               "en estos ensayos, la elección de la compresión no movería la letra; no lo demuestra para los datos reales."]
-    MD_OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
+    md_out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"máx |ΔT| = {summary['max_abs_dT']:.4f}, máx |ΔT_CPL| = {summary['max_abs_dT_CPL']:.4f}; sha256 {sha}")
     return 0
 

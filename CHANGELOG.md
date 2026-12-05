@@ -6,6 +6,34 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **R8-B: el CMB comprimido de R8 con un factor de primer orden en l_A, en
+  un borrador nuevo sin congelar (selección del autor del 5-dic).** El autor
+  eligió R8-B («Procede con la opción R8 B»; a Claude Code: «Vuelve a
+  realizarlo y procede con la opción r8B»). Las dos frases y su custodia
+  están en `docs/seleccion_tecnica_r8_b_2026-12-05.md`, que es fichero del
+  protocolo.
+  - **El instrumento.** `cosmology/ecv_mcv_inference.py` multiplica la l_A
+    calibrada en el ancla por 1 + a_b·Δω_b + a_m·Δω_m,early, con los
+    coeficientes de la comprobación de R8-B (a_b = 0.0595548, a_m =
+    0.000814305). La corrección se aplica a la materia temprana, la que ve el
+    CMB. R y ω_b no cambian.
+  - **Lo comprobado.** El instrumento reproduce a 1e-12 la l_A comparada con
+    CAMB en los 115 puntos de la comprobación, y la puerta rehecha con él en
+    los 74 puntos nuevos da 0.0020σ frente a 0.1σ. El control
+    `R8B/first-order-lA` falla con sus tres mutantes: sin el factor, con la
+    materia de hoy y con el signo de a_b invertido.
+  - **Lo que no cambia.** La comprobación anterior, de 33 puntos, sigue
+    publicada con pass = false.
+  - **El borrador.** El de R8 se regenera con el guion: cita las dos
+    comprobaciones y la selección, el alcance de la validación (consistencia
+    numérica con CAMB en ±3σ del ancla, no una validación cosmológica
+    independiente) y, entre lo sabido antes de congelar, la validación y los
+    100 ensayos sintéticos.
+  - **Qué falta.** Nada se congela sin la aprobación del autor que cite su
+    nuevo sha256, y nada lee un dato observado.
+  - **El guion de impacto.** Ahora fija el factor a 1 para la compresión
+    publicada, y reproduce su JSON salvo 2·10⁻¹⁰ en T.
+
 - **Orden de continuación del 5-dic: acciones preparatorias sin congelar,
   alternativas para la puerta del CMB comprimido y el control nulo de
   memoria intrínseca como experimento sin letra.**

@@ -49,9 +49,13 @@ DECISIONS_R8 = ROOT / "docs" / "decisiones_autor_2026-11-14_r8.md"
 APPROVAL = ROOT / "docs" / "aprobacion_autor_r8.md"
 INSTRUCTION = ROOT / "docs" / "instruccion_autor_2026-12-03.md"
 CAMB_CHECK = OUT / "cmb_compression_vs_camb.json"
+R8B_CHECK = OUT / "alternativas_puerta_cmb" / "cmb_first_order_vs_camb.json"
+R8B_DECISION = ROOT / "docs" / "seleccion_tecnica_r8_b_2026-12-05.md"
 PROTOCOL_FILES = ["cosmology/ecv_mcv_background.py", "cosmology/ecv_mcv_inference.py", "scripts/run_ecv_mcv_conversion.py",
                   "cosmology/halo_exchange.py", "cosmology/extended_likelihoods.py", "cosmology/desi_bao.py",
-                  "cosmology/dovekie_sn.py", "dynamics/ecv_exchange.py", "dynamics/ecv_border.py", "scripts/download_data.py"]
+                  "cosmology/dovekie_sn.py", "dynamics/ecv_exchange.py", "dynamics/ecv_border.py", "scripts/download_data.py",
+                  "docs/seleccion_tecnica_r8_b_2026-12-05.md",
+                  "results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json"]
 DATA_MANIFESTS = ["data/manifests/desi_dr2_bao.json", "data/manifests/des_dovekie.json", "data/manifests/union3.json",
                   "data/manifests/pantheonplus.json"]
 PUBLISHED = {"w0": -0.803, "wa": -0.72, "source": "DES-Dovekie + DESI DR2 + CMB, tal como lo cita el informe del 5-nov-2026"}
@@ -182,6 +186,35 @@ def camb_check_summary() -> dict | None:
             "anchor_ratio_code_over_camb": {k: round(v, 6) for k, v in d["anchor_ratio_code_over_camb"].items()}}
 
 
+def r8b_check_summary() -> dict:
+    """Summarise the selected R8-B CAMB validation without replacing the historical failed check."""
+    if not R8B_CHECK.exists():
+        raise FileNotFoundError(f"Falta evidencia CAMB R8-B: {R8B_CHECK}")
+    d = _read(R8B_CHECK)
+    a = d["summary"]
+    if d["published_check"]["pass"] is not False or d["pass"] is not True:
+        raise ValueError("R8-B necesita fallo histórico intacto y validación posterior superada")
+    if a["V1"]["n"] != 64 or a["V2"]["n"] != 10:
+        raise ValueError("Conjunto de validación R8-B modificado")
+    return {"selected": "R8-B", "file": _rel(R8B_CHECK), "sha256": _sha(R8B_CHECK),
+            "camb_version": d["camb_version"],
+            "training_points": d["correction"]["n_training_points"],
+            "validation_points": a["V1"]["n"] + a["V2"]["n"],
+            "a_b": round(d["correction"]["a_b"], 12),
+            "a_m": round(d["correction"]["a_m"], 12),
+            "tolerance_sigma": d["declared_before"]["tolerance_sigma"],
+            "max_sigma_validation": round(max(a["V1"]["l_A_first_order"], a["V2"]["l_A_first_order"]), 9),
+            "max_sigma_validation_R": round(max(a["V1"]["R"], a["V2"]["R"]), 9),
+            "pass": True, "historical_pass": False,
+            "historical_max_sigma": round(d["published_check"]["worst_sigma"]["l_A"], 9),
+            "source": "CAMB 2.0.5; 27 puntos de entrenamiento, 74 de validación; sin datos observacionales",
+            "validated_domain": "±3σ de (ω_m, ω_b, h) alrededor del ancla de Planck (σ = 0.0013, 0.00015 y 0.006), y w0waCDM en "
+                                "las esquinas ±3σ de (ω_b, ω_m); fuera de ese dominio el factor extrapola (en las esquinas a "
+                                f"±4σ, {round(a['extrapolation_4sigma']['l_A_first_order'], 4)}σ, sin puerta)",
+            "reading": "comprobación interna (E8): consistencia numérica de la compresión con CAMB, con sus mismos supuestos de "
+                       "fondo, dentro del dominio validado; no es una validación cosmológica independiente"}
+
+
 def instruction_paragraph(tag: str) -> str:
     return next(ln[2:] for ln in INSTRUCTION.read_text(encoding="utf-8").splitlines() if ln.startswith(f"> **{tag}:**"))
 
@@ -196,6 +229,12 @@ def declared() -> dict:
                 "ΛCDM la expansión medida y queda dentro de la región que los datos prefieren en el plano (w0, wa), sin romper "
                 "la conservación, la positividad de las densidades, la estabilidad ni el crecimiento.",
         "author_decisions": {
+            "selection_r8b": {"file": _rel(R8B_DECISION), "sha256": _sha(R8B_DECISION),
+                              "literal": "Procede con la opción R8 B",
+                              "confirmation_to_claude_code": "Vuelve a realizarlo y procede con la opción r8B",
+                              "scope": "selección para preparar borrador nuevo; no es aprobación para congelar ni ejecutar",
+                              "custody": "la primera frase la registró la sesión que abrió la PR #79; la segunda la escribió el "
+                                         "autor en la sesión de Claude Code el 5-dic. Solo esas dos frases son del autor"},
             "decision_8": {"file": "docs/decisiones_autor_2026-11-13.md", "sha256": _sha(DECISION_8),
                            "summary": "catálogo completo, con el contacto Tc+E2 como hipótesis principal declarada antes; las nueve "
                                       "leyes como alternativas secundarias con corrección por multiplicidad; la conversión constante "
@@ -268,6 +307,7 @@ def declared() -> dict:
             "early_physics": "hipótesis declarada: la conversión actúa solo a z < z_ini = 6, así que r_d, z* y r_s(z*) son los de "
                              "la física estándar con la materia temprana",
             "cmb_check_vs_camb": camb_check_summary(),
+            "cmb_correction_r8b": r8b_check_summary(),
             "sn_sensitivity": {k: {"what": v["what"], "manifest": v["manifest"],
                                    "rule": "entra solo si al correr sus bytes coinciden con el sha256 de su manifiesto; si no, se "
                                            "publica como no disponible"} for k, v in I.SN_SENSITIVITY.items()},
@@ -370,6 +410,12 @@ def declared() -> dict:
             "En uno de esos ensayos el ruido llevó al contacto a su cota, ξ = 1, y su proyección quedó en (w0, wa) ≈ (−0.97, "
             "−0.03): es la única proyección de una ley del catálogo que se ha visto, y concuerda con la expectativa que ya daba "
             "PR-65. No se ha cambiado nada después de verla.",
+            "R8-B (5-dic): la comprobación de 33 puntos con la compresión anterior sigue en pass = false (0.1018σ frente a "
+            "0.1σ). El factor de primer orden de l_A se ajustó a sus 27 puntos ΛCDM y, en 74 puntos nuevos de CAMB, queda en "
+            "0.0020σ con la misma tolerancia. Son cálculos de teoría, sin datos.",
+            "Para decidir entre R8-A y R8-B se ajustaron Q0, el contacto y w0waCDM a 100 conjuntos SINTÉTICOS de Q0 (diseño del "
+            "ensayo, ningún valor observado): la elección de la compresión movió la T del contacto como mucho 0.0052 y los "
+            "mejores ajustes menos de 7·10⁻⁵ en Ω_m y h. No se ha mirado ninguna letra con datos.",
         ],
         "declared_expectation": "Con ξ ≤ 1 el contacto mueve la materia menos de un 5 %; para llegar a w0 ≈ −0.8 haría falta "
                                 "convertir del orden de la mitad de la materia de hoy. Se espera C para el contacto.",
@@ -402,6 +448,14 @@ DECIDED_3DIC = [
      "fuera."),
 ]
 
+DECIDED_5DIC = [
+    ("La compresión del CMB: R8-B",
+     "Elegiste R8-B («Procede con la opción R8 B»; a Claude Code: «Vuelve a realizarlo y procede con la opción r8B»). El "
+     "factor de l_A lleva el primer orden en ω_b y en la materia temprana ω_m,early, la que ve el CMB; R y ω_b no cambian. "
+     "La comprobación de 33 puntos con la compresión anterior queda publicada con pass = false, y la de R8-B se añade "
+     "aparte. La selección prepara este borrador: no lo aprueba ni lo congela."),
+]
+
 REVIEW_POINTS = [
     ("El cierre de halos y la conservación covariante de energía y momento",
      "Tu decisión 3 pide verificarla y deja el resultado en INDETERMINADO si no hay formulación consistente. La comprobación "
@@ -410,18 +464,14 @@ REVIEW_POINTS = [
      "campo suave (un campo suave daría una fuerza que crece como k²). Adopto esa formulación como hipótesis declarada y evalúo "
      "estabilidad y crecimiento con sus dos variantes (déficit ligado y reservorio); si discrepan, INDETERMINADO. Si no aceptas "
      "la formulación de halo compensado, por tu propia regla la letra del contacto sería INDETERMINADO con cualquier dato."),
-    ("La calibración del CMB comprimido, comprobada con CAMB",
-     "Sin los factores del ancla de Planck, l_A sale un 0.275 % alto (9σ) y cualquier modelo con libertad tardía mejoraría a "
-     "ΛCDM por un artefacto. Los factores (R: 0.99997; l_A: 0.99726) usan H0 = 67.27, Ω_m·h² = 0.1432 y Ω_b·h² = 0.02236 de la "
-     "tabla 2 de Planck 2018 VI. La calibración en el ancla supone que el desajuste de definición es constante; CAMB 2.0.5 "
-     "(scripts/check_cmb_compression_camb.py, mismos supuestos de fondo) lo comprueba en 33 puntos: 27 ΛCDM a ±3σ del ancla en "
-     "(ω_m, ω_b, h) y 6 w0waCDM. Frente a la libertad tardía (w0waCDM y h) el desajuste no varía: ≤ 0.001σ. Varía con ω_b "
-     "(±0.09σ a ±3σ) y algo con ω_m (±0.01σ): en las esquinas llega a 0.102σ en l_A, por encima de la tolerancia de 0.1σ fijada "
-     "antes de mirar, así que la comprobación NO pasa, por 0.002σ. Esa dependencia es la misma para todos los modelos (comparten "
-     "la física temprana y ω_b tiene su propio prior). Dos opciones: (a) aceptar el instrumento con la comprobación publicada; "
-     "(b) añadir al factor de l_A una corrección de primer orden en ω_b y ω_m sacada de CAMB, que cambia el instrumento y exige "
-     "un borrador nuevo. Recomiendo (a): lo que podía sesgar el contraste a favor del contacto es la respuesta a la expansión "
-     "tardía, y es nula."),
+    ("El alcance de la validación de R8-B",
+     "La validación compara con CAMB con sus mismos supuestos de fondo (neutrinos sin masa, N_eff = 3.046, T_CMB = 2.7255 K): "
+     "dice que la compresión corregida es consistente con CAMB en ±3σ de (ω_m, ω_b, h) alrededor del ancla, no que el CMB "
+     "comprimido sea una validación cosmológica independiente. Los mejores ajustes quedan anclados por los priors del CMB, "
+     "pero con conversión la materia temprana se aparta de la de hoy (con el contacto y ξ = 1 en el ancla, ω_m,early queda "
+     "0.0069 por debajo de Ω_m·h², unos 5σ del prior de ω_m) y en la extensión exploratoria (constantes hasta 20) puede salir "
+     "del dominio validado: allí el factor extrapola, linealmente. Si lo prefieres, se puede publicar sin letra dónde cae la "
+     "ω_m,early de cada mejor ajuste respecto de ese dominio."),
     ("El CMB comprimido que ya tenía el repositorio",
      "Al validar encontré que cosmology/extended_likelihoods.py integra la distancia a z* con trapecios en 3000 puntos "
      "lineales en z y la sobrestima un 0.17 % (5.7σ en l_A), además del desajuste de definición anterior. R8 no lo usa ni lo "
@@ -460,6 +510,11 @@ def render_md(doc: dict, sha: str | None) -> str:
           f"{doc['author_decisions']['decision_8']['summary']}.",
           f"- Decisiones 1 a 4 de R8 (14-nov), `{doc['author_decisions']['r8']['file']}` (sha256 `{doc['author_decisions']['r8']['sha256'][:12]}…`):"]
     L += [f"  - {s}." for s in doc["author_decisions"]["r8"]["summary"]]
+    selection = doc["author_decisions"].get("selection_r8b")
+    if selection:
+        L += [f"- Selección técnica R8-B (5-dic), `{selection['file']}` (sha256 `{selection['sha256'][:12]}…`): "
+              f"«{selection['literal']}» y, a Claude Code, «{selection['confirmation_to_claude_code']}»; {selection['scope']}. "
+              f"Custodia: {selection['custody']}."]
     ins = doc["author_decisions"].get("instruction_3dic")
     if ins:
         L += [f"- Instrucción del 3-dic, `{ins['file']}` (sha256 `{ins['sha256'][:12]}…`), {ins['note']}:", "", f"  > {ins['r8']}"]
@@ -492,6 +547,16 @@ def render_md(doc: dict, sha: str | None) -> str:
               f"{cc['worst_sigma']['l_A']}σ en l_A (tolerancia {cc['tolerance_sigma']}σ: {'pasa' if cc['pass'] else 'NO pasa'}); "
               f"frente a la expansión tardía y h, {cc['late_time_and_h_max_sigma']}σ; solo ω_b, {cc['omega_b_only_max_sigma']}σ; "
               f"solo ω_m, {cc['omega_m_only_max_sigma']}σ.", ""]
+    r8b = dt.get("cmb_correction_r8b")
+    if r8b:
+        L += [f"**R8-B seleccionada para el nuevo borrador** (`{r8b['file']}`, sha256 `{r8b['sha256'][:12]}…`, "
+              f"CAMB {r8b['camb_version']}). Corrección lineal de l_A sobre ω_m de materia temprana y ω_b. "
+              f"Coeficientes a_b={r8b['a_b']:.9f}, a_m={r8b['a_m']:.9f}. "
+              f"{r8b['training_points']} puntos de entrenamiento y {r8b['validation_points']} de validación; "
+              f"máximo {r8b['max_sigma_validation']:.6f}σ en l_A y {r8b['max_sigma_validation_R']:.6f}σ en R frente al límite "
+              f"{r8b['tolerance_sigma']:.1f}σ: {'pasa' if r8b['pass'] else 'NO pasa'}. Control histórico NO superado "
+              f"({r8b['historical_max_sigma']:.6f}σ). Dominio validado: {r8b['validated_domain']}. Lectura: {r8b['reading']}. "
+              "Esta selección no congela ni aprueba R8.", ""]
     L += ["**Sensibilidad a otras supernovas (sin letra).**", ""]
     L += [f"- **{k}:** {v['what']}; {v['rule']}." for k, v in dt["sn_sensitivity"].items()]
     L += [""]
@@ -527,7 +592,9 @@ def render_md(doc: dict, sha: str | None) -> str:
           "## 13. Lo que se sabe antes de congelar", ""] + [f"- {s}" for s in doc["known_before_freeze"]]
     L += ["", f"**Expectativa declarada.** {doc['declared_expectation']}", "", "## 14. Lo que no afirmará", ""] + [f"- {s}" for s in doc["not_claimed"]]
     if not frozen:
-        L += ["", "## 15. Puntos que conviene revisar antes de congelar", "", "**Decidido el 3-dic (instrucción del autor).**", ""]
+        L += ["", "## 15. Puntos que conviene revisar antes de congelar", "", "**Decidido el 5-dic (selección del autor).**", ""]
+        L += [f"- **{t}.** {body}" for t, body in DECIDED_5DIC]
+        L += ["", "**Decidido el 3-dic (instrucción del autor).**", ""]
         L += [f"- **{t}.** {body}" for t, body in DECIDED_3DIC]
         L += ["", "**Por revisar.**", ""] + [f"{i}. **{t}.** {body}" for i, (t, body) in enumerate(REVIEW_POINTS, 1)]
         L += ["", "## 16. Cómo se congela", "",

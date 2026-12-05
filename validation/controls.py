@@ -510,5 +510,86 @@ CONTROLS = CONTROLS + (
             (("A con un valor distinto por δ₀", _letter_without_common_scale),)),
 )
 
-__all__ = ["CONTROLS", "Control", "S_TO_A_WHITELIST", "python_corpus", "resolve", "run_check", "s_to_a_importers",
+
+# ------------------------------------------------------------------ R8-B: el factor de primer orden de l_A (selección del 5-dic)
+R8B_CHECK = ROOT / "results" / "2026-11-14_ecv_mcv_conversion" / "alternativas_puerta_cmb" / "cmb_first_order_vs_camb.json"
+
+
+def _r8b_background(r: dict):
+    from cosmology import ecv_mcv_background as B
+    Om = r["omega_m"] / r["h"] ** 2
+    if (r["w0"], r["wa"]) == (-1.0, 0.0):
+        return B.solve_background(Om, r["h"], r["omega_b"], B.no_conversion())
+    return B.cpl_background(Om, r["h"], r["omega_b"], r["w0"], r["wa"])
+
+
+def _converting_background():
+    """Un fondo con conversión (q constante, c = 0.05) en el ancla: su materia temprana se aparta de la de hoy."""
+    import numpy as np
+
+    from cosmology import ecv_mcv_inference as I
+    a = I.PLANCK_ANCHOR
+    return I.ShapeModel("conversión constante", [lambda z: np.ones_like(z)]).background(
+        np.array([a["omega_m"] / a["h"] ** 2, a["h"], a["omega_b"], 0.05]))
+
+
+def _check_r8b_lA(theory_blocks) -> bool:
+    """theory_blocks da, en puntos de la validación de R8-B, la l_A corregida que se comparó con CAMB (a 1e-12 y dentro de
+    la tolerancia declarada), y en un fondo con conversión aplica el factor a la materia temprana."""
+    import json
+
+    from cosmology import ecv_mcv_inference as I
+    d = json.loads(R8B_CHECK.read_text(encoding="utf-8"))
+    design = I.synthetic_design(seed=1)
+    k_l, sig, tol = d["anchor_ratio_code_over_camb"]["l_A"], I.CMB_OBS["l_A"][1], d["declared_before"]["tolerance_sigma"]
+    for r in d["points"]["V1"][:8] + d["points"]["V2"]:
+        lA = theory_blocks(_r8b_background(r), design)["cmb"][1]
+        if abs(lA / r["l_A_code_first_order"] - 1.0) > 1e-12 or abs(lA - k_l * r["l_A_camb"]) / sig > tol:
+            return False
+    bg = _converting_background()
+    want = I.cmb_calibration()["l_A"] * I.cmb_first_order_factor(bg.omega_m_early, bg.omega_b) * I._cmb_raw(bg)[1]
+    return abs(theory_blocks(bg, design)["cmb"][1] / want - 1.0) < 1e-12
+
+
+def _r8b_mutant(scale):
+    """Un mutante de theory_blocks: la l_A del instrumento multiplicada por scale(bg)."""
+    def blocks(bg, design):
+        import numpy as np
+
+        from cosmology import ecv_mcv_inference as I
+        out = I.theory_blocks(bg, design)
+        cmb = np.array(out["cmb"], dtype=float)
+        cmb[1] *= scale(bg)
+        return {**out, "cmb": cmb}
+    return blocks
+
+
+def _without_r8b(bg):
+    from cosmology import ecv_mcv_inference as I
+    return 1.0 / I.cmb_first_order_factor(bg.omega_m_early, bg.omega_b)
+
+
+def _with_todays_matter(bg):
+    from cosmology import ecv_mcv_inference as I
+    return I.cmb_first_order_factor(bg.Omega_m * bg.h ** 2, bg.omega_b) / I.cmb_first_order_factor(bg.omega_m_early, bg.omega_b)
+
+
+def _with_flipped_a_b(bg):
+    from cosmology import ecv_mcv_inference as I
+    c = I.CMB_FIRST_ORDER
+    flipped = 1.0 - c["a_b"] * (bg.omega_b - c["omega_b_anchor"]) + c["a_m"] * (bg.omega_m_early - c["omega_m_anchor"])
+    return flipped / I.cmb_first_order_factor(bg.omega_m_early, bg.omega_b)
+
+
+CONTROLS = CONTROLS + (
+    Control("R8B/first-order-lA", "H-DARK-1",
+            "el instrumento de R8 lleva el factor de primer orden de l_A seleccionado el 5-dic: reproduce la l_A comparada con "
+            "CAMB en la validación de R8-B y lo aplica a la materia temprana, no a la de hoy",
+            "cosmology.ecv_mcv_inference.theory_blocks", _check_r8b_lA,
+            (("el instrumento anterior, sin el factor", _r8b_mutant(_without_r8b)),
+             ("el factor con la materia de hoy", _r8b_mutant(_with_todays_matter)),
+             ("el signo de a_b invertido", _r8b_mutant(_with_flipped_a_b)))),
+)
+
+__all__ =["CONTROLS", "Control", "S_TO_A_WHITELIST", "python_corpus", "resolve", "run_check", "s_to_a_importers",
            "sums_of_the_two_s_units", "text_corpus", "unqualified_null_metric"]

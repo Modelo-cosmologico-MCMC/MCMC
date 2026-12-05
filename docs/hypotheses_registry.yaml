@@ -346,11 +346,12 @@ hypotheses:
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
     notes: >-
       Las decisiones 1 a 4 de R8 (14-nov) están en docs/decisiones_autor_2026-11-14_r8.md. La preinscripción de R8 está
-      en borrador (versión del 3-dic, con la instrucción del autor), sin congelar y sin datos. La comprobación del CMB
-      comprimido frente a CAMB sigue en pass = false; las alternativas R8-A y R8-B para la decisión del autor están en
-      results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb (orden de continuación del 5-dic, punto 2).
+      en borrador, sin congelar y sin datos: versión del 5-dic, con la instrucción del autor del 3-dic y la compresión del
+      CMB de R8-B, que el autor eligió el 5-dic (docs/seleccion_tecnica_r8_b_2026-12-05.md). La comprobación del CMB
+      comprimido anterior frente a CAMB sigue en pass = false; la de R8-B pasa (results/2026-11-14_ecv_mcv_conversion/
+      alternativas_puerta_cmb). Para congelar hace falta la aprobación del autor citando el sha256 del borrador nuevo.
     tests:
-      - {test_id: T-DARK-1, kind: preinscrito-en-borrador, pr: "#72 (R8, borrador)", dimensions: [empiria],
+      - {test_id: T-DARK-1, kind: preinscrito-en-borrador, pr: "#72 y #79 (R8 con R8-B, borrador)", dimensions: [empiria],
          letter_effects: {A: {empiria: favorecida}, C: {empiria: excluida}}}
     claims: [brazo-dos-sentidos-todas-las-posibilidades, intercambio-masa-borde-ecv, mcv-equilibrio-c, ley-q-catalogo-r8]
     pending_author_decisions: []

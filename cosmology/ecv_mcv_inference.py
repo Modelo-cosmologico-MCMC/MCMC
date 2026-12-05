@@ -337,9 +337,40 @@ def cmb_calibration() -> dict:
             "anchor": dict(PLANCK_ANCHOR)}
 
 
+# R8-B: corrección de primer orden validada frente a CAMB 2.0.5.
+# Ajustada exclusivamente sobre los 27 puntos LCDM del diagnóstico publicado.
+# Las 74 configuraciones independientes V1/V2 son la validación externa al ajuste,
+# NO datos cosmológicos observados. R permanece intacto.
+# Alcance: consistencia numérica con CAMB, con sus mismos supuestos de fondo, en ±3σ de (ω_m, ω_b, h) alrededor del
+# ancla (a ±4σ, 0.003σ); no es una validación cosmológica independiente. Fuera de ese dominio el factor extrapola.
+# Los coeficientes son los de results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json
+# (un test exige que coincidan exactamente).
+CMB_FIRST_ORDER = {
+    "a_b": 0.05955477961170529,
+    "a_m": 0.0008143045553429399,
+    "omega_b_anchor": PLANCK_ANCHOR["omega_b"],
+    "omega_m_anchor": PLANCK_ANCHOR["omega_m"],
+}
+
+
+def cmb_first_order_factor(omega_m_early: float, omega_b: float) -> float:
+    """Factor relativo de l_A de R8-B, igual a 1 en el ancla.
+
+    omega_m_early es la densidad física de materia ANTES de la conversión,
+    no la materia actual. Esta función no altera R ni omega_b.
+    """
+    factor = (1.0
+              + CMB_FIRST_ORDER["a_b"] * (omega_b - CMB_FIRST_ORDER["omega_b_anchor"])
+              + CMB_FIRST_ORDER["a_m"] * (omega_m_early - CMB_FIRST_ORDER["omega_m_anchor"]))
+    if not math.isfinite(factor) or factor <= 0.0:
+        raise ValueError("Corrección CMB R8-B fuera de su dominio físico")
+    return float(factor)
+
+
 def theory_blocks(bg: Background, design: Design) -> dict:
     """Los tres bloques sin blanquear: BAO (en el orden del diseño), g(z) = 5·log10(χ/z) en los nodos y (R, l_A, ω_b), estos
-    dos con la calibración de cmb_calibration."""
+    dos con la calibración de cmb_calibration; l_A lleva además el factor de primer orden de R8-B (cmb_first_order_factor)
+    en ω_b y en la materia temprana ω_m,early, la que ve el CMB, no la de hoy."""
     rd = r_drag_mpc(bg.omega_b, bg.omega_m_early)
     dh0 = C_KMS / (100.0 * bg.h)
     chi, E = bg.chi_of_z(design.bao_z), bg.E_of_z(design.bao_z)
@@ -357,7 +388,9 @@ def theory_blocks(bg: Background, design: Design) -> dict:
     sn = 5.0 * np.log10(bg.chi_of_z(design.sn_nodes) / design.sn_nodes)
     cal = cmb_calibration()
     R, lA, z_star = _cmb_raw(bg)
-    return {"bao": bao, "sn": sn, "cmb": np.array([cal["R"] * R, cal["l_A"] * lA, bg.omega_b]), "z_star": z_star, "r_d": rd}
+    return {"bao": bao, "sn": sn,
+            "cmb": np.array([cal["R"] * R, cal["l_A"] * cmb_first_order_factor(bg.omega_m_early, bg.omega_b) * lA,
+                             bg.omega_b]), "z_star": z_star, "r_d": rd}
 
 
 def whiten(blocks: dict, design: Design) -> np.ndarray:
