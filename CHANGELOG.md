@@ -43,6 +43,93 @@ estado en que afirme exactamente lo que hace»).
   perdió con el contenedor antes de subirse y se ha reconstruido; el ensayo
   sintético reproduce las cifras de entonces.
 
+- **Rutas de cruce de la diagonal en borrador (PR-2 del Plan de pruebas del
+  29-nov): las cuatro salidas del lema de no-cruce como brazos de una
+  preinscripción, sin congelar y sin corridas.** `core/crossing_routes.py`:
+  detector del primer cruce de θ = π/4, lectura de Florencia (cambio de
+  signo de ρ²·cos 2θ), opciones del reloj S por brazo (a, signo de la parte
+  orientada que depende de S con ½μ²χ²; b, J∇C; c, corriente κΣ̇ê_E; d, θ_imp
+  como control) y regla de letras: A con una sola escala común a los tres δ₀.
+  `scripts/run_crossing_routes.py` escribe el borrador, con el brazo a
+  marcado «pendiente de D-4». Hallazgo antes de congelar: con la inclinación
+  del canon, el reloj por defecto ya da T₀/c̄δ₀³ = 1.074, 1.133 y 1.304 en la
+  rejilla, así que el criterio literal del 10 % impediría la A en dos δ₀.
+  Versión del 3-dic, con la instrucción del autor: el criterio compara T₀ con
+  el reloj por defecto y la desviación respecto de c̄δ₀³ se publica aparte;
+  angular_A = 1 queda fija y la D-4 sigue abierta. La preinscripción solo
+  falla cerrado ya por la aprobación del autor, que debe citar el sha256 del
+  borrador nuevo. Dos controles nuevos con mutantes. Fila
+  `rutas-de-cruce-t-conv-2` (experimento-no-ejecutado).
+
+- **Prueba ciega de λ en borrador (PR-4 del Plan de pruebas del 29-nov):
+  la cascada de R6 con pesos de leyes que no contienen el 10, sin congelar y
+  sin corridas.** `core/cascade_weight_laws.py`: la Cadena de Álgebras da
+  (2, 4, 8, 16), con cocientes nominales 3 y 7/3; la marginalidad del
+  séxtico (Prop. H.1) da (6, 4, 2, 0), con V3D a peso cero; la herencia en
+  cadena queda pendiente de definición (sale de un cálculo del Proyecto fuera
+  del repositorio). `scripts/run_blind_lambda.py` escribe el borrador con la
+  regla, las puertas, los brazos y la rejilla de la ronda 2 de R6, leídos de
+  su preinscripción congelada (629cf13a…). Su análisis aplica la misma
+  función de celda, que da las letras publicadas de R6 sobre sus corridas.
+  Expectativa escrita antes: C. Versión del 3-dic, con la instrucción del
+  autor (`docs/instruccion_autor_2026-12-03.md`): se congelarán (ii) y (iii),
+  con el peso cero de V3D leído C por construcción y sin peso artificial; la
+  (i) queda aplazada hasta recuperar su definición original. La preinscripción
+  solo falla cerrado ya por la aprobación del autor, que debe citar el sha256
+  del borrador nuevo. Dos controles nuevos con mutantes. Fila
+  `lambda-ciega-t-casc-1` (experimento-no-ejecutado). R6 queda cerrado con su
+  lectura: no deriva λ.
+
+- **Registro de hipótesis con estados por dimensión y un guion que propone
+  sin escribir (PR-0a del Plan de pruebas del 29-nov).**
+  `docs/hypotheses_registry.yaml`: quince filas, del origen (H-ORIG-0 a
+  H-ORIG-3) a la materia y la energía oscuras (H-DARK-1, H-DARK-2), el reloj
+  (H-CRON-1) y los expedientes H-ORIG-INT-002, H-ORIG-C4-001 y H-ORIG-T3-001.
+  Cada una separa el texto del autor (literal en el repositorio en tres
+  filas, externo en dos, pendiente en diez) de la forma técnica, y lleva el
+  estado por ontología, matemática, física, computación y empiria con los
+  términos del Informe de avances del 29-nov. `scripts/update_hypotheses.py`
+  valida el registro y PROPONE lo que piden las letras de
+  `results/*/analysis.json`: una letra solo toca las dimensiones declaradas,
+  la ontología nunca, y un B o un INDETERMINADO solo deja history. Hoy propone
+  dos entradas de history para H-CASC-1 (R6) y ningún cambio de estado. Vista
+  `docs/matriz_hipotesis.md` con test de no divergencia. Fila
+  `registro-de-hipotesis` (interno). Ningún estado sube.
+
+- **La reflexión dual fija el signo: lema de no-cruce, lema de no
+  estacionariedad dual y teoremas de orientación (PR-1 del Plan de pruebas,
+  con los añadidos del 30-nov y del 2-dic).** `core/dual_reflection.py`. Si la
+  parte impar de V es ≥ 0 del lado de Ep, el mínimo global está en θ ≤ 45° y
+  P(Mp) ≥ 1/2: se cumple en 400 potenciales aleatorios propios, y con la
+  parte impar de signo cambiado los mínimos pasan al lado de Ep (en el canon,
+  de 0° a 90°). Cumplen la hipótesis ½μ²χ², las potencias pares de χ, el
+  acoplo −gφ_M²φ_E y el −gδ0²φ_Mφ_E, cuyos ángulos de la revisión de
+  H-ORIG-INT-002 se reproducen; la circulación J∇C con C = V no cambia los
+  puntos fijos; el armónico ρ⁶cos 6θ no la cumple. ΔE² = Var_s(H₊) + ‖H₋|s⟩‖²
+  a 1e-12, y el Basal cuántico en C4 reproduce la tabla del 30-nov
+  (⟨χ²⟩ = 0.1278; pendientes 0.997 y 3.000). En equilibrio ⟨X⟩_Θ ≥ 0 con
+  H = H₊ − αX; desde el fundamental de H₊ la respuesta lineal es ≥ 0 en todo σ,
+  y desde un excitado no. Siete controles nuevos con sus mutantes. Fila
+  `no-cruce-y-orientacion-dual` (interno). Comprobación interna (E8): son
+  teoremas bajo hipótesis, no un cruce ni una orientación demostrados en la
+  física.
+
+- **Regresiones del manual como tests reales, guarda de mutantes y
+  precondición del mapa de Victoria (PR-0b del Plan de pruebas del 29-nov).**
+  `tests/test_reg_mdr_001.py`: con tensión nula las tres implementaciones de
+  la métrica recuperan el fondo (g_tt(0) = −1; N = e^{Φ_ten} = 1; N = r/r̄ = 1),
+  y queda registrada la discrepancia D1 de normalización a primer orden
+  (1 + ζΦ/(2M_Pl) frente a 1 + Φ). `tests/test_reg_s001_002.py`: el tiempo
+  nace en S₁,₀₀₁; s_to_a(1.001) = 1/e y z = e − 1 son convención LEGACY_V32,
+  iguales con cualquier S_hoy; las tres lecturas de S₄ quedan escritas y
+  ninguna derivada; s_to_a solo se importa desde la lista blanca; las dos
+  unidades de S no se suman. `validation/controls.py` registra cada control
+  con su objetivo y sus mutantes, y `tests/test_checks_can_fail.py` exige que
+  pase con el repositorio, que lo llame y que falle con cada mutante.
+  `core.victoria.return_map` falla con A = γR·ē/m̄² ≤ 0, como
+  `lydia_exponent`: antes, con ē = −1, devolvía δ negativo sin aviso. Con
+  ē = 1 ninguna cifra cambia. Fila `regresiones-manual-y-mutantes` (interno).
+
 ## Sin publicar — noviembre de 2026
 
 - **Cascada de habilitación con direcciones latentes (R6 del plan del 11-nov;
