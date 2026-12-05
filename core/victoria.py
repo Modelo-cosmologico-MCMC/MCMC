@@ -86,10 +86,16 @@ def return_map(delta: float, gamma_R: float, *, delta_min: float,
     - δ < δ0_min → 0 (SILENCIO DE VICTORIA: el ciclo no arranca)
     - lineal A·δ cerca del origen (H.7)
     - saturación en δ_sat (Techo de Victoria: T0 ≤ W_max)
+
+    Precondición, la misma que en lydia_exponent: A = γR·ē/m̄² > 0. El mapa transporta la magnitud de δ; el signo
+    de la orientación vive en el generador (ē y el Modo de Memoria), no en δ. Con A ≤ 0 (por ejemplo ē < 0) el mapa
+    devolvería una imperfección negativa sin aviso, así que falla cerrado (revisión del 2-dic de H-ORIG-C4-001).
     """
+    A = lydia_gain(gamma_R, m_bar, e_bar)
+    if A <= 0.0:
+        raise ValueError("La ganancia A = γR·ē/m̄² debe ser positiva: el mapa de Victoria transporta la magnitud de δ")
     if delta < delta_min:
         return 0.0
-    A = lydia_gain(gamma_R, m_bar, e_bar)
     return float(min(A * delta, delta_sat))
 
 

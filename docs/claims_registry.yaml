@@ -3217,3 +3217,39 @@ claims:
     evidence_level: hueco declarado con test que reproduce las tres incoherencias (comprobación interna del texto, E8); sin datos, sin corridas del interior
     status: hueco-declarado
     artifact: "—"
+
+  - claim_id: regresiones-manual-y-mutantes
+    entity: Regresiones obligatorias REG-MDR-001 y REG-S001-002 del manual del Consejo como tests reales, guarda de mutantes para los controles y precondición A > 0 del mapa de Victoria (PR-0b del Plan de pruebas del 29-nov; 2-dic-2026)
+    law: "manual del Consejo v0.7, §29 y §36 (REG-MDR-001 y REG-S001-002); Ap. A.7 (N = e^{Φ_ten}); Def. 6.4 (N = r/r̄); Axioma 6 (el tiempo nace en S₁,₀₀₁); Teo. 10.6 y ec. H.7 (mapa de Victoria, A = γR·ē/m̄²)"
+    derivation: >-
+      Las dos regresiones del manual pasan de expresiones constantes a
+      comprobaciones del código. REG-MDR-001, con tensión nula las tres
+      implementaciones de la métrica recuperan el fondo y no una métrica
+      nula (g_tt(0) = −1 en quantum/mdual_metric; Φ_ten = ln N = 0 con N = 1
+      en core.s_clock, la inversa del lapso del Ap. A.7; N = r/r̄ = 1 en la
+      Ley de Cronos). Se registra la discrepancia D1, a primer orden el
+      lapso de la métrica dual es 1 + ζΦ/(2M_Pl) y el del Ap. A.7, 1 + Φ.
+      REG-S001-002, el tiempo nace en S₁,₀₀₁ (afirmación ontológica);
+      s_to_a(1.001) = 1/e y z = e − 1 con cualquier S_hoy (convención
+      LEGACY_V32); tres lecturas de la misma S₄ escritas y ninguna derivada;
+      s_to_a solo se importa desde la lista blanca y ningún ajuste la usa;
+      las unidades pregeométrica y posterior de S no se suman en ningún
+      sitio. Cada comprobación es un control de validation/controls.py con
+      su objetivo y al menos un mutante (un signo, un coeficiente o un
+      término cambiado); tests/test_checks_can_fail.py exige que pase con el
+      código del repositorio, que lo llame de verdad y que falle con cada
+      mutante. Además, core.victoria.return_map falla con A ≤ 0, como ya
+      hacía lydia_exponent; antes, con ē = −1 devolvía δ = −0.03 para
+      δ = 0.02 sin aviso (hallazgo de la revisión del 2-dic de
+      H-ORIG-C4-001). Con ē = 1 ninguna cifra cambia.
+    implementation: validation/controls.py + core/victoria.py
+    test: tests/test_checks_can_fail.py + tests/test_reg_mdr_001.py + tests/test_reg_s001_002.py
+    observable: "—"
+    dataset: "—"
+    falsifier: >-
+      comprobación interna. La invalidaría un control que pasara con alguno
+      de sus mutantes, o una implementación de la métrica que con tensión
+      nula diera una métrica nula
+    evidence_level: comprobación interna (E8) del código y de sus guardas; ninguna cifra física nueva
+    status: interno
+    artifact: "—"
