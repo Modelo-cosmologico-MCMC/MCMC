@@ -4,7 +4,7 @@
 
 Assumptions, completed derivations, calibrations, falsifiers and gaps, on one page. Every cell is generated from the canonical registry (`docs/claims_registry.yaml`) and the dictionary bridges table (`docs/diccionario_puentes.md`): what is shown is the registry, not a narrative. Statuses follow the epistemological errata FE-08-2026: "internal" means an internal consistency check passed (E8), never a physical demonstration. The registry is written in Spanish; the frame and the status vocabulary are translated here, and the per-claim texts are quoted verbatim in Spanish from the registry, which remains the source.
 
-Source: `docs/claims_registry.yaml`, sha256 `b27e0072ed596c397f7656ae78c059dd8a0a48d77022aa09a83c024e2ce67c56`; 96 rows.
+Source: `docs/claims_registry.yaml`, sha256 `e5127e229d2e3271344e3d07add32dccb99d76e4cc68ad9e1d289b51a9bec482`; 97 rows.
 
 ## 1. Matrix by category
 
@@ -15,7 +15,7 @@ Source: `docs/claims_registry.yaml`, sha256 `b27e0072ed596c397f7656ae78c059dd8a0
 | Calibrations: numbers fitted to data or anchored externally, with declared status | 4 | `funcional-masas`, `higgs-auditoria`, `wkb-calibrado`, `mapa-s-z-convencion` |
 | Preregistered: frozen protocols without an outcome yet | 1 | `sculptor-mcv-c` |
 | Negative results: executed experiments with a null or contrary outcome, published as such | 5 | `beta-extra-cribado`, `beta-candidato3-sentido-flujo`, `fp-beta-desenlace-a`, `desi-dr2-6a`, `ajustes-produccion` |
-| Gaps: declared gaps, claims without a derivation, and experiments not run (missing data, fail-closed) | 10 | `decada-discriminante`, `5e-falsacion-cruzada`, `ngen-3`, `c-lieb-robinson-identificacion`, `diccionario-primordial-cosmologico`, `diccionario-unidad-S-post-florencia`, `sculptor-perfil-sigma-los`, `umbrales-retraccion-maestro`, `lambda-ciega-t-casc-1`, `rutas-de-cruce-t-conv-2` |
+| Gaps: declared gaps, claims without a derivation, and experiments not run (missing data, fail-closed) | 11 | `decada-discriminante`, `5e-falsacion-cruzada`, `ngen-3`, `c-lieb-robinson-identificacion`, `diccionario-primordial-cosmologico`, `diccionario-unidad-S-post-florencia`, `ley-q-catalogo-r8`, `sculptor-perfil-sigma-los`, `umbrales-retraccion-maestro`, `lambda-ciega-t-casc-1`, `rutas-de-cruce-t-conv-2` |
 
 ## 2. Bridges of the primordial → cosmological dictionary
 
@@ -154,6 +154,7 @@ What would refute or bound each claim, as declared in the registry (quoted in Sp
 | `c-lieb-robinson-identificacion` | claim not derived | una v_LR calculada sobre la cadena discretizada distinta de la c_eff del flujo (5.3) refutaría la identificación | — |
 | `diccionario-primordial-cosmologico` | declared gap | — (no hay afirmación contrastable hasta que exista la fórmula) | results/2026-09-21_s_clock |
 | `diccionario-unidad-S-post-florencia` | declared gap | — (no hay afirmación contrastable hasta que Σ̇_post y T_sellada se deriven) | results/2026-09-21_s_clock |
+| `ley-q-catalogo-r8` | experiment not run | cuando la preinscripción se congele, la letra C del contacto con ξ en [0, 1] (sin mejora significativa frente a Q = 0 o con una condición física incumplida). Como instrumento lo invalidaría no reproducir la Δ de PR-65, que la cuadratura y el integrador independiente discrepen, o que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete | results/2026-11-14_ecv_mcv_conversion/preregistration_draft.json |
 | `sculptor-perfil-sigma-los` | experiment not run | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | declared gap | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
 | `lambda-ciega-t-casc-1` | experiment not run | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration_draft.json |

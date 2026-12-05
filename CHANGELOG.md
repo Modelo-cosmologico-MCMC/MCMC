@@ -6,6 +6,43 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **R8, el catálogo de conversión ECV–MCV frente a DESI DR2, DES-Dovekie y el
+  CMB comprimido (PR-5 del Plan de pruebas del 29-nov): instrumento y
+  preinscripción en borrador, sin congelar ni datos.**
+  `docs/decisiones_autor_2026-11-14_r8.md` recoge literalmente las cuatro
+  decisiones de R8 del 14-nov: constantes en [0, 1] con extensión sin letra,
+  letra por mejora significativa (p < 0.05) y compatibilidad con la región
+  conjunta del 95 % de (w0, wa), cierre de perturbaciones que traza los halos,
+  y revisión del borrador antes de congelar. `cosmology/ecv_mcv_background.py`
+  resuelve el fondo con la energía conservada (cuadratura exacta con el cierre
+  plano hoy, comprobada por un integrador independiente). El contacto es
+  q = ξ·q_Tc − q_E2, con la evaporación sin constante, y lleva 26 brazos
+  secundarios sin duplicados (E4 equivale a no tenerla). El crecimiento lineal
+  tiene dos cierres, cada uno con las dos variantes del déficit de ECV.
+  `cosmology/ecv_mcv_inference.py` contiene el vector teórico con el CMB
+  anclado en el ΛCDM medio de Planck (l_A × 0.99726), la región del w0waCDM,
+  la proyección sin datos, el bootstrap paramétrico bajo Q = 0 (sin Wilks) y
+  la corrección de Holm. `scripts/run_ecv_mcv_conversion.py` no congela sin
+  la aprobación escrita del autor que cite el sha256 del borrador, y no corre
+  sin la preinscripción. El borrador
+  (`results/2026-11-14_ecv_mcv_conversion/preregistration_draft.md`) va en su
+  versión del 3-dic, con la instrucción del autor
+  (`docs/instruccion_autor_2026-12-03.md`):
+  - rige la decisión 2, y el ΔBIC del plan se publica como diagnóstico
+    secundario sin letra;
+  - Union3 (en el repositorio, verificado), Pantheon+ (con sus bytes
+    verificados) y DES-SN5YR (no ingerido) son sensibilidades sin letra que no
+    bloquean el contraste principal;
+  - `scripts/check_cmb_compression_camb.py` compara el CMB comprimido con
+    CAMB 2.0.5 en 33 puntos. El desajuste no varía con la expansión tardía
+    (≤ 0.001σ), pero llega a 0.102σ en l_A en las esquinas ±3σ de ω_b y ω_m,
+    por encima de la tolerancia de 0.1σ fijada antes: la comprobación no pasa
+    por 0.002σ y queda como punto de revisión.
+
+  Fila `ley-q-catalogo-r8` (experimento-no-ejecutado). Lo escrito el 14-nov se
+  perdió con el contenedor antes de subirse y se ha reconstruido; el ensayo
+  sintético reproduce las cifras de entonces.
+
 - **Rutas de cruce de la diagonal en borrador (PR-2 del Plan de pruebas del
   29-nov): las cuatro salidas del lema de no-cruce como brazos de una
   preinscripción, sin congelar y sin corridas.** `core/crossing_routes.py`:

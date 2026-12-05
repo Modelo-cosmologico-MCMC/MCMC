@@ -1926,6 +1926,58 @@ claims:
     status: condicional
     artifact: results/2026-10-24_halo_exchange
 
+  - claim_id: ley-q-catalogo-r8
+    entity: R8 (PR-5 del Plan de pruebas) — el catálogo de conversión ECV–MCV frente a DESI DR2, DES-Dovekie y el CMB comprimido, con el contacto Tc+E2 como hipótesis principal; instrumento con tests sintéticos y preinscripción en borrador, sin congelar ni datos (decisión 8 del 13-nov, decisiones 1 a 4 de R8 del 14-nov; 2-dic-2026)
+    law: "ec. 7 del bloque, ρ̇_M + 3Hρ_M = +Q y ρ̇_E = −Q con Q = q(z)·H·ρ_E; leyes por halo de cosmology/halo_exchange.py (PR-65); decisión 8 del autor (docs/decisiones_autor_2026-11-13.md) y decisiones 1 a 4 de R8 (docs/decisiones_autor_2026-11-14_r8.md)"
+    derivation: >-
+      R8 del plan del 11-nov (PR-5 del Plan de pruebas del 29-nov). El fondo
+      responde a cada ley del catálogo conservando la energía: en u = ln(1 + z)
+      es una cuadratura exacta con el cierre plano impuesto hoy, comprobada
+      por un integrador independiente a 1e-7, y la materia temprana que ve el
+      CMB es la anterior a la conversión (cosmology/ecv_mcv_background.py). El
+      contacto es q = ξ·q_Tc − q_E2: la condensación lleva ξ y la evaporación
+      no lleva constante, como pide la decisión 1; con ξ = 0 queda la
+      evaporación, así que el contacto no contiene a ΛCDM. Secundarios, las
+      leyes sueltas y las combinaciones de dos sentidos sin duplicar (E4,
+      acotada por F_BH = 1e-5, equivale a no tenerla), 26 brazos. Control
+      fenomenológico, la conversión constante en tiempo cósmico con la energía
+      entrando en la MCV. Crecimiento lineal con el cierre que traza los halos
+      (δQ = Q·δ_M, principal) y el homogéneo (sensibilidad), cada uno con las
+      dos variantes del déficit de ECV que exige la conservación covariante
+      con la ECV como vacío puro. La estadística (cosmology/ecv_mcv_inference.py)
+      ajusta con cotas el vector DESI DR2 + DES-Dovekie (compresión exacta con
+      M marginalizada) + CMB comprimido anclado en el ΛCDM medio de Planck,
+      traza la región conjunta del 95 % del w0waCDM, proyecta cada brazo al
+      plano sin datos y calibra la significación con un bootstrap paramétrico
+      bajo Q = 0, sin Wilks, con Holm para los secundarios. Cifras de los
+      tests, sin datos: Δ del contacto −0.006 / +0.006 / +0.045 con ξ = 0.1 /
+      0.3 / 1 (las de PR-65); conversión constante con conservación,
+      wa/(1 + w0) = −0.77 y −1.06 para w0 = −0.90 y −0.803; calibración del
+      CMB, l_A × 0.99726 (R sin cambio a 3e-5). El instrumento se escribió el
+      14-nov, se perdió con el contenedor antes de subirse y se reconstruyó el
+      2-dic; el ensayo sintético reproduce las cifras de entonces. Con la
+      instrucción del autor del 3-dic, rige la decisión 2, el ΔBIC = −T +
+      Δk·ln n se publica sin letra y Union3, Pantheon+ y DES-SN5YR son
+      sensibilidades sin letra que solo entran con sus bytes verificados
+      contra su manifiesto (Union3 lo está; Pantheon+ no tiene sus bytes en
+      este clon; DES-SN5YR no está ingerido). Frente a CAMB 2.0.5 en 33
+      puntos, el desajuste del CMB comprimido no varía con la expansión
+      tardía (≤ 0.001σ) y llega a 0.102σ en l_A en las esquinas ±3σ de ω_b y
+      ω_m (tolerancia 0.1σ: no pasa por 0.002σ).
+    implementation: cosmology/ecv_mcv_background.py + cosmology/ecv_mcv_inference.py + scripts/run_ecv_mcv_conversion.py + scripts/check_cmb_compression_camb.py
+    test: tests/test_ecv_mcv_background.py + tests/test_ecv_mcv_inference.py + tests/test_ecv_mcv_lock.py + tests/test_ecv_mcv_sensitivity.py
+    observable: "BAO de DESI DR2, supernovas de DES-Dovekie y CMB comprimido de Planck 2018, ninguno consultado; fσ8 de la compilación del repositorio como condición"
+    dataset: "— (ningún valor observado leído: del experimento real solo covarianzas y redshifts; observed_target falla cerrado sin la preinscripción congelada)"
+    falsifier: >-
+      cuando la preinscripción se congele, la letra C del contacto con ξ en
+      [0, 1] (sin mejora significativa frente a Q = 0 o con una condición
+      física incumplida). Como instrumento lo invalidaría no reproducir la Δ
+      de PR-65, que la cuadratura y el integrador independiente discrepen, o
+      que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete
+    evidence_level: "instrumento sin datos (E8), sin congelar: la preinscripción espera la revisión del autor (decisión 4); rige la decisión 2 y el ΔBIC es un diagnóstico sin letra (instrucción del 3-dic); la comprobación del CMB comprimido frente a CAMB no pasa por 0.002σ y queda como punto de revisión"
+    status: experimento-no-ejecutado
+    artifact: results/2026-11-14_ecv_mcv_conversion/preregistration_draft.json
+
 
   - claim_id: sculptor-mcv-c
     entity: La MCV (c) en Sculptor — el perfil σ_los(R) binado de Walker et al. 2009 (binning de PR-W) frente al Jeans isotermo con autointercambio empalmado con una envoltura NFW de molestia, con las estrellas de Plummer (Υ⋆ ∈ {1, 2, 3}) en el potencial y σ_x/m global; preinscripción y banco de modelos congelados antes de los bytes (23-oct-2026)

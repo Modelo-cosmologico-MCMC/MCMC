@@ -295,11 +295,13 @@ hypotheses:
       fisica: {estado: pendiente, detalle: "Pendiente"}
       computacion: {estado: implementada, detalle: "Implementada (#62–#65)"}
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
-    notes: "Las decisiones 1 a 4 de R8 (14-nov) están en la rama de R8 (#72), con la preinscripción en borrador."
+    notes: >-
+      Las decisiones 1 a 4 de R8 (14-nov) están en docs/decisiones_autor_2026-11-14_r8.md. La preinscripción de R8 está
+      en borrador (versión del 3-dic, con la instrucción del autor), sin congelar y sin datos.
     tests:
       - {test_id: T-DARK-1, kind: preinscrito-en-borrador, pr: "#72 (R8, borrador)", dimensions: [empiria],
          letter_effects: {A: {empiria: favorecida}, C: {empiria: excluida}}}
-    claims: [brazo-dos-sentidos-todas-las-posibilidades, intercambio-masa-borde-ecv, mcv-equilibrio-c]
+    claims: [brazo-dos-sentidos-todas-las-posibilidades, intercambio-masa-borde-ecv, mcv-equilibrio-c, ley-q-catalogo-r8]
     pending_author_decisions: []
     reopen_condition: "la preinscripción de R8 congelada y su corrida"
     history: []
