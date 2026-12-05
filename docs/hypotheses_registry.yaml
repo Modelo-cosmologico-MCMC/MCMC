@@ -1,0 +1,411 @@
+# Registro de hipótesis del MCMC (PR-0a del Plan de pruebas del 29-nov-2026, con los añadidos del 30-nov y del 2-dic).
+#
+# Una fila por hipótesis abierta. El texto del autor va separado de la forma técnica (Política B del manual del Consejo,
+# §2 y §20). El estado se lleva por dimensión (ontología, matemática, física, computación y empiria): cada celda tiene un
+# término del vocabulario y el detalle literal del documento de donde sale.
+#
+# Reglas que aplica scripts/update_hypotheses.py, que PROPONE y no escribe:
+#   - Una letra solo toca las dimensiones que su preinscripción declara (campo `dimensions` de cada prueba).
+#   - La dimensión ontológica solo cambia con un acta docs/decisiones_autor_*.md citada por su sha256.
+#   - Un B o un INDETERMINADO no cambia ningún estado: deja una entrada en history.
+#
+# Estados de partida: tabla «Estado por dimensión de cada parte del modelo» del Informe de avances del 29-nov (la
+# correspondencia entre sus «partes» y estos identificadores la fija esta sesión: el informe no la escribe), y las
+# revisiones de H-ORIG-NEC-001 (30-nov), H-ORIG-INT-002 (30-nov) y H-ORIG-C4-001 / T-ORIG-3 (2-dic).
+#
+# Texto del autor: si la referencia es un fichero del repositorio, el texto aparece en él literalmente (lo comprueba un
+# test); si es un documento externo, se marca como tal; si no hay texto del autor registrado, queda «pendiente».
+
+schema_version: 1
+
+vocabulary:
+  ontologia: [definida, ambigua, contradictoria, condicional, sustituida]
+  matematica: [demostrada, demostrada bajo hipótesis, condicional, incompleta, refutada, refutada en su formulación, calibrada, ilustrativa]
+  fisica: [consistente, pendiente, incompatible, sin contenido propio, equivalente, no aplica]
+  computacion: [sin ejecutar, no requerida, no implementada, hueco declarado, implementada, implementada fuera del repositorio, test sintético, verificada, reproducida]
+  empiria: [sin contrastar, compatible, favorecida, excluida, no aplica]
+
+vocabulary_source: >-
+  Informe de avances del 29-nov, «Fuentes, alcance y criterios de estado»: ontología (definida, ambigua o
+  contradictoria), matemática (demostrada bajo hipótesis, condicional, incompleta o refutada), física (consistente,
+  pendiente o incompatible), computación (sin ejecutar, implementada, test sintético, verificada o reproducida) y empiria
+  (sin contrastar, compatible, favorecida o excluida). Los demás términos son los que la tabla del informe y las
+  revisiones usan fuera de esa lista (condicional y sustituida en ontología; demostrada, calibrada, refutada en su
+  formulación e ilustrativa en matemática; sin contenido propio, equivalente y no aplica en física; no requerida, no
+  implementada, hueco declarado e implementada fuera del repositorio en computación; no aplica en empiria). La
+  definición del §24 del manual del Consejo no está en el repositorio.
+
+pending_author_decisions:
+  D-1: "¿En qué sede vive la inestabilidad de S₀: Basal con cima, S₀ cuántico no estacionario o Basal cuantizado?"
+  D-2: "¿PP y AP son dos lugares del soporte o dos estados internos de un mismo punto?"
+  D-3: "Si ninguna ruta cruza, ¿la Prop. 3.5 pasa a «se acerca con residuo» o a definición (θ_imp)?"
+  D-4: "¿Puede la parte orientada cambiar de signo a lo largo de S, o la proto-gravedad la fija para todo el ciclo?"
+  D-5: "¿Los colapsos son nucleados o espinodales, a la luz de la decisión del 22-nov?"
+  D-6: "¿Qué es inevitable para toda imperfección: que el estado sin forma deje de serlo o que el primer colapso se complete siempre?"
+  opcion-C: "¿Es el signo de ē (la orientación hacia Mp) un principio? (opción C del 21-nov, pendiente)"
+
+hypotheses:
+
+  - hypothesis_id: H-ORIG-0
+    title: Necesidad de imperfección
+    author_text: "La idea central de la hipótesis sobre el colapso del estado S0 sin forma es la siguiente: primero, si fuera ese estado perfecto, no habría necesidad del universo y de todo lo que podemos observar y ver. Entonces, en este caso considero que debe de ser el universo, el estado sin forma imperfecto que de ahí nace la imperfección original y de esa imperfección original tenemos todo el devenir. Pero la mayor prueba es de todo lo que podemos contemplar y observar que si el universo fuera perfecto en ese estado, no habría necesidad de un ciclo. Entonces considero que es inevitable, dada las observaciones y el mundo donde vivimos, pero me gustaría desarrollar la hipótesis en el cual sea congruente con todas las partes del modelo"
+    author_text_ref: "externo — texto del autor del 30-nov-2026, literal tal como lo registra el expediente H-ORIG-NEC-001 y lo cita la «Revisión de H-ORIG-NEC-001» (doc del Proyecto)"
+    technical_form: "L1: si el estado perfecto es inerte (Axioma 2), toda estructura del ciclo procede de S₀ y no hay fuentes externas, la existencia de estructura implica δ₀ > 0"
+    axioms: [2]
+    status:
+      ontologia: {estado: definida, detalle: "Definida"}
+      matematica: {estado: demostrada bajo hipótesis, detalle: "Demostrada bajo hipótesis (L1)"}
+      fisica: {estado: sin contenido propio, detalle: "Sin contenido físico propio"}
+      computacion: {estado: no requerida, detalle: "No requerida"}
+      empiria: {estado: sin contrastar, detalle: "No contrastada; la existencia de estructura no distingue el origen del MCMC de otros"}
+    notes: >-
+      La viñeta de la revisión para PR-0a pone «física pendiente» y su tabla «sin contenido físico propio»; se toma la
+      tabla. C2 (retorno universal) no se adopta: contradice el Axioma 8.
+    tests: []
+    claims: []
+    pending_author_decisions: [D-6]
+    reopen_condition: "una derivación de las fuentes externas o un estado perfecto no inerte en el canon"
+    history: []
+
+  - hypothesis_id: H-ORIG-1
+    title: Salida de S₀ (primer colapso)
+    author_text: "S₀ es inevitablemente inestable"
+    author_text_ref: "externo — decisión del autor del 22-nov-2026, citada entre comillas en el Informe de avances del 29-nov (tabla «Decisiones ontológicas del autor registradas»)"
+    technical_form: "para todo δ₀ > 0 el estado sin forma deja de serlo (C1a), la tensión se descarga de forma irreversible hasta el anillo (C1b) y se constituye el soporte 0D (C1c)"
+    axioms: []
+    status:
+      ontologia: {estado: definida, detalle: "Definida: inevitable (22-nov)"}
+      matematica: {estado: condicional, detalle: "Condicional: vía 2, no estacionariedad o resonancia"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: implementada, detalle: "Implementada (H-OPG-Q01)"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    components:
+      C1a:
+        statement: "El estado sin forma no puede permanecer"
+        status:
+          ontologia: {estado: definida, detalle: "Definida"}
+          matematica: {estado: demostrada bajo hipótesis, detalle: "Demostrada bajo hipótesis (lema)"}
+          fisica: {estado: pendiente, detalle: "Pendiente: lectura cuántica de S₀ sin escala ħ/√K fijada"}
+          computacion: {estado: test sintético, detalle: "Test sintético (revisión del 30-nov)"}
+          empiria: {estado: sin contrastar, detalle: "No contrastada"}
+      C1b:
+        statement: "La tensión se descarga de forma irreversible (salida del falso vacío hasta el anillo)"
+        status:
+          ontologia: {estado: ambigua, detalle: "Ambigua hasta la consulta"}
+          matematica: {estado: condicional, detalle: "Condicional: vía 2, relajación o resonancia"}
+          fisica: {estado: pendiente, detalle: "Pendiente"}
+          computacion: {estado: implementada fuera del repositorio, detalle: "Implementada fuera del repositorio"}
+          empiria: {estado: sin contrastar, detalle: "No contrastada"}
+      C1c:
+        statement: "Se constituye el soporte 0D"
+        status:
+          ontologia: {estado: ambigua, detalle: "Ambigua (D-2)"}
+          matematica: {estado: incompleta, detalle: "Incompleta"}
+          fisica: {estado: pendiente, detalle: "Pendiente"}
+          computacion: {estado: no implementada, detalle: "No implementada"}
+          empiria: {estado: sin contrastar, detalle: "No contrastada"}
+    notes: "Se trabaja con la opción A de la D-6 (el estado sin forma deja de serlo) mientras el autor no decida."
+    tests:
+      - {test_id: T-ORIG-1, kind: planificado, pr: "PR-3 origin/s0-bench", dimensions: [matematica, computacion],
+         letter_effects: {A: {matematica: demostrada bajo hipótesis, computacion: verificada}}}
+    claims: [nucleacion-salida-s0, nucleacion-gamma0, s-clock-simulador-consistencia, no-cruce-y-orientacion-dual]
+    pending_author_decisions: [D-1, D-6]
+    reopen_condition: "la respuesta del autor a la D-6, o una derivación del reservorio que haga irreversible C1b sin postular su tasa"
+    history: []
+
+  - hypothesis_id: H-ORIG-2
+    title: Orientación hacia Mp
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — el informe del 29-nov registra la proto-gravedad como principio del signo de η (21-nov) «tomadas como confirmadas al reenviar la evaluación; sin confirmación con palabras propias»"
+    technical_form: "la salida de S₀ favorece a Mp: P(Mp) > 1/2 y ⟨χ⟩ > 0, con la parte orientada −ēδ₀³χ y ē > 0"
+    axioms: []
+    status:
+      ontologia: {estado: definida, detalle: "Definida (proto-gravedad como principio)"}
+      matematica: {estado: demostrada bajo hipótesis, detalle: "Demostrada bajo hipótesis: P(Mp) ∝ δ₀³"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: test sintético, detalle: "Test sintético"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    notes: >-
+      Revisión del 2-dic: en equilibrio, ⟨χ⟩_Θ ≥ 0 es teorema bajo dos hipótesis (parte par simétrica e inclinación
+      −αχ con α > 0); desde el fundamental de H₊, ⟨χ⟩(σ) ≥ 0 a primer orden; en dinámica cerrada desde S₀ vale en media,
+      no en cada instante. La medida con P(Mp) sigue siendo numérica. Nada sube de estado. Los dos teoremas quedan
+      implementados, con sus mutantes, en PR-1 (#74).
+    tests:
+      - {test_id: T-ORIG-1, kind: planificado, pr: "PR-3 origin/s0-bench", dimensions: [matematica, computacion],
+         letter_effects: {A: {matematica: demostrada bajo hipótesis, computacion: verificada}}}
+    claims: [no-cruce-y-orientacion-dual]
+    pending_author_decisions: [opcion-C, D-4]
+    reopen_condition: "el texto del autor sobre la proto-gravedad, o una orientación negativa en equilibrio con la parte par simétrica"
+    history: []
+
+  - hypothesis_id: H-ORIG-3
+    title: Soporte 0D
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — ningún texto literal del autor registrado para esta hipótesis"
+    technical_form: "la salida de S₀ constituye un soporte 0D con incidencia verificable, sin escribirla en la definición"
+    axioms: []
+    status:
+      ontologia: {estado: ambigua, detalle: "Ambigua (PP/AP: ¿lugares o estados?)"}
+      matematica: {estado: condicional, detalle: "Condicional (Gram, símplices)"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: implementada, detalle: "Implementada con controles"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    notes: "Comparte fila del informe con H-DIM-1 («Soporte 0D y libertades dimensionales»)."
+    tests:
+      - {test_id: T-ORIG-3, kind: exploratorio, pr: "PR-7 origin/support-0d-exploratory (espera la D-2)", dimensions: [], letter_effects: {}}
+    claims: []
+    pending_author_decisions: [D-2]
+    reopen_condition: "que 3a o 3b produzcan incidencia sin escribirla en la definición, o la respuesta a la D-2"
+    history: []
+
+  - hypothesis_id: H-CONV-1
+    title: Cruce de la diagonal (conversión Mp → Ep en S ≃ 1)
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — la Prop. 3.5 del canon dice que θ cruza la diagonal en S ≃ 1; no hay texto del autor registrado aparte"
+    technical_form: "la trayectoria del Campo cruza θ = π/4 en S = 1 ± 0,05"
+    axioms: [1, 2, 4]
+    status:
+      ontologia: {estado: definida, detalle: "Definida"}
+      matematica: {estado: incompleta, detalle: "Incompleta: seis familias, ningún cruce"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: implementada, detalle: "Implementada"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    notes: "Los ejes (1, 2, 4) son los del ejemplo del plan del 29-nov."
+    tests:
+      - {test_id: T-CONV-1, kind: teorema, pr: "PR-1 theory/no-crossing-lemma (#74)", dimensions: [], letter_effects: {},
+         on_merge: "lema «demostrado bajo hipótesis»; las cuatro familias estáticas, «refutadas en su formulación», con una sola causa"}
+      - {test_id: T-CONV-2, kind: planificado, pr: "PR-2 theory/crossing-routes", dimensions: [matematica, computacion],
+         letter_effects: {A: {matematica: condicional, computacion: verificada}}}
+    claims: [cuarta-ecuacion-termino-angular, cuarta-ecuacion-collado, diagonal-j-requerido, vacio-2d-conversion-y-rotacion,
+             no-cruce-y-orientacion-dual]
+    pending_author_decisions: [D-3, D-4]
+    reopen_condition: "un brazo de PR-2 que cruce en la ventana, o la decisión D-3"
+    history: []
+
+  - hypothesis_id: H-CASC-1
+    title: Cascada de colapsos y Década
+    author_text: "Adopto provisionalmente una progresión geométrica de razón (\\lambda) para los pesos del Basal, (q_1) y (q_2), con un peso residual para (q_3), de forma que los cuatro permanezcan normalizados."
+    author_text_ref: docs/decisiones_autor_2026-11-13.md
+    technical_form: "el Basal más tres direcciones latentes con pesos de una sola ley de escala da tres colapsos con cocientes de umbrales en [7, 14]"
+    axioms: []
+    status:
+      ontologia: {estado: definida, detalle: "Definida (latentes, una ley λ)"}
+      matematica: {estado: condicional, detalle: "Condicional: λ = 10 calibrado"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: test sintético, detalle: "Test sintético (R6, A no ciega)"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    notes: "R6 no deriva λ: la A de la ronda 2 no es ciega y solo sale con λ entre 7 y 13."
+    tests:
+      - {test_id: R6-ronda-1, kind: preinscrito, pr: "#71 (fusionado)", results_dir: results/2026-11-13_enabling_cascade,
+         prereg_sha256: 9040df79900a505a8f96282d5b2a80dfc3785533820209f3fd95f713333d1286, dimensions: [], letter_effects: {}}
+      - {test_id: R6-ronda-2, kind: preinscrito-no-ciego, pr: "#71 (fusionado)", results_dir: results/2026-11-13_enabling_cascade_round2,
+         prereg_sha256: 629cf13a25d66f6187361e992d7e7f8d14a6a7742cfdd6da24023902610d5a24, dimensions: [], letter_effects: {}}
+      - {test_id: T-CASC-1, kind: planificado, pr: "PR-4 clock/cascade-close-and-blind-lambda", dimensions: [matematica],
+         letter_effects: {A: {matematica: condicional}}}
+    claims: [cascada-habilitacion-latente, decada-discriminante]
+    pending_author_decisions: [D-5]
+    reopen_condition: "una ley de pesos sin el 10 que dé A ciega (PR-4)"
+    history: []
+
+  - hypothesis_id: H-DIM-1
+    title: Libertades dimensionales
+    author_text: "El modelo R6 puede utilizar tres amplitudes (q_k) como descripción efectiva de estas transiciones, pero su interpretación como modos emergentes deberá justificarse mediante una dinámica común derivada de la Unidad Dual. Su mera introducción no constituye una demostración de emergencia dimensional."
+    author_text_ref: docs/decisiones_autor_2026-11-13.md
+    technical_form: "una regla relacional de pegado por caras da dimensiones 1, 2 y 3 (Hausdorff y espectral) que cambian solo en los sellos"
+    axioms: []
+    status:
+      ontologia: {estado: ambigua, detalle: "Ambigua (PP/AP: ¿lugares o estados?)"}
+      matematica: {estado: condicional, detalle: "Condicional (Gram, símplices)"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: implementada, detalle: "Implementada con controles"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    tests:
+      - {test_id: T-DIM-1, kind: planificado, pr: "PR-6 pregeometry/dimensional-growth (espera la D-2)", dimensions: [matematica],
+         letter_effects: {A: {matematica: condicional}}}
+    claims: []
+    pending_author_decisions: [D-2]
+    reopen_condition: "la respuesta a la D-2"
+    history: []
+
+  - hypothesis_id: H-FLOR-1
+    title: Disparador de Florencia
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — ningún texto literal del autor registrado para esta hipótesis"
+    technical_form: "el cambio de signo de ⟨γ_S⟩ = ρ²·cos 2θ en el cruce de la diagonal dispara la Rotación de Florencia en S₁,₀₀₁"
+    axioms: [6]
+    status:
+      ontologia: {estado: definida, detalle: "Definida"}
+      matematica: {estado: demostrada, detalle: "Demostrada como álgebra; giro declarado, no disparado"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: verificada, detalle: "Verificada en el sector escalar"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    tests:
+      - {test_id: T-CONV-2, kind: planificado, pr: "PR-2 theory/crossing-routes", dimensions: [], letter_effects: {}}
+    claims: [florencia, diccionario-unidad-S-post-florencia, mapa-s-z-convencion]
+    pending_author_decisions: [D-3]
+    reopen_condition: "un cruce de la diagonal que fije κ (PR-2)"
+    history: []
+
+  - hypothesis_id: H-VIC-1
+    title: Victoria y retorno
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — el Axioma 8 del canon («el retorno no está garantizado: se gana»); no hay texto del autor registrado aparte"
+    technical_form: "el mapa de Victoria con suelo y techo, A = γR·ē/m̄² > 0, transporta la magnitud de δ; el signo de la orientación vive en ē"
+    axioms: [8]
+    status:
+      ontologia: {estado: definida, detalle: "Definida"}
+      matematica: {estado: condicional, detalle: "Condicional: W_max = 1,869×10⁻⁴ sin derivar"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: implementada, detalle: "Implementada"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    notes: >-
+      Revisiones del 30-nov y del 2-dic: sin cambio de estado; el reinicio cuántico sigue pendiente (frente 4: γR, signo
+      de Lydia). El hallazgo F5 de la revisión del 2-dic (return_map aceptaba ē = −1 y devolvía una imperfección negativa
+      sin avisar) se corrige en PR-0b (#73): return_map exige A > 0.
+    tests: []
+    claims: [ciclo-victoria, cruce-victoria-retorno, circulo-delta0, regresiones-manual-y-mutantes]
+    pending_author_decisions: [opcion-C]
+    reopen_condition: "una derivación de γR o de W_max"
+    history: []
+
+  - hypothesis_id: H-DARK-1
+    title: Ley de conversión ECV ↔ MCV (ley Q)
+    author_text: "Elijo preinscribir el catálogo completo de leyes de conversión ECV–MCV, conservando el mecanismo de contacto en el borde (Tc+E2) como hipótesis ontológica principal."
+    author_text_ref: docs/decisiones_autor_2026-11-13.md
+    technical_form: "el contacto Tc+E2 con ξ ∈ [0, 1] mejora a ΛCDM frente a DESI DR2 + DES-Dovekie + CMB y cae en la región del 95 % de (w0, wa)"
+    axioms: []
+    status:
+      ontologia: {estado: definida, detalle: "Definida (decisión c)"}
+      matematica: {estado: condicional, detalle: "Condicional: nueve leyes sin elegir"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: implementada, detalle: "Implementada (#62–#65)"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    notes: "Las decisiones 1 a 4 de R8 (14-nov) están en la rama de R8 (#72), con la preinscripción en borrador."
+    tests:
+      - {test_id: T-DARK-1, kind: preinscrito-en-borrador, pr: "#72 (R8, borrador)", dimensions: [empiria],
+         letter_effects: {A: {empiria: favorecida}, C: {empiria: excluida}}}
+    claims: [brazo-dos-sentidos-todas-las-posibilidades, intercambio-masa-borde-ecv, mcv-equilibrio-c]
+    pending_author_decisions: []
+    reopen_condition: "la preinscripción de R8 congelada y su corrida"
+    history: []
+
+  - hypothesis_id: H-DARK-2
+    title: MCV (c) en SPARC
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — la decisión (c) del autor (18-oct, confirmada el 23-oct) está citada en la fila mcv-equilibrio-c, no copiada literalmente"
+    technical_form: "la MCV (c) con σ_x/m global ajusta SPARC (mitad B) mejor que ΛCDM-2 y sirve a la vez para enanas y espirales"
+    axioms: []
+    status:
+      ontologia: {estado: definida, detalle: "Definida"}
+      matematica: {estado: condicional, detalle: "Condicional"}
+      fisica: {estado: equivalente, detalle: "Equivalente a SIDM"}
+      computacion: {estado: implementada, detalle: "Implementada, sin congelar"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    tests:
+      - {test_id: dia-de-bytes, kind: planificado, pr: "PR-S (rama mcv/pr-s-sparc-instrument) y Sculptor", dimensions: [empiria],
+         letter_effects: {A: {empiria: compatible}, C: {empiria: excluida}}}
+    claims: [mcv-equilibrio-c, sculptor-mcv-c]
+    pending_author_decisions: []
+    reopen_condition: "los bytes de SPARC, Li+2020 y Walker 2009, con PR-S congelado"
+    history: []
+
+  - hypothesis_id: H-CRON-1
+    title: Forma saturante y escalón de la RAR
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — ningún texto literal del autor registrado para esta hipótesis"
+    technical_form: "el escalón de la RAR predicho por la forma saturante crece como 1/R_d en SPARC"
+    axioms: []
+    status:
+      ontologia: {estado: condicional, detalle: "Condicional"}
+      matematica: {estado: demostrada bajo hipótesis, detalle: "Demostrada bajo hipótesis"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: implementada, detalle: "Implementada"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar (faltan bytes de SPARC)"}
+    tests:
+      - {test_id: dia-de-bytes, kind: planificado, pr: "PR-S (letras del escalón)", dimensions: [empiria],
+         letter_effects: {A: {empiria: compatible}, C: {empiria: excluida}}}
+    claims: [diccionario-epsilon-c-saturante]
+    pending_author_decisions: []
+    reopen_condition: "los bytes de SPARC y Li+2020, con PR-S congelado"
+    history: []
+
+  - hypothesis_id: H-ORIG-INT-002
+    title: Campo de Adrián, estado perfecto, Victoria y tiempo (expediente H-ORIG-INT-002)
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — el texto del autor del §2 del expediente no está citado en la revisión del 30-nov"
+    technical_form: "R1: I_R(ω_δ) = δ; R2: salida finita con curvatura negativa; R3: el acoplo mixto −gδ²φ_Mφ_E no cruza la diagonal; R4: mapa de Victoria con Silencio y punto fijo"
+    axioms: []
+    status:
+      ontologia: {estado: ambigua, detalle: "Definida en lo que el autor dijo; ambigua en energía frente a tensión"}
+      matematica: {estado: demostrada bajo hipótesis, detalle: "R1 demostrada (identidad); R2 y R3 demostradas bajo hipótesis, R3 reducida a la vía 2 más la cuarta ecuación; R4 ilustrativa"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: test sintético, detalle: "Test sintético, reejecutado aquí con salida idéntica"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    closure: condicional
+    acceptance_gates:
+      - perfecto inerte
+      - herencia sin reloj entre ciclos
+      - atemporalidad antes de S1,001
+      - tensión nula = fondo y no métrica nula
+      - incidencia verificable
+      - no promover q1–q3 a dimensiones
+      - no cambiar el signo de la inclinación sin el autor
+      - ninguna validación empírica con pruebas sintéticas
+    tests: []
+    claims: []
+    pending_author_decisions: [D-4, D-6]
+    reopen_condition: "que una realización de 𝒞₀ dé incidencia sin escribirla en su definición, o que el autor decida el bloqueo 1, la D-4 o la D-6"
+    history: []
+
+  - hypothesis_id: H-ORIG-C4-001
+    title: Basal cuántico en C4 (expediente H-ORIG-C4-001)
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — ningún texto literal del autor citado en la revisión del 2-dic"
+    technical_form: "ley local I_R(σ) = 2σ·𝔅_ME desde un estado par y no-go de información (I_R no distingue ρ de RρR)"
+    axioms: []
+    status:
+      ontologia: {estado: definida, detalle: "Definida, sin cambios"}
+      matematica: {estado: demostrada bajo hipótesis, detalle: "Ley local y no-go demostrados bajo hipótesis"}
+      fisica: {estado: pendiente, detalle: "Pendiente: cinética y reinicio no derivados"}
+      computacion: {estado: test sintético, detalle: "Test sintético, reejecutado aquí con salida idéntica"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    closure: condicional
+    acceptance_gates:
+      - "las seis condiciones sobre 𝒞₀ del anexo A.1 del paquete: pendientes de copiar, no están en el repositorio ni en la revisión"
+    tests: []
+    claims: []
+    pending_author_decisions: [opcion-C, D-2, D-4]
+    reopen_condition: "la opción C, la D-2 o la D-4"
+    history: []
+
+  - hypothesis_id: H-ORIG-T3-001
+    title: Historias e incidencia (T-ORIG-3)
+    author_text: null
+    author_text_status: pendiente
+    author_text_ref: "pendiente — ningún texto literal del autor citado en la revisión del 2-dic"
+    technical_form: "las historias de dos lecturas (M/E) dejan de interferir con un registro intrínseco y la incidencia emerge sin escribirla en la definición"
+    axioms: []
+    status:
+      ontologia: {estado: definida, detalle: "Definida, sin reforma"}
+      matematica: {estado: incompleta, detalle: "Resultados elementales demostrados; constitución del 0D incompleta"}
+      fisica: {estado: pendiente, detalle: "Pendiente"}
+      computacion: {estado: test sintético, detalle: "Test sintético, reejecutado; cifras de historias con n = 17 no convergidas"}
+      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+    closure: en reconstrucción
+    acceptance_gates:
+      - "los once criterios del §13 del informe de T-ORIG-3: pendientes de copiar, no están en el repositorio ni en la revisión"
+    tests:
+      - {test_id: T-ORIG-3a, kind: exploratorio, pr: "H3 del 23-nov: historias con registro intrínseco (criterios a congelar antes)", dimensions: [], letter_effects: {}}
+    claims: []
+    pending_author_decisions: [D-2]
+    reopen_condition: "interferencia M/E < 0,05 desde algún N* con registro intrínseco, sin retocar umbrales"
+    history: []
