@@ -5,9 +5,9 @@ directorio cambia la comprobación publicada, y nada lee un dato observado.
 
 **Decisión del autor (5-dic): R8-B.** Las frases literales están en `docs/seleccion_tecnica_r8_b_2026-12-05.md`:
 «Procede con la opción R8 B» y, a Claude Code, «Vuelve a realizarlo y procede con la opción r8B». El factor de primer
-orden ya está en el instrumento (`cosmology/ecv_mcv_inference.py`, `cmb_first_order_factor`), y el borrador de R8 se
-regeneró con un sha256 nuevo, que es el que el autor tiene que aprobar para congelar. Nada se ha congelado ni contrastado
-con datos. R8-A y R8-C quedan descritas abajo como las alternativas que no se eligieron.
+orden ya está en el instrumento (`cosmology/ecv_mcv_inference.py`, `cmb_first_order_factor`). El borrador de R8 se
+regeneró con un sha256 nuevo, el autor lo aprobó el 6-dic y la preinscripción quedó congelada, sin contrastar nada con
+datos. R8-A y R8-C quedan descritas abajo como las alternativas que no se eligieron.
 
 ## El fallo, tal como está
 
@@ -64,7 +64,7 @@ Cada una estaba identificada por los sha256 de lo que se aprobaría. El autor el
   - Sin ella, en los mismos puntos: 0.1020σ.
   - En las esquinas a ±4σ, sin puerta: 0.0030σ.
 - **Qué exige.** Cambia el instrumento (`cosmology/ecv_mcv_inference.py`, fichero del protocolo), así que regenera el
-  borrador de R8 con un sha256 nuevo, que el autor tiene que aprobar. **Hecho en la PR #79**:
+  borrador de R8 con un sha256 nuevo, que el autor aprobó el 6-dic. **Hecho en la PR #79**:
   - el factor se aplica en `theory_blocks` a la materia temprana ω_m,early, la que ve el CMB;
   - un test exige que el instrumento reproduzca a 1e-12 la l_A comparada con CAMB en los 115 puntos;
   - el control `R8B/first-order-lA` falla con sus tres mutantes: sin el factor, con la materia de hoy y con el signo de
@@ -79,11 +79,14 @@ Cada una estaba identificada por los sha256 de lo que se aprobaría. El autor el
 Sería una sensibilidad sin letra que no cambia letras a posteriori. No está preparada: el repositorio no tiene ninguna
 verosimilitud de Planck sin comprimir ni sus datos.
 
-## Qué hace falta del autor
+## La aprobación y la congelación (6-dic)
 
-Revisar el borrador nuevo de R8 (`../preregistration_draft.md`) y, si lo apruebas, escribir la aprobación en
-`docs/aprobacion_autor_r8.md` citando el sha256 de `../preregistration_draft.json`. Hasta entonces nada se congela y
-nada se contrasta con datos.
+- **La aprobación.** El autor aprobó el borrador con R8-B citando su sha256 en `docs/aprobacion_autor_r8.md`:
+  «Apruebo el borrador de R8 con sha256 0b18178ab8d40ba872e45525a961ccfbb614656d21d209e5108474f83fddc67d para
+  congelarlo».
+- **La preinscripción.** Queda congelada en `../preregistration.json` (sha256
+  `850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928`) y `../preregistration.md`.
+- **Lo que no se ha hecho.** No se ha leído ningún dato: la corrida es un paso posterior y aparte.
 
 **El guion de impacto.** `scripts/impact_cmb_compression_synthetic.py` se adaptó al instrumento con R8-B: la compresión
 publicada se obtiene ahora fijando el factor a 1. Recalculado así, reproduce el JSON publicado salvo 2·10⁻¹⁰ en T, que

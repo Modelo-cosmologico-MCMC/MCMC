@@ -6,6 +6,26 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **R8 congelada (6-dic), con la aprobación literal del autor y sin leer
+  ningún dato.**
+  - **La aprobación.** «Apruebo el borrador de R8 con sha256
+    0b18178ab8d40ba872e45525a961ccfbb614656d21d209e5108474f83fddc67d para
+    congelarlo». Está en `docs/aprobacion_autor_r8.md`, con su custodia: el
+    autor la escribió en la sesión de Claude Code porque el fichero que
+    intentó guardar en GitHub no llegó.
+  - **La congelación.** `python scripts/run_ecv_mcv_conversion.py prereg`
+    comprobó la aprobación, el protocolo y lo declarado, escribió
+    `results/2026-11-14_ecv_mcv_conversion/preregistration.json` (sha256
+    `850d62ee…`), su `.md` y los perfiles (`profiles.json`), y retiró el
+    borrador. El commit anterior a la congelación es el de la aprobación.
+  - **Los candados.** Rigen los de la preinscripción congelada: un test
+    nuevo exige que sea el borrador aprobado, que el protocolo y los perfiles
+    no hayan cambiado y que no se pueda volver a congelar.
+  - **Los tests y los registros.** Los que leían el borrador leen ahora la
+    preinscripción. T-DARK-1 pasa a «preinscrito», con su directorio y su
+    sha256, y sin letra mientras no haya corrida.
+  - **Lo que falta.** La corrida con los datos es un paso aparte.
+
 - **El vocabulario de estados frente al §24 del manual v0.7, y el control
   nulo de memoria intrínseca enlazado a H-ORIG-T3-001 (petición del autor
   del 5-dic: «Completa el vocabulario con el §24 y enlaza la memoria

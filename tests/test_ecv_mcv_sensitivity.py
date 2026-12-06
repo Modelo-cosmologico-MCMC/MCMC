@@ -97,14 +97,23 @@ def test_unavailable_alternative_is_published_as_such_and_blocks_nothing():
     assert out == {"available": False, "status": I.sn_dataset_status("desy5")}
 
 
+def _r8_protocol_doc() -> tuple:
+    """La preinscripción de R8 congelada (desde el 6-dic) o, si no lo está, su borrador; con los sha256 de su protocolo."""
+    if (OUT / "preregistration.json").exists():
+        doc = json.loads((OUT / "preregistration.json").read_text(encoding="utf-8"))
+        return doc, doc["frozen"]["protocol_sha256"]
+    doc = json.loads((OUT / "preregistration_draft.json").read_text(encoding="utf-8"))
+    return doc, doc["protocol_sha256_when_drafted"]
+
+
 def test_cmb_check_against_camb_is_cited_by_the_draft_and_reads_as_written():
-    """La comprobación con CAMB (fuera del CI) queda escrita y el borrador cita su sha256 con sus cifras."""
+    """La comprobación con CAMB (fuera del CI) queda escrita y la preinscripción cita su sha256 con sus cifras."""
     check = OUT / "cmb_compression_vs_camb.json"
     d = json.loads(check.read_text(encoding="utf-8"))
     assert d["camb_version"] and len(d["points"]) == 33 and d["tolerance_sigma"] == 0.1
     worst = {"R": max(abs(r["dR_sigma"]) for r in d["points"]), "l_A": max(abs(r["dlA_sigma"]) for r in d["points"])}
     assert worst == pytest.approx(d["worst_sigma"]) and d["pass"] == (max(worst.values()) <= 0.1)
-    draft = json.loads((OUT / "preregistration_draft.json").read_text(encoding="utf-8"))
+    draft, _protocol = _r8_protocol_doc()
     cc = draft["data"]["cmb_check_vs_camb"]
     assert cc["sha256"] == _sha(check) and cc["pass"] == d["pass"]
     late = [r for r in d["points"] if r["family"] == "w0waCDM"]
@@ -116,19 +125,19 @@ ALT = OUT / "alternativas_puerta_cmb"
 
 
 def test_published_cmb_gate_stays_false_and_the_draft_cites_it_beside_r8b():
-    """El fallo se publica tal cual (pass = false con 0.1018σ) y el borrador, que desde la selección del autor del 5-dic
-    lleva R8-B, cita las dos comprobaciones por su sha256. Ningún fichero de su protocolo ha cambiado desde que se escribió,
-    y los guiones de la comprobación y del ensayo sintético no son del protocolo."""
+    """El fallo se publica tal cual (pass = false con 0.1018σ) y la preinscripción, que desde la selección del autor del
+    5-dic lleva R8-B (congelada el 6-dic), cita las dos comprobaciones por su sha256. Ningún fichero de su protocolo ha
+    cambiado, y los guiones de la comprobación y del ensayo sintético no son del protocolo."""
     d = json.loads((OUT / "cmb_compression_vs_camb.json").read_text(encoding="utf-8"))
     assert d["pass"] is False and d["tolerance_sigma"] == 0.1 and d["worst_sigma"]["l_A"] == pytest.approx(0.10179480445913214, abs=1e-12)
-    draft = json.loads((OUT / "preregistration_draft.json").read_text(encoding="utf-8"))
+    draft, protocol = _r8_protocol_doc()
     assert draft["data"]["cmb_check_vs_camb"]["sha256"] == _sha(OUT / "cmb_compression_vs_camb.json")
     assert draft["data"]["cmb_check_vs_camb"]["pass"] is False
     r8b = draft["data"]["cmb_correction_r8b"]
     assert r8b["sha256"] == _sha(OUT / "alternativas_puerta_cmb" / "cmb_first_order_vs_camb.json") and r8b["historical_pass"] is False
-    assert {f: _sha(REPO / f) for f in draft["protocol_sha256_when_drafted"]} == draft["protocol_sha256_when_drafted"]
+    assert {f: _sha(REPO / f) for f in protocol} == protocol
     for script in ("check_cmb_first_order_camb.py", "impact_cmb_compression_synthetic.py"):
-        assert f"scripts/{script}" not in draft["protocol_sha256_when_drafted"]
+        assert f"scripts/{script}" not in protocol
 
 
 def _alt_module():

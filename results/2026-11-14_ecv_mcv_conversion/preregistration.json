@@ -1,20 +1,7 @@
 {
-  "state": "BORRADOR — sin congelar; ningún dato observacional consultado",
-  "generator": "scripts/run_ecv_mcv_conversion.py draft",
-  "protocol_sha256_when_drafted": {
-    "cosmology/ecv_mcv_background.py": "b132fee44831b1b3fe5ccfe59e099a2bff640969b8d45250f930765e58fea765",
-    "cosmology/ecv_mcv_inference.py": "e546468f143712c8a5c4128a38fc76bcc711d7b3c31eb676268a7c1c7a4cb0dd",
-    "scripts/run_ecv_mcv_conversion.py": "05ef004a7d8e443609abffae640676998390b4ef9c2696745bf2fb5223b186b8",
-    "cosmology/halo_exchange.py": "eb61cc2a035eb9ccb945942686de213e51ba0c0a3b822f48ef53fc1fad140a1f",
-    "cosmology/extended_likelihoods.py": "da0033ed81ee7114dee011b2b6ba8a98a26f168754456ee1153fb1725fa33724",
-    "cosmology/desi_bao.py": "f101b9423582e2f8b651a6a4c5beea0943abf9f328f18cf1f4933ee9b311dea7",
-    "cosmology/dovekie_sn.py": "1c989fc08c32c8a01d799ea88a6d618cca6a4d8991f2097e8c7bb34afa710f5f",
-    "dynamics/ecv_exchange.py": "9088ad3880f822cabda49c4ed41621b026304e62e501afab869c1a641a3aca01",
-    "dynamics/ecv_border.py": "d6789bdc8be7cc1ed3023b68bb6c0e7fbe55dbf14f9c274bcf51ae3502e9031d",
-    "scripts/download_data.py": "4ed4c4cf9ec252c18e135b028449c560faf7ac5a428db895a205663e607d8b35",
-    "docs/seleccion_tecnica_r8_b_2026-12-05.md": "bef4f2788cf879764ecbca802c8b38bf93208f64b93f4e8b95a0f91cb2d649aa",
-    "results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json": "4ca7756e3b0a62acec5ad7d5b22690a3ec82e8e33e890b6de75771d200385b66"
-  },
+  "state": "CONGELADA",
+  "frozen_utc": "2026-12-06T07:58:14.034127+00:00",
+  "code_commit_before_freeze": "4b6a0287a5b4fa4406c8228bc2e1aa30d4a1d43f",
   "title": "R8 — el catálogo de conversión ECV–MCV frente a DESI DR2 + DES-Dovekie + CMB",
   "what": "Si una ley de conversión entre la ECV y la MCV, con sus constantes en el dominio declarado, explica mejor que ΛCDM la expansión medida y queda dentro de la región que los datos prefieren en el plano (w0, wa), sin romper la conservación, la positividad de las densidades, la estabilidad ni el crecimiento.",
   "author_decisions": {
@@ -816,6 +803,31 @@
     "diagnostics_without_letter": {
       "delta_BIC": "ΔBIC = −T + Δk·ln n frente a Q0, con n el número de datos de la combinación principal (BAO + supernovas + CMB) y Δk la diferencia de parámetros libres; diagnóstico secundario: no cambia ninguna letra (instrucción del autor del 3-dic)",
       "sn_sensitivity": "con cada conjunto alternativo de supernovas en lugar de DES-Dovekie (mismas BAO y mismo CMB), si al correr sus bytes coinciden con el sha256 de su manifiesto: T, ΔBIC y la distancia de la proyección del contacto a la región del 95 % propia de ese conjunto; sin letra, sin bootstrap y sin bloquear el contraste principal (un conjunto no disponible se publica como tal)"
+    }
+  },
+  "frozen": {
+    "protocol_sha256": {
+      "cosmology/ecv_mcv_background.py": "b132fee44831b1b3fe5ccfe59e099a2bff640969b8d45250f930765e58fea765",
+      "cosmology/ecv_mcv_inference.py": "e546468f143712c8a5c4128a38fc76bcc711d7b3c31eb676268a7c1c7a4cb0dd",
+      "scripts/run_ecv_mcv_conversion.py": "05ef004a7d8e443609abffae640676998390b4ef9c2696745bf2fb5223b186b8",
+      "cosmology/halo_exchange.py": "eb61cc2a035eb9ccb945942686de213e51ba0c0a3b822f48ef53fc1fad140a1f",
+      "cosmology/extended_likelihoods.py": "da0033ed81ee7114dee011b2b6ba8a98a26f168754456ee1153fb1725fa33724",
+      "cosmology/desi_bao.py": "f101b9423582e2f8b651a6a4c5beea0943abf9f328f18cf1f4933ee9b311dea7",
+      "cosmology/dovekie_sn.py": "1c989fc08c32c8a01d799ea88a6d618cca6a4d8991f2097e8c7bb34afa710f5f",
+      "dynamics/ecv_exchange.py": "9088ad3880f822cabda49c4ed41621b026304e62e501afab869c1a641a3aca01",
+      "dynamics/ecv_border.py": "d6789bdc8be7cc1ed3023b68bb6c0e7fbe55dbf14f9c274bcf51ae3502e9031d",
+      "scripts/download_data.py": "4ed4c4cf9ec252c18e135b028449c560faf7ac5a428db895a205663e607d8b35",
+      "docs/seleccion_tecnica_r8_b_2026-12-05.md": "bef4f2788cf879764ecbca802c8b38bf93208f64b93f4e8b95a0f91cb2d649aa",
+      "results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json": "4ca7756e3b0a62acec5ad7d5b22690a3ec82e8e33e890b6de75771d200385b66"
+    },
+    "approved_draft_sha256": "0b18178ab8d40ba872e45525a961ccfbb614656d21d209e5108474f83fddc67d",
+    "approval": {
+      "file": "docs/aprobacion_autor_r8.md",
+      "sha256": "bcd70a48debdf220c97436a349bea77e933af666ac96c816d0ec2267b4821490"
+    },
+    "profiles": {
+      "file": "results/2026-11-14_ecv_mcv_conversion/profiles.json",
+      "sha256": "f48864cc046b4a6ce7b0b35834958fd218222d92caa23ea05b418e129c42835b"
     }
   }
 }

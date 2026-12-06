@@ -105,15 +105,22 @@ def test_historical_failure_remains_and_new_validation_passes():
 
 
 def test_selection_is_literal_and_does_not_authorise_freezing_or_real_data():
+    """La selección de R8-B no autoriza congelar por sí sola: la congelación (6-dic) exige además la aprobación del autor
+    que cita el sha256 del borrador. Nada se ha corrido ni analizado con datos."""
     s = DECISION.read_text(encoding="utf-8")
-    draft = json.loads((OUT / "preregistration_draft.json").read_text(encoding="utf-8"))
-    sel = draft["author_decisions"]["selection_r8b"]
+    frozen = (OUT / "preregistration.json").exists()
+    doc = json.loads((OUT / ("preregistration.json" if frozen else "preregistration_draft.json")).read_text(encoding="utf-8"))
+    sel = doc["author_decisions"]["selection_r8b"]
     assert f"«{sel['literal']}»" in s and f"«{sel['confirmation_to_claude_code']}»" in s
     assert sel["literal"] == "Procede con la opción R8 B"
     assert sel["confirmation_to_claude_code"] == "Vuelve a realizarlo y procede con la opción r8B"
     assert sel["sha256"] == hashlib.sha256(DECISION.read_bytes()).hexdigest()
     assert "No equivale a:" in s
-    assert not (OUT / "preregistration.json").exists() and not (OUT / "runs").exists() and not (OUT / "analysis.json").exists()
+    if frozen:
+        approval = REPO / doc["frozen"]["approval"]["file"]
+        assert doc["frozen"]["approved_draft_sha256"] in approval.read_text(encoding="utf-8")
+        assert doc["frozen"]["approved_draft_sha256"] not in s                  # la selección no aprobó ningún sha256
+    assert not (OUT / "runs").exists() and not (OUT / "analysis.json").exists()
 
 
 def test_calibration_report_matches_runtime_coefficient():
