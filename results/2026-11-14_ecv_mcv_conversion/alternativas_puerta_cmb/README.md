@@ -79,14 +79,16 @@ Cada una estaba identificada por los sha256 de lo que se aprobaría. El autor el
 Sería una sensibilidad sin letra que no cambia letras a posteriori. No está preparada: el repositorio no tiene ninguna
 verosimilitud de Planck sin comprimir ni sus datos.
 
-## La aprobación y la congelación (6-dic)
+## La aprobación, la congelación y la corrida (6-dic)
 
 - **La aprobación.** El autor aprobó el borrador con R8-B citando su sha256 en `docs/aprobacion_autor_r8.md`:
   «Apruebo el borrador de R8 con sha256 0b18178ab8d40ba872e45525a961ccfbb614656d21d209e5108474f83fddc67d para
   congelarlo».
 - **La preinscripción.** Queda congelada en `../preregistration.json` (sha256
   `850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928`) y `../preregistration.md`.
-- **Lo que no se ha hecho.** No se ha leído ningún dato: la corrida es un paso posterior y aparte.
+- **La corrida.** Se hizo después de congelar, con el consentimiento literal del autor
+  (`docs/consentimiento_autor_corrida_r8.md`), y con el CMB comprimido de R8-B. Las corridas están en `../runs/` y el
+  análisis, en `../analysis.json` y `../analysis.md`: letra C del contacto.
 
 **El guion de impacto.** `scripts/impact_cmb_compression_synthetic.py` se adaptó al instrumento con R8-B: la compresión
 publicada se obtiene ahora fijando el factor a 1. Recalculado así, reproduce el JSON publicado salvo 2·10⁻¹⁰ en T, que

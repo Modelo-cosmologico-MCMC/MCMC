@@ -1,0 +1,82 @@
+{
+  "preregistration_sha256": "850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928",
+  "code_commit": "dee2af6517eb39095b0f059a5d2913e32c1c5785",
+  "synthetic": false,
+  "written_utc": "2026-12-06T09:44:54.952271+00:00",
+  "design": {
+    "label": "DESI DR2 + DES-Dovekie + CMB comprimido",
+    "n_points": {
+      "bao": 13,
+      "sn": 1820,
+      "cmb": 3
+    },
+    "n_whitened": 63,
+    "provenance": {
+      "bao": "data/raw/desi_dr2 (ALL_GCcomb)",
+      "bao_bins": [
+        "bgs",
+        "lrg-z0",
+        "lrg-z0",
+        "lrg-z1",
+        "lrg-z1",
+        "lrgpluselg",
+        "lrgpluselg",
+        "elg",
+        "elg",
+        "qso",
+        "qso",
+        "lya",
+        "lya"
+      ],
+      "sn": "data/raw/des_dovekie (STAT+SYS)",
+      "cmb": "Planck 2018 comprimido (Chen, Huang y Wang 2019), diagonal",
+      "n_sn": 1820
+    }
+  },
+  "cmb_calibration": {
+    "R": 0.9999695732508531,
+    "l_A": 0.9972599416782186,
+    "R_code": 1.7502532545167186,
+    "l_A_code": 302.2993177613007,
+    "z_star": 1091.938548401509,
+    "anchor": {
+      "h": 0.6727,
+      "omega_m": 0.1432,
+      "omega_b": 0.02236
+    }
+  },
+  "arms": [
+    "Tc+E2",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "Tc",
+    "T3+Tc",
+    "E1",
+    "E2",
+    "E3",
+    "T1+E1",
+    "T1+E2",
+    "T1+E3",
+    "T2+E1",
+    "T2+E2",
+    "T2+E3",
+    "T3+E1",
+    "T3+E2",
+    "T3+E3",
+    "T4+E1",
+    "T4+E2",
+    "T4+E3",
+    "Tc+E1",
+    "Tc+E3",
+    "T3+Tc+E1",
+    "T3+Tc+E2",
+    "T3+Tc+E3"
+  ],
+  "sn_nodes_check": {
+    "chi2_48": 1651.1109237954595,
+    "chi2_96": 1651.1109235364643,
+    "profiles_max_diff": 0.0
+  }
+}

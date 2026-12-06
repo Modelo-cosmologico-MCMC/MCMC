@@ -6,6 +6,44 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **R8 corrida con los datos (6-dic), con el consentimiento literal del
+  autor: letra C del contacto.**
+  - **El consentimiento.** «Procede con la siguiente parte». Respondía al
+    mensaje de Claude Code que decía que la siguiente parte era la corrida
+    con los datos y que no la ejecutaría sin una petición expresa. Está en
+    `docs/consentimiento_autor_corrida_r8.md`, con su custodia.
+  - **La corrida.** `python scripts/run_ecv_mcv_conversion.py run` se
+    lanzó desde `main` en `dee2af6`, sin cambiar ningún fichero del
+    protocolo, y después `analyze`. Los ficheros están en
+    `results/2026-11-14_ecv_mcv_conversion/runs/`, y el análisis, en
+    `analysis.json` y `analysis.md`.
+  - **La letra.** Es C. El contacto Tc+E2 da T = +2.215 con ξ = 1, la cota
+    del dominio, y p = 0.0537 con las 20 000 réplicas de la ampliación
+    declarada (0.0615 con 2000). No mejora significativamente a Q = 0.
+    Pasan las siete puertas del instrumento y las cuatro condiciones
+    físicas. La proyección, (w0, wa) = (−0.973, −0.020), queda fuera de la
+    región del 95 % (distancia 9.06; ΛCDM, a 11.22). Ningún secundario es
+    significativo con Holm.
+  - **Lo que no lleva letra.** El ΔBIC frente a Q0 es positivo en todos los
+    modelos. Con Union3, el contacto da T = +1.48; Pantheon+ y DES-SN5YR no
+    están disponibles. La extensión fuera del dominio y las demás
+    configuraciones se publican sin letra. Que algunos brazos de dos
+    constantes entren en la región fuera del dominio es una lectura a
+    posteriori: usarla exigiría una ronda nueva y no ciega.
+  - **Los candados.** Tests nuevos exigen tres cosas:
+    - que cada corrida cite la preinscripción congelada y salga de
+      `dee2af6`, después de congelar y del consentimiento;
+    - que el análisis guardado sea el que dan las reglas congeladas sobre
+      las corridas;
+    - que los p salgan de las réplicas guardadas.
+
+    Dos mutantes los hacen fallar: una corrida que cita otra preinscripción
+    y un p alterado.
+  - **Los registros.** La fila `ley-q-catalogo-r8` pasa a
+    `resultado-negativo`, el desenlace que declaraba su falsador. En
+    H-DARK-1 no cambia ningún estado: `scripts/update_hypotheses.py` propone
+    empiria «excluida», y la propuesta espera la decisión del autor.
+
 - **R8 congelada (6-dic), con la aprobación literal del autor y sin leer
   ningún dato.**
   - **La aprobación.** «Apruebo el borrador de R8 con sha256
