@@ -10,8 +10,11 @@ results/. Cuando la preinscripción se congele, los candados del borrador se sal
 import hashlib
 import importlib.util
 import json
+import shutil
+from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from cosmology import ecv_mcv_background as B
@@ -20,6 +23,11 @@ from cosmology import ecv_mcv_inference as I
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = REPO / "scripts" / "run_ecv_mcv_conversion.py"
 OUT = REPO / "results" / "2026-11-14_ecv_mcv_conversion"
+CONSENT = REPO / "docs" / "consentimiento_autor_corrida_r8.md"
+CONSENT_UTC = datetime(2026, 12, 6, 9, 43, 7, tzinfo=timezone.utc)        # la respuesta literal del autor, en la sesión
+RUN_COMMIT = "dee2af6517eb39095b0f059a5d2913e32c1c5785"                   # main tras la PR #81: la preinscripción congelada
+RUN_FILES = ["00_design.json", "01_calibration.json", "02_fits.json", "03_region.json", "04_arms.json", "05_bootstrap.json",
+             "06_extension.json", "07_sensitivity.json"]
 
 
 def _sha(p: Path) -> str:
@@ -96,7 +104,8 @@ def test_nothing_freezes_without_the_written_approval_of_the_author(script):
 
 def test_the_frozen_preregistration_is_the_approved_draft(script):
     """Congelada el 6-dic: la preinscripción es el borrador que la aprobación literal del autor cita por su sha256, el
-    protocolo y los perfiles no han cambiado desde entonces, no se vuelve a congelar y no hay corridas ni análisis."""
+    protocolo y los perfiles no han cambiado desde entonces y no se vuelve a congelar. Las corridas y el análisis tienen
+    sus candados aparte."""
     if not script.PREREG.exists():
         pytest.skip("aún sin congelar")
     doc = json.loads(script.PREREG.read_text(encoding="utf-8"))
@@ -112,7 +121,77 @@ def test_the_frozen_preregistration_is_the_approved_draft(script):
     assert (OUT / "preregistration.md").read_text(encoding="utf-8") == script.render_md(doc, psha)
     with pytest.raises(SystemExit, match="ya existe"):
         script.cmd_prereg(None)
-    assert not (OUT / "runs").exists() and not (OUT / "analysis.json").exists()
+
+
+def test_the_data_run_follows_the_freeze_and_the_consent_of_the_author(script):
+    """Corrida con los datos (6-dic): cada fichero de runs/ cita la preinscripción congelada, no es sintético y salió del
+    código congelado (main en dee2af6); la corrida empezó después de congelar y después del consentimiento literal del
+    autor; y no se vuelve a correr encima."""
+    if not (OUT / "runs").exists():
+        pytest.skip("sin corrida")
+    doc, sha = script.require_frozen()
+    assert "> Procede con la siguiente parte" in CONSENT.read_text(encoding="utf-8")
+    runs = {f: json.loads((OUT / "runs" / f).read_text(encoding="utf-8")) for f in RUN_FILES}
+    assert all(r["preregistration_sha256"] == sha and r["synthetic"] is False for r in runs.values())
+    assert {r["code_commit"] for r in runs.values()} == {RUN_COMMIT}
+    first = min(datetime.fromisoformat(r["written_utc"]) for r in runs.values())
+    assert datetime.fromisoformat(doc["frozen_utc"]) < CONSENT_UTC < first
+    with pytest.raises(SystemExit, match="ya hay corridas"):
+        script.cmd_run(type("A", (), {"workers": 1})())
+
+
+def test_the_stored_analysis_is_what_the_frozen_rules_give(script, tmp_path):
+    """El análisis guardado es el que dan las reglas congeladas sobre las corridas guardadas: se rehace en una carpeta
+    temporal y coincide salvo la hora y el commit. Los p del bootstrap salen de las T nulas guardadas, y el .md es el que
+    genera el guion."""
+    if not (OUT / "analysis.json").exists():
+        pytest.skip("sin análisis")
+    doc, sha = script.require_frozen()
+    stored = json.loads((OUT / "analysis.json").read_text(encoding="utf-8"))
+    assert stored["prereg_sha256"] == sha and stored["synthetic"] is False
+    shutil.copytree(OUT / "runs", tmp_path / "runs")
+    script.analyze(tmp_path, doc["rules"], sha)
+    again = json.loads((tmp_path / "analysis.json").read_text(encoding="utf-8"))
+    volatile = ("analysed_utc", "code_commit")
+    assert {k: v for k, v in again.items() if k not in volatile} == {k: v for k, v in stored.items() if k not in volatile}
+    fits = json.loads((OUT / "runs" / "02_fits.json").read_text(encoding="utf-8"))["fits"]
+    arms = json.loads((OUT / "runs" / "04_arms.json").read_text(encoding="utf-8"))["arms"]
+    assert (OUT / "analysis.md").read_text(encoding="utf-8") == script.render_analysis(stored, arms, fits)
+    boot = json.loads((OUT / "runs" / "05_bootstrap.json").read_text(encoding="utf-8"))
+    null = np.load(OUT / "runs" / "05_bootstrap.npz")
+    assert len(null["ok"]) == boot["B"] == doc["rules"]["bootstrap"]["B"]
+    assert {n: I.p_value(arms[n]["T"], null[n.replace("+", "_")]) for n in boot["p"]} == boot["p"]
+    ext = boot["principal_extension"]
+    if ext:
+        T_all = np.load(OUT / "runs" / "05_bootstrap_principal_extension.npz")["T"]
+        assert len(T_all) == ext["B"] == doc["rules"]["bootstrap"]["principal_extension"]["B"]
+        assert I.p_value(arms["Tc+E2"]["T"], T_all) == ext["p"]
+    else:
+        assert not (OUT / "runs" / "05_bootstrap_principal_extension.npz").exists()
+
+
+def test_the_run_locks_fail_on_mutated_runs(script, tmp_path):
+    """Mutantes de los candados de la corrida. Si una corrida cita otra preinscripción, el análisis falla cerrado. Si el p
+    ampliado del contacto bajara de α, la letra cambiaría, y el análisis rehecho ya no sería el guardado."""
+    if not (OUT / "analysis.json").exists():
+        pytest.skip("sin análisis")
+    doc, sha = script.require_frozen()
+    stored = json.loads((OUT / "analysis.json").read_text(encoding="utf-8"))
+
+    def mutated(sub: str, name: str, change) -> Path:
+        shutil.copytree(OUT / "runs", tmp_path / sub / "runs")
+        f = tmp_path / sub / "runs" / name
+        d = json.loads(f.read_text(encoding="utf-8"))
+        change(d)
+        f.write_text(json.dumps(d), encoding="utf-8")
+        return tmp_path / sub
+
+    out = mutated("otra", "04_arms.json", lambda d: d.update(preregistration_sha256="0" * 64))
+    with pytest.raises(SystemExit, match="cita otra preinscripción"):
+        script.analyze(out, doc["rules"], sha)
+    assert stored["principal"]["p"] >= doc["rules"]["alpha"]
+    out = mutated("p", "05_bootstrap.json", lambda d: d["principal_extension"].update(p=0.049))
+    assert script.analyze(out, doc["rules"], sha)["letter"] != stored["letter"]
 
 
 def test_nothing_runs_or_is_analysed_without_the_frozen_preregistration(script):

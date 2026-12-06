@@ -105,8 +105,8 @@ def test_historical_failure_remains_and_new_validation_passes():
 
 
 def test_selection_is_literal_and_does_not_authorise_freezing_or_real_data():
-    """La selección de R8-B no autoriza congelar por sí sola: la congelación (6-dic) exige además la aprobación del autor
-    que cita el sha256 del borrador. Nada se ha corrido ni analizado con datos."""
+    """La selección de R8-B no autoriza por sí sola ni congelar ni correr con datos: la congelación (6-dic) exigió además
+    la aprobación del autor que cita el sha256 del borrador, y la corrida, su consentimiento literal aparte."""
     s = DECISION.read_text(encoding="utf-8")
     frozen = (OUT / "preregistration.json").exists()
     doc = json.loads((OUT / ("preregistration.json" if frozen else "preregistration_draft.json")).read_text(encoding="utf-8"))
@@ -120,7 +120,10 @@ def test_selection_is_literal_and_does_not_authorise_freezing_or_real_data():
         approval = REPO / doc["frozen"]["approval"]["file"]
         assert doc["frozen"]["approved_draft_sha256"] in approval.read_text(encoding="utf-8")
         assert doc["frozen"]["approved_draft_sha256"] not in s                  # la selección no aprobó ningún sha256
-    assert not (OUT / "runs").exists() and not (OUT / "analysis.json").exists()
+    if (OUT / "runs").exists() or (OUT / "analysis.json").exists():
+        assert frozen
+        consent = (REPO / "docs" / "consentimiento_autor_corrida_r8.md").read_text(encoding="utf-8")
+        assert "> Procede con la siguiente parte" in consent and "Procede con la siguiente parte" not in s
 
 
 def test_calibration_report_matches_runtime_coefficient():
