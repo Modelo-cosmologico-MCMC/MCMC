@@ -6,6 +6,32 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **El vocabulario de estados frente al §24 del manual v0.7, y el control
+  nulo de memoria intrínseca enlazado a H-ORIG-T3-001 (petición del autor
+  del 5-dic: «Completa el vocabulario con el §24 y enlaza la memoria
+  intrínseca»).**
+  - **El §24.** `docs/manual_v07_seccion_24.md` copia literalmente la tabla
+    de estados que transcribe el informe del Consejo H-REPO-008. El texto
+    íntegro del §24 no está en el repositorio.
+  - **La correspondencia.** En `docs/hypotheses_registry.yaml`, cada uno de
+    los 33 términos del registro lleva su estado del §24 y la relación
+    entre los dos: 13 iguales, 5 en que el §24 añade una condición, 1 en que
+    el registro añade un matiz, 1 con palabra distinta y 13 sin
+    correspondencia automática. Se conserva el vocabulario histórico y
+    ningún estado cambia.
+  - **La validación.** `scripts/update_hypotheses.py` exige que la
+    correspondencia cubra el vocabulario, que cada estado citado sea del §24
+    y esté en la transcripción, y que todo estado del §24 tenga término. Los
+    tests lo prueban con registros mutados.
+  - **Lo que decide el autor.** La vista lista las cinco celdas sin
+    correspondencia automática: H-CRON-1 en ontología, H-FLOR-1 en
+    matemática, H-ORIG-0 en física y en computación, y H-DARK-2 en física.
+  - **La memoria intrínseca.** `experiments/memoria_intrinseca` entra en
+    H-ORIG-T3-001 como prueba `T-ORIG-3a-control-nulo`, sin dimensiones,
+    sin efectos de letra y sin resultados que leer. Su nota dice lo que
+    muestra: la coherencia reducida se pierde, pero vuelve, y no hay
+    orientación ni 0D. Dice también lo que no: un colapso irreversible.
+
 - **R8-B: el CMB comprimido de R8 con un factor de primer orden en l_A, en
   un borrador nuevo sin congelar (selección del autor del 5-dic).** El autor
   eligió R8-B («Procede con la opción R8 B»; a Claude Code: «Vuelve a
