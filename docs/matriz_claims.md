@@ -4,7 +4,7 @@
 
 Supuestos, derivaciones completadas, calibraciones, falsadores y huecos, en una página. Cada celda se genera desde el registro canónico (`docs/claims_registry.yaml`) y la tabla de puentes del diccionario (`docs/diccionario_puentes.md`): lo que se muestra es el registro, no una narrativa. Los estatutos siguen la fe de erratas epistemológica FE-08-2026: «interno» es una comprobación interna superada (E8), nunca demostración física.
 
-Fuente: `docs/claims_registry.yaml`, sha256 `4e27ed95be895268fe2db07e662b87f8116eca7dc6260951b0c82d359fbb537a`; 97 filas.
+Fuente: `docs/claims_registry.yaml`, sha256 `a28c1343ead6c306e6adc15f16608293ba948902f667522c82e65430da2923f8`; 97 filas.
 
 ## 1. Matriz por categoría
 
@@ -154,7 +154,7 @@ Lo que refutaría o acotaría cada claim, tal como lo declara el registro, agrup
 | `c-lieb-robinson-identificacion` | claim-no-derivado | una v_LR calculada sobre la cadena discretizada distinta de la c_eff del flujo (5.3) refutaría la identificación | — |
 | `diccionario-primordial-cosmologico` | hueco-declarado | — (no hay afirmación contrastable hasta que exista la fórmula) | results/2026-09-21_s_clock |
 | `diccionario-unidad-S-post-florencia` | hueco-declarado | — (no hay afirmación contrastable hasta que Σ̇_post y T_sellada se deriven) | results/2026-09-21_s_clock |
-| `ley-q-catalogo-r8` | experimento-no-ejecutado | cuando la preinscripción se congele, la letra C del contacto con ξ en [0, 1] (sin mejora significativa frente a Q = 0 o con una condición física incumplida). Como instrumento lo invalidaría no reproducir la Δ de PR-65, que la cuadratura y el integrador independiente discrepen, o que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete | results/2026-11-14_ecv_mcv_conversion/preregistration_draft.json |
+| `ley-q-catalogo-r8` | experimento-no-ejecutado | tras la corrida con los datos, con la preinscripción ya congelada, la letra C del contacto con ξ en [0, 1] (sin mejora significativa frente a Q = 0 o con una condición física incumplida). Como instrumento lo invalidaría no reproducir la Δ de PR-65, que la cuadratura y el integrador independiente discrepen, o que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete | results/2026-11-14_ecv_mcv_conversion/preregistration.json |
 | `sculptor-perfil-sigma-los` | experimento-no-ejecutado | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | hueco-declarado | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
 | `lambda-ciega-t-casc-1` | experimento-no-ejecutado | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration_draft.json |

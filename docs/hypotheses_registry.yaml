@@ -402,12 +402,15 @@ hypotheses:
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
     notes: >-
       Las decisiones 1 a 4 de R8 (14-nov) están en docs/decisiones_autor_2026-11-14_r8.md. La preinscripción de R8 está
-      en borrador, sin congelar y sin datos: versión del 5-dic, con la instrucción del autor del 3-dic y la compresión del
-      CMB de R8-B, que el autor eligió el 5-dic (docs/seleccion_tecnica_r8_b_2026-12-05.md). La comprobación del CMB
-      comprimido anterior frente a CAMB sigue en pass = false; la de R8-B pasa (results/2026-11-14_ecv_mcv_conversion/
-      alternativas_puerta_cmb). Para congelar hace falta la aprobación del autor citando el sha256 del borrador nuevo.
+      CONGELADA desde el 6-dic, sin datos: el autor aprobó literalmente el borrador 0b18178a… (docs/aprobacion_autor_r8.md),
+      con la instrucción del 3-dic y la compresión del CMB de R8-B que eligió el 5-dic
+      (docs/seleccion_tecnica_r8_b_2026-12-05.md). La comprobación del CMB comprimido anterior frente a CAMB sigue en
+      pass = false; la de R8-B pasa (results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb). La corrida con los
+      datos es un paso aparte; mientras no haya analysis.json, la letra no existe.
     tests:
-      - {test_id: T-DARK-1, kind: preinscrito-en-borrador, pr: "#72 y #79 (R8 con R8-B, borrador)", dimensions: [empiria],
+      - {test_id: T-DARK-1, kind: preinscrito, pr: "#72 y #79 (R8 con R8-B), congelada el 6-dic",
+         results_dir: results/2026-11-14_ecv_mcv_conversion,
+         prereg_sha256: 850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928, dimensions: [empiria],
          letter_effects: {A: {empiria: favorecida}, C: {empiria: excluida}}}
     claims: [brazo-dos-sentidos-todas-las-posibilidades, intercambio-masa-borde-ecv, mcv-equilibrio-c, ley-q-catalogo-r8]
     pending_author_decisions: []

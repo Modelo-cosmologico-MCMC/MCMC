@@ -1,6 +1,6 @@
 # R8 — el catálogo de conversión ECV–MCV frente a DESI DR2 + DES-Dovekie + CMB
 
-**BORRADOR, sin congelar.** No se ha leído ningún dato observacional ni se ha ejecutado ningún ajuste con datos. Este documento es el que el autor revisa antes de la congelación (decisión 4 de R8).
+**Preinscripción CONGELADA.** sha256 del JSON: `850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928`. Cualquier cambio posterior que pueda afectar al resultado exige una ronda nueva, declarada no ciega.
 
 ## 1. Qué se contrasta
 
@@ -202,31 +202,21 @@ Cuando DESI publique el resultado de su sondeo completo, se aplicará esta misma
 - Un secundario que mejore no es una predicción del MCMC: es una vía de revisión, declarada después del dato.
 - El cierre de halos compensado, la física temprana estándar y el primer orden en la ley son hipótesis declaradas.
 
-## 15. Puntos que conviene revisar antes de congelar
+## 15. Ficheros del protocolo
 
-**Decidido el 5-dic (selección del autor).**
+| fichero | sha256 |
+|---|---|
+| `cosmology/ecv_mcv_background.py` | `b132fee44831b1b3fe5ccfe59e099a2bff640969b8d45250f930765e58fea765` |
+| `cosmology/ecv_mcv_inference.py` | `e546468f143712c8a5c4128a38fc76bcc711d7b3c31eb676268a7c1c7a4cb0dd` |
+| `scripts/run_ecv_mcv_conversion.py` | `05ef004a7d8e443609abffae640676998390b4ef9c2696745bf2fb5223b186b8` |
+| `cosmology/halo_exchange.py` | `eb61cc2a035eb9ccb945942686de213e51ba0c0a3b822f48ef53fc1fad140a1f` |
+| `cosmology/extended_likelihoods.py` | `da0033ed81ee7114dee011b2b6ba8a98a26f168754456ee1153fb1725fa33724` |
+| `cosmology/desi_bao.py` | `f101b9423582e2f8b651a6a4c5beea0943abf9f328f18cf1f4933ee9b311dea7` |
+| `cosmology/dovekie_sn.py` | `1c989fc08c32c8a01d799ea88a6d618cca6a4d8991f2097e8c7bb34afa710f5f` |
+| `dynamics/ecv_exchange.py` | `9088ad3880f822cabda49c4ed41621b026304e62e501afab869c1a641a3aca01` |
+| `dynamics/ecv_border.py` | `d6789bdc8be7cc1ed3023b68bb6c0e7fbe55dbf14f9c274bcf51ae3502e9031d` |
+| `scripts/download_data.py` | `4ed4c4cf9ec252c18e135b028449c560faf7ac5a428db895a205663e607d8b35` |
+| `docs/seleccion_tecnica_r8_b_2026-12-05.md` | `bef4f2788cf879764ecbca802c8b38bf93208f64b93f4e8b95a0f91cb2d649aa` |
+| `results/2026-11-14_ecv_mcv_conversion/alternativas_puerta_cmb/cmb_first_order_vs_camb.json` | `4ca7756e3b0a62acec5ad7d5b22690a3ec82e8e33e890b6de75771d200385b66` |
 
-- **La compresión del CMB: R8-B.** Elegiste R8-B («Procede con la opción R8 B»; a Claude Code: «Vuelve a realizarlo y procede con la opción r8B»). El factor de l_A lleva el primer orden en ω_b y en la materia temprana ω_m,early, la que ve el CMB; R y ω_b no cambian. La comprobación de 33 puntos con la compresión anterior queda publicada con pass = false, y la de R8-B se añade aparte. La selección prepara este borrador: no lo aprueba ni lo congela.
-
-**Decidido el 3-dic (instrucción del autor).**
-
-- **La regla de letras.** Rige tu decisión 2 del 14-nov: mejora con p < 0.05 calibrada por bootstrap, región conjunta del 95 % de (w0, wa) y condiciones físicas. La regla del plan del 29-nov (ΔBIC ≤ −6, |ΔBIC| < 6, ΔBIC ≥ +6) no la sustituye: el ΔBIC = −T + Δk·ln n (n = 1836 datos) se publica para cada brazo como diagnóstico secundario, sin letra (instrucción del 3-dic).
-- **La sensibilidad a otras supernovas.** Union3, Pantheon+ y DES-SN5YR sustituyen a DES-Dovekie con las mismas BAO y el mismo CMB, sin letra, sin bootstrap y sin bloquear el contraste principal (instrucción del 3-dic). Para cada una se publican T, el ΔBIC y la distancia de la proyección del contacto a la región del 95 % propia. Cada conjunto entra solo si al correr sus bytes coinciden con su manifiesto. Union3 está en el repositorio y verificado: 22 nodos de μ(z) con su covarianza inversa. Pantheon+ se baja con scripts/download_data.py pantheon y sus sha256 están fijados; en este clon no están sus bytes. Se usa con zHD > 0.01 y sin los calibradores de SH0ES. DES-SN5YR original no está ingerido: sin manifiesto con versión, bytes y sha256 queda fuera.
-
-**Por revisar.**
-
-1. **El cierre de halos y la conservación covariante de energía y momento.** Tu decisión 3 pide verificarla y deja el resultado en INDETERMINADO si no hay formulación consistente. La comprobación está en el apartado de condiciones físicas: con la ECV como vacío puro, que la conversión trace los halos obliga a un déficit de ECV ligado a cada halo, y solo es viable si ese déficit es una estructura compensada alrededor del halo y no un campo suave (un campo suave daría una fuerza que crece como k²). Adopto esa formulación como hipótesis declarada y evalúo estabilidad y crecimiento con sus dos variantes (déficit ligado y reservorio); si discrepan, INDETERMINADO. Si no aceptas la formulación de halo compensado, por tu propia regla la letra del contacto sería INDETERMINADO con cualquier dato.
-2. **El alcance de la validación de R8-B.** La validación compara con CAMB con sus mismos supuestos de fondo (neutrinos sin masa, N_eff = 3.046, T_CMB = 2.7255 K): dice que la compresión corregida es consistente con CAMB en ±3σ de (ω_m, ω_b, h) alrededor del ancla, no que el CMB comprimido sea una validación cosmológica independiente. Los mejores ajustes quedan anclados por los priors del CMB, pero con conversión la materia temprana se aparta de la de hoy (con el contacto y ξ = 1 en el ancla, ω_m,early queda 0.0069 por debajo de Ω_m·h², unos 5σ del prior de ω_m) y en la extensión exploratoria (constantes hasta 20) puede salir del dominio validado: allí el factor extrapola, linealmente. Si lo prefieres, se puede publicar sin letra dónde cae la ω_m,early de cada mejor ajuste respecto de ese dominio.
-3. **El CMB comprimido que ya tenía el repositorio.** Al validar encontré que cosmology/extended_likelihoods.py integra la distancia a z* con trapecios en 3000 puntos lineales en z y la sobrestima un 0.17 % (5.7σ en l_A), además del desajuste de definición anterior. R8 no lo usa ni lo toca. Afecta a los ajustes anteriores con ese bloque y lo dejo señalado como tarea aparte.
-4. **La condición de crecimiento.** Es relativa al control: χ²_fσ8(brazo) − χ²_fσ8(Q0) ≤ 3.84, con la compilación de 11 puntos del repositorio (errores diagonales) y σ8 fijada por la amplitud primordial del fiducial de Planck. Una condición absoluta dependería de si la propia compilación está en tensión con ΛCDM.
-5. **La condición de estabilidad.** Fuente efectiva de la gravedad positiva y ritmo de crecimiento en (0, 2] en todo [0, z_ini].
-6. **La proyección al plano y su fidelidad.** Si el w0waCDM no reproduce al brazo a mejor que χ² = 1, decide el criterio directo frente al mejor w0waCDM.
-7. **El bootstrap.** 2000 réplicas con todos los brazos; si el p del contacto cae entre 0.03 y 0.07, 20 000 réplicas con el control y el contacto, y decide ese valor.
-8. **La familia de secundarios.** 26 brazos (9 leyes sueltas menos E4, el barrido con condensación y 17 combinaciones de dos sentidos), corregidos con Holm.
-9. **La puerta del punto publicado.** Si (−0.803, −0.72) queda fuera de la región del 95 % propia, INDETERMINADO: el CMB comprimido de Planck 2018 no sería equivalente a la combinación publicada.
-10. **El primer orden en la ley y z_ini = 6.** Los perfiles son los de PR-65 en el fondo fiducial; z_ini = 20 va como sensibilidad.
-11. **La segunda etapa.** La misma regla, con el instrumento congelado, cuando DESI publique su resultado final.
-
-## 16. Cómo se congela
-
-Tu aprobación se guarda literal en `docs/aprobacion_autor_r8.md`, citando el sha256 de `preregistration_draft.json`. Entonces `python scripts/run_ecv_mcv_conversion.py prereg` comprueba que ni el protocolo ni lo declarado han cambiado desde el borrador aprobado, escribe `preregistration.json` con los sha256 del protocolo (módulos, guion, perfiles, actas y manifiestos de los datos) y retira este borrador. Ese commit va antes que ninguna lectura de datos; `run` falla cerrado sin él y también si después cambia cualquier fichero del protocolo.
+Aprobación del autor: `docs/aprobacion_autor_r8.md` (sha256 `bcd70a48debdf220c97436a349bea77e933af666ac96c816d0ec2267b4821490`), que cita el borrador `0b18178ab8d40ba872e45525a961ccfbb614656d21d209e5108474f83fddc67d`. Perfiles: `results/2026-11-14_ecv_mcv_conversion/profiles.json` (sha256 `f48864cc046b4a6ce7b0b35834958fd218222d92caa23ea05b418e129c42835b`).

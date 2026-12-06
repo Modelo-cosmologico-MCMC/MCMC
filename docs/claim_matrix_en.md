@@ -4,7 +4,7 @@
 
 Assumptions, completed derivations, calibrations, falsifiers and gaps, on one page. Every cell is generated from the canonical registry (`docs/claims_registry.yaml`) and the dictionary bridges table (`docs/diccionario_puentes.md`): what is shown is the registry, not a narrative. Statuses follow the epistemological errata FE-08-2026: "internal" means an internal consistency check passed (E8), never a physical demonstration. The registry is written in Spanish; the frame and the status vocabulary are translated here, and the per-claim texts are quoted verbatim in Spanish from the registry, which remains the source.
 
-Source: `docs/claims_registry.yaml`, sha256 `4e27ed95be895268fe2db07e662b87f8116eca7dc6260951b0c82d359fbb537a`; 97 rows.
+Source: `docs/claims_registry.yaml`, sha256 `a28c1343ead6c306e6adc15f16608293ba948902f667522c82e65430da2923f8`; 97 rows.
 
 ## 1. Matrix by category
 
@@ -154,7 +154,7 @@ What would refute or bound each claim, as declared in the registry (quoted in Sp
 | `c-lieb-robinson-identificacion` | claim not derived | una v_LR calculada sobre la cadena discretizada distinta de la c_eff del flujo (5.3) refutaría la identificación | — |
 | `diccionario-primordial-cosmologico` | declared gap | — (no hay afirmación contrastable hasta que exista la fórmula) | results/2026-09-21_s_clock |
 | `diccionario-unidad-S-post-florencia` | declared gap | — (no hay afirmación contrastable hasta que Σ̇_post y T_sellada se deriven) | results/2026-09-21_s_clock |
-| `ley-q-catalogo-r8` | experiment not run | cuando la preinscripción se congele, la letra C del contacto con ξ en [0, 1] (sin mejora significativa frente a Q = 0 o con una condición física incumplida). Como instrumento lo invalidaría no reproducir la Δ de PR-65, que la cuadratura y el integrador independiente discrepen, o que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete | results/2026-11-14_ecv_mcv_conversion/preregistration_draft.json |
+| `ley-q-catalogo-r8` | experiment not run | tras la corrida con los datos, con la preinscripción ya congelada, la letra C del contacto con ξ en [0, 1] (sin mejora significativa frente a Q = 0 o con una condición física incumplida). Como instrumento lo invalidaría no reproducir la Δ de PR-65, que la cuadratura y el integrador independiente discrepen, o que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete | results/2026-11-14_ecv_mcv_conversion/preregistration.json |
 | `sculptor-perfil-sigma-los` | experiment not run | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | declared gap | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
 | `lambda-ciega-t-casc-1` | experiment not run | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration_draft.json |

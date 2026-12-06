@@ -43,7 +43,7 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-CASC-1` | T-CASC-1 | preinscrito-en-borrador | PR-4 clock/cascade-close-and-blind-lambda (borrador) | matematica |
 | `H-DIM-1` | T-DIM-1 | planificado | PR-6 pregeometry/dimensional-growth (espera la D-2) | matematica |
 | `H-FLOR-1` | T-CONV-2 | preinscrito-en-borrador | PR-2 theory/crossing-routes (borrador) | ninguna |
-| `H-DARK-1` | T-DARK-1 | preinscrito-en-borrador | #72 y #79 (R8 con R8-B, borrador) | empiria |
+| `H-DARK-1` | T-DARK-1 | preinscrito | #72 y #79 (R8 con R8-B), congelada el 6-dic | empiria |
 | `H-DARK-2` | dia-de-bytes | planificado | PR-S (rama mcv/pr-s-sparc-instrument) y Sculptor | empiria |
 | `H-CRON-1` | dia-de-bytes | planificado | PR-S (letras del escalón) | empiria |
 | `H-ORIG-T3-001` | T-ORIG-3a | exploratorio | H3 del 23-nov: historias con registro intrínseco (criterios a congelar antes) | ninguna |
