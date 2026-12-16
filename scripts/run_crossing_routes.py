@@ -11,9 +11,12 @@ Brazos (core/crossing_routes.py): a, parte orientada con signo que depende de S 
 D-4»); b, cruce transitorio con J∇C; c, corriente no gradiente κ·Σ̇·ê_E; d, θ_imp como definición (control, sin letra).
 Criterio común del plan, letras por brazo y lectura sin letra para Florencia (S del cambio de signo de ρ²·cos 2θ).
 
-ESTADO. Borrador para la revisión del autor, versión del 3-dic (docs/instruccion_autor_2026-12-03.md): angular_A = 1 fija;
+ESTADO. Borrador para la revisión del autor. Versión del 3-dic (docs/instruccion_autor_2026-12-03.md): angular_A = 1 fija;
 el criterio de T₀ compara cada corrida con el reloj por defecto en su δ₀, y la desviación respecto de la ley canónica
-c̄δ₀³ se publica aparte. La D-4 sigue abierta. `prereg` falla cerrado sin la aprobación del autor citando el sha256 del
+c̄δ₀³ se publica aparte. Revisión del 16-dic (PR-C de H-GLOBAL-001, docs/decisiones_autor_2026-12-16.md): seis
+diagnósticos sin letra por corrida, dos puertas numéricas nuevas (detector independiente y refinamiento del paso) y los
+oráculos previos a congelar, medidos solo en el reloj por defecto y en perfiles sintéticos. Las letras, las mallas y la
+ventana no cambian. La D-4 sigue abierta. `prereg` falla cerrado sin la aprobación del autor citando el sha256 del
 borrador. Ningún brazo se ha corrido.
 """
 
@@ -43,6 +46,8 @@ PREREG = OUTDIR / "preregistration.json"
 RUNS = OUTDIR / "runs"
 APPROVAL = ROOT / "docs" / "aprobacion_autor_t_conv_2.md"
 INSTRUCTION = ROOT / "docs" / "instruccion_autor_2026-12-03.md"
+ACTA_REVISION = ROOT / "docs" / "decisiones_autor_2026-12-16.md"
+PREVIOUS_DRAFT_SHA256 = "540f624a35e8b55c3242869cdf19adcf45e8017c33333c116376dfb0e8a11a83"   # versión del 3-dic (main e11730c)
 
 DELTA0_GRID = [0.003, 0.01, 0.0554]
 SCALE_GRIDS = {
@@ -79,6 +84,28 @@ RULES = {
     "control_d": "θ_imp(S) = (π/4)·min(1, S/S_diag), S_diag = S_V3D: el detector debe dar el cruce en S_diag; sin letra",
     "florencia_without_letter": "S en que ρ²·cos 2θ cambia de signo en cada corrida (candidato a disparador de Florencia, "
                                 "H4 del Ap. J); si no hay cruce, no hay disparador",
+    "numeric_gates_2026_12_16": {
+        "independent_detector": "el primer cruce hacia arriba según θ y según el signo de χ = (φ_M − φ_E)/√2 (que se anula en "
+                                "θ = π/4 con ρ > 0) existe en los dos o en ninguno y difiere como mucho en el paso local de S; "
+                                "si no, INDETERMINADO",
+        "step_refinement": f"las celdas con el primer cruce en [0.95 − {X.REFINE_BAND}, 1.05 + {X.REFINE_BAND}] se repiten con "
+                           f"d_sigma_hat × {X.STEP_REFINE_FACTOR}; si el primer cruce se mueve más de {X.REFINE_TOL_S} o "
+                           "desaparece, INDETERMINADO",
+        "effect": "solo pueden llevar a INDETERMINADO: no crean ni quitan cruces y no cambian A, B ni C"},
+    "diagnostics_without_letter_2026_12_16": {
+        "4.1_existencia": "todos los cruces de θ = π/4 con su dirección, y los del detector independiente",
+        "4.2_monotonia_angular": "tramos en que θ baja mientras el reloj avanza, bajada total, retroceso tras el máximo y "
+                                 "monotonía del propio reloj (sin ella, el S del cruce no está bien definido)",
+        "4.3_persistencia": "longitud en S del lado de Ep (θ ≥ π/4), su fracción del recorrido posterior al primer cruce, "
+                            "número de regresos y lado final",
+        "4.4_tensiones": "T₀ frente al reloj por defecto (criterio) y frente a c̄δ₀³ (aparte), trabajo de los acoplos "
+                         "(W_J + W_conv + W_tilt)/T₀ y residual 1 − f al final del descenso",
+        "4.5_florencia": "cada cambio de signo de ⟨γ_S⟩ = ρ²·cos 2θ se clasifica como coincidente con un cruce de θ o no; con "
+                         "ρ > 0 y θ en [0, π/2] el cruce es necesario y suficiente, y otra clasificación señala un fallo del "
+                         "detector o de la trayectoria",
+        "4.6_controles": "control d (θ_imp), controles nulos (J = 0, κ̂ = 0: idénticos al reloj por defecto), refinamiento "
+                         "del paso y detector independiente, medidos antes de congelar en el reloj por defecto y en perfiles "
+                         "sintéticos (pre_freeze_oracles)"},
 }
 PLAN = ("«Plan de pruebas para Claude Code: de los avances a las hipótesis del MCMC» (29-nov-2026, con los añadidos del "
         "30-nov y del 2-dic), PR-2 theory/crossing-routes: T-CONV-2, las cuatro salidas del lema (H-CONV-1, H-FLOR-1)")
