@@ -14,7 +14,7 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-DIM-1` | Libertades dimensionales | ambigua | condicional | pendiente | implementada | sin contrastar | en el repositorio | D-2 |
 | `H-FLOR-1` | Disparador de Florencia | definida | demostrada | pendiente | verificada | sin contrastar | pendiente | D-3 |
 | `H-VIC-1` | Victoria y retorno | definida | condicional | pendiente | implementada | sin contrastar | pendiente | opcion-C |
-| `H-DARK-1` | Ley de conversión ECV ↔ MCV (ley Q) | definida | condicional | pendiente | implementada | sin contrastar | en el repositorio | — |
+| `H-DARK-1` | Ley de conversión ECV ↔ MCV (ley Q): predicción Tc+E2 de R8 (la hipótesis general es 1a) | definida | condicional | pendiente | implementada | excluida | en el repositorio | — |
 | `H-DARK-2` | MCV (c) en SPARC | definida | condicional | equivalente | implementada | sin contrastar | pendiente | — |
 | `H-CRON-1` | Forma saturante y escalón de la RAR | condicional | demostrada bajo hipótesis | pendiente | implementada | sin contrastar | pendiente | — |
 | `H-ORIG-INT-002` | Campo de Adrián, estado perfecto, Victoria y tiempo (expediente H-ORIG-INT-002) | ambigua | demostrada bajo hipótesis | pendiente | test sintético | sin contrastar | pendiente | D-4, D-6 |
@@ -28,6 +28,10 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-ORIG-1` | C1a | El estado sin forma no puede permanecer | definida | demostrada bajo hipótesis | pendiente | test sintético | sin contrastar |
 | `H-ORIG-1` | C1b | La tensión se descarga de forma irreversible (salida del falso vacío hasta el anillo) | ambigua | condicional | pendiente | implementada fuera del repositorio | sin contrastar |
 | `H-ORIG-1` | C1c | Se constituye el soporte 0D | ambigua | incompleta | pendiente | no implementada | sin contrastar |
+| `H-DARK-1` | 1a | Hipótesis ontológica de conversión ECV–MCV | definida | condicional | pendiente | implementada | sin contrastar |
+| `H-DARK-1` | 1b | Mecanismo físico de contacto en el borde de los halos | definida | condicional | pendiente | implementada | sin contrastar |
+| `H-DARK-1` | 1c | Realización matemática Tc+E2 con ξ ∈ [0, 1] | definida | condicional | consistente | verificada | sin contrastar |
+| `H-DARK-1` | 1d | Predicción observacional preinscrita de R8 (T-DARK-1): mejora significativa frente a Q = 0 y compatibilidad conjunta al 95 % | definida | condicional | consistente | verificada | excluida |
 
 ## Pruebas registradas
 
@@ -76,21 +80,21 @@ Estados del §24 según `docs/manual_v07_seccion_24.md` (transcripción del info
 
 | dimensión | término del registro | estado del §24 | relación | celdas que lo usan |
 |---|---|---|---|---|
-| ontologia | definida | definido | igual | `H-ORIG-0`, `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-2`, `H-CONV-1`, `H-CASC-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
+| ontologia | definida | definido | igual | `H-ORIG-0`, `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-2`, `H-CONV-1`, `H-CASC-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-1.1a`, `H-DARK-1.1b`, `H-DARK-1.1c`, `H-DARK-1.1d`, `H-DARK-2`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
 | ontologia | ambigua | ambiguo | igual | `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-3`, `H-DIM-1`, `H-ORIG-INT-002` |
 | ontologia | contradictoria | contradictorio | igual | — |
 | ontologia | condicional | — | sin correspondencia automática (en el §24, «condicional» es un estado de la matemática, no de la ontología) | `H-CRON-1` |
 | ontologia | sustituida | — | sin correspondencia automática | — |
 | matematica | demostrada bajo hipótesis | demostrado bajo hipótesis | igual | `H-ORIG-0`, `H-ORIG-1.C1a`, `H-ORIG-2`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001` |
-| matematica | condicional | condicional | igual | `H-ORIG-1`, `H-ORIG-1.C1b`, `H-ORIG-3`, `H-CASC-1`, `H-DIM-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2` |
+| matematica | condicional | condicional | igual | `H-ORIG-1`, `H-ORIG-1.C1b`, `H-ORIG-3`, `H-CASC-1`, `H-DIM-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-1.1a`, `H-DARK-1.1b`, `H-DARK-1.1c`, `H-DARK-1.1d`, `H-DARK-2` |
 | matematica | incompleta | incompleto | igual | `H-ORIG-1.C1c`, `H-CONV-1`, `H-ORIG-T3-001` |
 | matematica | refutada | refutado | igual | — |
 | matematica | demostrada | — | sin correspondencia automática (el §24 no tiene «demostrado» sin hipótesis y pide no convertir automáticamente en demostraciones lo que los tratados clasifican así) | `H-FLOR-1` |
 | matematica | refutada en su formulación | — | sin correspondencia automática (el §24 tiene «refutado», sin el matiz de la formulación) | — |
 | matematica | calibrada | — | sin correspondencia automática | — |
 | matematica | ilustrativa | — | sin correspondencia automática | — |
-| fisica | consistente | consistente en dominio delimitado | el §24 añade una condición (el detalle de la celda tendría que delimitar el dominio) | — |
-| fisica | pendiente | pendiente | igual | `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-2`, `H-ORIG-3`, `H-CONV-1`, `H-CASC-1`, `H-DIM-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
+| fisica | consistente | consistente en dominio delimitado | el §24 añade una condición (el detalle de la celda tendría que delimitar el dominio) | `H-DARK-1.1c`, `H-DARK-1.1d` |
+| fisica | pendiente | pendiente | igual | `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-2`, `H-ORIG-3`, `H-CONV-1`, `H-CASC-1`, `H-DIM-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-1.1a`, `H-DARK-1.1b`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
 | fisica | incompatible | inconsistente | palabra distinta | — |
 | fisica | sin contenido propio | — | sin correspondencia automática (condición de aplicabilidad, no un grado de evidencia) | `H-ORIG-0` |
 | fisica | equivalente | — | sin correspondencia automática | `H-DARK-2` |
@@ -99,15 +103,15 @@ Estados del §24 según `docs/manual_v07_seccion_24.md` (transcripción del info
 | computacion | no requerida | — | sin correspondencia automática (condición de aplicabilidad) | `H-ORIG-0` |
 | computacion | no implementada | no implementado | igual | `H-ORIG-1.C1c` |
 | computacion | hueco declarado | — | sin correspondencia automática | — |
-| computacion | implementada | implementado | igual | `H-ORIG-1`, `H-ORIG-3`, `H-CONV-1`, `H-DIM-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2`, `H-CRON-1` |
+| computacion | implementada | implementado | igual | `H-ORIG-1`, `H-ORIG-3`, `H-CONV-1`, `H-DIM-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-1.1a`, `H-DARK-1.1b`, `H-DARK-2`, `H-CRON-1` |
 | computacion | implementada fuera del repositorio | implementado | el registro añade un matiz | `H-ORIG-1.C1b` |
 | computacion | test sintético | test sintético | igual | `H-ORIG-1.C1a`, `H-ORIG-2`, `H-CASC-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
-| computacion | verificada | verificado | igual | `H-FLOR-1` |
+| computacion | verificada | verificado | igual | `H-FLOR-1`, `H-DARK-1.1c`, `H-DARK-1.1d` |
 | computacion | reproducida | reproducido independientemente | el §24 añade una condición | — |
-| empiria | sin contrastar | no contrastado | igual | `H-ORIG-0`, `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-2`, `H-ORIG-3`, `H-CONV-1`, `H-CASC-1`, `H-DIM-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1`, `H-DARK-2`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
+| empiria | sin contrastar | no contrastado | igual | `H-ORIG-0`, `H-ORIG-1`, `H-ORIG-1.C1a`, `H-ORIG-1.C1b`, `H-ORIG-1.C1c`, `H-ORIG-2`, `H-ORIG-3`, `H-CONV-1`, `H-CASC-1`, `H-DIM-1`, `H-FLOR-1`, `H-VIC-1`, `H-DARK-1.1a`, `H-DARK-1.1b`, `H-DARK-1.1c`, `H-DARK-2`, `H-CRON-1`, `H-ORIG-INT-002`, `H-ORIG-C4-001`, `H-ORIG-T3-001` |
 | empiria | compatible | compatible en datos examinados | el §24 añade una condición | — |
 | empiria | favorecida | favorecido en comparación definida | el §24 añade una condición | — |
-| empiria | excluida | excluido bajo condiciones definidas | el §24 añade una condición | — |
+| empiria | excluida | excluido bajo condiciones definidas | el §24 añade una condición | `H-DARK-1`, `H-DARK-1.1d` |
 | empiria | no aplica | — | sin correspondencia automática (condición de aplicabilidad) | — |
 
 **Celdas cuyo estado no tiene correspondencia automática en el §24** (siguen como están hasta que el autor decida):
