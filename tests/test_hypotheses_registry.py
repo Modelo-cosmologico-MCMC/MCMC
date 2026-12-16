@@ -160,6 +160,22 @@ def test_r6_letters_are_proposed_as_history_only(reg):
     assert r2["history_entry"]["effect"] == "sin cambio de estado"
 
 
+def test_r8_letter_is_proposed_and_not_applied(reg):
+    """La letra de R8 (corrida del 6-dic) solo se propone: el estado de H-DARK-1 y su history no cambian hasta que el
+    autor acepte la propuesta en un commit aparte."""
+    f = REPO / "results" / "2026-11-14_ecv_mcv_conversion" / "analysis.json"
+    if not f.exists():
+        pytest.skip("R8 sin análisis")
+    letter = json.loads(f.read_text(encoding="utf-8"))["letter"]
+    props = [p for p in U.propose(reg) if p["test_id"] == "T-DARK-1"]
+    assert len(props) == 1 and props[0]["hypothesis_id"] == "H-DARK-1" and props[0]["letter"] == letter
+    want = {"A": {"empiria": {"de": "sin contrastar", "a": "favorecida"}},
+            "C": {"empiria": {"de": "sin contrastar", "a": "excluida"}}}.get(letter, {})
+    assert props[0]["changes"] == want
+    h = _row(reg, "H-DARK-1")
+    assert h["status"]["empiria"]["estado"] == "sin contrastar" and h["history"] == []
+
+
 def test_update_rules_on_a_synthetic_result(reg, tmp_path):
     """A con efectos declarados → cambia solo esas dimensiones; B o INDETERMINADO → solo history."""
     (tmp_path / "docs").mkdir()

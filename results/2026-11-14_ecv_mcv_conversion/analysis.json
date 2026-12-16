@@ -1,0 +1,1739 @@
+{
+  "title": "R8 — análisis",
+  "prereg_sha256": "850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928",
+  "synthetic": false,
+  "region_threshold": 5.991464547107979,
+  "analysed_utc": "2026-12-06T10:17:30.543111+00:00",
+  "code_commit": "dee2af6517eb39095b0f059a5d2913e32c1c5785",
+  "global_gates": {
+    "calibracion_del_bootstrap": true,
+    "replicas_fallidas": true,
+    "control_y_referencia": true,
+    "region_bien_definida": true,
+    "nodos_de_supernovas": true,
+    "perfiles_congelados": true,
+    "punto_publicado_en_la_region": true
+  },
+  "calibration_ok": true,
+  "reference": {
+    "chi2_Q0": 80.2806627608545,
+    "chi2_CPL": 69.06359435990753,
+    "params_Q0": {
+      "Omega_m": 0.301838340093719,
+      "h": 0.6822317680382484,
+      "omega_b": 0.022336733847327504
+    },
+    "params_CPL": {
+      "Omega_m": 0.31268056079235457,
+      "h": 0.6737832479825494,
+      "omega_b": 0.022346956012933173,
+      "w0": -0.8175817641373292,
+      "wa": -0.6546151900216297
+    },
+    "region": {
+      "best": {
+        "w0": -0.8175817641373292,
+        "wa": -0.6546151900216297
+      },
+      "fisher": {
+        "sigma_w0": 0.05843201366681602,
+        "sigma_wa": 0.24335780803483903,
+        "rho": -0.9100376611148524
+      },
+      "distance_lcdm": 11.21706840094717,
+      "distance_published": 0.07563557474263405
+    }
+  },
+  "principal": {
+    "arm": "Tc+E2",
+    "letter": "C",
+    "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+    "T": 2.2146351116072367,
+    "p": 0.05374731263436828,
+    "significant": false,
+    "in_region": false,
+    "conditions": {
+      "densidades": true,
+      "conservacion": true,
+      "estabilidad": true,
+      "crecimiento": true
+    },
+    "gates": {
+      "fit_ok": true,
+      "refit": true,
+      "fine_grid": true,
+      "region_distance": true
+    },
+    "growth_delta_chi2": {
+      "ligado": 0.4540732494394888,
+      "reservorio": 0.018793667978211914,
+      "homogeneo": -0.024515923229753156
+    },
+    "projection_faithful": true,
+    "homogeneous_would_pass": true
+  },
+  "letter": "C",
+  "secondary": {
+    "T1": {
+      "arm": "T1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.4424215579853126,
+      "p": 0.06546726636681659,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.3454203367379822,
+        "reservorio": 0.06335469418071504,
+        "homogeneo": 0.010625815015130158
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.06546726636681659,
+        "rank": 6,
+        "threshold": 0.002380952380952381,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T2": {
+      "arm": "T2",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 0.3572212941004125,
+      "p": 0.3008495752123938,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.866892749160284,
+        "reservorio": 0.06747571007525366,
+        "homogeneo": 0.03179922548579661
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.3008495752123938,
+        "rank": 16,
+        "threshold": 0.004545454545454546,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3": {
+      "arm": "T3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 0.784355821601153,
+      "p": 0.1984007996001999,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.9859742061304999,
+        "reservorio": 0.09640389500241753,
+        "homogeneo": 0.03245783917395251
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.1984007996001999,
+        "rank": 15,
+        "threshold": 0.004166666666666667,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T4": {
+      "arm": "T4",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.629054407227315,
+      "p": 0.06096951524237881,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.135249923006116,
+        "reservorio": 0.052302601348505284,
+        "homogeneo": -0.006313999923323266
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.06096951524237881,
+        "rank": 3,
+        "threshold": 0.0020833333333333333,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "Tc": {
+      "arm": "Tc",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.4809180042788626,
+      "p": 0.06096951524237881,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.6553343792084245,
+        "reservorio": 0.02881955381875123,
+        "homogeneo": -0.02299868560258389
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.06096951524237881,
+        "rank": 4,
+        "threshold": 0.002173913043478261,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3+Tc": {
+      "arm": "T3+Tc",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 1.4307778676615754,
+      "p": 0.12443778110944528,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.1663738201240292,
+        "reservorio": 0.09203820862404655,
+        "homogeneo": 0.02387383870674853
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.12443778110944528,
+        "rank": 13,
+        "threshold": 0.0035714285714285718,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "E1": {
+      "arm": "E1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 6.110667527536862e-13,
+      "p": 1.0,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": -1.922624992545252e-08,
+        "reservorio": -1.922619219385524e-08,
+        "homogeneo": -1.922619219385524e-08
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 1.0,
+        "rank": 25,
+        "threshold": 0.025,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "E2": {
+      "arm": "E2",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": -0.8866243340735167,
+      "p": 0.9445277361319341,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": -0.02275162677005227,
+        "reservorio": 0.0026121788332309492,
+        "homogeneo": 0.015224966574466592
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.9445277361319341,
+        "rank": 23,
+        "threshold": 0.0125,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "E3": {
+      "arm": "E3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 1.8758328224066645e-12,
+      "p": 1.0,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": -2.7623891618588914e-08,
+        "reservorio": -2.7623891618588914e-08,
+        "homogeneo": -2.7623891618588914e-08
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 1.0,
+        "rank": 26,
+        "threshold": 0.05,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T1+E1": {
+      "arm": "T1+E1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 4.794591767079268,
+      "p": 0.03648175912043978,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": -0.0019575242743323784,
+        "reservorio": -0.0666976689311003,
+        "homogeneo": -0.1111776851010422
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.03648175912043978,
+        "rank": 2,
+        "threshold": 0.002,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T1+E2": {
+      "arm": "T1+E2",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.399062092182234,
+      "p": 0.06846576711644178,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.4173584464584454,
+        "reservorio": 0.06683225168250395,
+        "homogeneo": 0.015343505459788354
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.06846576711644178,
+        "rank": 7,
+        "threshold": 0.0025,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T1+E3": {
+      "arm": "T1+E3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 7.091369054256177,
+      "p": 0.008995502248875561,
+      "significant": false,
+      "in_region": true,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": -0.3847380516609249,
+        "reservorio": -0.305859564247025,
+        "homogeneo": -0.21152684327128934
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.008995502248875561,
+        "rank": 1,
+        "threshold": 0.0019230769230769232,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T2+E1": {
+      "arm": "T2+E1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 0.3572212941021604,
+      "p": 0.663168415792104,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.8668917467690722,
+        "reservorio": 0.06747562434048326,
+        "homogeneo": 0.03179917492054152
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.663168415792104,
+        "rank": 21,
+        "threshold": 0.008333333333333333,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T2+E2": {
+      "arm": "T2+E2",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": -0.1955340834211512,
+      "p": 0.9790104947526237,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.223219487410283,
+        "reservorio": 0.09234547777955449,
+        "homogeneo": 0.05361614875748977
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.9790104947526237,
+        "rank": 24,
+        "threshold": 0.016666666666666666,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T2+E3": {
+      "arm": "T2+E3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 0.35722129410257253,
+      "p": 0.6941529235382309,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.8668916370098998,
+        "reservorio": 0.06747561427279081,
+        "homogeneo": 0.03179916900241331
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.6941529235382309,
+        "rank": 22,
+        "threshold": 0.01,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3+E1": {
+      "arm": "T3+E1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 0.7843558215927828,
+      "p": 0.5082458770614693,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.9859722985348665,
+        "reservorio": 0.09640371599790143,
+        "homogeneo": 0.03245775291970787
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.5082458770614693,
+        "rank": 19,
+        "threshold": 0.00625,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3+E2": {
+      "arm": "T3+E2",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 0.2509448114426931,
+      "p": 0.5957021489255372,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.141866366125937,
+        "reservorio": 0.11986495140183173,
+        "homogeneo": 0.05001589728039235
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.5957021489255372,
+        "rank": 20,
+        "threshold": 0.0071428571428571435,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3+E3": {
+      "arm": "T3+E3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 0.7843558215964066,
+      "p": 0.4217891054472764,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.9859792851028732,
+        "reservorio": 0.09640421335623639,
+        "homogeneo": 0.032458019932630755
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.4217891054472764,
+        "rank": 18,
+        "threshold": 0.005555555555555556,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T4+E1": {
+      "arm": "T4+E1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.963822891817884,
+      "p": 0.09845077461269365,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.48830302637972345,
+        "reservorio": 0.01276523486923331,
+        "homogeneo": -0.03936802101961856
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.09845077461269365,
+        "rank": 10,
+        "threshold": 0.0029411764705882353,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T4+E2": {
+      "arm": "T4+E2",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.616656376935083,
+      "p": 0.06196901549225387,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.156011969958218,
+        "reservorio": 0.05340705485689945,
+        "homogeneo": -0.004662147652586768
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.06196901549225387,
+        "rank": 5,
+        "threshold": 0.002272727272727273,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T4+E3": {
+      "arm": "T4+E3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 3.444120597474992,
+      "p": 0.07296351824087956,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.10440986290726606,
+        "reservorio": -0.05236933857095494,
+        "homogeneo": -0.07056940597702432
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.07296351824087956,
+        "rank": 8,
+        "threshold": 0.002631578947368421,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "Tc+E1": {
+      "arm": "Tc+E1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.4809180042794736,
+      "p": 0.11744127936031984,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.655334436297272,
+        "reservorio": 0.028819568229843107,
+        "homogeneo": -0.022998681906202023
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.11744127936031984,
+        "rank": 11,
+        "threshold": 0.003125,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "Tc+E3": {
+      "arm": "Tc+E3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 2.523654051344323,
+      "p": 0.12093953023488256,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.3763750203058862,
+        "reservorio": 0.0038130756089973517,
+        "homogeneo": -0.036406945719769546
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.12093953023488256,
+        "rank": 12,
+        "threshold": 0.0033333333333333335,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3+Tc+E1": {
+      "arm": "T3+Tc+E1",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 1.4307778676617033,
+      "p": 0.3188405797101449,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.1663803411776943,
+        "reservorio": 0.09203860115844087,
+        "homogeneo": 0.02387407025692223
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.3188405797101449,
+        "rank": 17,
+        "threshold": 0.005,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3+Tc+E2": {
+      "arm": "T3+Tc+E2",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 1.1380858494395625,
+      "p": 0.16041979010494753,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 1.3009471405177155,
+        "reservorio": 0.10788911110115151,
+        "homogeneo": 0.03563480063661206
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.16041979010494753,
+        "rank": 14,
+        "threshold": 0.0038461538461538464,
+        "reject": false
+      },
+      "exploratory": true
+    },
+    "T3+Tc+E3": {
+      "arm": "T3+Tc+E3",
+      "letter": "C",
+      "reason": "sin mejora estadísticamente significativa frente a Q = 0",
+      "T": 3.193584163874192,
+      "p": 0.09045477261369315,
+      "significant": false,
+      "in_region": false,
+      "conditions": {
+        "densidades": true,
+        "conservacion": true,
+        "estabilidad": true,
+        "crecimiento": true
+      },
+      "gates": {
+        "fit_ok": true,
+        "refit": true,
+        "fine_grid": true,
+        "region_distance": true
+      },
+      "growth_delta_chi2": {
+        "ligado": 0.11557006897718836,
+        "reservorio": -0.03751711038136385,
+        "homogeneo": -0.07099329864072423
+      },
+      "projection_faithful": true,
+      "homogeneous_would_pass": true,
+      "holm": {
+        "p": 0.09045477261369315,
+        "rank": 9,
+        "threshold": 0.002777777777777778,
+        "reject": false
+      },
+      "exploratory": true
+    }
+  },
+  "holm_family_size": 26,
+  "phenomenological_control": {
+    "fit": {
+      "name": "conversion-constante",
+      "chi2": 77.03360738871275,
+      "params": {
+        "Omega_m": 0.34595658159737774,
+        "h": 0.6733221294739484,
+        "omega_b": 0.02234272077051234,
+        "kappa": 0.14252537819763092
+      },
+      "ok": true,
+      "at_bound": [],
+      "starts_chi2": [
+        77.03360738871275,
+        77.03360738871402
+      ],
+      "nfev": 19,
+      "refit_chi2": 77.03360738871115,
+      "chi2_fine_grid": 77.03360752204156,
+      "multistart_spread": 1.2647660696529783e-12,
+      "blocks": {
+        "bao": 11.420237488641833,
+        "sn": 59.952141187581574,
+        "cmb": 5.66122871248934
+      }
+    },
+    "T": 3.2470553721417446,
+    "projection": {
+      "w0": -0.9437900538325799,
+      "wa": -0.06250482610769902,
+      "fidelity": 8.360211551714059e-05,
+      "ok": true,
+      "params": {
+        "Omega_m": 0.3079412368141071,
+        "h": 0.6732954023405348,
+        "omega_b": 0.022342691292295287,
+        "w0": -0.9437900538325799,
+        "wa": -0.06250482610769902
+      },
+      "distance": 7.975257023847362
+    }
+  },
+  "extension_no_letter": {
+    "Tc+E2": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.33171106677352585,
+        "h": 0.6745789871010683,
+        "omega_b": 0.022342152432778782,
+        "xi": 1.5118431493692306
+      },
+      "T": 2.615318395475583,
+      "distance": 8.693532356995732,
+      "first_constant_inside_region": null,
+      "delta_today": 0.07481751029708987
+    },
+    "T1": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.31,
+        "h": 0.68,
+        "omega_b": 0.0224,
+        "xi_t": 2.0
+      },
+      "T": -62999919.71933724,
+      "distance": null,
+      "first_constant_inside_region": null,
+      "delta_today": 1.0995377945241165
+    },
+    "T2": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.3090064689862985,
+        "h": 0.6795123665708461,
+        "omega_b": 0.02233807078781195,
+        "xi_t": 0.08013528405333849
+      },
+      "T": 0.35722129409555237,
+      "distance": 10.877943631305087,
+      "first_constant_inside_region": null,
+      "delta_today": 0.018564779926000936
+    },
+    "T3": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.31279848927911585,
+        "h": 0.6781672931205371,
+        "omega_b": 0.022339244869537957,
+        "xi_s": 0.3985697738513336
+      },
+      "T": 0.7843558216018636,
+      "distance": 10.521800501270164,
+      "first_constant_inside_region": null,
+      "delta_today": 0.027654194989089508
+    },
+    "T4": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.3333864779271225,
+        "h": 0.6745221645063034,
+        "omega_b": 0.02234205761445764,
+        "xi_4": 0.7915285679998099
+      },
+      "T": 2.6290544072332267,
+      "distance": 8.655261639184218,
+      "first_constant_inside_region": null,
+      "delta_today": 0.07937274329676826
+    },
+    "Tc": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.3317792346133524,
+        "h": 0.6745783660305508,
+        "omega_b": 0.02234215589447071,
+        "xi": 1.3099040351663578
+      },
+      "T": 2.6277202804529196,
+      "distance": 8.680542355410424,
+      "first_constant_inside_region": null,
+      "delta_today": 0.07499579192258153
+    },
+    "T3+Tc": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.31974611878510856,
+        "h": 0.6766446205538494,
+        "omega_b": 0.02234039193079267,
+        "xi": 0.3321066039632241
+      },
+      "T": 1.4307778676671035,
+      "distance": 9.88403358076144,
+      "first_constant_inside_region": null,
+      "delta_today": 0.04540402936105295
+    },
+    "E1": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.3018383386748599,
+        "h": 0.6822317689972048,
+        "omega_b": 0.022336733850923555,
+        "xi_e": 1.0789440179760521e-21
+      },
+      "T": 1.0658141036401503e-12,
+      "distance": 11.21706840094717,
+      "first_constant_inside_region": null,
+      "delta_today": 0.0
+    },
+    "E3": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.30183833909262897,
+        "h": 0.6822317686755454,
+        "omega_b": 0.0223367338447775,
+        "xi_e": 4.906661023991434e-17
+      },
+      "T": 5.968558980384842e-13,
+      "distance": 11.21706840094717,
+      "first_constant_inside_region": null,
+      "delta_today": 0.0
+    },
+    "T1+E1": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.41042751939334066,
+        "h": 0.6748728899784338,
+        "omega_b": 0.022348252698456823,
+        "xi_t": 7.19256056840864,
+        "xi_e": 3.3340467992494114
+      },
+      "T": 11.578312293098463,
+      "distance": 0.0002676934169443257,
+      "first_constant_inside_region": null,
+      "delta_today": 0.23899094739358615
+    },
+    "T1+E2": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.31,
+        "h": 0.68,
+        "omega_b": 0.0224,
+        "xi_t": 2.0
+      },
+      "T": -62999919.71933724,
+      "distance": null,
+      "first_constant_inside_region": null,
+      "delta_today": 1.0742632963113439
+    },
+    "T1+E3": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.4298060343781146,
+        "h": 0.6733189867153407,
+        "omega_b": 0.022344029246890815,
+        "xi_t": 2.3599412956573347,
+        "xi_e": 1.6866243181058296
+      },
+      "T": 9.980542220788209,
+      "distance": 0.025353182607730673,
+      "first_constant_inside_region": null,
+      "delta_today": 0.27407626036006016
+    },
+    "T2+E1": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.3090064746703496,
+        "h": 0.6795123651454194,
+        "omega_b": 0.022338070798280922,
+        "xi_t": 0.08013537421124463,
+        "xi_e": 5.753909911542935e-16
+      },
+      "T": 0.35722129409869297,
+      "distance": 10.87794376286395,
+      "first_constant_inside_region": null,
+      "delta_today": 0.018564800663682376
+    },
+    "T2+E2": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.3070957206129319,
+        "h": 0.6796311451404904,
+        "omega_b": 0.022337714746827456,
+        "xi_t": 0.11118699570030667
+      },
+      "T": -0.19553408342382284,
+      "distance": 11.422665332740166,
+      "first_constant_inside_region": null,
+      "delta_today": 0.013161988591043621
+    },
+    "T2+E3": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.30900649626887255,
+        "h": 0.6795123559397974,
+        "omega_b": 0.022338070783798583,
+        "xi_t": 0.08013557950225239,
+        "xi_e": 8.95326483096401e-15
+      },
+      "T": 0.35722129410234515,
+      "distance": 10.877943820555544,
+      "first_constant_inside_region": null,
+      "delta_today": 0.018564847131050406
+    },
+    "T3+E1": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.3127984760948056,
+        "h": 0.6781672980748746,
+        "omega_b": 0.022339244870666453,
+        "xi_s": 0.3985693970082744,
+        "xi_e": 1.5061596937674942e-15
+      },
+      "T": 0.7843558216064963,
+      "distance": 10.521801209117882,
+      "first_constant_inside_region": null,
+      "delta_today": 0.027654163279501435
+    },
+    "T3+E2": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.3097920299053873,
+        "h": 0.6785385934086066,
+        "omega_b": 0.02233884490714061,
+        "xi_s": 0.48673142024907645
+      },
+      "T": 0.25094481150820513,
+      "distance": 11.062100438545116,
+      "first_constant_inside_region": null,
+      "delta_today": 0.019355441588506085
+    },
+    "T3+E3": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.31279847011519096,
+        "h": 0.6781673005959654,
+        "omega_b": 0.02233924488045108,
+        "xi_s": 0.39856924779203434,
+        "xi_e": 2.0617517174425253e-17
+      },
+      "T": 0.7843558216075195,
+      "distance": 10.521801365931637,
+      "first_constant_inside_region": null,
+      "delta_today": 0.027654150821324528
+    },
+    "T4+E1": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.33459264005973144,
+        "h": 0.6772303002814631,
+        "omega_b": 0.02234975991059079,
+        "xi_4": 19.925683549946537,
+        "xi_e": 2.8252330789166322
+      },
+      "T": 10.852978357457886,
+      "distance": 0.2103445030019344,
+      "first_constant_inside_region": null,
+      "delta_today": 0.07207723931546849
+    },
+    "T4+E2": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.3335634642787105,
+        "h": 0.6745146743530769,
+        "omega_b": 0.022342038477125705,
+        "xi_4": 0.9134861652531141
+      },
+      "T": 2.6166563768098143,
+      "distance": 8.66442698115921,
+      "first_constant_inside_region": null,
+      "delta_today": 0.07986141156356859
+    },
+    "T4+E3": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.40931576539737885,
+        "h": 0.6741928213698544,
+        "omega_b": 0.0223456994069465,
+        "xi_4": 7.843838432123664,
+        "xi_e": 1.713548099342806
+      },
+      "T": 10.774686773443278,
+      "distance": 0.0016344560075367554,
+      "first_constant_inside_region": null,
+      "delta_today": 0.23779724873755437
+    },
+    "Tc+E1": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.31006030916519844,
+        "h": 0.6772423910740479,
+        "omega_b": 0.02234874130957463,
+        "xi": 19.999999999999996,
+        "xi_e": 1.6609799050613565
+      },
+      "T": 9.0511729905718,
+      "distance": 2.0480046858475305,
+      "first_constant_inside_region": null,
+      "delta_today": 0.0045293705325892405
+    },
+    "Tc+E3": {
+      "hi": 20.0,
+      "params": {
+        "Omega_m": 0.39750125958763594,
+        "h": 0.6747677105361445,
+        "omega_b": 0.022346529157225136,
+        "xi": 13.699756764680224,
+        "xi_e": 1.8335520820213385
+      },
+      "T": 11.101234435244066,
+      "distance": 0.0006224670416372646,
+      "first_constant_inside_region": null,
+      "delta_today": 0.21540938352561861
+    },
+    "T3+Tc+E1": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.319746134682041,
+        "h": 0.6766446156021303,
+        "omega_b": 0.022340391942380113,
+        "xi": 0.33210684778679667,
+        "xi_e": 4.053263795153884e-15
+      },
+      "T": 1.4307778676641902,
+      "distance": 9.884034628983002,
+      "first_constant_inside_region": null,
+      "delta_today": 0.04540406713635986
+    },
+    "T3+Tc+E2": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.3181995917557835,
+        "h": 0.6767733341298855,
+        "omega_b": 0.02234021035788167,
+        "xi": 0.3960757481482639
+      },
+      "T": 1.1380858493403139,
+      "distance": 10.182486259034391,
+      "first_constant_inside_region": null,
+      "delta_today": 0.041261546327256524
+    },
+    "T3+Tc+E3": {
+      "hi": 1.9,
+      "params": {
+        "Omega_m": 0.3430713577128048,
+        "h": 0.67606956985372,
+        "omega_b": 0.02234304306395545,
+        "xi": 1.4972354744705132,
+        "xi_e": 1.8999999999999997
+      },
+      "T": 6.648263362121639,
+      "distance": 4.600928912851558,
+      "first_constant_inside_region": null,
+      "delta_today": 0.10420514387207695
+    }
+  },
+  "sensitivity_no_letter": {
+    "setups": {
+      "Press–Schechter": {
+        "params": {
+          "Omega_m": 0.32303527646704977,
+          "h": 0.6771684845034365,
+          "omega_b": 0.022340482311516207,
+          "xi": 0.9999999999999999
+        },
+        "T": 2.632382968419961,
+        "distance": 8.637892407195423,
+        "delta_today": 0.055059004803298436
+      },
+      "M_min = 1e6": {
+        "params": {
+          "Omega_m": 0.3211550880094823,
+          "h": 0.6774282716538124,
+          "omega_b": 0.022340270700868255,
+          "xi": 0.9999999999999999
+        },
+        "T": 2.412063601279172,
+        "distance": 8.866237209811374,
+        "delta_today": 0.050202157691382074
+      },
+      "M_min = 1e10": {
+        "params": {
+          "Omega_m": 0.3179604342891832,
+          "h": 0.6778893822670764,
+          "omega_b": 0.022339729288636267,
+          "xi": 0.9999999999999999
+        },
+        "T": 1.839217017405943,
+        "distance": 9.43324146146712,
+        "delta_today": 0.04203581453282515
+      },
+      "k = 2": {
+        "params": {
+          "Omega_m": 0.32728598633300976,
+          "h": 0.6767949493373517,
+          "omega_b": 0.022340819524775925,
+          "xi": 0.9999999999999999
+        },
+        "T": 3.169518821158775,
+        "distance": 8.06589707339559,
+        "delta_today": 0.06616698345200886
+      },
+      "cierre lineal": {
+        "params": {
+          "Omega_m": 0.31648454303096296,
+          "h": 0.6791989408357451,
+          "omega_b": 0.022339123850943065,
+          "xi": 0.9999999999999999
+        },
+        "T": 2.313537160463838,
+        "distance": 8.912655268386871,
+        "delta_today": 0.039459267725030785
+      },
+      "afueras: capa del borde": {
+        "params": {
+          "Omega_m": 0.319610958764004,
+          "h": 0.6776637692719742,
+          "omega_b": 0.02234004021425302,
+          "xi": 0.9999999999998737
+        },
+        "T": 2.178314179991162,
+        "distance": 9.100832622567822,
+        "delta_today": 0.04625777173285945
+      },
+      "afueras: entorno": {
+        "params": {
+          "Omega_m": 0.25684832803597224,
+          "h": 0.7091713265216584,
+          "omega_b": 0.02231630298041365,
+          "xi": 0.9999999999999999
+        },
+        "T": -41.672806556929714,
+        "distance": 52.78972546829041,
+        "delta_today": -0.13171199187450036
+      },
+      "c = 10": {
+        "params": {
+          "Omega_m": 0.3203131771261337,
+          "h": 0.6774910550040429,
+          "omega_b": 0.022340162913891626,
+          "xi": 0.9999999999999999
+        },
+        "T": 2.2306069960352772,
+        "distance": 9.050297021983454,
+        "delta_today": 0.04798539123434749
+      },
+      "tasas de hoy": {
+        "params": {
+          "Omega_m": 0.3198131048371323,
+          "h": 0.6776588697634353,
+          "omega_b": 0.022340052307698647,
+          "xi": 0.9999999999998923
+        },
+        "T": 2.2147999496247905,
+        "distance": 9.062485421017897,
+        "delta_today": 0.046819367211227064
+      },
+      "z_ini = 20": {
+        "params": {
+          "Omega_m": 0.3200291762594517,
+          "h": 0.677572345679801,
+          "omega_b": 0.02234010575059601,
+          "xi": 0.9999999999999999
+        },
+        "T": 2.213926924097379,
+        "distance": 9.065436381579133,
+        "delta_today": 0.047305204717278324
+      }
+    },
+    "without_cmb": {
+      "T": 2.703481363132596,
+      "distance_direct": 4.504875836893916,
+      "distance_lcdm": 7.208357200026512
+    },
+    "sn": {
+      "union3": {
+        "available": true,
+        "status": {
+          "manifest": "data/manifests/union3.json",
+          "version": "f5c387349b68f3535fdabf0fbc4f45cd407f9084",
+          "files": {
+            "mu_mat_union3_cosmo=2_mu.fits": "ef98b7dde1025ee7134f3242aaea3f1f0ed3f2b29a718458c550a8e4e24d0349"
+          },
+          "available": true,
+          "reason": "bytes verificados contra el manifiesto"
+        },
+        "n_points": {
+          "bao": 13,
+          "sn": 22,
+          "cmb": 3
+        },
+        "T": 1.480795601640473,
+        "delta_BIC": 2.1567905580859126,
+        "cpl_best": {
+          "w0": -0.6815841478801621,
+          "wa": -1.009606171304771
+        },
+        "distance_lcdm": 14.234375882808592,
+        "distance": 12.767737150671849
+      },
+      "pantheonplus": {
+        "available": false,
+        "status": {
+          "manifest": "data/manifests/pantheonplus.json",
+          "version": "descarga verificada 31-jul-2026 (checksums fijados en scripts/download_data.py)",
+          "files": {},
+          "available": false,
+          "reason": "faltan los bytes de PantheonPlusSH0ES.dat en este clon"
+        },
+        "n_points": null,
+        "T": null,
+        "delta_BIC": null,
+        "cpl_best": null,
+        "distance_lcdm": null,
+        "distance": null
+      },
+      "desy5": {
+        "available": false,
+        "status": {
+          "available": false,
+          "reason": "no ingerido: falta un manifiesto con versión, bytes y sha256"
+        },
+        "n_points": null,
+        "T": null,
+        "delta_BIC": null,
+        "cpl_best": null,
+        "distance_lcdm": null,
+        "distance": null
+      }
+    }
+  },
+  "delta_bic_diagnostic": {
+    "n": 1836,
+    "formula": "ΔBIC = −T + Δk·ln n frente a Q0",
+    "note": "diagnóstico secundario sin letra (instrucción del autor del 3-dic): no cambia ninguna letra",
+    "by_model": {
+      "CPL": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 11.217068400946971,
+        "delta_BIC": 3.813620741413901
+      },
+      "control": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 3.2470553721417446,
+        "delta_BIC": 4.2682891990386915
+      },
+      "Tc+E2": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 2.2146351116072367,
+        "delta_BIC": 5.300709459573199
+      },
+      "T1": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 2.4424215579853126,
+        "delta_BIC": 5.0729230131951235
+      },
+      "T2": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 0.3572212941004125,
+        "delta_BIC": 7.158123277080024
+      },
+      "T3": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 0.784355821601153,
+        "delta_BIC": 6.730988749579283
+      },
+      "T4": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 2.629054407227315,
+        "delta_BIC": 4.886290163953121
+      },
+      "Tc": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 2.4809180042788626,
+        "delta_BIC": 5.0344265669015735
+      },
+      "T3+Tc": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 1.4307778676615754,
+        "delta_BIC": 6.084566703518861
+      },
+      "E1": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 6.110667527536862e-13,
+        "delta_BIC": 7.515344571179825
+      },
+      "E2": {
+        "k": 3,
+        "delta_k": 0,
+        "T": -0.8866243340735167,
+        "delta_BIC": 0.8866243340735167
+      },
+      "E3": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 1.8758328224066645e-12,
+        "delta_BIC": 7.51534457117856
+      },
+      "T1+E1": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 4.794591767079268,
+        "delta_BIC": 10.236097375281604
+      },
+      "T1+E2": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 2.399062092182234,
+        "delta_BIC": 5.116282478998202
+      },
+      "T1+E3": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 7.091369054256177,
+        "delta_BIC": 7.9393200881046955
+      },
+      "T2+E1": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 0.3572212941021604,
+        "delta_BIC": 14.673467848258712
+      },
+      "T2+E2": {
+        "k": 4,
+        "delta_k": 1,
+        "T": -0.1955340834211512,
+        "delta_BIC": 7.710878654601587
+      },
+      "T2+E3": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 0.35722129410257253,
+        "delta_BIC": 14.6734678482583
+      },
+      "T3+E1": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 0.7843558215927828,
+        "delta_BIC": 14.24633332076809
+      },
+      "T3+E2": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 0.2509448114426931,
+        "delta_BIC": 7.264399759737743
+      },
+      "T3+E3": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 0.7843558215964066,
+        "delta_BIC": 14.246333320764466
+      },
+      "T4+E1": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 2.963822891817884,
+        "delta_BIC": 12.066866250542988
+      },
+      "T4+E2": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 2.616656376935083,
+        "delta_BIC": 4.898688194245353
+      },
+      "T4+E3": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 3.444120597474992,
+        "delta_BIC": 11.58656854488588
+      },
+      "Tc+E1": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 2.4809180042794736,
+        "delta_BIC": 12.549771138081399
+      },
+      "Tc+E3": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 2.523654051344323,
+        "delta_BIC": 12.507035091016549
+      },
+      "T3+Tc+E1": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 1.4307778676617033,
+        "delta_BIC": 13.599911274699169
+      },
+      "T3+Tc+E2": {
+        "k": 4,
+        "delta_k": 1,
+        "T": 1.1380858494395625,
+        "delta_BIC": 6.377258721740874
+      },
+      "T3+Tc+E3": {
+        "k": 5,
+        "delta_k": 2,
+        "T": 3.193584163874192,
+        "delta_BIC": 11.83710497848668
+      }
+    }
+  }
+}

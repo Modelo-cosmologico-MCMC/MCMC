@@ -1,0 +1,13 @@
+{
+  "preregistration_sha256": "850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928",
+  "code_commit": "dee2af6517eb39095b0f059a5d2913e32c1c5785",
+  "synthetic": false,
+  "written_utc": "2026-12-06T09:44:54.952271+00:00",
+  "B": 400,
+  "seed": 20261113,
+  "boundary_fraction": 0.48,
+  "tail_2p706": 0.06,
+  "mean_T": 0.5286882690986702,
+  "min_T": -1.3073986337985843e-12,
+  "failed_fraction": 0.0
+}
