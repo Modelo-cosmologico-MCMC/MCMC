@@ -1,6 +1,6 @@
 # Borrador de preinscripción — Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)
 
-**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `540f624a35e8b55c3242869cdf19adcf45e8017c33333c116376dfb0e8a11a83`. La aprobación del autor debe citar este sha256.
+**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `0b1a79b278b5fdef5c6e7d34c90130f9dade9d2c24d21e27ce4ecc61edee09ac`. La aprobación del autor debe citar este sha256.
 
 **Pregunta**: ¿Cruza alguno de los brazos a–c la diagonal θ = π/4 en S ∈ [0.95, 1.05] con una sola escala, la misma en los tres δ₀, cumpliendo la Monotonía con trabajo, la salida hacia Mp y la tolerancia de T₀?
 
@@ -52,6 +52,17 @@
 - **global**: la de T-CONV-2 es la mejor de los brazos b y c (A > B > INDETERMINADO > C); el brazo a se publica aparte
 - **control_d**: θ_imp(S) = (π/4)·min(1, S/S_diag), S_diag = S_V3D: el detector debe dar el cruce en S_diag; sin letra
 - **florencia_without_letter**: S en que ρ²·cos 2θ cambia de signo en cada corrida (candidato a disparador de Florencia, H4 del Ap. J); si no hay cruce, no hay disparador
+- **numeric_gates_2026_12_16**:
+    - independent_detector: el primer cruce hacia arriba según θ y según el signo de χ = (φ_M − φ_E)/√2 (que se anula en θ = π/4 con ρ > 0) existe en los dos o en ninguno y difiere como mucho en el paso local de S; si no, INDETERMINADO
+    - step_refinement: las celdas con el primer cruce en [0.95 − 0.1, 1.05 + 0.1] se repiten con d_sigma_hat × 0.5; si el primer cruce se mueve más de 0.001 o desaparece, INDETERMINADO
+    - effect: solo pueden llevar a INDETERMINADO: no crean ni quitan cruces y no cambian A, B ni C
+- **diagnostics_without_letter_2026_12_16**:
+    - 4.1_existencia: todos los cruces de θ = π/4 con su dirección, y los del detector independiente
+    - 4.2_monotonia_angular: tramos en que θ baja mientras el reloj avanza, bajada total, retroceso tras el máximo y monotonía del propio reloj (sin ella, el S del cruce no está bien definido)
+    - 4.3_persistencia: longitud en S del lado de Ep (θ ≥ π/4), su fracción del recorrido posterior al primer cruce, número de regresos y lado final
+    - 4.4_tensiones: T₀ frente al reloj por defecto (criterio) y frente a c̄δ₀³ (aparte), trabajo de los acoplos (W_J + W_conv + W_tilt)/T₀ y residual 1 − f al final del descenso
+    - 4.5_florencia: cada cambio de signo de ⟨γ_S⟩ = ρ²·cos 2θ se clasifica como coincidente con un cruce de θ o no; con ρ > 0 y θ en [0, π/2] el cruce es necesario y suficiente, y otra clasificación señala un fallo del detector o de la trayectoria
+    - 4.6_controles: control d (θ_imp), controles nulos (J = 0, κ̂ = 0: idénticos al reloj por defecto), refinamiento del paso y detector independiente, medidos antes de congelar en el reloj por defecto y en perfiles sintéticos (pre_freeze_oracles)
 
 ## Lo que ya se sabe (no es ciego en todo)
 
@@ -63,7 +74,7 @@
 
 ## Comprobaciones antes de congelar
 
-sin correr ningún brazo: las configuraciones de los tres brazos se construyen en los tres δ₀ (el reloj encuentra punto de escape con A = 1), el detector da el cruce de θ_imp en S_diag, y T₀/c̄δ₀³ del reloj por defecto se mide en la rejilla.
+sin correr ningún brazo: las configuraciones de los tres brazos se construyen en los tres δ₀ (el reloj encuentra punto de escape con A = 1), el detector da el cruce de θ_imp en S_diag, T₀/c̄δ₀³ del reloj por defecto se mide en la rejilla, y los oráculos de la revisión del 16-dic (pre_freeze_oracles) pasan.
 
 ## Expectativa (E13, escrita antes de congelar)
 
@@ -87,12 +98,43 @@ Qué alimenta. A en b o c da a H-CONV-1 un mecanismo y fija κ, la entrada que f
 5. Otra condición fallida con cruce en la ventana (T₀, salida): se lee B. El plan no lo escribe.
 6. Agregación: la letra de T-CONV-2 es la mejor de b y c; el brazo a se publica con su marca y no entra hasta la D-4.
 7. Mallas de la escala: f_× en [0.5, 1] (26 valores), |J| en [0.5, 20] y κ̂ en [0.05, 20] (25 valores, geométricas), en la línea de las del vacío 2D. Una escala «única» es un valor de la malla común a los tres δ₀.
+8. Revisión del 16-dic: las dos puertas nuevas (detector independiente y refinamiento del paso) solo pueden convertir una letra en INDETERMINADO; protegen de un cruce que sea un artefacto del muestreo o del paso. Si el autor prefiere publicarlas sin efecto en la letra, basta con quitarlas de gate_failures antes de congelar.
+9. Revisión del 16-dic: la clasificación de Florencia es una comprobación de coherencia (con ρ > 0 en C4 el cambio de signo de ⟨γ_S⟩ y el cruce de θ = π/4 son el mismo suceso); no decide si el cruce ES el disparador (H4 del Ap. J).
 
 ## Para congelar
 
 - la aprobación del autor en docs/aprobacion_autor_t_conv_2.md, citando el sha256 de este borrador
 - ninguna corrida en el directorio de resultados
 - el borrador regenerado idéntico al aprobado; cualquier cambio posterior abre una ronda nueva, declarada no ciega
+
+## Revisión del 16-dic (PR-C de H-GLOBAL-001)
+
+Acta: `docs/decisiones_autor_2026-12-16.md` (sha256 `fbc320b49e4589f9e4eb5c34900f757ac379124e3b66bf199d0a7652bc448660`). Sustituye al borrador `540f624a35e8b55c3242869cdf19adcf45e8017c33333c116376dfb0e8a11a83`.
+
+Cambia:
+- seis diagnósticos sin letra por corrida (rules.diagnostics_without_letter_2026_12_16)
+- dos puertas numéricas que solo llevan a INDETERMINADO: detector independiente y refinamiento del paso (rules.numeric_gates_2026_12_16)
+- oráculos previos a congelar sin correr ningún brazo (pre_freeze_oracles)
+
+No cambia:
+- la pregunta, los brazos, las mallas, la ventana S ∈ [0.95, 1.05]
+- las letras A, B, C
+- angular_A = 1 fija y el criterio de T₀ frente al reloj por defecto (instrucción del 3-dic)
+- la agregación (la mejor de b y c) y la marca «pendiente de D-4» del brazo a
+
+**este borrador no está aprobado: congelarlo exige la aprobación del autor citando su sha256 (acta, §12).**
+
+## Oráculos previos a congelar (sin correr ningún brazo)
+
+Pasan todos: **sí**. ningún brazo corrido: J = 0 y κ̂ = 0 no están en las mallas y deben reproducir el reloj por defecto.
+
+- sintéticos: control_d_S_cross = 1.0, control_d_expected = 1.0, transient_detectors_agree = True, transient_persistence_error = 1.02e-08, transient_returns = 1, florencia_coincide_all = True
+
+| δ₀ | cruza | θ_max | detectores | identidad | reloj monótono | residual/T₀ | nulos idénticos | ΔS_fin con paso/2 |
+|---|---|---|---|---|---|---|---|---|
+| 0.003 | False | 0 | True | True | True | 0.000993962 | True | 5.6986e-06 |
+| 0.01 | False | 0 | True | True | True | 0.000997566 | True | 0 |
+| 0.0554 | False | 0 | True | True | True | 0.00099803 | True | 0 |
 
 ## Lo que no puede decidir
 

@@ -6,6 +6,18 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **PR-C del bloque P0 (H-GLOBAL-001, 16-dic): revisión del borrador de T-CONV-2,
+  sin congelar y sin correr ningún brazo.** Borrador nuevo `0b1a79b2…` (sustituye a
+  `540f624a…`, que queda registrado en él). Añade seis diagnósticos sin letra por corrida
+  (existencia con un detector independiente por el signo de χ, monotonía angular y del
+  reloj, persistencia del lado de Ep, tensiones completa, cúbica, de trabajo y residual,
+  y clasificación de Florencia), dos puertas numéricas que solo llevan a INDETERMINADO
+  (acuerdo de detectores y refinamiento del paso) y oráculos previos a congelar en el
+  reloj por defecto (sin cruce en los tres δ₀; J = 0 y κ̂ = 0 idénticos al reloj por
+  defecto; paso/2 mueve el S final 5.7e-6 como mucho). Pregunta, brazos, mallas,
+  ventana y letras no cambian. Congelar exige la aprobación del autor citando el sha256
+  nuevo (`docs/t_conv_2_revision_2026-12-16.md`).
+
 - **R8 corrida con los datos (6-dic), con el consentimiento literal del
   autor: letra C del contacto.**
   - **El consentimiento.** «Procede con la siguiente parte». Respondía al

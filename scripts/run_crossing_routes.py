@@ -183,6 +183,11 @@ def review_points(t0: dict) -> list:
         "Agregación: la letra de T-CONV-2 es la mejor de b y c; el brazo a se publica con su marca y no entra hasta la D-4.",
         "Mallas de la escala: f_× en [0.5, 1] (26 valores), |J| en [0.5, 20] y κ̂ en [0.05, 20] (25 valores, geométricas), en "
         "la línea de las del vacío 2D. Una escala «única» es un valor de la malla común a los tres δ₀.",
+        "Revisión del 16-dic: las dos puertas nuevas (detector independiente y refinamiento del paso) solo pueden convertir "
+        "una letra en INDETERMINADO; protegen de un cruce que sea un artefacto del muestreo o del paso. Si el autor prefiere "
+        "publicarlas sin efecto en la letra, basta con quitarlas de gate_failures antes de congelar.",
+        "Revisión del 16-dic: la clasificación de Florencia es una comprobación de coherencia (con ρ > 0 en C4 el cambio de "
+        "signo de ⟨γ_S⟩ y el cruce de θ = π/4 son el mismo suceso); no decide si el cruce ES el disparador (H4 del Ap. J).",
     ]
 
 
@@ -196,11 +201,76 @@ def expectation() -> str:
             "residuo» o definición)")
 
 
+def _r6(x) -> float:
+    """Seis cifras significativas: las cifras del borrador deben regenerarse idénticas en otra máquina."""
+    return float(f"{float(x):.6g}")
+
+
+def _d6(x) -> float:
+    """Diferencias: redondeo absoluto a 1e-10 antes de las seis cifras, para que el ruido de redondeo (1e-14) no cambie el
+    borrador de una máquina a otra."""
+    return _r6(round(float(x), 10))
+
+
+def pre_freeze_oracles() -> dict:
+    """Oráculos antes de congelar, SIN correr ningún brazo (revisión del 16-dic, §4.6 del acta): perfiles sintéticos, el
+    control d, el reloj por defecto en la rejilla, los controles nulos (J = 0, κ̂ = 0) y el refinamiento del paso del reloj
+    por defecto. Cifras redondeadas a seis cifras y booleanos."""
+    S = np.linspace(0.0, 1.2, 12001)
+    th = 0.9 * np.sin(np.pi * S / 1.2)
+    rho = 1.0 + S
+    chi = rho * (np.cos(th) - np.sin(th)) / np.sqrt(2.0)
+    det = X.detectors_agree(S, th, chi)
+    s1 = 1.2 / np.pi * np.arcsin(np.pi / 4.0 / 0.9)
+    per = X.persistence(S, th)
+    flo = X.florencia_classification(S, rho, th)
+    synthetic = {"control_d_S_cross": _r6(X.first_up_crossing(S, X.theta_imposed(S, X.s_seal_v3d()))),
+                 "control_d_expected": _r6(X.s_seal_v3d()),
+                 "transient_detectors_agree": bool(det["agree"]),
+                 "transient_persistence_error": _d6(abs(per["S_length_above"] - (1.2 - 2.0 * s1))),
+                 "transient_returns": per["n_returns"],
+                 "florencia_coincide_all": flo["coincide"] == flo["gamma_sign_changes"] == flo["theta_crossings"] == 2}
+    base = ClockConfig().d_sigma_hat
+    clock = {}
+    for d in DELTA0_GRID:
+        out = SClock(ClockConfig(delta0=d)).run()
+        r = X.extract(out)
+        nullJ = SClock(ClockConfig(delta0=d, J_circ=0.0, circulation_C="V")).run()
+        nullK = SClock(ClockConfig(delta0=d, kappa_conv=0.0)).run()
+        half = SClock(ClockConfig(delta0=d, d_sigma_hat=base * X.STEP_REFINE_FACTOR)).run()
+        same = all(np.array_equal(o["trajectory"][k], out["trajectory"][k]) for o in (nullJ, nullK) for k in ("clock", "theta", "rho"))
+        clock[str(d)] = {"crossed": r["crossed"], "theta_max": _r6(r["theta_max"]), "detectors_agree": r["detectors_agree"],
+                         "identity_ok": r["identity_max_abs_diff"] <= RULES["tol_identity"],
+                         "clock_monotone": r["angular"]["clock_monotone"], "residual_over_T0": _r6(r["tension"]["residual_over_T0"]),
+                         "null_controls_identical": bool(same),
+                         "step_half_S_end_diff": _d6(abs(out["trajectory"]["clock"][-1] - half["trajectory"]["clock"][-1])),
+                         "step_half_residual_diff": _d6(abs(r["tension"]["residual_over_T0"]
+                                                            - X.tension_measures(half)["residual_over_T0"]))}
+    passed = (abs(synthetic["control_d_S_cross"] - synthetic["control_d_expected"]) < 1e-5 and synthetic["transient_detectors_agree"]
+              and synthetic["transient_persistence_error"] < 1e-6 and synthetic["florencia_coincide_all"]
+              and all(not c["crossed"] and c["detectors_agree"] and c["identity_ok"] and c["clock_monotone"]
+                      and c["null_controls_identical"] and c["step_half_S_end_diff"] < X.REFINE_TOL_S for c in clock.values()))
+    return {"synthetic": synthetic, "default_clock": clock, "all_pass": bool(passed),
+            "note": "ningún brazo corrido: J = 0 y κ̂ = 0 no están en las mallas y deben reproducir el reloj por defecto"}
+
+
 def build_draft() -> dict:
     t0 = default_clock_T0_over_law()
     return {
         "title": "Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)",
-        "status": "BORRADOR para la revisión del autor (versión del 3-dic): sin congelar y sin ninguna corrida de los brazos",
+        "status": "BORRADOR para la revisión del autor (versión del 3-dic con la revisión del 16-dic): sin congelar y sin ninguna "
+                  "corrida de los brazos",
+        "revision_2026_12_16": {
+            "acta": {"file": _rel(ACTA_REVISION), "sha256": _sha(ACTA_REVISION)},
+            "supersedes_draft_sha256": PREVIOUS_DRAFT_SHA256,
+            "what_changes": ["seis diagnósticos sin letra por corrida (rules.diagnostics_without_letter_2026_12_16)",
+                             "dos puertas numéricas que solo llevan a INDETERMINADO: detector independiente y refinamiento del "
+                             "paso (rules.numeric_gates_2026_12_16)",
+                             "oráculos previos a congelar sin correr ningún brazo (pre_freeze_oracles)"],
+            "what_does_not_change": ["la pregunta, los brazos, las mallas, la ventana S ∈ [0.95, 1.05]", "las letras A, B, C",
+                                     "angular_A = 1 fija y el criterio de T₀ frente al reloj por defecto (instrucción del 3-dic)",
+                                     "la agregación (la mejor de b y c) y la marca «pendiente de D-4» del brazo a"],
+            "freeze": "este borrador no está aprobado: congelarlo exige la aprobación del autor citando su sha256 (acta, §12)"},
         "author_instruction": {"file": _rel(INSTRUCTION), "sha256": _sha(INSTRUCTION),
                                "pr2": next(ln[2:] for ln in INSTRUCTION.read_text(encoding="utf-8").splitlines()
                                            if ln.startswith("> **PR-2:**"))},
@@ -230,8 +300,10 @@ def build_draft() -> dict:
         "rules": RULES,
         "known_before_freeze": KNOWN_BEFORE,
         "pre_freeze_checks": "sin correr ningún brazo: las configuraciones de los tres brazos se construyen en los tres δ₀ (el "
-                             "reloj encuentra punto de escape con A = 1), el detector da el cruce de θ_imp en S_diag, y T₀/c̄δ₀³ "
-                             "del reloj por defecto se mide en la rejilla",
+                             "reloj encuentra punto de escape con A = 1), el detector da el cruce de θ_imp en S_diag, T₀/c̄δ₀³ "
+                             "del reloj por defecto se mide en la rejilla, y los oráculos de la revisión del 16-dic "
+                             "(pre_freeze_oracles) pasan",
+        "pre_freeze_oracles": pre_freeze_oracles(),
         "expectation_E13": expectation(),
         "consequences_declared_before": PLAN_TEXT[3],
         "decided": decided(t0),
@@ -287,6 +359,22 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
     if not frozen:
         L += ["## Elecciones declaradas que conviene revisar", ""] + [f"{i}. {p}" for i, p in enumerate(doc["review_points"], 1)]
         L += ["", "## Para congelar", ""] + [f"- {x}" for x in doc["freeze_requirements"]]
+    rev = doc.get("revision_2026_12_16")
+    if rev:
+        L += ["", "## Revisión del 16-dic (PR-C de H-GLOBAL-001)", "",
+              f"Acta: `{rev['acta']['file']}` (sha256 `{rev['acta']['sha256']}`). Sustituye al borrador `{rev['supersedes_draft_sha256']}`.",
+              "", "Cambia:"] + [f"- {x}" for x in rev["what_changes"]] + ["", "No cambia:"] + [f"- {x}" for x in rev["what_does_not_change"]]
+        L += ["", f"**{rev['freeze']}.**"]
+    orc = doc.get("pre_freeze_oracles")
+    if orc:
+        L += ["", "## Oráculos previos a congelar (sin correr ningún brazo)", "",
+              f"Pasan todos: **{'sí' if orc['all_pass'] else 'NO'}**. {orc['note']}.", "",
+              "- sintéticos: " + ", ".join(f"{k} = {v}" for k, v in orc["synthetic"].items()), "",
+              "| δ₀ | cruza | θ_max | detectores | identidad | reloj monótono | residual/T₀ | nulos idénticos | ΔS_fin con paso/2 |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for d, c in orc["default_clock"].items():
+            L.append(f"| {d} | {c['crossed']} | {c['theta_max']:g} | {c['detectors_agree']} | {c['identity_ok']} | {c['clock_monotone']} | "
+                     f"{c['residual_over_T0']:g} | {c['null_controls_identical']} | {c['step_half_S_end_diff']:g} |")
     L += ["", "## Lo que no puede decidir", ""] + [f"- {x}" for x in doc["what_this_cannot_decide"]]
     return "\n".join(L) + "\n"
 
@@ -352,9 +440,14 @@ def cmd_run(_args=None) -> int:
             if path.exists():
                 continue
             rows, t0 = [], time.time()
+            base = ClockConfig().d_sigma_hat
             for s in A["scale_grid"]:
                 kw = X.arm_clock_kwargs(arm, s, A["fixed"].get("angular_A"))
                 r = X.extract(SClock(ClockConfig(delta0=d0, **kw)).run())
+                if X.needs_refinement(r["S_first_up"], pre["rules"]):          # puerta de la revisión del 16-dic
+                    fine = X.extract(SClock(ClockConfig(delta0=d0, d_sigma_hat=base * X.STEP_REFINE_FACTOR, **kw)).run())
+                    r["S_first_up_half_step"] = fine["S_first_up"]
+                    r["refinement"] = X.refinement_check(r["S_first_up"], fine["S_first_up"])
                 rows.append({"delta0": d0, "scale": s, **r})
             path.write_text(json.dumps({"preregistration_sha256": psha, "arm": arm, "delta0": d0, "rows": rows,
                                         "wall_s": round(time.time() - t0, 1), "code_commit": _git_head()},
@@ -387,6 +480,25 @@ def _t0_summary(rows: list, rules: dict) -> dict:
             "note": "cumplir el criterio frente al reloj por defecto no es cumplir la ley canónica c̄δ₀³"}
 
 
+def _diagnostics_summary(rows: list) -> dict:
+    """Resumen sin letra de los diagnósticos de la revisión del 16-dic sobre las corridas de un brazo."""
+    rs = [r for r in rows if "angular" in r]
+    if not rs:
+        return {}
+    crossed = [r for r in rs if r["S_first_up"] is not None]
+    return {"runs": len(rs), "crossing_runs": len(crossed), "returning_runs": sum(r["returns"] for r in rs),
+            "detector_disagreements": sum(not r["detectors_agree"] for r in rs),
+            "refined": sum("refinement" in r for r in rs), "refinement_failures": sum(not r.get("refinement", {"ok": True})["ok"] for r in rs),
+            "clock_not_monotone": sum(not r["angular"]["clock_monotone"] for r in rs),
+            "ends_on_Ep_side": sum(r["persistence"]["ends_on_Ep_side"] for r in rs),
+            "S_length_above_range": [min(r["persistence"]["S_length_above"] for r in crossed),
+                                     max(r["persistence"]["S_length_above"] for r in crossed)] if crossed else None,
+            "work_over_T0_range": [min(r["tension"]["work_over_T0"] for r in rs), max(r["tension"]["work_over_T0"] for r in rs)],
+            "residual_over_T0_range": [min(r["tension"]["residual_over_T0"] for r in rs), max(r["tension"]["residual_over_T0"] for r in rs)],
+            "florencia": {k: sum(r["florencia"][k] for r in rs) for k in ("gamma_sign_changes", "theta_crossings", "coincide",
+                                                                           "gamma_without_theta", "theta_without_gamma")}}
+
+
 def cmd_analyze(_args=None) -> int:
     pre, psha = _load_prereg()
     D, R = pre["declared"], pre["rules"]
@@ -406,6 +518,7 @@ def cmd_analyze(_args=None) -> int:
         L = X.arm_letter(rows, rules, D["delta0_grid"])
         letters[arm] = L["letter"]
         detail[arm] = {**L, "mark": D["arms"][arm].get("mark"), "T0": _t0_summary(rows, rules),
+                       "diagnostics_2026_12_16": _diagnostics_summary(rows),
                        "florencia_sign_changes": [{"delta0": r["delta0"], "scale": r["scale"], "S": r["florencia_sign_changes_S"]}
                                                   for r in rows if r["florencia_sign_changes_S"]]}
     S = np.linspace(0.0, 1.2, 12001)

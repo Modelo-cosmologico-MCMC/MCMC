@@ -3485,9 +3485,17 @@ claims:
       análisis publica también, corrida a corrida, la desviación de T₀
       respecto de c̄δ₀³ al lado de la variación frente al reloj por defecto
       que usa la puerta (orden de continuación del 5-dic, punto 4); el
-      borrador no cambia.
+      borrador no cambia. Revisión del 16-dic (PR-C de H-GLOBAL-001, acta
+      docs/decisiones_autor_2026-12-16.md): borrador nuevo 0b1a79b2… (sustituye
+      a 540f624a…) con seis diagnósticos sin letra por corrida (detector
+      independiente por el signo de χ, monotonía angular y del reloj,
+      persistencia, tensiones completa, cúbica, de trabajo y residual,
+      clasificación de Florencia), dos puertas numéricas que solo llevan a
+      INDETERMINADO (acuerdo de detectores, refinamiento del paso) y oráculos
+      previos a congelar en el reloj por defecto, todos superados, sin correr
+      ningún brazo. Sin congelar.
     implementation: core/crossing_routes.py + scripts/run_crossing_routes.py
-    test: tests/test_crossing_routes.py + tests/test_checks_can_fail.py
+    test: tests/test_crossing_routes.py + tests/test_crossing_diagnostics.py + tests/test_checks_can_fail.py
     observable: "—"
     dataset: "—"
     falsifier: >-
