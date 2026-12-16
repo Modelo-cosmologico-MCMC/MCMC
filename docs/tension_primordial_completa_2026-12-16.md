@@ -1,8 +1,8 @@
 # Tensión Primordial completa: serie en √δ₀, definiciones y dependencias (PR-B, 16-dic-2026)
 
 **Expediente.** PR-B del estudio H-GLOBAL-001 (16-dic-2026), bloque P0, con la autorización del autor del 16-dic
-(`docs/decision_autor_2026-12-16_desarrollo.md` en la rama de PR-A; aquí se cita por su contenido: «Desarrollo
-matemático… Creación de ramas y PR»). Base: `main` en `e11730c`. Modalidad M2. Principal: físico matemático (III);
+(`docs/decisiones_autor_2026-12-16.md`, copia idéntica en las cuatro ramas del bloque; §12 de la primera respuesta:
+«Desarrollo matemático… Creación de ramas y PR»). Base: `main` en `e11730c`. Modalidad M2. Principal: físico matemático (III);
 revisor: computacional (IV). Una sola IA: los papeles no son revisiones independientes (manual v0.7, §10).
 
 **Estatuto.** Derivación matemática cerrada con verificación numérica (E8). Sin datos, sin letra y sin cambiar ninguna
