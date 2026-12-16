@@ -6,6 +6,30 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **PR-B de H-GLOBAL-001 (16-dic): la Tensión Primordial completa en serie
+  de √δ₀, con coeficientes cerrados.** Sin datos y sin letra; ninguna cifra
+  publicada cambia.
+  - **La serie.** T₀/(c̄δ₀³) = 1 + κ₁√δ₀ + κ₂δ₀ + κ₃δ₀^{3/2} + κ₄δ₀² +
+    O(δ₀^{5/2}), por la transformada de Legendre del Basal en el rayo θ:
+    κ = +1.36068 / −0.27192 / −0.00243 / −0.22256 con las formas por
+    defecto. κ₁ es el de `kappa1_tilt` (errata 2 de la v36); κ₂…κ₄ son
+    nuevos. El orden 4 deja 1.1e-4 en δ_H = 0.0554 y explica las cifras del
+    borrador de T-CONV-2 (1.073709 / 1.133323 / 1.304339).
+  - **El residuo.** χ_fv = (ē/2m̄²)δ₀·[1 + 1.5δ₀ + 6.5δ₀² + O(δ₀³)] en C4:
+    el segundo orden se añade a la errata 1.
+  - **Las tensiones.** Una tabla separa la ley 3.4, la completa, la
+    disponible para el Camino (igual a la completa), la barrera, el trabajo
+    de los acoplos que fluyen, la residual y el presupuesto por colapso.
+  - **Las dependencias.** Ningún experimento congelado usa la ley donde
+    debía usar la completa. El cociente T₀(δ_H)/T₀(0.012) de las
+    consecuencias de la ronda 4 de Victoria usa la ley (113.7); con la
+    completa es 130.2, y conviene publicar los dos.
+  - Ficheros: `core/primordial_tension.py`, `tests/test_primordial_tension.py`
+    (12 tests, con mutantes), `scripts/run_primordial_tension.py`,
+    `results/2026-12-16_primordial_tension/`,
+    `docs/tension_primordial_completa_2026-12-16.md` y la fila
+    `tension-primordial-serie-completa`.
+
 - **R8 corrida con los datos (6-dic), con el consentimiento literal del
   autor: letra C del contacto.**
   - **El consentimiento.** «Procede con la siguiente parte». Respondía al

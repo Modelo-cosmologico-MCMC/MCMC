@@ -137,6 +137,32 @@ claims:
     status: interno
     artifact: "—"
 
+  - claim_id: tension-primordial-serie-completa
+    entity: Tensión Primordial completa en serie de √δ₀ con coeficientes cerrados — T₀/(c̄δ₀³) = 1 + κ₁√δ₀ + κ₂δ₀ + κ₃δ₀^{3/2} + κ₄δ₀² + O(δ₀^{5/2}), κ = +1.36068 / −0.27192 / −0.00243 / −0.22256 con las formas por defecto, y residuo χ_fv de C4 hasta δ₀² (PR-B de H-GLOBAL-001, 16-dic-2026)
+    law: "Prop. 3.4 (T₀ = c̄·δ₀³ y residuo ⟨χ⟩); Def. 3.1 (Basal con −η·χ); Def. 3.3 (Tensión Primordial); C4 (dominio físico)"
+    derivation: >-
+      transformada de Legendre en el rayo θ: con ρ = √δ₀·u, V = δ₀³·[f(u) − a·u], f = ½m̄²u² − ¼b̄u⁴ + (C0/6)u⁶,
+      a = ē(cos θ − sin θ)√δ₀/√2. El mínimo junto a cada u* de f vale f(u*) − a·u* − a²/(2f₂) + f₃a³/(6f₂³) −
+      (f₃²/(8f₂⁵) − f₄/(24f₂⁴))a⁴ + O(a⁵); con el falso vacío en u* = 0 y el verdadero en u₊ = √κ₊ salen κ₁ =
+      ē_θu₊/(√2c̄) (el de kappa1_tilt), κ₂ = ē_θ²(1/f₂ − 1/m̄²)/(4c̄), κ₃ = −ē_θ³f₃/(12√2c̄f₂³) y κ₄ =
+      ē_θ⁴(f₃²/(8f₂⁵) − f₄/(24f₂⁴) − b̄/(4m̄⁸))/(4c̄). Frente al paisaje exacto (radial_landscape) el error del orden 4
+      es 1.7e-8 / 6.0e-7 / 1.1e-4 en δ₀ = 0.003 / 0.01 / 0.0554 y 1.2e-3 junto a δ₀_max = 0.10278; la serie explica las
+      cifras 1.073709 / 1.133323 / 1.304339 del borrador de T-CONV-2. El residuo, invirtiendo f′(u) = a: χ_fv =
+      (ē/2m̄²)δ₀[1 + (b̄ē²/2m̄⁶)δ₀ + ((3b̄² − C0m̄²)ē⁴/4m̄¹²)δ₀² + O(δ₀³)] = (ē/2m̄²)δ₀[1 + 1.5δ₀ + 6.5δ₀²]. La
+      tensión disponible desde el punto de escape coincide con la completa; la barrera es el 7.5 % de T₀ en δ₀ = 0.003
+      y el 1.1 % en δ_H. Ninguna cifra publicada cambia: el reloj S ya usa la T₀ completa y la decisión A del autor
+      (22-sep) la nombra en el Lema 10.3. Mapa de dependencias en docs/tension_primordial_completa_2026-12-16.md.
+    implementation: core/primordial_tension.py + scripts/run_primordial_tension.py
+    test: tests/test_primordial_tension.py
+    observable: "— (comprobación interna; ningún observable)"
+    dataset: "—"
+    falsifier: >-
+      un κ₂ cerrado que no reduzca el error de la serie en la rejilla δ₀ ∈ {0.003, 0.01, 0.0554}, un error del orden 4
+      que no baje al menos como δ₀^{5/2} hacia δ₀ → 0⁺, o una T₀ del reloj S distinta de la del paisaje del rayo
+    evidence_level: comprobación interna (E8) con forma cerrada y verificación numérica, sin datos ni letra; extiende las erratas 1 y 2 de la lista v36
+    status: interno
+    artifact: results/2026-12-16_primordial_tension/tabla.md
+
   - claim_id: monotonia-exclusion
     entity: Monotonía y Exclusión
     law: "Cap. 4"
