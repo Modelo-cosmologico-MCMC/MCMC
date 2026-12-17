@@ -6,6 +6,28 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-BRIDGE-001 abierto (17-dic): la cadena de la unidad dual a la
+  cosmología como once eslabones comprobables, sin congelar nada ni
+  cambiar ningún estado.** Lo autorizó el autor el 16-dic
+  (`docs/decisiones_autor_2026-12-16.md`, sha256 `fbc320b4…`; copia
+  idéntica a la de las ramas del bloque P0).
+  - **El expediente.** `docs/h_bridge_001_expediente.md` recoge la pregunta
+    central en la formulación del estudio H-GLOBAL-001, que no se atribuye
+    al autor. Propone un criterio candidato de eslabón derivado y el estado
+    de cada eslabón. Incluye un programa de trabajo con refutaciones, las
+    decisiones D-1 a D-6 y la opción C (literales del registro) con los
+    eslabones que condicionan, y los 12 puntos de la revisión cruzada.
+  - **El mapa.** `docs/h_bridge_001_mapa.yaml` y su vista generada
+    `docs/h_bridge_001_mapa.md` describen once eslabones: dos derivados bajo
+    hipótesis (E1 y E2), cinco condicionales, tres incompletos (E4, E6 y
+    E7) y uno contrastado (E10, R8).
+  - **El candado.** `scripts/check_h_bridge_001.py` valida el mapa frente
+    a los registros de hipótesis y de claims y frente al árbol.
+    `tests/test_h_bridge_001.py` comprueba que es válido, que la vista no
+    diverge y que el validador falla con ocho mutantes. Si una decisión se
+    resuelve o una fila cambia de estado, el validador falla hasta que se
+    actualice el mapa.
+
 - **R8 corrida con los datos (6-dic), con el consentimiento literal del
   autor: letra C del contacto.**
   - **El consentimiento.** «Procede con la siguiente parte». Respondía al

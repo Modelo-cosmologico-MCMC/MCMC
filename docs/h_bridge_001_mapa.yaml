@@ -1,0 +1,208 @@
+# H-BRIDGE-001 — mapa de eslabones de la cadena «unidad dual → tiempo físico → cosmología».
+#
+# Lo valida scripts/check_h_bridge_001.py (tests/test_h_bridge_001.py) en cada cambio. Exige cuatro cosas:
+#   - que los eslabones formen la cadena de nodos sin huecos, con el retorno de Victoria al nodo inicial;
+#   - que cada hipótesis, prueba y decisión pendiente exista en docs/hypotheses_registry.yaml;
+#   - que cada fila de claims exista con el estado que se cita, en docs/claims_registry.yaml;
+#   - que cada ruta de evidencia exista, y que todo eslabón no derivado diga qué falta y cómo se refutaría.
+#
+# Este mapa no cambia ningún estado del registro. Los estados de eslabón son de este expediente:
+#   derivado-bajo-hipotesis: se obtiene del eslabón anterior con las ecuaciones del modelo, bajo hipótesis declaradas;
+#   condicional: depende de un supuesto o de una convención declarados, o de una decisión del autor;
+#   incompleto: falta la derivación o la implementación del paso;
+#   contrastado: una realización del paso se ha contrastado con datos bajo preinscripción congelada.
+# Las formulaciones son del estudio H-GLOBAL-001 (16-dic) y de este expediente, no del autor.
+
+schema_version: 1
+expediente: H-BRIDGE-001
+base_commit: e11730ca0abb5685dca5584e1612f89f2ba7fb9d
+
+nodes:
+  - {id: N0, name: "unidad dual imperfecta (Mp/Ep con δ₀)"}
+  - {id: N1, name: "Tensión Primordial T₀"}
+  - {id: N2, name: "salida de S₀ orientada hacia Mp"}
+  - {id: N3, name: "descarga irreversible"}
+  - {id: N4, name: "soporte 0D (V0D)"}
+  - {id: N5, name: "cascada de habilitaciones V1D–V3D"}
+  - {id: N6, name: "libertades dimensionales (dimensión operativa)"}
+  - {id: N7, name: "cruce de la diagonal (conversión Mp → Ep)"}
+  - {id: N8, name: "Florencia (S₁,₀₀₁ y signatura lorentziana)"}
+  - {id: N9, name: "tiempo físico y Ley de Cronos"}
+  - {id: N10, name: "cosmología y estructura observables"}
+
+links:
+  - id: E1
+    from: N0
+    to: N1
+    question: "¿Fija la imperfección δ₀ la tensión de la unidad dual sin escala externa?"
+    status: derivado-bajo-hipotesis
+    hypotheses: [H-ORIG-0, H-ORIG-INT-002, H-ORIG-C4-001]
+    tests: []
+    claims: {}
+    author_decisions: [D-6]
+    evidence: [core/basal.py, core/s_clock.py, results/2026-09-21_s_clock, docs/erratas_v36_lista_2026-11-12.md]
+    open_prs: ["#83 (PR-B: serie completa de T₀ en √δ₀ y residuo a segundo orden)"]
+    established: "T₀ = c̄δ₀³ como ley asintótica (Def. 3.3, Prop. 3.4) y la T₀ del paisaje completo en el reloj S; el factor 2 del residuo y κ₁ = 1.361 son erratas ya registradas para la v36"
+    missing: "el origen de δ₀ (H-ORIG-0 no tiene contenido físico propio) y el dominio de validez de la ley cúbica frente a la completa"
+    next: "revisar PR-B (#83) y propagar la serie completa a los eslabones que usan T₀ (reloj, cascada, T-CONV-2, Victoria)"
+    refutation: "una T₀ completa que el reloj mida distinta de la serie de PR-B, o una dependencia de T₀ con una escala que no salga del Basal"
+
+  - id: E2
+    from: N1
+    to: N2
+    question: "¿Abandona la unidad el estado sin forma S₀, y lo hace hacia el polo Mp?"
+    status: derivado-bajo-hipotesis
+    hypotheses: [H-ORIG-1, H-ORIG-2]
+    tests: [T-ORIG-1]
+    claims: {nucleacion-salida-s0: interno, nucleacion-gamma0: interno, no-cruce-y-orientacion-dual: interno}
+    author_decisions: [D-1, opcion-C, D-4]
+    evidence: [core/nucleation.py, results/2026-09-21_nucleation, core/dual_reflection.py]
+    open_prs: []
+    established: "C1a (el estado sin forma no puede permanecer) demostrado bajo hipótesis; la orientación hacia Mp, demostrada bajo hipótesis por reflexión dual (PR #74)"
+    missing: "la sede de la inestabilidad de S₀ (D-1) y si el signo de ē es un principio (opción C)"
+    next: "T-ORIG-1 (planificado): banco de pruebas de la salida con las tres sedes de la D-1"
+    refutation: "un S₀ estable en la sede que elija el autor, o una orientación hacia Ep con ē > 0 en equilibrio"
+
+  - id: E3
+    from: N2
+    to: N3
+    question: "¿Por qué la descarga de la tensión es irreversible?"
+    status: condicional
+    hypotheses: [H-ORIG-1, H-ORIG-T3-001]
+    tests: [T-ORIG-3a-control-nulo]
+    claims: {}
+    author_decisions: [D-6]
+    evidence: [experiments/memoria_intrinseca/README.md, experiments/memoria_intrinseca/intrinsic_memory.py]
+    open_prs: []
+    established: "el control nulo de memoria intrínseca: el desfase puro entre grados internos recupera la coherencia completa en σ = π/(2g), así que no basta para una memoria irreversible"
+    missing: "un mecanismo interno, sin tiempo físico, que haga irreversible C1b: registros persistentes, amplificación de correlaciones o una recurrencia demostrablemente más lenta que la estructuración"
+    next: "T-ORIG-3a con registro intrínseco, con el criterio ya registrado (interferencia M/E < 0,05 desde algún N* sin retocar umbrales)"
+    refutation: "que todo mecanismo interno admisible recupere la coherencia en una escala comparable a la de estructuración"
+
+  - id: E4
+    from: N3
+    to: N4
+    question: "¿Cómo se constituye el primer soporte 0D?"
+    status: incompleto
+    hypotheses: [H-ORIG-1, H-ORIG-3, H-ORIG-T3-001]
+    tests: [T-ORIG-3, T-ORIG-3a]
+    claims: {}
+    author_decisions: [D-2]
+    evidence: [docs/hypotheses_registry.yaml]
+    open_prs: []
+    established: "C1c separado de C1a y C1b en el registro; ninguna realización produce incidencia sin escribirla en su definición"
+    missing: "la definición operativa de soporte 0D, que depende de la D-2 (¿PP y AP son dos lugares o dos estados de un mismo punto?)"
+    next: "tras la D-2, una realización de C1c que produzca incidencia sin escribirla en la definición"
+    refutation: "que la incidencia solo aparezca cuando se escribe en la definición del soporte"
+
+  - id: E5
+    from: N4
+    to: N5
+    question: "¿Produce la dinámica una cascada ordenada de habilitaciones con la Década sin introducirla?"
+    status: condicional
+    hypotheses: [H-CASC-1]
+    tests: [R6-ronda-1, R6-ronda-2, T-CASC-1]
+    claims: {cascada-habilitacion-latente: interno, decada-discriminante: claim-no-derivado, lambda-ciega-t-casc-1: experimento-no-ejecutado}
+    author_decisions: [D-5]
+    evidence: [core/enabling_cascade.py, results/2026-11-13_enabling_cascade_round2, core/cascade_weight_laws.py, results/2026-12-02_blind_lambda/preregistration_draft.json]
+    open_prs: []
+    established: "R6 ronda 2, A no ciega en los tres δ₀ (cocientes 11.2–11.3 y 10.1), con pesos que contienen la Década: consistencia interna, no derivación del 10"
+    missing: "una ley de pesos sin el 10 que dé A ciega, y si los colapsos son nucleados o espinodales (D-5)"
+    next: "T-CASC-1 (borrador, a falta de la aprobación del autor para congelarlo)"
+    refutation: "una C ciega de T-CASC-1 con las leyes que no contienen el 10"
+
+  - id: E6
+    from: N5
+    to: N6
+    question: "¿Qué hace que una habilitación sea una libertad dimensional y no solo una amplitud nueva?"
+    status: incompleto
+    hypotheses: [H-DIM-1]
+    tests: [T-DIM-1]
+    claims: {}
+    author_decisions: [D-2]
+    evidence: [docs/hypotheses_registry.yaml]
+    open_prs: []
+    established: "nada derivado: H-DIM-1 es ambigua en ontología y T-DIM-1 está planificado"
+    missing: "un criterio operativo de dimensión (candidato: la dimensión espectral d_s(σ) = −2 d ln P/d ln σ de un operador de difusión derivado del propio modelo, no impuesto)"
+    next: "formular el operador de difusión sobre la estructura de la cascada y medir d_s en sus tres etapas"
+    refutation: "una d_s que no cambie entre habilitaciones, o que solo lo haga con un operador elegido a mano"
+
+  - id: E7
+    from: N6
+    to: N7
+    question: "¿Cruza la trayectoria la diagonal dual hacia Ep cerca de S ≃ 1?"
+    status: incompleto
+    hypotheses: [H-CONV-1]
+    tests: [T-CONV-1, T-CONV-2]
+    claims: {no-cruce-y-orientacion-dual: interno, diagonal-j-requerido: interno, cuarta-ecuacion-collado: interno, rutas-de-cruce-t-conv-2: experimento-no-ejecutado}
+    author_decisions: [D-3, D-4]
+    evidence: [core/dual_reflection.py, core/path_flow.py, core/angular_term.py, core/crossing_routes.py, results/2026-12-02_crossing_routes/preregistration_draft.json]
+    open_prs: ["#84 (PR-C: borrador revisado de T-CONV-2, sha256 0b1a79b2…)"]
+    established: "el lema de no-cruce estático: si la parte impar conserva el signo en el lado de Ep, el mínimo global no pasa a Ep; la misma inclinación que orienta hacia Mp dificulta el cruce"
+    missing: "un mecanismo dinámico (inclinación con cambio de signo, circulación J∇C o corriente de conversión) que cruce en la ventana con una escala común para los tres δ₀"
+    next: "aprobar o corregir el borrador de T-CONV-2 (PR-C) y correrlo"
+    refutation: "ningún brazo de T-CONV-2 cruza en la ventana, lo que pasa la decisión a la D-3"
+
+  - id: E8
+    from: N7
+    to: N8
+    question: "¿Por qué el cambio de signo de ⟨γ_S⟩ = ρ² cos 2θ produce el cambio de signatura física?"
+    status: condicional
+    hypotheses: [H-FLOR-1]
+    tests: [T-CONV-2]
+    claims: {florencia: interno, diccionario-unidad-S-post-florencia: hueco-declarado}
+    author_decisions: [D-3]
+    evidence: [core/florencia.py, core/reflection_positivity.py, core/s_post_unit.py]
+    open_prs: []
+    established: "con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69)"
+    missing: "una relación de dispersión o un símbolo principal de las perturbaciones cuyo signo dependa de cos 2θ, que convierta la coincidencia algebraica en cambio de signatura"
+    next: "formular el operador de perturbaciones alrededor del cruce y comprobar el cambio de tipo (elíptico → hiperbólico)"
+    refutation: "un operador de perturbaciones cuyo tipo no cambie al cruzar θ = π/4"
+
+  - id: E9
+    from: N8
+    to: N9
+    question: "¿Se deriva el tiempo físico, y la Ley de Cronos, del reloj S después de Florencia?"
+    status: condicional
+    hypotheses: [H-FLOR-1, H-CRON-1]
+    tests: []
+    claims: {mapa-s-z-convencion: calibrado, diccionario-unidad-S-post-florencia: hueco-declarado, diccionario-epsilon-c-saturante: interno}
+    author_decisions: []
+    evidence: [mcmc_ontology/S_map.py, core/s_post_unit.py, dynamics/epsilon_c_saturating.py]
+    open_prs: []
+    established: "el mapa S → z es una convención calibrada, no una derivación; la forma saturante de Cronos está demostrada bajo hipótesis"
+    missing: "la unidad de S después de Florencia (hueco declarado) y la conexión entre la tasa local de Cronos y el potencial gravitatorio"
+    next: "derivar la unidad post-Florencia o declarar la convención con su coste en parámetros"
+    refutation: "que la Ley de Cronos exija un parámetro libre por sistema en lugar de uno global"
+
+  - id: E10
+    from: N9
+    to: N10
+    question: "¿Reproduce la dinámica resultante la cosmología y la estructura observadas?"
+    status: contrastado
+    hypotheses: [H-DARK-1, H-DARK-2, H-CRON-1]
+    tests: [T-DARK-1, dia-de-bytes]
+    claims: {ley-q-catalogo-r8: resultado-negativo, mcv-equilibrio-c: condicional}
+    author_decisions: []
+    evidence: [results/2026-11-14_ecv_mcv_conversion/analysis.json]
+    open_prs: ["PR-A (rama registry/r8-scientific-closure: cierre científico de R8)"]
+    established: "R8: la realización Tc+E2 con ξ ∈ [0, 1] da la letra C (p = 0.0537 con 20 000 réplicas, proyección fuera de la región del 95 %); SPARC y Sculptor siguen pendientes de sus bytes"
+    missing: "una realización de la conversión ECV–MCV justificada desde los principios, y los contrastes galácticos (H-DARK-2, H-CRON-1)"
+    next: "PR-I (SPARC y Sculptor con datos reales) como línea independiente"
+    refutation: "una C en SPARC con el instrumento congelado, o una ronda nueva de conversión que también dé C"
+
+  - id: E11
+    from: N10
+    to: N0
+    question: "¿Devuelve Victoria la imperfección del ciclo siguiente, con un punto fijo atractivo δ* = 𝒱(δ*) y |𝒱′(δ*)| < 1?"
+    status: condicional
+    hypotheses: [H-VIC-1]
+    tests: []
+    claims: {ciclo-victoria: condicional, cruce-victoria-retorno: interno, circulo-delta0: condicional}
+    author_decisions: [opcion-C]
+    evidence: [core/victoria.py, core/victoria_exponent.py, core/delta0_circle.py, results/2026-08-02_delta0_circle]
+    open_prs: []
+    established: "con un único Basal séxtico, la desaparición del vacío exterior lleva el campo al origen (reinterpretación como retorno, PR #67)"
+    missing: "γ_R, W_max y el signo del exponente de Lydia derivados de la microdinámica"
+    next: "PR-K (mapa de residuos de Victoria) cuando haya una derivación de W_max"
+    refutation: "un 𝒱 derivado sin punto fijo, o con |𝒱′(δ*)| ≥ 1"
