@@ -29,6 +29,16 @@ estado en que afirme exactamente lo que hace»).
     `results/2026-12-16_primordial_tension/`,
     `docs/tension_primordial_completa_2026-12-16.md` y la fila
     `tension-primordial-serie-completa`.
+  - **Revisión cruzada (17-dic).** Un cálculo independiente busca los dos
+    mínimos con findroot a 60 dígitos y deriva numéricamente, sin la
+    fórmula de la envolvente (`scripts/check_primordial_tension_mpmath.py`).
+    Reproduce κ₁…κ₄ por debajo de 1e-10, el residuo (1.5 y 6.5; el término
+    siguiente es 37.5δ₀³) y las tres cifras de T₀.
+    `tests/test_primordial_tension_independent.py` compara el resultado
+    guardado con las formas cerradas, con un mutante (κ₂ con el signo
+    cambiado). El redondeo de κ₂ en la cabecera del módulo pasa de −0.27193
+    a −0.27192, el de la tabla. Es el mismo modelo que escribió PR-B: es
+    reproducibilidad computacional, no una revisión independiente.
 
 - **R8 corrida con los datos (6-dic), con el consentimiento literal del
   autor: letra C del contacto.**
