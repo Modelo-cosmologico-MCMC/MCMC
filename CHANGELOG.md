@@ -6,6 +6,21 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **E8 de H-BRIDGE-001 (H-BRIDGE-001H, 17-dic): el tipo del operador de perturbaciones frente al
+  cruce, con dos formalizaciones candidatas y sin cambiar ningún estado.** `core/signature_symbol.py`
+  da la rigidez en S de los modos (n, n⊥).
+  - **El coeficiente escalar ⟨γ_S⟩/ρ² (B).** Cambia de tipo exactamente en θ = π/4: elíptico,
+    degenerado, hiperbólico. Después del cruce tiene una sola dirección temporal, la firma de
+    `florencia_rotation`, y cumple el Lema 5.2.
+  - **La métrica dual η = diag(+1, −1) en el espacio de campos (A).** Es mixta para todo θ ≠ π/4 y
+    viola el Lema 5.2: el repositorio la descarta.
+  - **Trayectorias.** Un cruce transitorio abre una ventana hiperbólica que se cierra; uno
+    persistente la deja abierta.
+  - **Lo que no se deriva.** B queda como identificación candidata, reservada al autor porque toca
+    el significado de S y del tiempo.
+
+  Documento en `docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md`; 4 tests con mutantes.
+
 - **R8 corrida con los datos (6-dic), con el consentimiento literal del
   autor: letra C del contacto.**
   - **El consentimiento.** «Procede con la siguiente parte». Respondía al
