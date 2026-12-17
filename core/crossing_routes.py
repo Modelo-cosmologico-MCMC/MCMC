@@ -22,6 +22,16 @@ cambio de signo de ⟨γ_S⟩ coincide con el cruce). Se añaden dos puertas num
 INDETERMINADO: el desacuerdo de los dos detectores en el primer cruce hacia arriba y el refinamiento del paso (las celdas
 con el primer cruce cerca de la ventana se repiten con la mitad del paso).
 
+REVISIÓN FINAL DEL 17-DIC (docs/decisiones_autor_2026-12-17.md, §1). Las dos puertas siguen siendo vinculantes, con la
+tolerancia 1e-3 en S. Se añaden cuatro cosas:
+  - todas las configuraciones se repiten con h/2, también las que no cruzan;
+  - estabilidad de la clasificación respecto de la ventana, por los dos extremos: si h y h/2 cambian de clase, h/4 decide,
+    y el valor recuperado debe quedar separado del borde según el error estimado;
+  - protección frente a cruces entre muestras: el reloj registra cada cinco pasos;
+  - validez propia de cada corrida refinada.
+Las apariciones y desapariciones de cruces se registran aparte. La letra sigue siendo la del 3-dic. Los siete niveles de
+resultado se publican sin letra (result_levels).
+
 Estatuto: comprobación interna (E8).
 """
 
@@ -36,9 +46,12 @@ from mcmc_ontology import constants as C
 THETA_DIAGONAL = math.pi / 4.0
 ARMS_WITH_LETTER = ("a", "b", "c")
 SCALE_KEY = {"a": "tilt_cross_f", "b": "J_circ", "c": "kappa_conv"}
-REFINE_BAND = 0.10          # se refinan las celdas con el primer cruce en [0.95 − 0.10, 1.05 + 0.10]
+REFINE_BAND = 0.10          # borrador 0b1a79b2… (16-dic): se refinaban las celdas con el primer cruce en [0.85, 1.15]
 REFINE_TOL_S = 1e-3         # puerta: |S(paso) − S(paso/2)| del primer cruce hacia arriba
 STEP_REFINE_FACTOR = 0.5
+QUARTER_STEP_FACTOR = 0.25  # revisión del 17-dic: tercera resolución, solo cuando hace falta
+EDGE_SEPARATION_K = 2.0     # revisión del 17-dic: el S recuperado debe distar del borde ≥ K·|S(h/2) − S(h/4)|
+WINDOW_CLASSES = ("ninguno", "antes", "dentro", "despues")
 
 
 def crossings(S, theta, level: float = THETA_DIAGONAL, tol: float = 1e-12) -> list:
@@ -197,6 +210,173 @@ def refinement_check(S_coarse, S_fine) -> dict:
     return {"ok": d <= REFINE_TOL_S, "diff": float(d)}
 
 
+# ------------------------------------------------- revisión del 17-dic (docs/decisiones_autor_2026-12-17.md, §1)
+def window_class(S_first_up, window) -> str:
+    """Pertenencia del primer cruce a la ventana: «ninguno», «antes», «dentro» o «despues» (los dos extremos cuentan)."""
+    if S_first_up is None:
+        return "ninguno"
+    lo, hi = window
+    return "antes" if S_first_up < lo else "despues" if S_first_up > hi else "dentro"
+
+
+def subsample_crossing_risk(S, theta, level: float = THETA_DIAGONAL) -> dict:
+    """¿Puede θ haber tocado `level` entre dos muestras registradas sin que el detector lo vea? El reloj registra la
+    trayectoria cada cinco pasos; un tramo con las dos muestras por debajo del nivel es de riesgo si max(θ_i, θ_{i+1}) +
+    ½·v_loc ≥ nivel, con v_loc el mayor |Δθ| del tramo y de sus dos vecinos (cota heurística declarada de la subida
+    posible entre muestras). No cuentan el tramo del primer cruce detectado ni el anterior, que es su aproximación.
+    Devuelve si hay riesgo antes del primer cruce (o en todo el recorrido si no lo hay) y el menor margen."""
+    S, th = np.asarray(S, dtype=float), np.asarray(theta, dtype=float)
+    if len(th) < 3:
+        return {"risk": False, "n_intervals": 0, "first_interval_S": None, "margin": None}
+    d = np.abs(np.diff(th))
+    pad = np.concatenate([[d[0]], d, [d[-1]]])
+    vloc = np.maximum(np.maximum(pad[:-2], pad[1:-1]), pad[2:])
+    top = np.maximum(th[:-1], th[1:]) + 0.5 * vloc
+    below = (th[:-1] < level) & (th[1:] < level)
+    k = next((i for i in range(len(th) - 1) if th[i] < level <= th[i + 1]), None)    # tramo del primer cruce hacia arriba
+    scope = np.ones(len(below), dtype=bool) if k is None else np.arange(len(below)) < max(k - 1, 0)
+    risky = below & scope & (top >= level)
+    idx = np.flatnonzero(risky)
+    margin = float(np.min(level - top[below & scope])) if np.any(below & scope) else None
+    return {"risk": bool(idx.size), "n_intervals": int(idx.size), "first_interval_S": float(S[idx[0]]) if idx.size else None,
+            "margin": margin}
+
+
+def run_validity(r: dict, rules: dict) -> dict:
+    """Las comprobaciones propias de una corrida, también de las refinadas (acta del 17-dic, §1.4): finalización,
+    ausencia de divergencia, balance de trabajo (identidad de la Monotonía), valores finitos, acuerdo de los dos detectores
+    y permanencia en el dominio físico C4 (θ en [0, π/2])."""
+    checks = {"finished": bool(r["finished"]), "not_diverged": not bool(r["diverged"]),
+              "work_balance": r["identity_max_abs_diff"] <= rules["tol_identity"], "finite": bool(r.get("finite", True)),
+              "detectors_agree": bool(r.get("detectors_agree", True)), "physical_domain": bool(r.get("in_domain", True))}
+    return {"ok": all(checks.values()), "failed": [k for k, v in checks.items() if not v]}
+
+
+def _step_summary(r: dict, rules: dict) -> dict:
+    return {"S_first_up": r["S_first_up"], "class": window_class(r["S_first_up"], rules["S_window"]),
+            "crossed": bool(r["crossed"]), "n_crossings": len(r.get("crossings", [])), "theta_max": r.get("theta_max"),
+            "subsample": r.get("subsample", {"risk": False}), "validity": run_validity(r, rules)}
+
+
+def needs_quarter_step(r_h: dict, r_h2: dict, rules: dict) -> bool:
+    """¿Hace falta h/4? Sí si el primer cruce no se mueve más de la tolerancia pero cambia de clase respecto de la ventana
+    (por cualquiera de los dos extremos), o si la corrida con h/2 tiene un tramo de riesgo de cruce entre muestras antes
+    de su primer cruce (o en todo el recorrido si no cruza)."""
+    S1, S2 = r_h["S_first_up"], r_h2["S_first_up"]
+    w = rules["S_window"]
+    if S1 is not None and S2 is not None and abs(S1 - S2) <= REFINE_TOL_S and window_class(S1, w) != window_class(S2, w):
+        return True
+    return bool(r_h2.get("subsample", {"risk": False})["risk"]) and (S1 is None) == (S2 is None)
+
+
+def resolution_stability(runs: dict, rules: dict) -> dict:
+    """Puerta de resolución de la revisión del 17-dic. `runs` lleva las corridas extraídas con h (clave 1.0), h/2 (0.5)
+    y, si hizo falta, h/4 (0.25). Mantiene la puerta del 16-dic (|S(h) − S(h/2)| ≤ REFINE_TOL_S, sin que el cruce
+    aparezca ni desaparezca) y añade:
+      - estabilidad de clasificación: si h y h/2 cumplen la tolerancia pero cambian de clase respecto de la ventana, h/4
+        debe tener la clase de h/2, cumplir la tolerancia con ella y quedar a ≥ EDGE_SEPARATION_K·|S(h/2) − S(h/4)| del
+        borde más cercano; entonces se adopta h/4. Si no, INDETERMINADO;
+      - falsos negativos: si h/2 tiene riesgo de cruce entre muestras, h/4 no puede mostrar un cruce nuevo ni seguir con
+        riesgo;
+      - validez de cada corrida refinada (run_validity).
+    Devuelve ok, el resultado («estable_h2», «recuperada_h4», «sin_cruce_estable», «sin_cruce_confirmado_h4» o la causa
+    del fallo), el paso adoptado, las apariciones y desapariciones de cruces y el resumen por paso."""
+    tol, w = REFINE_TOL_S, rules["S_window"]
+    r1, r2, r4 = runs[1.0], runs[STEP_REFINE_FACTOR], runs.get(QUARTER_STEP_FACTOR)
+    S1, S2 = r1["S_first_up"], r2["S_first_up"]
+    by_step = {str(f): _step_summary(r, rules) for f, r in sorted(runs.items(), reverse=True)}
+    events = []
+    if (S1 is None) != (S2 is None):
+        events.append({"from": "h", "to": "h/2", "event": "aparece" if S1 is None else "desaparece"})
+    if r4 is not None and (S2 is None) != (r4["S_first_up"] is None):
+        events.append({"from": "h/2", "to": "h/4", "event": "aparece" if S2 is None else "desaparece"})
+    out = {"by_step": by_step, "appearance": events, "quarter_step_run": r4 is not None, "adopted": "h"}
+
+    def fail(outcome, reason):
+        return {**out, "ok": False, "outcome": outcome, "reason": reason}
+
+    bad = [f for f, r in runs.items() if f != 1.0 and not run_validity(r, rules)["ok"]]
+    if bad:
+        return fail("corrida_refinada_invalida", f"falla la validez con el paso × {sorted(bad, reverse=True)}")
+    if (S1 is None) != (S2 is None):
+        return fail("cruce_aparece_o_desaparece", "el primer cruce aparece o desaparece al dividir el paso por dos")
+    need4 = needs_quarter_step(r1, r2, rules)
+    if S1 is not None:
+        d12 = abs(S1 - S2)
+        out["diff_h_h2"] = float(d12)
+        if d12 > tol:
+            return fail("deriva_del_primer_cruce", f"|S(h) − S(h/2)| = {d12:.3g} > {tol}")
+        if not need4:
+            return {**out, "ok": True, "outcome": "estable_h2"}
+        if r4 is None:
+            return fail("falta_h4", "hace falta la corrida con h/4")
+        S4 = r4["S_first_up"]
+        if S4 is None:
+            return fail("cruce_desaparece_en_h4", "el primer cruce desaparece con h/4")
+        err = abs(S2 - S4)
+        sep = min(abs(S4 - w[0]), abs(S4 - w[1]))
+        out.update({"err_est": float(err), "edge_separation": float(sep)})
+        if window_class(S4, w) != window_class(S2, w) or err > tol:
+            return fail("clasificacion_ambigua", "h/2 y h/4 no coinciden en la clase o en la tolerancia")
+        if r4.get("subsample", {"risk": False})["risk"]:
+            return fail("cercania_no_resuelta", "h/4 sigue con riesgo de un cruce anterior entre muestras")
+        if window_class(S1, w) != window_class(S2, w):
+            if sep < EDGE_SEPARATION_K * err or sep == 0.0:
+                return fail("demasiado_cerca_del_borde", f"S(h/4) a {sep:.3g} del borde con error estimado {err:.3g}")
+            return {**out, "ok": True, "outcome": "recuperada_h4", "adopted": "h/4"}
+        return {**out, "ok": True, "outcome": "estable_h4"}
+    if not need4:
+        return {**out, "ok": True, "outcome": "sin_cruce_estable"}
+    if r4 is None:
+        return fail("falta_h4", "hace falta la corrida con h/4")
+    if r4["S_first_up"] is not None:
+        return fail("cruce_aparece_en_h4", "aparece un cruce con h/4 que h y h/2 no veían")
+    if r4.get("subsample", {"risk": False})["risk"]:
+        return fail("cercania_no_resuelta", "h/4 sigue con riesgo de cruce entre muestras")
+    return {**out, "ok": True, "outcome": "sin_cruce_confirmado_h4"}
+
+
+def run_cell(run_fn, rules: dict) -> dict:
+    """Una configuración (δ₀, escala) con la puerta de resolución del 17-dic. run_fn(factor) devuelve la corrida extraída
+    con el paso × factor: h (1) y h/2 siempre (también las que no cruzan) y h/4 solo si needs_quarter_step lo pide. La
+    fila es la corrida adoptada (h, o h/4 si se recuperó la clase), con la puerta del 16-dic, la del 17-dic, el S del
+    primer cruce en cada paso y los siete niveles de resultado."""
+    runs = {1.0: run_fn(1.0), STEP_REFINE_FACTOR: run_fn(STEP_REFINE_FACTOR)}
+    if needs_quarter_step(runs[1.0], runs[STEP_REFINE_FACTOR], rules):
+        runs[QUARTER_STEP_FACTOR] = run_fn(QUARTER_STEP_FACTOR)
+    res = resolution_stability(runs, rules)
+    row = dict(runs[QUARTER_STEP_FACTOR] if res["adopted"] == "h/4" else runs[1.0])
+    row["S_first_up_by_step"] = {k: v["S_first_up"] for k, v in res["by_step"].items()}
+    row["refinement"] = refinement_check(runs[1.0]["S_first_up"], runs[STEP_REFINE_FACTOR]["S_first_up"])
+    row["resolution"] = res
+    row["levels"] = result_levels(row, rules)
+    return row
+
+
+RESULT_LEVELS = ("1_existencia_de_cruce", "2_cruce_en_la_ventana", "3_conversion_persistente", "4_conversion_monotona",
+                 "5_irreversibilidad", "6_disparador_fisico_de_florencia", "7_emergencia_del_regimen_temporal")
+NOT_EVALUABLE = {
+    "5_irreversibilidad": "no evaluable en el reloj clásico: es determinista y no registra historias (H-BRIDGE-001C)",
+    "6_disparador_fisico_de_florencia": "no evaluable: el reloj da solo la condición geométrica (el cambio de signo de "
+                                        "⟨γ_S⟩ coincide con el cruce), no el cambio de signatura (H-BRIDGE-001H)",
+    "7_emergencia_del_regimen_temporal": "no evaluable en T-CONV-2 (H-BRIDGE-001I)"}
+
+
+def result_levels(r: dict, rules: dict) -> dict:
+    """Los siete resultados que el autor distingue (acta del 17-dic, §1.6), sin letra. Cada uno se evalúa aparte. Que uno
+    se cumpla no implica los siguientes. Los tres últimos no son medibles en este instrumento y se declaran así."""
+    S = r["S_first_up"]
+    crossed = S is not None
+    per, ang = r.get("persistence", {}), r.get("angular", {})
+    out = {"1_existencia_de_cruce": crossed,
+           "2_cruce_en_la_ventana": window_class(S, rules["S_window"]) == "dentro",
+           "3_conversion_persistente": bool(crossed and per.get("ends_on_Ep_side") and per.get("n_returns", 1) == 0),
+           "4_conversion_monotona": bool(crossed and ang.get("theta_monotone")),
+           **dict.fromkeys(NOT_EVALUABLE)}
+    out["condicion_geometrica_de_florencia"] = bool(crossed and r.get("florencia", {}).get("coincide", 0) > 0)
+    return out
+
+
 def extract(out: dict) -> dict:
     """Lo que la regla necesita de una corrida del reloj S (salida de SClock.run()), más los diagnósticos sin letra de la
     revisión del 16-dic."""
@@ -207,7 +387,13 @@ def extract(out: dict) -> dict:
     desc = out["checks"]["descent"]
     flor = florencia_sign_changes(S, tr["rho"], th)
     det = detectors_agree(S, th, tr["chi"])
-    return {"crossed": bool(fl["crossed"]), "S_first_up": first_up_crossing(S, th), "crossings": cr,
+    keys = ("clock", "theta", "rho", "chi", "V", "f", "S")
+    finite = all(bool(np.all(np.isfinite(np.asarray(tr[k], dtype=float)))) for k in keys if k in tr)
+    tha = np.asarray(th, dtype=float)
+    in_domain = bool(finite and np.min(tha) >= -1e-12 and np.max(tha) <= math.pi / 2 + 1e-12
+                     and np.min(np.asarray(tr["rho"], dtype=float)) >= 0.0)
+    return {"finite": finite, "in_domain": in_domain, "subsample": subsample_crossing_risk(S, th),
+            "crossed": bool(fl["crossed"]), "S_first_up": first_up_crossing(S, th), "crossings": cr,
             "returns": any(c["direction"] == "down" for c in cr), "theta_final": fl["theta_final"], "theta_max": fl["theta_max"],
             "theta_max_drop": fl["theta_max_drop"], "identity_max_abs_diff": desc["S_equals_f_identity"]["max_abs_diff"],
             "monotonia_4_5": bool(desc["monotonia_4_5"]["pass"]), "T0_over_law": float(out["T0"] / out["T0_law_3_4"]),
@@ -230,11 +416,13 @@ def cell_ok(r: dict, rules: dict) -> dict:
 
 def gate_failures(rows: list, rules: dict) -> list:
     """Puertas numéricas: identidad de la Monotonía en su forma con trabajo, descenso terminado, sin divergencia y, desde
-    la revisión del 16-dic, acuerdo de los dos detectores y estabilidad del primer cruce al refinar el paso. Las dos
-    últimas faltan en las filas anteriores a la revisión y entonces no cuentan."""
+    la revisión del 16-dic, acuerdo de los dos detectores y estabilidad del primer cruce al refinar el paso. Desde la del
+    17-dic, además: valores finitos y dominio físico, y la puerta de resolución (resolution_stability), que incluye la
+    validez de las corridas refinadas. Los campos que faltan en las filas anteriores a cada revisión no cuentan."""
     return [(r["delta0"], r["scale"]) for r in rows
             if r["diverged"] or not r["finished"] or r["identity_max_abs_diff"] > rules["tol_identity"]
-            or not r.get("detectors_agree", True) or not r.get("refinement", {"ok": True})["ok"]]
+            or not r.get("detectors_agree", True) or not r.get("refinement", {"ok": True})["ok"]
+            or not r.get("finite", True) or not r.get("in_domain", True) or not r.get("resolution", {"ok": True})["ok"]]
 
 
 def arm_letter(rows: list, rules: dict, grid: list) -> dict:

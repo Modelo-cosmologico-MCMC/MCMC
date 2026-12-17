@@ -48,6 +48,9 @@ APPROVAL = ROOT / "docs" / "aprobacion_autor_t_conv_2.md"
 INSTRUCTION = ROOT / "docs" / "instruccion_autor_2026-12-03.md"
 ACTA_REVISION = ROOT / "docs" / "decisiones_autor_2026-12-16.md"
 PREVIOUS_DRAFT_SHA256 = "540f624a35e8b55c3242869cdf19adcf45e8017c33333c116376dfb0e8a11a83"   # versión del 3-dic (main e11730c)
+ACTA_FINAL = ROOT / "docs" / "decisiones_autor_2026-12-17.md"
+DRAFT_2026_12_16_SHA256 = "0b1a79b278b5fdef5c6e7d34c90130f9dade9d2c24d21e27ce4ecc61edee09ac"   # versión del 16-dic (PR #84)
+INTEGRATOR_CHECK = OUTDIR / "pre_freeze_integrator_check.json"
 
 DELTA0_GRID = [0.003, 0.01, 0.0554]
 SCALE_GRIDS = {
@@ -106,6 +109,33 @@ RULES = {
         "4.6_controles": "control d (θ_imp), controles nulos (J = 0, κ̂ = 0: idénticos al reloj por defecto), refinamiento "
                          "del paso y detector independiente, medidos antes de congelar en el reloj por defecto y en perfiles "
                          "sintéticos (pre_freeze_oracles)"},
+    "numeric_gates_2026_12_17": {
+        "binding": "las dos puertas del 16-dic siguen siendo vinculantes y solo llevan a INDETERMINADO (decisión del autor "
+                   "del 17-dic); la tolerancia del primer cruce sigue en 1e-3 en S",
+        "refine_all": "todas las configuraciones se repiten con d_sigma_hat × 0.5, también las que no cruzan; la regla del "
+                      "16-dic (|S(h) − S(h/2)| ≤ 1e-3, sin que el cruce aparezca ni desaparezca) se aplica a todas",
+        "classification_stability": "si h y h/2 cumplen la tolerancia pero el primer cruce cambia de clase respecto de la "
+                                    "ventana (antes / dentro / después, por los dos extremos), se corre h/4; supera la "
+                                    f"puerta si h/4 tiene la clase de h/2, cumple la tolerancia con ella y su S dista del "
+                                    f"borde más cercano al menos {X.EDGE_SEPARATION_K:g}·|S(h/2) − S(h/4)| (el error "
+                                    "estimado); entonces la fila adopta h/4. Si no, INDETERMINADO",
+        "false_negatives": "el reloj registra la trayectoria cada cinco pasos: si la corrida con h/2 tiene un tramo de riesgo "
+                           "de cruce entre muestras (max(θ_i, θ_{i+1}) + ½·v_loc ≥ π/4, cota heurística declarada) antes de "
+                           "su primer cruce o sin cruce, se corre h/4, que no puede mostrar un cruce nuevo ni seguir con "
+                           "riesgo; si no, INDETERMINADO. Toda aparición o desaparición de un cruce entre resoluciones se "
+                           "registra aparte",
+        "refined_validity": "cada corrida refinada pasa sus propias comprobaciones (finalización, sin divergencia, balance "
+                            "de trabajo, valores finitos, acuerdo de detectores y dominio C4); si no, INDETERMINADO",
+        "limitation": "una excursión más estrecha que el muestreo de h/2 y sin rastro en las muestras vecinas no se detecta "
+                      "desde la trayectoria registrada; el control sintético con detección de eventos lo muestra "
+                      "(pre_freeze_integrator_check)",
+        "effect": "llevan a INDETERMINADO; en el caso recuperado la fila usa el primer cruce de h/4, nunca el de h cuando h "
+                  "discrepa de h/2 y h/4. No cambian la regla de letras"},
+    "result_levels_2026_12_17": {
+        "levels": list(X.RESULT_LEVELS),
+        "rule": "se publican por separado y sin letra: que uno se cumpla no implica los siguientes; la letra sigue siendo la "
+                "de la existencia del cruce en la ventana con el criterio común",
+        "not_evaluable": X.NOT_EVALUABLE},
 }
 PLAN = ("«Plan de pruebas para Claude Code: de los avances a las hipótesis del MCMC» (29-nov-2026, con los añadidos del "
         "30-nov y del 2-dic), PR-2 theory/crossing-routes: T-CONV-2, las cuatro salidas del lema (H-CONV-1, H-FLOR-1)")
@@ -183,9 +213,13 @@ def review_points(t0: dict) -> list:
         "Agregación: la letra de T-CONV-2 es la mejor de b y c; el brazo a se publica con su marca y no entra hasta la D-4.",
         "Mallas de la escala: f_× en [0.5, 1] (26 valores), |J| en [0.5, 20] y κ̂ en [0.05, 20] (25 valores, geométricas), en "
         "la línea de las del vacío 2D. Una escala «única» es un valor de la malla común a los tres δ₀.",
-        "Revisión del 16-dic: las dos puertas nuevas (detector independiente y refinamiento del paso) solo pueden convertir "
-        "una letra en INDETERMINADO; protegen de un cruce que sea un artefacto del muestreo o del paso. Si el autor prefiere "
-        "publicarlas sin efecto en la letra, basta con quitarlas de gate_failures antes de congelar.",
+        "Revisión del 16-dic: las dos puertas nuevas (detector independiente y refinamiento del paso) son vinculantes por "
+        "decisión del autor del 17-dic: un fallo de convergencia o de detección es una insuficiencia computacional "
+        "(INDETERMINADO), no una conclusión física.",
+        "Revisión del 17-dic: la protección frente a cruces entre muestras es heurística (cota con la velocidad local) y se "
+        "apoya en h/2 para todas las configuraciones y h/4 cuando hace falta; una excursión más estrecha que el muestreo "
+        "de h/2 sin rastro en las muestras vecinas no se puede excluir sin cambiar el registro del reloj, que fijan otras "
+        "preinscripciones. Correr h/4 en todas costaría unas siete veces el presupuesto de h.",
         "Revisión del 16-dic: la clasificación de Florencia es una comprobación de coherencia (con ρ > 0 en C4 el cambio de "
         "signo de ⟨γ_S⟩ y el cruce de θ = π/4 son el mismo suceso); no decide si el cruce ES el disparador (H4 del Ap. J).",
     ]
@@ -210,6 +244,48 @@ def _d6(x) -> float:
     """Diferencias: redondeo absoluto a 1e-10 antes de las seis cifras, para que el ruido de redondeo (1e-14) no cambie el
     borrador de una máquina a otra."""
     return _r6(round(float(x), 10))
+
+
+def _resolution_rule_cases(rules: dict) -> dict:
+    """La regla de resolución del 17-dic sobre casos sintéticos con desenlace conocido, por los dos extremos de la ventana
+    (acta del 17-dic, §1.2–1.4). Ninguna corrida del reloj."""
+    def run(S, risk=False, **kw):
+        r = {"S_first_up": S, "crossed": S is not None, "crossings": [] if S is None else [{"S": S, "direction": "up"}],
+             "finished": True, "diverged": False, "identity_max_abs_diff": 0.0, "finite": True, "detectors_agree": True,
+             "in_domain": True, "subsample": {"risk": risk}, "theta_max": 0.9}
+        r.update(kw)
+        return r
+    cases = {
+        "estable_dentro": ({1.0: run(1.0), 0.5: run(1.0004)}, "estable_h2"),
+        "borde_bajo_sin_h4": ({1.0: run(0.9502), 0.5: run(0.9498)}, "falta_h4"),
+        "borde_bajo_recuperada": ({1.0: run(0.9502), 0.5: run(0.9498), 0.25: run(0.9497)}, "recuperada_h4"),
+        "borde_bajo_demasiado_cerca": ({1.0: run(0.9502), 0.5: run(0.9498), 0.25: run(0.94995)}, "demasiado_cerca_del_borde"),
+        "borde_bajo_ambigua": ({1.0: run(0.9502), 0.5: run(0.9498), 0.25: run(0.9503)}, "clasificacion_ambigua"),
+        "borde_alto_recuperada": ({1.0: run(1.0498), 0.5: run(1.0502), 0.25: run(1.0503)}, "recuperada_h4"),
+        "borde_alto_ambigua": ({1.0: run(1.0498), 0.5: run(1.0502), 0.25: run(1.0499)}, "clasificacion_ambigua"),
+        "desaparece": ({1.0: run(1.0), 0.5: run(None)}, "cruce_aparece_o_desaparece"),
+        "deriva": ({1.0: run(1.0), 0.5: run(1.002)}, "deriva_del_primer_cruce"),
+        "sin_cruce": ({1.0: run(None), 0.5: run(None)}, "sin_cruce_estable"),
+        "riesgo_confirmado": ({1.0: run(None), 0.5: run(None, risk=True), 0.25: run(None)}, "sin_cruce_confirmado_h4"),
+        "riesgo_aparece": ({1.0: run(None), 0.5: run(None, risk=True), 0.25: run(0.97)}, "cruce_aparece_en_h4"),
+        "refinada_invalida": ({1.0: run(1.0), 0.5: run(1.0002, finished=False)}, "corrida_refinada_invalida"),
+    }
+    got = {k: X.resolution_stability(runs, rules)["outcome"] for k, (runs, _) in cases.items()}
+    expected = {k: v for k, (_, v) in cases.items()}
+    return {"expected": expected, "got": got, "all_match": got == expected}
+
+
+def integrator_check_summary() -> dict:
+    """Lo que el borrador cita de la comprobación con integradores adaptativos (scripts/check_crossing_integrators.py):
+    el fichero por su sha256 y sus booleanos. Las diferencias numéricas quedan en el fichero."""
+    if not INTEGRATOR_CHECK.exists():
+        return {"file": _rel(INTEGRATOR_CHECK), "exists": False}
+    d = json.loads(INTEGRATOR_CHECK.read_text(encoding="utf-8"))
+    return {"file": _rel(INTEGRATOR_CHECK), "exists": True, "sha256": _sha(INTEGRATOR_CHECK), "all_pass": bool(d["all_pass"]),
+            "methods": d["methods"], "agreement_thresholds": d["agreement_thresholds"],
+            "default_clock_all_agree": {str(c["delta0"]): bool(c["all_agree"]) for c in d["default_clock"]},
+            "narrow_excursion_seen_by_sampled_detector": bool(d["synthetic"]["narrow_excursion"]["sampled_detector_sees_it"]),
+            "narrow_excursion_found_by_events": bool(d["synthetic"]["narrow_excursion"]["events_ok"])}
 
 
 def pre_freeze_oracles() -> dict:
@@ -246,11 +322,25 @@ def pre_freeze_oracles() -> dict:
                          "step_half_S_end_diff": _d6(abs(out["trajectory"]["clock"][-1] - half["trajectory"]["clock"][-1])),
                          "step_half_residual_diff": _d6(abs(r["tension"]["residual_over_T0"]
                                                             - X.tension_measures(half)["residual_over_T0"]))}
+    rules = {"S_window": RULES["S_window"], "tol_identity": RULES["tol_identity"]}
+    rule_cases = _resolution_rule_cases(rules)
+    resolution = {}
+    for d in DELTA0_GRID:
+        def one(factor, d=d):
+            return X.extract(SClock(ClockConfig(delta0=d, d_sigma_hat=base * factor)).run())
+        row = X.run_cell(one, rules)
+        res = row["resolution"]
+        resolution[str(d)] = {"ok": res["ok"], "outcome": res["outcome"], "quarter_step_run": res["quarter_step_run"],
+                              "appearance_events": len(res["appearance"]),
+                              "subsample_risk_h2": bool(res["by_step"]["0.5"]["subsample"]["risk"]),
+                              "levels_1_4": [row["levels"][k] for k in X.RESULT_LEVELS[:4]]}
     passed = (abs(synthetic["control_d_S_cross"] - synthetic["control_d_expected"]) < 1e-5 and synthetic["transient_detectors_agree"]
               and synthetic["transient_persistence_error"] < 1e-6 and synthetic["florencia_coincide_all"]
               and all(not c["crossed"] and c["detectors_agree"] and c["identity_ok"] and c["clock_monotone"]
-                      and c["null_controls_identical"] and c["step_half_S_end_diff"] < X.REFINE_TOL_S for c in clock.values()))
-    return {"synthetic": synthetic, "default_clock": clock, "all_pass": bool(passed),
+                      and c["null_controls_identical"] and c["step_half_S_end_diff"] < X.REFINE_TOL_S for c in clock.values())
+              and rule_cases["all_match"] and all(r["ok"] and r["appearance_events"] == 0 for r in resolution.values()))
+    return {"synthetic": synthetic, "default_clock": clock, "resolution_rule_2026_12_17": rule_cases,
+            "default_clock_resolution_2026_12_17": resolution, "all_pass": bool(passed),
             "note": "ningún brazo corrido: J = 0 y κ̂ = 0 no están en las mallas y deben reproducir el reloj por defecto"}
 
 
@@ -258,8 +348,29 @@ def build_draft() -> dict:
     t0 = default_clock_T0_over_law()
     return {
         "title": "Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)",
-        "status": "BORRADOR para la revisión del autor (versión del 3-dic con la revisión del 16-dic): sin congelar y sin ninguna "
-                  "corrida de los brazos",
+        "status": "BORRADOR para la aprobación del autor (versión del 3-dic con las revisiones del 16-dic y del 17-dic): sin "
+                  "congelar y sin ninguna corrida de los brazos",
+        "revision_2026_12_17": {
+            "acta": {"file": _rel(ACTA_FINAL), "sha256": _sha(ACTA_FINAL)},
+            "supersedes_draft_sha256": DRAFT_2026_12_16_SHA256,
+            "history": [PREVIOUS_DRAFT_SHA256, DRAFT_2026_12_16_SHA256],
+            "what_changes": ["las dos puertas del 16-dic son vinculantes (decisión del autor) y se aplican a todas las "
+                             "configuraciones: h/2 en todas, también en las que no cruzan",
+                             "estabilidad de la clasificación respecto de la ventana por los dos extremos, con h/4 y separación "
+                             "del borde según el error estimado",
+                             "protección frente a cruces entre muestras (h/4 cuando h/2 tiene riesgo) y registro aparte de "
+                             "cada aparición o desaparición de un cruce",
+                             "validez propia de cada corrida refinada",
+                             "siete niveles de resultado publicados por separado y sin letra (rules.result_levels_2026_12_17)",
+                             "comprobación previa con integradores adaptativos independientes sobre el reloj por defecto y "
+                             "controles sintéticos (independent_integrator_check)"],
+            "what_does_not_change": ["la pregunta, la ventana S ∈ [0.95, 1.05], la rejilla de δ₀, los brazos a–d y sus mallas",
+                                     "la regla de letras y el criterio de una única escala común",
+                                     "angular_A = 1 fija y el criterio de T₀ frente al reloj por defecto (instrucción del 3-dic)",
+                                     "la separación entre cruce, monotonía, persistencia y Florencia",
+                                     "la agregación (la mejor de b y c) y la marca «pendiente de D-4» del brazo a"],
+            "freeze": "congelar y correr esperan la aprobación del autor citando el sha256 de este borrador (acta del 17-dic, "
+                      "§1.7)"},
         "revision_2026_12_16": {
             "acta": {"file": _rel(ACTA_REVISION), "sha256": _sha(ACTA_REVISION)},
             "supersedes_draft_sha256": PREVIOUS_DRAFT_SHA256,
@@ -295,7 +406,8 @@ def build_draft() -> dict:
             "T0_reference": T0_REFERENCE,
             "default_clock_T0_over_law": t0,
             "budget": f"{sum(len(v) for v in SCALE_GRIDS.values())} valores × {len(DELTA0_GRID)} δ₀ = "
-                      f"{sum(len(v) for v in SCALE_GRIDS.values()) * len(DELTA0_GRID)} corridas del reloj",
+                      f"{sum(len(v) for v in SCALE_GRIDS.values()) * len(DELTA0_GRID)} configuraciones, cada una con h y h/2 "
+                      "(más h/4 cuando la regla lo pide): unas tres veces el coste de correrlas solo con h",
         },
         "rules": RULES,
         "known_before_freeze": KNOWN_BEFORE,
@@ -304,6 +416,7 @@ def build_draft() -> dict:
                              "del reloj por defecto se mide en la rejilla, y los oráculos de la revisión del 16-dic "
                              "(pre_freeze_oracles) pasan",
         "pre_freeze_oracles": pre_freeze_oracles(),
+        "independent_integrator_check": integrator_check_summary(),
         "expectation_E13": expectation(),
         "consequences_declared_before": PLAN_TEXT[3],
         "decided": decided(t0),
@@ -365,6 +478,20 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
               f"Acta: `{rev['acta']['file']}` (sha256 `{rev['acta']['sha256']}`). Sustituye al borrador `{rev['supersedes_draft_sha256']}`.",
               "", "Cambia:"] + [f"- {x}" for x in rev["what_changes"]] + ["", "No cambia:"] + [f"- {x}" for x in rev["what_does_not_change"]]
         L += ["", f"**{rev['freeze']}.**"]
+    rev2 = doc.get("revision_2026_12_17")
+    if rev2:
+        L += ["", "## Revisión final del 17-dic (decisión del autor)", "",
+              f"Acta: `{rev2['acta']['file']}` (sha256 `{rev2['acta']['sha256']}`). Sustituye al borrador "
+              f"`{rev2['supersedes_draft_sha256']}`; historia: " + " → ".join(f"`{h[:8]}…`" for h in rev2["history"]) + ".",
+              "", "Cambia:"] + [f"- {x}" for x in rev2["what_changes"]] + ["", "No cambia:"] + [f"- {x}" for x in rev2["what_does_not_change"]]
+        L += ["", f"**{rev2['freeze']}.**"]
+    ic = doc.get("independent_integrator_check")
+    if ic and ic.get("exists"):
+        L += ["", "## Integradores adaptativos independientes (antes de congelar, sin brazos)", "",
+              f"`{ic['file']}` (sha256 `{ic['sha256']}`). Métodos: {', '.join(ic['methods'])}. Pasa todo: "
+              f"**{'sí' if ic['all_pass'] else 'NO'}**; acuerdo con el reloj por δ₀: {ic['default_clock_all_agree']}. "
+              f"Excursión sintética más estrecha que el muestreo: la ve el detector por muestras "
+              f"{ic['narrow_excursion_seen_by_sampled_detector']}; la encuentran los eventos {ic['narrow_excursion_found_by_events']}."]
     orc = doc.get("pre_freeze_oracles")
     if orc:
         L += ["", "## Oráculos previos a congelar (sin correr ningún brazo)", "",
@@ -375,6 +502,17 @@ def render_md(doc: dict, sha: str, frozen: bool = False) -> str:
         for d, c in orc["default_clock"].items():
             L.append(f"| {d} | {c['crossed']} | {c['theta_max']:g} | {c['detectors_agree']} | {c['identity_ok']} | {c['clock_monotone']} | "
                      f"{c['residual_over_T0']:g} | {c['null_controls_identical']} | {c['step_half_S_end_diff']:g} |")
+        rc = orc.get("resolution_rule_2026_12_17")
+        if rc:
+            L += ["", f"Regla de resolución del 17-dic sobre {len(rc['expected'])} casos sintéticos (los dos extremos de la "
+                  f"ventana): coinciden todos **{'sí' if rc['all_match'] else 'NO'}**.", "",
+                  "| caso | desenlace esperado | obtenido |", "|---|---|---|"]
+            L += [f"| {k} | {v} | {rc['got'][k]} |" for k, v in rc["expected"].items()]
+        dr = orc.get("default_clock_resolution_2026_12_17")
+        if dr:
+            L += ["", "Reloj por defecto con h, h/2 y, si hace falta, h/4: " + "; ".join(
+                f"δ₀ = {d}: {v['outcome']} (h/4 corrida: {v['quarter_step_run']}, riesgo en h/2: {v['subsample_risk_h2']})"
+                for d, v in dr.items()) + "."]
     L += ["", "## Lo que no puede decidir", ""] + [f"- {x}" for x in doc["what_this_cannot_decide"]]
     return "\n".join(L) + "\n"
 
@@ -406,6 +544,9 @@ def freeze_blockers() -> list:
             out.append(f"falta la aprobación del autor ({_rel(APPROVAL)}) citando el sha256 del borrador")
     if T0_REFERENCE not in ("default_clock", "law"):
         out.append("falta la lectura del autor para la tolerancia de T₀")
+    ic = integrator_check_summary()
+    if not ic["exists"] or not ic["all_pass"]:
+        out.append("falta la comprobación con integradores adaptativos o no pasa (scripts/check_crossing_integrators.py)")
     return out
 
 
@@ -443,11 +584,10 @@ def cmd_run(_args=None) -> int:
             base = ClockConfig().d_sigma_hat
             for s in A["scale_grid"]:
                 kw = X.arm_clock_kwargs(arm, s, A["fixed"].get("angular_A"))
-                r = X.extract(SClock(ClockConfig(delta0=d0, **kw)).run())
-                if X.needs_refinement(r["S_first_up"], pre["rules"]):          # puerta de la revisión del 16-dic
-                    fine = X.extract(SClock(ClockConfig(delta0=d0, d_sigma_hat=base * X.STEP_REFINE_FACTOR, **kw)).run())
-                    r["S_first_up_half_step"] = fine["S_first_up"]
-                    r["refinement"] = X.refinement_check(r["S_first_up"], fine["S_first_up"])
+
+                def one(factor, kw=kw):
+                    return X.extract(SClock(ClockConfig(delta0=d0, d_sigma_hat=base * factor, **kw)).run())
+                r = X.run_cell(one, pre["rules"])                              # h, h/2 y, si hace falta, h/4 (17-dic)
                 rows.append({"delta0": d0, "scale": s, **r})
             path.write_text(json.dumps({"preregistration_sha256": psha, "arm": arm, "delta0": d0, "rows": rows,
                                         "wall_s": round(time.time() - t0, 1), "code_commit": _git_head()},
@@ -496,7 +636,24 @@ def _diagnostics_summary(rows: list) -> dict:
             "work_over_T0_range": [min(r["tension"]["work_over_T0"] for r in rs), max(r["tension"]["work_over_T0"] for r in rs)],
             "residual_over_T0_range": [min(r["tension"]["residual_over_T0"] for r in rs), max(r["tension"]["residual_over_T0"] for r in rs)],
             "florencia": {k: sum(r["florencia"][k] for r in rs) for k in ("gamma_sign_changes", "theta_crossings", "coincide",
-                                                                           "gamma_without_theta", "theta_without_gamma")}}
+                                                                           "gamma_without_theta", "theta_without_gamma")},
+            **_resolution_summary(rs)}
+
+
+def _resolution_summary(rows: list) -> dict:
+    """Revisión del 17-dic: desenlaces de la puerta de resolución, corridas con h/4, apariciones y desapariciones de
+    cruces (aparte) y los siete niveles de resultado, sin letra."""
+    rs = [r for r in rows if "resolution" in r]
+    if not rs:
+        return {}
+    outcomes = {}
+    for r in rs:
+        outcomes[r["resolution"]["outcome"]] = outcomes.get(r["resolution"]["outcome"], 0) + 1
+    events = [{"delta0": r["delta0"], "scale": r["scale"], **e} for r in rs for e in r["resolution"]["appearance"]]
+    levels = {k: sum(bool(r["levels"][k]) for r in rs) for k in X.RESULT_LEVELS[:4]}
+    levels["condicion_geometrica_de_florencia"] = sum(bool(r["levels"]["condicion_geometrica_de_florencia"]) for r in rs)
+    return {"resolution_outcomes": outcomes, "quarter_step_runs": sum(r["resolution"]["quarter_step_run"] for r in rs),
+            "appearance_events": events, "result_levels": levels, "result_levels_not_evaluable": X.NOT_EVALUABLE}
 
 
 def cmd_analyze(_args=None) -> int:

@@ -3493,9 +3493,23 @@ claims:
       clasificación de Florencia), dos puertas numéricas que solo llevan a
       INDETERMINADO (acuerdo de detectores, refinamiento del paso) y oráculos
       previos a congelar en el reloj por defecto, todos superados, sin correr
-      ningún brazo. Sin congelar.
-    implementation: core/crossing_routes.py + scripts/run_crossing_routes.py
-    test: tests/test_crossing_routes.py + tests/test_crossing_diagnostics.py + tests/test_checks_can_fail.py
+      ningún brazo. Sin congelar. Revisión final del 17-dic (acta
+      docs/decisiones_autor_2026-12-17.md). El autor mantiene las dos puertas
+      como vinculantes. Borrador nuevo f068611b…, que sustituye a 0b1a79b2…;
+      la historia queda en él. Añade h/2 en todas las configuraciones; la
+      estabilidad de la clasificación respecto de la ventana por los dos
+      extremos, con h/4 y separación del borde según el error estimado; la
+      protección frente a cruces entre muestras (el reloj registra cada cinco
+      pasos), con registro aparte de apariciones y desapariciones; la validez
+      propia de las corridas refinadas; y siete niveles de resultado sin
+      letra, de los que tres no son medibles en este instrumento. Antes de
+      congelar, RK45, DOP853, Radau y BDF reproducen el RK4 del
+      reloj por defecto en ρ, θ, χ, S, T y V por debajo de 1e-6 (de 1e-11 a
+      4e-8). No hay rigidez. Una excursión sintética más estrecha que el
+      muestreo la ve la detección de eventos y no el detector por muestras:
+      es la limitación declarada. Sin congelar y sin ningún brazo corrido.
+    implementation: core/crossing_routes.py + scripts/run_crossing_routes.py + scripts/check_crossing_integrators.py
+    test: tests/test_crossing_routes.py + tests/test_crossing_diagnostics.py + tests/test_crossing_resolution.py + tests/test_checks_can_fail.py
     observable: "—"
     dataset: "—"
     falsifier: >-
@@ -3504,4 +3518,4 @@ claims:
       acerca con residuo» o definición)
     evidence_level: experimento sin ejecutar; borrador de preinscripción con candados y expectativa escrita antes (E13); comprobación interna (E8) del detector y de la regla
     status: experimento-no-ejecutado
-    artifact: results/2026-12-02_crossing_routes/preregistration_draft.json
+    artifact: results/2026-12-02_crossing_routes/preregistration_draft.json + results/2026-12-02_crossing_routes/pre_freeze_integrator_check.json

@@ -6,6 +6,25 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **T-CONV-2, revisión final del 17-dic (decisión del autor): borrador `f068611b…`, sin congelar
+  y sin correr ningún brazo.** Sustituye a `0b1a79b2…`, que queda en su historia; el acta está
+  en `docs/decisiones_autor_2026-12-17.md`.
+  - **Puertas.** Las dos del 16-dic son vinculantes y se aplican a todas las configuraciones, que
+    se repiten con h/2 también si no cruzan.
+  - **Clasificación.** Si el primer cruce cambia de clase respecto de la ventana por cualquiera
+    de los dos extremos, decide h/4, que debe quedar separado del borde según el error estimado.
+  - **Cruces entre muestras.** El reloj registra cada cinco pasos; h/4 se corre cuando h/2 tiene
+    riesgo. Las apariciones y desapariciones se registran aparte.
+  - **Validez.** Cada corrida refinada pasa sus propias comprobaciones.
+  - **Siete niveles de resultado.** Se publican sin letra; tres no son medibles en este
+    instrumento.
+  - **Integradores independientes.** RK45, DOP853, Radau y BDF reproducen el reloj por defecto por
+    debajo de 1e-6, sin rigidez (`scripts/check_crossing_integrators.py`).
+  - **Limitación declarada.** Una excursión sintética más estrecha que el muestreo la ve la
+    detección de eventos y no el detector por muestras.
+  - **Documentación y tests.** `docs/t_conv_2_revision_final_2026-12-17.md` y
+    `tests/test_crossing_resolution.py`, con mutantes.
+
 - **PR-C del bloque P0 (H-GLOBAL-001, 16-dic): revisión del borrador de T-CONV-2,
   sin congelar y sin correr ningún brazo.** Borrador nuevo `0b1a79b2…` (sustituye a
   `540f624a…`, que queda registrado en él). Añade seis diagnósticos sin letra por corrida

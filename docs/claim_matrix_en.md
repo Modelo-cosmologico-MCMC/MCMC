@@ -4,7 +4,7 @@
 
 Assumptions, completed derivations, calibrations, falsifiers and gaps, on one page. Every cell is generated from the canonical registry (`docs/claims_registry.yaml`) and the dictionary bridges table (`docs/diccionario_puentes.md`): what is shown is the registry, not a narrative. Statuses follow the epistemological errata FE-08-2026: "internal" means an internal consistency check passed (E8), never a physical demonstration. The registry is written in Spanish; the frame and the status vocabulary are translated here, and the per-claim texts are quoted verbatim in Spanish from the registry, which remains the source.
 
-Source: `docs/claims_registry.yaml`, sha256 `9f2745e12cfd3001579ae4c984659205996ad1dbb84eb0a2cd03c52e023de8bf`; 97 rows.
+Source: `docs/claims_registry.yaml`, sha256 `3d1011489b9a244adafa5d6dfec378b73a1a4ed3198e09688cab223867f66f26`; 97 rows.
 
 ## 1. Matrix by category
 
@@ -158,4 +158,4 @@ What would refute or bound each claim, as declared in the registry (quoted in Sp
 | `sculptor-perfil-sigma-los` | experiment not run | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | declared gap | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
 | `lambda-ciega-t-casc-1` | experiment not run | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration_draft.json |
-| `rutas-de-cruce-t-conv-2` | experiment not run | la propia prueba, tras congelar. A en b o c daría a H-CONV-1 un mecanismo y fijaría κ; C o B en ambos deja la Prop. 3.5 para la D-3 («se acerca con residuo» o definición) | results/2026-12-02_crossing_routes/preregistration_draft.json |
+| `rutas-de-cruce-t-conv-2` | experiment not run | la propia prueba, tras congelar. A en b o c daría a H-CONV-1 un mecanismo y fijaría κ; C o B en ambos deja la Prop. 3.5 para la D-3 («se acerca con residuo» o definición) | results/2026-12-02_crossing_routes/preregistration_draft.json + results/2026-12-02_crossing_routes/pre_freeze_integrator_check.json |

@@ -1,6 +1,33 @@
 {
   "title": "Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)",
-  "status": "BORRADOR para la revisión del autor (versión del 3-dic con la revisión del 16-dic): sin congelar y sin ninguna corrida de los brazos",
+  "status": "BORRADOR para la aprobación del autor (versión del 3-dic con las revisiones del 16-dic y del 17-dic): sin congelar y sin ninguna corrida de los brazos",
+  "revision_2026_12_17": {
+    "acta": {
+      "file": "docs/decisiones_autor_2026-12-17.md",
+      "sha256": "6e3b1c0026332d2f029f071e547365b6dec1f804cc3f3a8fbbd8840ed0ae0ad8"
+    },
+    "supersedes_draft_sha256": "0b1a79b278b5fdef5c6e7d34c90130f9dade9d2c24d21e27ce4ecc61edee09ac",
+    "history": [
+      "540f624a35e8b55c3242869cdf19adcf45e8017c33333c116376dfb0e8a11a83",
+      "0b1a79b278b5fdef5c6e7d34c90130f9dade9d2c24d21e27ce4ecc61edee09ac"
+    ],
+    "what_changes": [
+      "las dos puertas del 16-dic son vinculantes (decisión del autor) y se aplican a todas las configuraciones: h/2 en todas, también en las que no cruzan",
+      "estabilidad de la clasificación respecto de la ventana por los dos extremos, con h/4 y separación del borde según el error estimado",
+      "protección frente a cruces entre muestras (h/4 cuando h/2 tiene riesgo) y registro aparte de cada aparición o desaparición de un cruce",
+      "validez propia de cada corrida refinada",
+      "siete niveles de resultado publicados por separado y sin letra (rules.result_levels_2026_12_17)",
+      "comprobación previa con integradores adaptativos independientes sobre el reloj por defecto y controles sintéticos (independent_integrator_check)"
+    ],
+    "what_does_not_change": [
+      "la pregunta, la ventana S ∈ [0.95, 1.05], la rejilla de δ₀, los brazos a–d y sus mallas",
+      "la regla de letras y el criterio de una única escala común",
+      "angular_A = 1 fija y el criterio de T₀ frente al reloj por defecto (instrucción del 3-dic)",
+      "la separación entre cruce, monotonía, persistencia y Florencia",
+      "la agregación (la mejor de b y c) y la marca «pendiente de D-4» del brazo a"
+    ],
+    "freeze": "congelar y correr esperan la aprobación del autor citando el sha256 de este borrador (acta del 17-dic, §1.7)"
+  },
   "revision_2026_12_16": {
     "acta": {
       "file": "docs/decisiones_autor_2026-12-16.md",
@@ -161,7 +188,7 @@
       "0.01": 1.133323,
       "0.0554": 1.304339
     },
-    "budget": "76 valores × 3 δ₀ = 228 corridas del reloj"
+    "budget": "76 valores × 3 δ₀ = 228 configuraciones, cada una con h y h/2 (más h/4 cuando la regla lo pide): unas tres veces el coste de correrlas solo con h"
   },
   "rules": {
     "S_window": [
@@ -197,6 +224,32 @@
       "4.4_tensiones": "T₀ frente al reloj por defecto (criterio) y frente a c̄δ₀³ (aparte), trabajo de los acoplos (W_J + W_conv + W_tilt)/T₀ y residual 1 − f al final del descenso",
       "4.5_florencia": "cada cambio de signo de ⟨γ_S⟩ = ρ²·cos 2θ se clasifica como coincidente con un cruce de θ o no; con ρ > 0 y θ en [0, π/2] el cruce es necesario y suficiente, y otra clasificación señala un fallo del detector o de la trayectoria",
       "4.6_controles": "control d (θ_imp), controles nulos (J = 0, κ̂ = 0: idénticos al reloj por defecto), refinamiento del paso y detector independiente, medidos antes de congelar en el reloj por defecto y en perfiles sintéticos (pre_freeze_oracles)"
+    },
+    "numeric_gates_2026_12_17": {
+      "binding": "las dos puertas del 16-dic siguen siendo vinculantes y solo llevan a INDETERMINADO (decisión del autor del 17-dic); la tolerancia del primer cruce sigue en 1e-3 en S",
+      "refine_all": "todas las configuraciones se repiten con d_sigma_hat × 0.5, también las que no cruzan; la regla del 16-dic (|S(h) − S(h/2)| ≤ 1e-3, sin que el cruce aparezca ni desaparezca) se aplica a todas",
+      "classification_stability": "si h y h/2 cumplen la tolerancia pero el primer cruce cambia de clase respecto de la ventana (antes / dentro / después, por los dos extremos), se corre h/4; supera la puerta si h/4 tiene la clase de h/2, cumple la tolerancia con ella y su S dista del borde más cercano al menos 2·|S(h/2) − S(h/4)| (el error estimado); entonces la fila adopta h/4. Si no, INDETERMINADO",
+      "false_negatives": "el reloj registra la trayectoria cada cinco pasos: si la corrida con h/2 tiene un tramo de riesgo de cruce entre muestras (max(θ_i, θ_{i+1}) + ½·v_loc ≥ π/4, cota heurística declarada) antes de su primer cruce o sin cruce, se corre h/4, que no puede mostrar un cruce nuevo ni seguir con riesgo; si no, INDETERMINADO. Toda aparición o desaparición de un cruce entre resoluciones se registra aparte",
+      "refined_validity": "cada corrida refinada pasa sus propias comprobaciones (finalización, sin divergencia, balance de trabajo, valores finitos, acuerdo de detectores y dominio C4); si no, INDETERMINADO",
+      "limitation": "una excursión más estrecha que el muestreo de h/2 y sin rastro en las muestras vecinas no se detecta desde la trayectoria registrada; el control sintético con detección de eventos lo muestra (pre_freeze_integrator_check)",
+      "effect": "llevan a INDETERMINADO; en el caso recuperado la fila usa el primer cruce de h/4, nunca el de h cuando h discrepa de h/2 y h/4. No cambian la regla de letras"
+    },
+    "result_levels_2026_12_17": {
+      "levels": [
+        "1_existencia_de_cruce",
+        "2_cruce_en_la_ventana",
+        "3_conversion_persistente",
+        "4_conversion_monotona",
+        "5_irreversibilidad",
+        "6_disparador_fisico_de_florencia",
+        "7_emergencia_del_regimen_temporal"
+      ],
+      "rule": "se publican por separado y sin letra: que uno se cumpla no implica los siguientes; la letra sigue siendo la de la existencia del cruce en la ventana con el criterio común",
+      "not_evaluable": {
+        "5_irreversibilidad": "no evaluable en el reloj clásico: es determinista y no registra historias (H-BRIDGE-001C)",
+        "6_disparador_fisico_de_florencia": "no evaluable: el reloj da solo la condición geométrica (el cambio de signo de ⟨γ_S⟩ coincide con el cruce), no el cambio de signatura (H-BRIDGE-001H)",
+        "7_emergencia_del_regimen_temporal": "no evaluable en T-CONV-2 (H-BRIDGE-001I)"
+      }
     }
   },
   "known_before_freeze": [
@@ -251,8 +304,109 @@
         "step_half_residual_diff": 0.0
       }
     },
+    "resolution_rule_2026_12_17": {
+      "expected": {
+        "estable_dentro": "estable_h2",
+        "borde_bajo_sin_h4": "falta_h4",
+        "borde_bajo_recuperada": "recuperada_h4",
+        "borde_bajo_demasiado_cerca": "demasiado_cerca_del_borde",
+        "borde_bajo_ambigua": "clasificacion_ambigua",
+        "borde_alto_recuperada": "recuperada_h4",
+        "borde_alto_ambigua": "clasificacion_ambigua",
+        "desaparece": "cruce_aparece_o_desaparece",
+        "deriva": "deriva_del_primer_cruce",
+        "sin_cruce": "sin_cruce_estable",
+        "riesgo_confirmado": "sin_cruce_confirmado_h4",
+        "riesgo_aparece": "cruce_aparece_en_h4",
+        "refinada_invalida": "corrida_refinada_invalida"
+      },
+      "got": {
+        "estable_dentro": "estable_h2",
+        "borde_bajo_sin_h4": "falta_h4",
+        "borde_bajo_recuperada": "recuperada_h4",
+        "borde_bajo_demasiado_cerca": "demasiado_cerca_del_borde",
+        "borde_bajo_ambigua": "clasificacion_ambigua",
+        "borde_alto_recuperada": "recuperada_h4",
+        "borde_alto_ambigua": "clasificacion_ambigua",
+        "desaparece": "cruce_aparece_o_desaparece",
+        "deriva": "deriva_del_primer_cruce",
+        "sin_cruce": "sin_cruce_estable",
+        "riesgo_confirmado": "sin_cruce_confirmado_h4",
+        "riesgo_aparece": "cruce_aparece_en_h4",
+        "refinada_invalida": "corrida_refinada_invalida"
+      },
+      "all_match": true
+    },
+    "default_clock_resolution_2026_12_17": {
+      "0.003": {
+        "ok": true,
+        "outcome": "sin_cruce_estable",
+        "quarter_step_run": false,
+        "appearance_events": 0,
+        "subsample_risk_h2": false,
+        "levels_1_4": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "0.01": {
+        "ok": true,
+        "outcome": "sin_cruce_estable",
+        "quarter_step_run": false,
+        "appearance_events": 0,
+        "subsample_risk_h2": false,
+        "levels_1_4": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "0.0554": {
+        "ok": true,
+        "outcome": "sin_cruce_estable",
+        "quarter_step_run": false,
+        "appearance_events": 0,
+        "subsample_risk_h2": false,
+        "levels_1_4": [
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    },
     "all_pass": true,
     "note": "ningún brazo corrido: J = 0 y κ̂ = 0 no están en las mallas y deben reproducir el reloj por defecto"
+  },
+  "independent_integrator_check": {
+    "file": "results/2026-12-02_crossing_routes/pre_freeze_integrator_check.json",
+    "exists": true,
+    "sha256": "63874ec932bda01f10740294006044f0fb3a763d6de9533327927baa7fc523d6",
+    "all_pass": true,
+    "methods": [
+      "RK45",
+      "DOP853",
+      "Radau",
+      "BDF"
+    ],
+    "agreement_thresholds": {
+      "rho_rel": 1e-06,
+      "theta_abs": 1e-09,
+      "chi_rel": 1e-06,
+      "S_abs": 1e-06,
+      "T_rel": 1e-06,
+      "V_rel": 1e-06
+    },
+    "default_clock_all_agree": {
+      "0.003": true,
+      "0.01": true,
+      "0.0554": true
+    },
+    "narrow_excursion_seen_by_sampled_detector": false,
+    "narrow_excursion_found_by_events": true
   },
   "expectation_E13": "Ninguna A en b ni en c: por lo ya publicado, J∇C y la corriente de conversión cruzan de forma transitoria antes de la ventana (S ≈ 0.66–0.93) y vuelven al polo. Se espera B en b y en c si cruzan en los tres δ₀, y C en algún δ₀ donde la escala de la malla no baste. En el brazo a el cruce sigue al cambio de signo de η_eff en f = f_×, así que con f_× cerca de 1 puede caer en la ventana por construcción: una A ahí no sería un mecanismo, y por eso queda pendiente de la D-4. La desviación de T₀ respecto de c̄δ₀³ (7–30 % ya en el reloj por defecto) se publica aparte y no es un cumplimiento de la ley canónica. Con C o B en b y c, la Prop. 3.5 queda para la D-3 («se acerca con residuo» o definición)",
   "consequences_declared_before": "Qué alimenta. A en b o c da a H-CONV-1 un mecanismo y fija κ, la entrada que falta a la unidad de S tras Florencia (E3 de core/s_post_unit). C en todos lleva la Prop. 3.5 a definición (decisión D-3).",
@@ -268,7 +422,8 @@
     "Otra condición fallida con cruce en la ventana (T₀, salida): se lee B. El plan no lo escribe.",
     "Agregación: la letra de T-CONV-2 es la mejor de b y c; el brazo a se publica con su marca y no entra hasta la D-4.",
     "Mallas de la escala: f_× en [0.5, 1] (26 valores), |J| en [0.5, 20] y κ̂ en [0.05, 20] (25 valores, geométricas), en la línea de las del vacío 2D. Una escala «única» es un valor de la malla común a los tres δ₀.",
-    "Revisión del 16-dic: las dos puertas nuevas (detector independiente y refinamiento del paso) solo pueden convertir una letra en INDETERMINADO; protegen de un cruce que sea un artefacto del muestreo o del paso. Si el autor prefiere publicarlas sin efecto en la letra, basta con quitarlas de gate_failures antes de congelar.",
+    "Revisión del 16-dic: las dos puertas nuevas (detector independiente y refinamiento del paso) son vinculantes por decisión del autor del 17-dic: un fallo de convergencia o de detección es una insuficiencia computacional (INDETERMINADO), no una conclusión física.",
+    "Revisión del 17-dic: la protección frente a cruces entre muestras es heurística (cota con la velocidad local) y se apoya en h/2 para todas las configuraciones y h/4 cuando hace falta; una excursión más estrecha que el muestreo de h/2 sin rastro en las muestras vecinas no se puede excluir sin cambiar el registro del reloj, que fijan otras preinscripciones. Correr h/4 en todas costaría unas siete veces el presupuesto de h.",
     "Revisión del 16-dic: la clasificación de Florencia es una comprobación de coherencia (con ρ > 0 en C4 el cambio de signo de ⟨γ_S⟩ y el cruce de θ = π/4 son el mismo suceso); no decide si el cruce ES el disparador (H4 del Ap. J)."
   ],
   "what_this_cannot_decide": [
