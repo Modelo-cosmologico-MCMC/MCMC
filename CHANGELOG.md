@@ -6,6 +6,22 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **T-CASC-1, preparación para congelar sin alterar su carácter ciego (17-dic).** Solo lectura: el
+  borrador sigue en sha256 `5a277fe0…` y ninguna ley se ha corrido.
+  - **Ceguera.** `scripts/check_t_casc_1_readiness.py` comprueba que no hay corridas ni preinscripción,
+    que el borrador se regenera igual y que la ronda 2 de R6 es la congelada. Lo único que falta
+    para congelar es la aprobación del autor.
+  - **Frente a la revisión del 17-dic de T-CONV-2.** La regla de R6, que T-CASC-1 hereda sin tocar,
+    no comprueba la estabilidad de la clasificación en los bordes de [7, 14] ni la validez de la
+    corrida refinada, y no hay integrador independiente. Los tests muestran las dos primeras lagunas
+    con ejemplos.
+  - **Auditoría de R6 (pública).** Las corridas refinadas pasan sus propias puertas, clasifican igual
+    y los cocientes quedan a ≥ 19 % de los bordes, con errores ≤ 1.5·10⁻⁶.
+  - **Opciones para el autor.** (a) Congelar tal cual; (b) añadir dos puertas que solo dan
+    INDETERMINADO, con un sha256 nuevo; (c) un integrador independiente sobre los brazos de R6.
+
+  Documento en `docs/t_casc_1_preparacion_2026-12-17.md`; 5 tests con mutantes.
+
 - **R8 corrida con los datos (6-dic), con el consentimiento literal del
   autor: letra C del contacto.**
   - **El consentimiento.** «Procede con la siguiente parte». Respondía al

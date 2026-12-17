@@ -1,0 +1,124 @@
+{
+ "test_id": "T-CASC-1",
+ "what": "preparación sin alterar su carácter ciego: solo lectura",
+ "blindness": {
+  "draft_sha256": "5a277fe0c0fd3b77f025f83f6aeca414c4ea8dbd06cc9e290a74273a64df785e",
+  "draft_sha_is_expected": true,
+  "runs": [],
+  "prereg_frozen": false,
+  "r6_round2_prereg_ok": true,
+  "freeze_blockers": [
+   "falta la aprobación del autor (docs/aprobacion_autor_t_casc_1.md) citando el sha256 del borrador"
+  ],
+  "blind": true,
+  "ready_except_author_approval": true
+ },
+ "correspondence_with_t_conv_2_review": [
+  {
+   "point": "1. Puertas vinculantes con INDETERMINADO",
+   "covered": true,
+   "how": "cualquier puerta o control obligatorio que falle da INDETERMINADO (regla de R6)"
+  },
+  {
+   "point": "2. Estabilidad de la clasificación respecto a la ventana [7, 14]",
+   "covered": false,
+   "how": "la puerta de convergencia exige que cada S de gatillo cambie ≤ 1e-4 con el paso a la mitad, pero la letra se lee solo de la base: un cociente a menos de ~2e-4 de un borde podría clasificar distinto con h/2 sin que la regla lo detecte; no hay paso a h/4 ni separación exigida del borde"
+  },
+  {
+   "point": "3. Protección frente a falsos negativos",
+   "covered": true,
+   "how": "con el paso a la mitad tiene que haber el mismo número de colapsos; si aparece o desaparece uno, la puerta de convergencia falla (INDETERMINADO). No se registran por separado apariciones y desapariciones"
+  },
+  {
+   "point": "4. Validez de la corrida refinada",
+   "covered": false,
+   "how": "de la corrida con el paso a la mitad solo se comparan los S de gatillo; sus propias puertas (fin, monotonía, identidad, autovalor mínimo, jerarquía, estado final) no se comprueban"
+  },
+  {
+   "point": "5. Integrador independiente",
+   "covered": false,
+   "how": "el descenso de la cascada no se ha comparado con un integrador adaptativo independiente"
+  }
+ ],
+ "r6_public_audit": {
+  "source": "results/2026-11-13_enabling_cascade_round2",
+  "prereg_sha256": "629cf13a25d66f6187361e992d7e7f8d14a6a7742cfdd6da24023902610d5a24",
+  "rows": [
+   {
+    "delta0": 0.003,
+    "ratios_base": [
+     11.29516192886064,
+     10.119555752646862
+    ],
+    "ratios_refined": [
+     11.29517680646137,
+     10.119540717420712
+    ],
+    "refined_run_gates": {
+     "finished": true,
+     "monotonia": true,
+     "identity": true,
+     "trigger_is_min_eigenvalue": true,
+     "hierarchy": true,
+     "final_state": true
+    },
+    "refined_run_valid": true,
+    "classification_stable": true,
+    "convergence_rel_change": 1.4518123968897644e-06,
+    "window_margin_rel": 0.19320271936709713,
+    "margin_over_error": 133076.9180515318
+   },
+   {
+    "delta0": 0.01,
+    "ratios_base": [
+     11.279211846158924,
+     10.11847501052263
+    ],
+    "ratios_refined": [
+     11.279210553835679,
+     10.11847575930486
+    ],
+    "refined_run_gates": {
+     "finished": true,
+     "monotonia": true,
+     "identity": true,
+     "trigger_is_min_eigenvalue": true,
+     "hierarchy": true,
+     "final_state": true
+    },
+    "refined_run_valid": true,
+    "classification_stable": true,
+    "convergence_rel_change": 8.824716063344345e-08,
+    "window_margin_rel": 0.19434201098864826,
+    "margin_over_error": 2202246.617269605
+   },
+   {
+    "delta0": 0.0554,
+    "ratios_base": [
+     11.242419296378216,
+     10.115975780406623
+    ],
+    "ratios_refined": [
+     11.242434183121548,
+     10.115963964227074
+    ],
+    "refined_run_gates": {
+     "finished": true,
+     "monotonia": true,
+     "identity": true,
+     "trigger_is_min_eigenvalue": true,
+     "hierarchy": true,
+     "final_state": true
+    },
+    "refined_run_valid": true,
+    "classification_stable": true,
+    "convergence_rel_change": 1.42077576225973e-06,
+    "window_margin_rel": 0.19697005025869885,
+    "margin_over_error": 138635.56480258357
+   }
+  ],
+  "all_refined_valid": true,
+  "all_classification_stable": true,
+  "min_window_margin_rel": 0.19320271936709713
+ }
+}
