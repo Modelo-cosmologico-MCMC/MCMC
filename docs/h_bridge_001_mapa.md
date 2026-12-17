@@ -14,13 +14,31 @@ Commit de referencia: `e11730ca0abb5685dca5584e1612f89f2ba7fb9d`.
 | E4 | descarga irreversible → soporte 0D (V0D) | incompleto | H-ORIG-1, H-ORIG-3, H-ORIG-T3-001 | T-ORIG-3, T-ORIG-3a | D-2 | — |
 | E5 | soporte 0D (V0D) → cascada de habilitaciones V1D–V3D | condicional | H-CASC-1 | R6-ronda-1, R6-ronda-2, T-CASC-1 | D-5 | — |
 | E6 | cascada de habilitaciones V1D–V3D → libertades dimensionales (dimensión operativa) | incompleto | H-DIM-1 | T-DIM-1 | D-2 | — |
-| E7 | libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep) | incompleto | H-CONV-1 | T-CONV-1, T-CONV-2 | D-3, D-4 | #84 (PR-C: borrador revisado de T-CONV-2, sha256 0b1a79b2…) |
+| E7 | libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep) | incompleto | H-CONV-1 | T-CONV-1, T-CONV-2 | D-3, D-4 | #84 (PR-C: revisión final de T-CONV-2 del 17-dic, borrador sha256 f068611b…) |
 | E8 | cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana) | condicional | H-FLOR-1 | T-CONV-2 | D-3 | — |
 | E9 | Florencia (S₁,₀₀₁ y signatura lorentziana) → tiempo físico y Ley de Cronos | condicional | H-FLOR-1, H-CRON-1 | — | — | — |
 | E10 | tiempo físico y Ley de Cronos → cosmología y estructura observables | contrastado | H-DARK-1, H-DARK-2, H-CRON-1 | T-DARK-1, dia-de-bytes | — | PR-A (rama registry/r8-scientific-closure: cierre científico de R8) |
 | E11 | cosmología y estructura observables → unidad dual imperfecta (Mp/Ep con δ₀) | condicional | H-VIC-1 | — | opcion-C | — |
 
 **Por estado:** derivado-bajo-hipotesis: E1, E2; condicional: E3, E5, E8, E9, E11; incompleto: E4, E6, E7; contrastado: E10.
+
+## Subexpedientes del autor y eslabones
+
+Nombres literales del acta del 17-dic (§2); la correspondencia es de este expediente. Prioridad del autor: E4, E6, E7.
+
+| subexpediente | investigación | eslabón | paso | estado |
+|---|---|---|---|---|
+| H-BRIDGE-001A | Unidad dual y necesidad de imperfección | E1 | unidad dual imperfecta (Mp/Ep con δ₀) → Tensión Primordial T₀ | derivado-bajo-hipotesis |
+| H-BRIDGE-001B | Inestabilidad y salida de S₀ | E2 | Tensión Primordial T₀ → salida de S₀ orientada hacia Mp | derivado-bajo-hipotesis |
+| H-BRIDGE-001C | Irreversibilidad y memoria intrínseca | E3 | salida de S₀ orientada hacia Mp → descarga irreversible | condicional |
+| H-BRIDGE-001D | Constitución del soporte 0D | E4 | descarga irreversible → soporte 0D (V0D) | incompleto |
+| H-BRIDGE-001F | Cascada y origen de λ | E5 | soporte 0D (V0D) → cascada de habilitaciones V1D–V3D | condicional |
+| H-BRIDGE-001E | Emergencia de libertades dimensionales | E6 | cascada de habilitaciones V1D–V3D → libertades dimensionales (dimensión operativa) | incompleto |
+| H-BRIDGE-001G | Conversión Mp → Ep | E7 | libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep) | incompleto |
+| H-BRIDGE-001H | Florencia y cambio de signatura | E8 | cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana) | condicional |
+| H-BRIDGE-001I | Emergencia del tiempo y Cronos | E9 | Florencia (S₁,₀₀₁ y signatura lorentziana) → tiempo físico y Ley de Cronos | condicional |
+| — (fuera) | la cosmología observable queda fuera de los subexpedientes del puente: la cubren la línea observacional (SPARC y Sculptor) y la derivación ECV–MCV de la opción C (acta del 17-dic, §3) | E10 | tiempo físico y Ley de Cronos → cosmología y estructura observables | contrastado |
+| H-BRIDGE-001J | Conexión con Victoria | E11 | cosmología y estructura observables → unidad dual imperfecta (Mp/Ep con δ₀) | condicional |
 
 **Decisiones pendientes del autor y eslabones que condicionan:** D-1 → E2; D-2 → E4, E6; D-3 → E7, E8; D-4 → E2, E7; D-5 → E5; D-6 → E1, E3; opcion-C → E2, E11.
 

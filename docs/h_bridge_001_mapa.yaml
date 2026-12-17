@@ -137,7 +137,7 @@ links:
     claims: {no-cruce-y-orientacion-dual: interno, diagonal-j-requerido: interno, cuarta-ecuacion-collado: interno, rutas-de-cruce-t-conv-2: experimento-no-ejecutado}
     author_decisions: [D-3, D-4]
     evidence: [core/dual_reflection.py, core/path_flow.py, core/angular_term.py, core/crossing_routes.py, results/2026-12-02_crossing_routes/preregistration_draft.json]
-    open_prs: ["#84 (PR-C: borrador revisado de T-CONV-2, sha256 0b1a79b2…)"]
+    open_prs: ["#84 (PR-C: revisión final de T-CONV-2 del 17-dic, borrador sha256 f068611b…)"]
     established: "el lema de no-cruce estático: si la parte impar conserva el signo en el lado de Ep, el mínimo global no pasa a Ep; la misma inclinación que orienta hacia Mp dificulta el cruce"
     missing: "un mecanismo dinámico (inclinación con cambio de signo, circulación J∇C o corriente de conversión) que cruce en la ventana con una escala común para los tres δ₀"
     next: "aprobar o corregir el borrador de T-CONV-2 (PR-C) y correrlo"
@@ -206,3 +206,22 @@ links:
     missing: "γ_R, W_max y el signo del exponente de Lydia derivados de la microdinámica"
     next: "PR-K (mapa de residuos de Victoria) cuando haya una derivación de W_max"
     refutation: "un 𝒱 derivado sin punto fijo, o con |𝒱′(δ*)| ≥ 1"
+
+# Subexpedientes del autor (acta del 17-dic, §2: guía de H-BRIDGE-001 del 16-dic). Los nombres son literales del autor;
+# la correspondencia con los eslabones y las prioridades las fija este expediente. El validador comprueba que A–J son
+# exactamente los del acta, que cada eslabón citado existe, que todo eslabón queda cubierto por un subexpediente o
+# declarado fuera, y que las prioridades del autor (E4, E6, E7) están entre los eslabones incompletos.
+subexpedientes:
+  - {id: H-BRIDGE-001A, name: "Unidad dual y necesidad de imperfección", links: [E1]}
+  - {id: H-BRIDGE-001B, name: "Inestabilidad y salida de S₀", links: [E2]}
+  - {id: H-BRIDGE-001C, name: "Irreversibilidad y memoria intrínseca", links: [E3]}
+  - {id: H-BRIDGE-001D, name: "Constitución del soporte 0D", links: [E4]}
+  - {id: H-BRIDGE-001E, name: "Emergencia de libertades dimensionales", links: [E6]}
+  - {id: H-BRIDGE-001F, name: "Cascada y origen de λ", links: [E5]}
+  - {id: H-BRIDGE-001G, name: "Conversión Mp → Ep", links: [E7]}
+  - {id: H-BRIDGE-001H, name: "Florencia y cambio de signatura", links: [E8]}
+  - {id: H-BRIDGE-001I, name: "Emergencia del tiempo y Cronos", links: [E9]}
+  - {id: H-BRIDGE-001J, name: "Conexión con Victoria", links: [E11]}
+outside_subexpedientes:
+  E10: "la cosmología observable queda fuera de los subexpedientes del puente: la cubren la línea observacional (SPARC y Sculptor) y la derivación ECV–MCV de la opción C (acta del 17-dic, §3)"
+author_priority: [E4, E6, E7]

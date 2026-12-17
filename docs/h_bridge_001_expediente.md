@@ -12,8 +12,9 @@ H-BRIDGE-001, …»).
 - **La pregunta central y la cadena de niveles** son formulaciones del estudio «Consejo Científico MCMC — Estudio
   integral del estado actual» (H-GLOBAL-001, §5.1, §14, §15 y §18). El autor lo pegó el 16-dic en otra sesión de Claude
   y de nuevo el 17-dic en esta. La formulación es guía de trabajo y no se atribuye al autor (instrucción del 3-dic).
-- **La guía del autor para H-BRIDGE-001** (sección 5 de su primera respuesta del 16-dic) no se copió en el acta y no
-  está en esta sesión. Lo que añada se incorporará cuando llegue.
+- **La guía del autor para H-BRIDGE-001** (sección 5 de su primera respuesta del 16-dic) llegó el 17-dic y está en
+  `docs/decisiones_autor_2026-12-17.md` (sha256 `6e3b1c00…`, §2). Trae los subexpedientes H-BRIDGE-001A a J y la
+  prioridad de E4, E6 y E7, que recoge la §2.3.
 - **Las decisiones pendientes** (D-1 a D-6 y opción C) se citan literalmente de `docs/hypotheses_registry.yaml`.
 
 ## 1. Objetivo y pregunta central
@@ -82,21 +83,59 @@ Estos estados son del expediente: no cambian los del registro.
 uno contrastado. La cadena está abierta en E4, E6 y E7: ninguna derivación lleva todavía de la descarga a la
 dimensionalidad ni de la dimensionalidad al cruce.
 
-## 3. Programa de trabajo propuesto (candidato; nada se congela sin el autor)
+### 2.3 Subexpedientes del autor y su correspondencia con los eslabones (17-dic)
 
-Ordenado por dependencias y por lo que ya está preparado:
-1. **E7: T-CONV-2.** El borrador revisado (`0b1a79b2…`, PR-C) espera la aprobación del autor. Es el eslabón con
-   experimento listo que más condiciona el resto (E8 y la D-3).
-2. **E5: T-CASC-1.** El borrador espera la aprobación del autor. Una C ciega cerraría la vía de los pesos sin el 10.
-3. **E3: T-ORIG-3a con registro intrínseco.** El criterio ya está en el registro: interferencia M/E < 0,05 desde algún
-   N*, sin retocar umbrales. Es la vía de los registros persistentes.
-4. **E8: el operador de perturbaciones alrededor del cruce.** Comprobar si su tipo cambia (de elíptico a hiperbólico)
-   cuando cos 2θ cambia de signo. Es lo que convertiría la coincidencia algebraica del disparador en un cambio de
-   signatura.
-5. **E6: una dimensión operativa.** Candidata: la dimensión espectral d_s(σ) = −2 d ln P/d ln σ de un operador de
-   difusión derivado del modelo, no elegido a mano, medida en las tres etapas de la cascada.
-6. **E1 y E11: el mapa de Victoria δ_{n+1} = 𝒱(δ_n).** Requiere derivar W_max y γ_R. Un punto fijo atractivo
+Los nombres son literales del acta del 17-dic (§2). La correspondencia y la tabla generada en `docs/h_bridge_001_mapa.md`
+son de este expediente. El validador comprueba que A–J son los del acta, que cubren todos los eslabones salvo E10 (que
+se declara fuera) y que las prioridades del autor son eslabones incompletos.
+
+| Subexpediente | Investigación (autor) | Eslabón |
+|---|---|---|
+| H-BRIDGE-001A | Unidad dual y necesidad de imperfección | **E1** |
+| H-BRIDGE-001B | Inestabilidad y salida de S₀ | **E2** |
+| H-BRIDGE-001C | Irreversibilidad y memoria intrínseca | **E3** |
+| H-BRIDGE-001D | Constitución del soporte 0D | **E4** (prioridad) |
+| H-BRIDGE-001E | Emergencia de libertades dimensionales | **E6** (prioridad) |
+| H-BRIDGE-001F | Cascada y origen de λ | **E5** |
+| H-BRIDGE-001G | Conversión Mp → Ep | **E7** (prioridad) |
+| H-BRIDGE-001H | Florencia y cambio de signatura | **E8** |
+| H-BRIDGE-001I | Emergencia del tiempo y Cronos | **E9** |
+| H-BRIDGE-001J | Conexión con Victoria | **E11** |
+| — | Cosmología observable: línea observacional y derivación ECV–MCV (opción C) | **E10** (fuera) |
+
+En el orden del autor, F (cascada) va después de E (dimensiones); en la cadena, la cascada (E5) precede a la
+dimensionalidad (E6). La tabla es una correspondencia, no un orden. El orden de trabajo es el autorizado (§3).
+
+## 3. Programa de trabajo (orden autorizado por el autor el 17-dic; nada se congela sin él)
+
+El acta del 17-dic (§4) fija este orden:
+1. revisión final de T-CONV-2;
+2. comprobación con un integrador adaptativo;
+3. este expediente;
+4. E6;
+5. E8;
+6. la derivación ECV–MCV;
+7. T-CASC-1.
+
+Lo que sigue concreta cada paso con su eslabón:
+1. **E7 (G): T-CONV-2.** La revisión final (borrador `f068611b…`, PR-C, #84) espera la aprobación del autor. Es el
+   eslabón con experimento listo que más condiciona el resto (E8 y la D-3).
+2. **E5 (F): T-CASC-1.** Se prepara sin alterar su carácter ciego, y su borrador espera la aprobación del autor. Una C
+   ciega cerraría la vía de los pesos sin el 10.
+3. **E6 (E): una dimensión operativa** (paso 4 del orden autorizado). Candidata: la dimensión espectral
+   d_s(σ) = −2 d ln P/d ln σ de un operador de difusión derivado del modelo, no elegido a mano, medida en las tres
+   etapas de la cascada.
+4. **E8 (H): el operador de perturbaciones alrededor del cruce** (paso 5). Comprobar si su tipo cambia (de elíptico a
+   hiperbólico) cuando cos 2θ cambia de signo. Es lo que convertiría la coincidencia algebraica del disparador en un
+   cambio de signatura.
+5. **E10 (fuera): la derivación ECV–MCV de la opción C** (paso 6). Cuándo condensa y cuándo evapora la MCV, y qué cambio
+   de signo decide el cruce de w = −1 (identidad de PR-A).
+6. **E3 (C): T-ORIG-3a con registro intrínseco.** El criterio ya está en el registro: interferencia M/E < 0,05 desde
+   algún N*, sin retocar umbrales. Es la vía de los registros persistentes.
+7. **E1 y E11 (A y J): el mapa de Victoria δ_{n+1} = 𝒱(δ_n).** Requiere derivar W_max y γ_R. Un punto fijo atractivo
    (|𝒱′(δ*)| < 1) haría de δ₀ una consecuencia del ciclo anterior.
+8. **E4 (D): la constitución del soporte 0D.** Es prioridad del autor, pero depende de la D-2: hasta entonces, el paso
+   útil es fijar qué observable distinguiría las dos lecturas de la D-2.
 
 Cada paso declara su refutación en el mapa. Ninguno es todavía una derivación: son propuestas de investigación.
 

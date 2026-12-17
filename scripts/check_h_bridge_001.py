@@ -31,6 +31,13 @@ ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "docs" / "h_bridge_001_mapa.yaml"
 VIEW = ROOT / "docs" / "h_bridge_001_mapa.md"
 STATES = ("derivado-bajo-hipotesis", "condicional", "incompleto", "contrastado")
+SUBEXPEDIENTES = {   # acta del 17-dic, §2, literal
+    "H-BRIDGE-001A": "Unidad dual y necesidad de imperfección", "H-BRIDGE-001B": "Inestabilidad y salida de S₀",
+    "H-BRIDGE-001C": "Irreversibilidad y memoria intrínseca", "H-BRIDGE-001D": "Constitución del soporte 0D",
+    "H-BRIDGE-001E": "Emergencia de libertades dimensionales", "H-BRIDGE-001F": "Cascada y origen de λ",
+    "H-BRIDGE-001G": "Conversión Mp → Ep", "H-BRIDGE-001H": "Florencia y cambio de signatura",
+    "H-BRIDGE-001I": "Emergencia del tiempo y Cronos", "H-BRIDGE-001J": "Conexión con Victoria"}
+AUTHOR_PRIORITY = ["E4", "E6", "E7"]
 TEXT_FIELDS = ("question", "established", "missing", "next", "refutation")
 REQUIRED = ("id", "from", "to", "status", "hypotheses", "tests", "claims", "author_decisions", "evidence", "open_prs",
             *TEXT_FIELDS)
@@ -96,6 +103,34 @@ def validate(m: dict, root: Path = ROOT) -> list[str]:
         for k in TEXT_FIELDS:
             if not str(lk[k] or "").strip():
                 errs.append(f"{lid}: el campo «{k}» está vacío")
+    errs += _subexpediente_errors(m)
+    return errs
+
+
+def _subexpediente_errors(m: dict) -> list[str]:
+    """Los subexpedientes del autor (acta del 17-dic, §2): A–J con sus nombres literales; cada eslabón citado existe;
+    todo eslabón queda cubierto o declarado fuera; las prioridades del autor están entre los eslabones incompletos."""
+    errs = []
+    links = {lk.get("id"): lk for lk in m.get("links", [])}
+    subs = m.get("subexpedientes") or []
+    got = {s.get("id"): s.get("name") for s in subs}
+    if got != SUBEXPEDIENTES:
+        errs.append(f"los subexpedientes no son los del acta del 17-dic: {sorted(set(got) ^ set(SUBEXPEDIENTES)) or 'nombres distintos'}")
+    covered = set()
+    for s in subs:
+        for e in s.get("links", []):
+            if e not in links:
+                errs.append(f"{s.get('id')}: eslabón desconocido {e}")
+            covered.add(e)
+    outside = set((m.get("outside_subexpedientes") or {}))
+    for e in links:
+        if e not in covered and e not in outside:
+            errs.append(f"{e}: ni lo cubre un subexpediente ni se declara fuera")
+    if m.get("author_priority") != AUTHOR_PRIORITY:
+        errs.append(f"las prioridades no son las del autor {AUTHOR_PRIORITY}")
+    for e in m.get("author_priority") or []:
+        if e in links and links[e].get("status") != "incompleto":
+            errs.append(f"{e}: prioridad del autor que el mapa no marca como incompleto")
     return errs
 
 
@@ -117,6 +152,19 @@ def render(m: dict) -> str:
                  f"{', '.join(lk['author_decisions']) or '—'} | {'; '.join(lk['open_prs']) or '—'} |")
     count = {s: [lk["id"] for lk in m["links"] if lk["status"] == s] for s in STATES}
     L += ["", "**Por estado:** " + "; ".join(f"{s}: {', '.join(v) or '—'}" for s, v in count.items()) + ".", ""]
+    by_link = {e: s for s in m.get("subexpedientes", []) for e in s["links"]}
+    L += ["## Subexpedientes del autor y eslabones", "",
+          "Nombres literales del acta del 17-dic (§2); la correspondencia es de este expediente. Prioridad del autor: "
+          + ", ".join(m.get("author_priority", [])) + ".", "",
+          "| subexpediente | investigación | eslabón | paso | estado |", "|---|---|---|---|---|"]
+    for lk in m["links"]:
+        s = by_link.get(lk["id"])
+        if s:
+            L.append(f"| {s['id']} | {s['name']} | {lk['id']} | {names[lk['from']]} → {names[lk['to']]} | {lk['status']} |")
+        else:
+            L.append(f"| — (fuera) | {m['outside_subexpedientes'][lk['id']]} | {lk['id']} | {names[lk['from']]} → "
+                     f"{names[lk['to']]} | {lk['status']} |")
+    L.append("")
     blocks = {}
     for lk in m["links"]:
         for d in lk["author_decisions"]:

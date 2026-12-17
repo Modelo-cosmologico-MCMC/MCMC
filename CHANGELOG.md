@@ -6,6 +6,18 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-BRIDGE-001 con la guía del autor (17-dic): subexpedientes A–J y prioridad de E4, E6 y E7.**
+  El acta es `docs/decisiones_autor_2026-12-17.md`, sha256 `6e3b1c00…`, con copia idéntica a la
+  de la rama de T-CONV-2.
+  - **El mapa.** Lleva los diez subexpedientes con sus nombres literales y su correspondencia
+    con los eslabones (A→E1, B→E2, C→E3, D→E4, E→E6, F→E5, G→E7, H→E8, I→E9, J→E11). E10 se
+    declara fuera: lo cubren la línea observacional y la derivación ECV–MCV de la opción C.
+  - **El validador.** Comprueba que A–J son los del acta, que cada eslabón queda cubierto o
+    declarado fuera y que las prioridades del autor son eslabones incompletos. Lo prueban cinco
+    mutantes nuevos.
+  - **El expediente.** Recoge la tabla y el orden de trabajo autorizado: T-CONV-2, integrador,
+    este expediente, E6, E8, ECV–MCV y T-CASC-1.
+
 - **H-BRIDGE-001 abierto (17-dic): la cadena de la unidad dual a la
   cosmología como once eslabones comprobables, sin congelar nada ni
   cambiar ningún estado.** Lo autorizó el autor el 16-dic
