@@ -389,7 +389,7 @@ hypotheses:
     history: []
 
   - hypothesis_id: H-DARK-1
-    title: Ley de conversión ECV ↔ MCV (ley Q)
+    title: "Ley de conversión ECV ↔ MCV (ley Q): predicción Tc+E2 de R8 (la hipótesis general es 1a)"
     author_text: "Elijo preinscribir el catálogo completo de leyes de conversión ECV–MCV, conservando el mecanismo de contacto en el borde (Tc+E2) como hipótesis ontológica principal."
     author_text_ref: docs/decisiones_autor_2026-11-13.md
     technical_form: "el contacto Tc+E2 con ξ ∈ [0, 1] mejora a ΛCDM frente a DESI DR2 + DES-Dovekie + CMB y cae en la región del 95 % de (w0, wa)"
@@ -399,7 +399,40 @@ hypotheses:
       matematica: {estado: condicional, detalle: "Condicional: nueve leyes sin elegir"}
       fisica: {estado: pendiente, detalle: "Pendiente"}
       computacion: {estado: implementada, detalle: "Implementada (#62–#65)"}
-      empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
+      empiria: {estado: excluida, detalle: "Excluida solo la predicción conjunta preinscrita en R8 y en su dominio (resumen del componente 1d): el contacto Tc+E2 con ξ ∈ [0, 1] no mejora significativamente a Q = 0 (T = +2.215, p = 0.0537 ≥ 0.05 con 20 000 réplicas, ξ en la cota) y su proyección queda fuera de la región del 95 % de (w0, wa) (distancia 9.06 > 5.99), con DESI DR2 + DES-Dovekie + CMB comprimido R8-B. No es una exclusión estadística general de la interacción ECV–MCV: la hipótesis ontológica (componente 1a) sigue abierta (acta del autor del 16-dic)"}
+    components:
+      1a:
+        statement: "Hipótesis ontológica de conversión ECV–MCV"
+        status:
+          ontologia: {estado: definida, detalle: "Definida (decisión c)"}
+          matematica: {estado: condicional, detalle: "Condicional: depende de la realización"}
+          fisica: {estado: pendiente, detalle: "Pendiente"}
+          computacion: {estado: implementada, detalle: "Implementada a través de sus realizaciones (#62–#65, R8)"}
+          empiria: {estado: sin contrastar, detalle: "Abierta: R8 contrasta una realización (1c) por su predicción (1d), no la hipótesis general (acta del autor del 16-dic)"}
+      1b:
+        statement: "Mecanismo físico de contacto en el borde de los halos"
+        status:
+          ontologia: {estado: definida, detalle: "Definida: contacto en el borde (decisión c)"}
+          matematica: {estado: condicional, detalle: "Condicional: nueve leyes del catálogo sin elegir"}
+          fisica: {estado: pendiente, detalle: "Pendiente: el intercambio en el borde no se ha derivado del Campo de Adrián"}
+          computacion: {estado: implementada, detalle: "Implementada (#62–#65)"}
+          empiria: {estado: sin contrastar, detalle: "Sin contrastar como mecanismo general. En R8 ningún brazo del catálogo (el principal y 26 secundarios) mejora significativamente a Q = 0 con Holm; esa evidencia se cuenta en 1d"}
+      1c:
+        statement: "Realización matemática Tc+E2 con ξ ∈ [0, 1]"
+        status:
+          ontologia: {estado: definida, detalle: "Definida: Tc+E2 elegida como hipótesis principal (decisión c)"}
+          matematica: {estado: condicional, detalle: "Condicional: ξ ∈ [0, 1] declarado; la ley no se deriva del Campo"}
+          fisica: {estado: consistente, detalle: "Consistente en el dominio de R8: pasa las cuatro condiciones físicas (densidades, conservación, estabilidad, crecimiento)"}
+          computacion: {estado: verificada, detalle: "Verificada: las siete puertas del instrumento pasan y los p salen de las réplicas guardadas"}
+          empiria: {estado: sin contrastar, detalle: "No se contrasta por sí misma: su contenido empírico es la predicción 1d, y la evidencia de R8 no se cuenta dos veces"}
+      1d:
+        statement: "Predicción observacional preinscrita de R8 (T-DARK-1): mejora significativa frente a Q = 0 y compatibilidad conjunta al 95 %"
+        status:
+          ontologia: {estado: definida, detalle: "Definida: preinscripción congelada 850d62ee…, aprobada por el autor el 6-dic"}
+          matematica: {estado: condicional, detalle: "Condicional a las reglas congeladas: estadístico T, bootstrap paramétrico, región del 95 % de (w0, wa) y Holm"}
+          fisica: {estado: consistente, detalle: "Consistente: las cuatro condiciones físicas pasan"}
+          computacion: {estado: verificada, detalle: "Verificada: siete puertas; p = 0.0537473 recalculable desde 05_bootstrap_principal_extension.npz"}
+          empiria: {estado: excluida, detalle: "Incumplida bajo las condiciones preinscritas de R8 (letra C): T = +2.215, p = 0.0537 ≥ 0.05, ξ = 1 en la cota y proyección fuera de la región del 95 % (9.06 > 5.99). Excluida solo esta predicción conjunta, en este dominio (DESI DR2 + DES-Dovekie + CMB R8-B, ξ ∈ [0, 1])"}
     notes: >-
       Las decisiones 1 a 4 de R8 (14-nov) están en docs/decisiones_autor_2026-11-14_r8.md. La preinscripción de R8 está
       CONGELADA desde el 6-dic: el autor aprobó literalmente el borrador 0b18178a… (docs/aprobacion_autor_r8.md), con la
@@ -410,8 +443,11 @@ hypotheses:
       significativa frente a Q = 0. T = +2.215 con ξ = 1, en la cota del dominio, y p = 0.0537 con las 20 000 réplicas de la
       ampliación declarada (0.0615 con 2000). Pasan las puertas del instrumento y las cuatro condiciones físicas. La
       proyección, (w0, wa) = (−0.973, −0.020), queda fuera de la región del 95 % (distancia 9.06). Ningún secundario es
-      significativo con Holm. update_hypotheses.py propone empiria «excluida», como declara letter_effects. El estado no
-      cambia hasta que el autor acepte la propuesta en un commit aparte.
+      significativo con Holm. update_hypotheses.py propuso empiria «excluida», como declara letter_effects. El autor aceptó
+      la propuesta el 16-dic con un alcance limitado (docs/decisiones_autor_2026-12-16.md, §2.2): «excluida» vale solo para
+      la predicción conjunta de R8 y su dominio, la fila se divide en los componentes 1a–1d que el autor nombra y la
+      evidencia de R8 se cuenta una vez, en 1d. Toda modificación futura del mecanismo es una ronda nueva, posterior al
+      conocimiento de R8.
     tests:
       - {test_id: T-DARK-1, kind: preinscrito, pr: "#72 y #79 (R8 con R8-B), congelada (#81) y corrida el 6-dic",
          results_dir: results/2026-11-14_ecv_mcv_conversion,
@@ -419,8 +455,12 @@ hypotheses:
          letter_effects: {A: {empiria: favorecida}, C: {empiria: excluida}}}
     claims: [brazo-dos-sentidos-todas-las-posibilidades, intercambio-masa-borde-ecv, mcv-equilibrio-c, ley-q-catalogo-r8]
     pending_author_decisions: []
-    reopen_condition: "la preinscripción de R8 congelada y su corrida"
-    history: []
+    reopen_condition: "una ronda nueva, declarada posterior al conocimiento de R8, con un mecanismo justificado desde los principios del MCMC; R8 no cierra la hipótesis general 1a"
+    history:
+      - {test_id: T-DARK-1, letter: C, results_dir: results/2026-11-14_ecv_mcv_conversion,
+         prereg_sha256: 850d62eebaa62efdc918cc4826aeaa07d647bb072c60a8761d0c477307086928, effect: cambia empiria,
+         accepted: "2026-12-16", acta: docs/decisiones_autor_2026-12-16.md, acta_sha256: fbc320b49e4589f9e4eb5c34900f757ac379124e3b66bf199d0a7652bc448660,
+         scope: "excluida solo la predicción conjunta de R8 en su dominio; 1a sigue abierta"}
 
   - hypothesis_id: H-DARK-2
     title: MCV (c) en SPARC

@@ -2027,9 +2027,21 @@ claims:
       Siete brazos de dos constantes llegan a la región con constantes de
       1.5 a 20 y Ω_m de 0.31 a 0.43. Esa lectura es a posteriori: usarla
       exigiría una ronda nueva y no ciega. En T1 y T1+E2, el ajuste ampliado
-      falla, y su T es la penalización, no un valor físico.
-    implementation: cosmology/ecv_mcv_background.py + cosmology/ecv_mcv_inference.py + scripts/run_ecv_mcv_conversion.py + scripts/check_cmb_compression_camb.py + scripts/check_cmb_first_order_camb.py + scripts/impact_cmb_compression_synthetic.py
-    test: tests/test_ecv_mcv_background.py + tests/test_ecv_mcv_inference.py + tests/test_ecv_mcv_lock.py + tests/test_ecv_mcv_sensitivity.py + tests/test_r8b_first_order.py + tests/test_checks_can_fail.py
+      falla, y su T es la penalización, no un valor físico. Diagnósticos
+      posteriores del 16-dic (PR-A de H-GLOBAL-001, sin letra): por bloques, el
+      contacto gana +2.64 en supernovas y +0.90 en BAO y pierde 1.32 en el CMB;
+      el perfil en ξ tiene su máximo, +2.61, en ξ ≈ 1.45 y la distancia no baja
+      de 8.70; la identidad exacta 1 + w_ef = (M − M_early)e^{3u}/ρ_DE,ef hace
+      que el cruce de w = −1 exija que la MCV neta desde z_ini cambie de signo,
+      y el contacto por defecto condensa en todo z; con «afueras: entorno» la
+      evaporación E2 crece ×94 y, con ξ ≈ 4.3 fuera del dominio, T = +11.4 y
+      distancia 0.03 (a posteriori, sin valor de evidencia); la potencia de la
+      prueba congelada es 0.22 con ξ = 1 y 0.47 con ξ ≈ 1.45, y una distancia
+      ≥ 9.06 saldría en el 0.5 % de las réplicas si el contacto fuera la
+      verdad. Los χ² sin CMB de 07_sensitivity.json llevan una constante de
+      1.1387e7 que no cambia las diferencias.
+    implementation: cosmology/ecv_mcv_background.py + cosmology/ecv_mcv_inference.py + scripts/run_ecv_mcv_conversion.py + scripts/check_cmb_compression_camb.py + scripts/check_cmb_first_order_camb.py + scripts/impact_cmb_compression_synthetic.py + cosmology/r8_diagnostics.py + scripts/run_r8_post_hoc.py
+    test: tests/test_ecv_mcv_background.py + tests/test_ecv_mcv_inference.py + tests/test_ecv_mcv_lock.py + tests/test_ecv_mcv_sensitivity.py + tests/test_r8b_first_order.py + tests/test_checks_can_fail.py + tests/test_r8_diagnostics.py
     observable: "BAO de DESI DR2, supernovas de DES-Dovekie y CMB comprimido de Planck 2018; fσ8 de la compilación del repositorio como condición"
     dataset: "desi_dr2_bao (13 componentes) + des_dovekie (1820 supernovas, STAT+SYS, 48 nodos) + CMB comprimido de Planck 2018, leídos por primera vez en la corrida del 6-dic con los bytes verificados; fσ8 de la compilación del repositorio; union3 como sensibilidad sin letra (pantheonplus sin bytes en el clon; DES-SN5YR no ingerido)"
     falsifier: >-
@@ -2039,7 +2051,7 @@ claims:
       razón (p = 0.0537). Como instrumento lo invalidaría no reproducir la Δ
       de PR-65, que la cuadratura y el integrador independiente discrepen, o
       que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete
-    evidence_level: "contraste con los datos bajo preinscripción congelada; letra C del contacto (p = 0.0537 con 20 000 réplicas; T = +2.215 con ξ = 1 en la cota; proyección fuera de la región del 95 %); los secundarios, exploratorios, no son significativos con Holm; el ΔBIC, la extensión y las sensibilidades no llevan letra (E13: compatibilidad ≠ señal); la propuesta de estado de H-DARK-1 (empiria «excluida») espera la decisión del autor"
+    evidence_level: "contraste con los datos bajo preinscripción congelada; letra C del contacto (p = 0.0537 con 20 000 réplicas; T = +2.215 con ξ = 1 en la cota; proyección fuera de la región del 95 %); los secundarios, exploratorios, no son significativos con Holm; el ΔBIC, la extensión y las sensibilidades no llevan letra (E13: compatibilidad ≠ señal); el autor aceptó el 16-dic la propuesta de estado de H-DARK-1 con alcance limitado: «excluida» solo para la predicción conjunta de R8 y su dominio (componente 1d); la hipótesis general (1a) sigue abierta; diagnósticos posteriores sin letra en results/2026-12-16_r8_post_hoc"
     status: resultado-negativo
     artifact: results/2026-11-14_ecv_mcv_conversion/analysis.json + results/2026-11-14_ecv_mcv_conversion/preregistration.json
 

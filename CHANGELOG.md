@@ -6,6 +6,27 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **PR-A del bloque P0 (H-GLOBAL-001, 16-dic): cierre de R8 en el registro con el
+  alcance del autor y diagnósticos posteriores sin letra.**
+  - **Registro.** El autor aceptó el 16-dic la propuesta de `update_hypotheses.py`
+    para H-DARK-1 con un alcance limitado (`docs/decisiones_autor_2026-12-16.md`,
+    §2.2): «excluida» vale solo para la predicción conjunta de R8 y su dominio. La
+    fila se divide en 1a (hipótesis ontológica), 1b (mecanismo de contacto), 1c
+    (realización Tc+E2) y 1d (predicción de R8); la evidencia se cuenta una vez, en
+    1d. La hipótesis general sigue abierta.
+  - **Diagnósticos** (`cosmology/r8_diagnostics.py`, `scripts/run_r8_post_hoc.py`,
+    `results/2026-12-16_r8_post_hoc/`): T por bloques (el contacto gana en las
+    supernovas, +2.64, y pierde en el CMB, −1.32); perfil en ξ (máximo +2.61 en
+    ξ ≈ 1.45; distancia nunca menor que 8.70); identidad exacta
+    1 + w_ef = (M − M_early)e^{3u}/ρ_DE,ef, de modo que el cruce de w = −1 exige que
+    la MCV neta desde z_ini cambie de signo, y el contacto por defecto no lo hace;
+    «afueras: entorno» multiplica E2 por 94 y, fuera del dominio (ξ ≈ 4.3), daría
+    T = +11.4 dentro de la región, lectura a posteriori sin valor de evidencia;
+    potencia 0.22 con ξ = 1 y 0.47 con ξ ≈ 1.45, y una distancia como la de los datos
+    en solo el 0.5 % de las réplicas si el contacto fuera la verdad. Hallazgo menor:
+    los χ² sin CMB de `07_sensitivity.json` llevan una constante de 1.1387e7 (las
+    diferencias no cambian). Nada de esto cambia la letra C.
+
 - **PR-B de H-GLOBAL-001 (16-dic): la Tensión Primordial completa en serie
   de √δ₀, con coeficientes cerrados.** Sin datos y sin letra; ninguna cifra
   publicada cambia.
