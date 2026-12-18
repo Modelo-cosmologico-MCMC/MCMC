@@ -15,7 +15,7 @@
 
 schema_version: 1
 expediente: H-BRIDGE-001
-base_commit: d8834309b3c21f5e1bcf18d3c81a1b88f199156c
+base_commit: a84aedd7a5dc1b23913db842d63a37dc3ac2c083
 
 nodes:
   - {id: N0, name: "unidad dual imperfecta (Mp/Ep con δ₀)"}
@@ -152,9 +152,9 @@ links:
     tests: [T-CONV-2]
     claims: {florencia: interno, diccionario-unidad-S-post-florencia: hueco-declarado}
     author_decisions: [D-3]
-    evidence: [core/florencia.py, core/reflection_positivity.py, core/s_post_unit.py, core/signature_symbol.py, docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md]
-    open_prs: ["#88 (tipo del operador en el cruce con la rigidez B)", "#92 (E8-A y E8-B del 18-dic: origen de la rigidez B y régimen degenerado)"]
-    established: "con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: el modo de acción finita es único y regular en el cruce (#92, sin fusionar)"
+    evidence: [core/florencia.py, core/reflection_positivity.py, core/s_post_unit.py, core/signature_symbol.py, docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md, core/florencia_rigidity.py, core/degenerate_transition.py, docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md]
+    open_prs: ["#88 (tipo del operador en el cruce con la rigidez B)"]
+    established: "con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: el modo de acción finita es único y regular en el cruce (#92, fusionada en la rama de integración el 18-dic)"
     missing: "una derivación de la rigidez en S (B o un miembro de la familia de grado mayor) desde una acción del Campo de Adrián; E8-C (régimen hiperbólico) y E8-D (S = 1 frente a S = 1.001)"
     next: "E8-C; E8-D cuando se corra T-CONV-2"
     refutation: "un operador de perturbaciones cuyo tipo no cambie al cruzar θ = π/4"

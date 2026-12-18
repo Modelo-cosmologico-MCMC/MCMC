@@ -9,7 +9,7 @@ estado en que afirme exactamente lo que hace»).
 - **H-BRIDGE-001, el mapa al 18-dic (acta del 18-dic, §8, punto 8).** Cambian solo el mapa
   (`docs/h_bridge_001_mapa.yaml`) y su vista regenerada (`docs/h_bridge_001_mapa.md`). Ningún eslabón cambia de
   estado y el registro de hipótesis no se toca.
-  - **Commit de referencia.** `d8834309…`, la cabeza de la rama de integración (#91), que contiene #84–#90.
+  - **Commit de referencia.** `a84aedd7…`, la cabeza de la rama de integración (#91), que contiene #84–#90 y #92.
   - **E1.** PR-B (#83), fusionada en main el 18-dic, sale de las PR abiertas; la serie completa de T₀ pasa a lo
     establecido.
   - **E4 y E6.** Los resultados de #87 y #93 con la D-2 como interpretación propuesta: con los mecanismos conocidos,
@@ -17,10 +17,27 @@ estado en que afirme exactamente lo que hace»).
   - **E5 y E7.** Los borradores vigentes, sin congelar: T-CASC-1 `1fe02631…` (#90) y T-CONV-2 `b866b736…` (#84).
     La huella aprobada `f068611b…` ya no coincide.
   - **E8.** El cambio de tipo de #88, la rigidez B como hipótesis de trabajo (acta del 18-dic, §5) y E8-A y E8-B
-    (#92).
+    (#92, fusionada en la rama de integración el 18-dic).
   - **E10.** La opción C (#89) y el equilibrio de #94, posterior a R8: K no se deriva, y una ronda nueva de conversión
     queda clasificada como posterior a R8.
   - **Sin cambios.** La prioridad del autor sigue siendo E4, E6 y E7, y los tres siguen como «incompleto».
+
+- **E8-A y E8-B de H-BRIDGE-001H (18-dic, acta del autor, §5): origen de la rigidez B y régimen
+  degenerado, con B como hipótesis de trabajo.** Investigación candidata; no cambia el canon.
+  - **E8-A** (`core/florencia_rigidity.py`). Con Z2 × Z2 y la imparidad bajo la reflexión dual, B es la
+    única rigidez admisible de grado ≤ 4. Desde grado 6 hay una familia, cos 2θ·(1 + β sin² 2θ), que
+    cambia de tipo una sola vez si β ≥ −1, y su pendiente en el cruce, −2(1 + β), la distingue.
+  - **Las fuentes del acta.** Ninguna de las que el repositorio define deriva B. El término cinético
+    del repositorio es isótropo. El hessiano del Basal no depende de θ. La inclinación da otra forma,
+    cos θ − sin θ, con el mismo cero. No hay término en S del Campo de Adrián.
+  - **E8-B** (`core/degenerate_transition.py`). En el cruce, el operador de la acción es de tipo
+    Keldysh. El modo de acción finita es único, entero en z (I₀ | J₀) y estable bajo continuación. Sin
+    la forma de divergencia, el empalme es ambiguo.
+  - **Advertencias.** Con acoplos de coeficiente fijo, el acoplo canónico diverge como |K|^{−n/2}. En
+    ρ = 0, toda extensión continua e impar de B vale 0.
+  - **Pendientes.** E8-C y E8-D quedan sin hacer; E8-D depende de T-CONV-2.
+
+  Documento en `docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md`; 11 tests con mutantes.
 
 - **T-CONV-2, revisión del 18-dic (hallazgo del revisor): borrador `b866b736…`, sin congelar y
   sin correr ningún brazo.** Sustituye a `f068611b…`, que queda en su historia. El acta, con los

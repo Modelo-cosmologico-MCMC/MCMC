@@ -4,7 +4,7 @@ Vista generada de `docs/h_bridge_001_mapa.yaml` por `scripts/check_h_bridge_001.
 exige que coincida con la regenerada y que el mapa sea válido frente a los registros. Los estados son de este
 expediente y no cambian ninguno del registro de hipótesis.
 
-Commit de referencia: `d8834309b3c21f5e1bcf18d3c81a1b88f199156c`.
+Commit de referencia: `a84aedd7a5dc1b23913db842d63a37dc3ac2c083`.
 
 | eslabón | de → a | estado | hipótesis | pruebas | decisiones pendientes | PR abiertas |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Commit de referencia: `d8834309b3c21f5e1bcf18d3c81a1b88f199156c`.
 | E5 | soporte 0D (V0D) → cascada de habilitaciones V1D–V3D | condicional | H-CASC-1 | R6-ronda-1, R6-ronda-2, T-CASC-1 | D-5 | #90 (T-CASC-1: borrador nuevo del 18-dic, sha256 1fe02631…, opción C ampliada) |
 | E6 | cascada de habilitaciones V1D–V3D → libertades dimensionales (dimensión operativa) | incompleto | H-DIM-1 | T-DIM-1 | D-2 | #87 (criterio operativo candidato de dimensión: meseta extensiva de d_s); #93 (E6 y D-2 del 18-dic: soporte 0D y crecimiento relacional) |
 | E7 | libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep) | incompleto | H-CONV-1 | T-CONV-1, T-CONV-2 | D-3, D-4 | #84 (T-CONV-2: borrador b866b736… del 18-dic; la huella aprobada f068611b… ya no coincide, y la congelación espera una nueva aprobación) |
-| E8 | cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana) | condicional | H-FLOR-1 | T-CONV-2 | D-3 | #88 (tipo del operador en el cruce con la rigidez B); #92 (E8-A y E8-B del 18-dic: origen de la rigidez B y régimen degenerado) |
+| E8 | cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana) | condicional | H-FLOR-1 | T-CONV-2 | D-3 | #88 (tipo del operador en el cruce con la rigidez B) |
 | E9 | Florencia (S₁,₀₀₁ y signatura lorentziana) → tiempo físico y Ley de Cronos | condicional | H-FLOR-1, H-CRON-1 | — | — | — |
 | E10 | tiempo físico y Ley de Cronos → cosmología y estructura observables | contrastado | H-DARK-1, H-DARK-2, H-CRON-1 | T-DARK-1, dia-de-bytes | — | #85 (PR-A: cierre científico de R8); #89 (ECV–MCV opción C: dirección de la conversión y cruce de w = −1); #94 (equilibrio ECV–MCV del 18-dic, posterior a R8) |
 | E11 | cosmología y estructura observables → unidad dual imperfecta (Mp/Ep con δ₀) | condicional | H-VIC-1 | — | opcion-C | — |
@@ -123,12 +123,12 @@ Nombres literales del acta del 17-dic (§2); la correspondencia es de este exped
 
 **Pregunta.** ¿Por qué el cambio de signo de ⟨γ_S⟩ = ρ² cos 2θ produce el cambio de signatura física?
 
-- **Establecido.** Con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: el modo de acción finita es único y regular en el cruce (#92, sin fusionar).
+- **Establecido.** Con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: el modo de acción finita es único y regular en el cruce (#92, fusionada en la rama de integración el 18-dic).
 - **Falta.** Una derivación de la rigidez en S (B o un miembro de la familia de grado mayor) desde una acción del Campo de Adrián; E8-C (régimen hiperbólico) y E8-D (S = 1 frente a S = 1.001).
 - **Paso siguiente.** E8-C; E8-D cuando se corra T-CONV-2.
 - **Refutación.** Un operador de perturbaciones cuyo tipo no cambie al cruzar θ = π/4.
 - **Filas de claims.** `florencia` (interno), `diccionario-unidad-S-post-florencia` (hueco-declarado).
-- **Evidencia.** `core/florencia.py`, `core/reflection_positivity.py`, `core/s_post_unit.py`, `core/signature_symbol.py`, `docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md`.
+- **Evidencia.** `core/florencia.py`, `core/reflection_positivity.py`, `core/s_post_unit.py`, `core/signature_symbol.py`, `docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md`, `core/florencia_rigidity.py`, `core/degenerate_transition.py`, `docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md`.
 
 ## E9 · Florencia (S₁,₀₀₁ y signatura lorentziana) → tiempo físico y Ley de Cronos
 
