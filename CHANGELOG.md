@@ -6,6 +6,21 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **E6 de H-BRIDGE-001 (H-BRIDGE-001E, 17-dic): un criterio operativo de dimensión, candidato
+  y sin cambiar ningún estado.** `core/operational_dimension.py` calcula la dimensión espectral
+  d_s(σ) = 2σ⟨λ⟩_σ de forma exacta. Una estructura tiene d dimensiones si da una meseta
+  d_s ≈ d que se ensancha con el número de sitios.
+  - **Redes.** Las de 1, 2 y 3 dimensiones lo cumplen; en 3D, hasta 1.5 décadas con 262 144
+    sitios.
+  - **Espacios finitos de modos.** No lo cumplen. Es el caso de la cascada, que habilita
+    amplitudes.
+  - **Estados internos binarios.** Dan un pico 0.557·d: cuentan direcciones internas, pero no
+    escalan.
+
+  Consecuencia: una dimensión espacial exige un soporte que crezca en número de sitios, lo que
+  vincula E6 con E4 y con la D-2. Documento en `docs/h_bridge_001e_dimension_operativa_2026-12-17.md`;
+  7 tests con mutantes.
+
 - **H-BRIDGE-001 con la guía del autor (17-dic): subexpedientes A–J y prioridad de E4, E6 y E7.**
   El acta es `docs/decisiones_autor_2026-12-17.md`, sha256 `6e3b1c00…`, con copia idéntica a la
   de la rama de T-CONV-2.
