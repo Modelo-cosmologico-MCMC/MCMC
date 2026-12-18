@@ -1,5 +1,10 @@
 # T-CASC-1 — Preparación para congelar, sin alterar su carácter ciego (17-dic-2026)
 
+> **18-dic.** El autor eligió la opción C ampliada (`docs/decisiones_autor_2026-12-18.md`, §2). El borrador nuevo,
+> sha256 `1fe02631…`, y sus diferencias con `5a277fe0…` están en `docs/t_casc_1_revision_2026-12-18.md`. Este documento
+> queda como registro del 17-dic. Su salida, `results/2026-12-17_t_casc_1_preparacion/readiness.json`, no se toca; la
+> versión del 18-dic de la comprobación escribe en `results/2026-12-18_t_casc_1_revision/`.
+
 **Prueba.** T-CASC-1 de H-CASC-1, la prueba ciega de λ (`scripts/run_blind_lambda.py`, PR-4 del Plan de pruebas del
 29-nov). Es el paso 7 del orden que autorizó el autor el 17-dic (`docs/decisiones_autor_2026-12-17.md`, §4).
 - **Base.** `main` en `e11730c`.

@@ -61,6 +61,7 @@ Estatuto: comprobación interna (E8), con letra de consistencia solo bajo preins
 from __future__ import annotations
 
 import math
+import sys
 from dataclasses import asdict, dataclass, field
 
 import numpy as np
@@ -398,6 +399,17 @@ class CascadeClock:
 
         # estado integrado: las amplitudes o sus logaritmos (−∞ para una dirección sin sembrar)
         st = ([y[0], y[1]] + [math.log(q) if q > 0.0 else -math.inf for q in y[2:]]) if log_repr else y
+        # suelo de las amplitudes (control de subdesbordamiento de la revisión del 18-dic de T-CASC-1): el mínimo de ln q̂_k
+        # en los estados aceptados de cada dirección sembrada. Solo se registra; no cambia la dinámica ni ninguna cifra
+        ln_q_min = [math.inf if k.seeds[j] > 0.0 else None for j in range(N_MODES)]
+
+        def track_floor(state):
+            for j in range(N_MODES):
+                if ln_q_min[j] is not None:
+                    v = state[2 + j] if log_repr else (math.log(abs(state[2 + j])) if state[2 + j] != 0.0 else -math.inf)
+                    ln_q_min[j] = min(ln_q_min[j], v)
+
+        track_floor(st)
 
         def record(sprod):
             x = y[0] * y[0] + y[1] * y[1]
@@ -471,6 +483,7 @@ class CascadeClock:
                     events.append(ev)
             y, st, S_int, f_val, V_prev, sigma = y_new, st_new, S_new, f_new, V_new, sigma + h
             kap, lam_min, Yk = kap_new, lam_new, Y_new
+            track_floor(st)
             v1, s1 = vel(st)
             # la velocidad del criterio de parada es la del espacio de estados (φ̂, q̂) en las dos representaciones
             vnorm = math.sqrt(sum(vi * vi for vi in (self._velocity(y)[0] if log_repr else v1)))
@@ -539,6 +552,12 @@ class CascadeClock:
                                                   "asentamiento no es exacto (retroacción del tramo siguiente)",
                                           "status": "publicado"},
         }
+        ln_normal_min = math.log(sys.float_info.min)          # ≈ −708.40: por debajo, q̂ es un subnormal en la representación lineal
+        amplitude_floor = [{"mode": j + 1, "seeded": ln_q_min[j] is not None,
+                            "ln_q_min": None if ln_q_min[j] is None or not math.isfinite(ln_q_min[j]) else float(ln_q_min[j]),
+                            "reached_zero": bool(ln_q_min[j] is not None and ln_q_min[j] == -math.inf),
+                            "below_normal_float": bool(ln_q_min[j] is not None and ln_q_min[j] < ln_normal_min)}
+                           for j in range(N_MODES)]
         cfg_out = {**{kk: vv for kk, vv in asdict(k).items() if kk != "clock"}, "clock": {**asdict(c), "fp": asdict(c.fp)}}
         return to_jsonable({
             "config": cfg_out, "status": STATUS, "mode": "cascade", "declared_forms": DECLARED_FORMS,
@@ -553,7 +572,7 @@ class CascadeClock:
             "n_triggers": len(triggers), "n_collapses": len(collapses),
             "checks": checks, "steps": n, "finished": bool(finished), "stop_reason": stop_reason,
             "h_max": h_max, "h_min_used": h_min_used, "underflow_modes": underflow,
-            "amplitude_representation": k.amplitude_representation,
+            "amplitude_representation": k.amplitude_representation, "amplitude_floor": amplitude_floor,
             "sigma_hat_final": sigma, "S_final": S_int, "f_final": f_val})
 
 

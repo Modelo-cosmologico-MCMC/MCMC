@@ -6,6 +6,27 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **T-CASC-1, borrador nuevo del 18-dic (opción C ampliada del acta del autor, §2): sha256
+  `1fe02631…`, sin congelar y sin correr ninguna ley.** El anterior, `5a277fe0…`, no llegó a aprobarse.
+  - **La regla.** La de R6 se copia byte a byte.
+  - **Las puertas nuevas.** Solo pueden dar INDETERMINADO. Comprueban la validez de la refinada,
+    los mismos colapsos y eventos en el mismo orden, la misma clasificación, los cocientes estables
+    a 10⁻⁴ y a dos errores de los bordes de [7, 14], el suelo de ln q̂_k, y la corrida en
+    amplitudes frente a la logarítmica donde aquella es utilizable.
+  - **Los brazos nuevos.** `amplitudes_lineales` siempre; `convergencia_h4` solo si hay ambigüedad.
+    Un cambio de clase da INDETERMINADO.
+  - **Requisito para congelar.** El integrador independiente sobre las corridas públicas de R6
+    (`scripts/check_t_casc_1_integrator.py`; DOP853 y RK45; sha256 `d1255cfe…`). Reproduce sus S de
+    gatillo a ≤ 2.3·10⁻⁶ y su lectura.
+  - **El núcleo.** Solo registra `amplitude_floor`. Su salida es idéntica bit a bit a la del núcleo
+    de la ronda 2.
+  - **R6 rehecha con el λ del canon.** Cinco corridas son idénticas bit a bit; las otras cuatro
+    difieren a lo sumo 1.42 ulp, por el entorno de aritmética. Con las puertas nuevas, las letras de
+    R6 siguen siendo A, A, A.
+
+  Diferencias y cobertura de los ocho puntos del acta en `docs/t_casc_1_revision_2026-12-18.md`;
+  25 tests nuevos con mutantes.
+
 - **T-CASC-1, preparación para congelar sin alterar su carácter ciego (17-dic).** Solo lectura: el
   borrador sigue en sha256 `5a277fe0…` y ninguna ley se ha corrido.
   - **Ceguera.** `scripts/check_t_casc_1_readiness.py` comprueba que no hay corridas ni preinscripción,
