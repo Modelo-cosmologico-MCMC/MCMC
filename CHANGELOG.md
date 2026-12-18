@@ -6,6 +6,40 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-BRIDGE-001 con la guía del autor (17-dic): subexpedientes A–J y prioridad de E4, E6 y E7.**
+  El acta es `docs/decisiones_autor_2026-12-17.md`, sha256 `6e3b1c00…`, con copia idéntica a la
+  de la rama de T-CONV-2.
+  - **El mapa.** Lleva los diez subexpedientes con sus nombres literales y su correspondencia
+    con los eslabones (A→E1, B→E2, C→E3, D→E4, E→E6, F→E5, G→E7, H→E8, I→E9, J→E11). E10 se
+    declara fuera: lo cubren la línea observacional y la derivación ECV–MCV de la opción C.
+  - **El validador.** Comprueba que A–J son los del acta, que cada eslabón queda cubierto o
+    declarado fuera y que las prioridades del autor son eslabones incompletos. Lo prueban cinco
+    mutantes nuevos.
+  - **El expediente.** Recoge la tabla y el orden de trabajo autorizado: T-CONV-2, integrador,
+    este expediente, E6, E8, ECV–MCV y T-CASC-1.
+
+- **H-BRIDGE-001 abierto (17-dic): la cadena de la unidad dual a la
+  cosmología como once eslabones comprobables, sin congelar nada ni
+  cambiar ningún estado.** Lo autorizó el autor el 16-dic
+  (`docs/decisiones_autor_2026-12-16.md`, sha256 `fbc320b4…`; copia
+  idéntica a la de las ramas del bloque P0).
+  - **El expediente.** `docs/h_bridge_001_expediente.md` recoge la pregunta
+    central en la formulación del estudio H-GLOBAL-001, que no se atribuye
+    al autor. Propone un criterio candidato de eslabón derivado y el estado
+    de cada eslabón. Incluye un programa de trabajo con refutaciones, las
+    decisiones D-1 a D-6 y la opción C (literales del registro) con los
+    eslabones que condicionan, y los 12 puntos de la revisión cruzada.
+  - **El mapa.** `docs/h_bridge_001_mapa.yaml` y su vista generada
+    `docs/h_bridge_001_mapa.md` describen once eslabones: dos derivados bajo
+    hipótesis (E1 y E2), cinco condicionales, tres incompletos (E4, E6 y
+    E7) y uno contrastado (E10, R8).
+  - **El candado.** `scripts/check_h_bridge_001.py` valida el mapa frente
+    a los registros de hipótesis y de claims y frente al árbol.
+    `tests/test_h_bridge_001.py` comprueba que es válido, que la vista no
+    diverge y que el validador falla con ocho mutantes. Si una decisión se
+    resuelve o una fila cambia de estado, el validador falla hasta que se
+    actualice el mapa.
+
 - **PR-A del bloque P0 (H-GLOBAL-001, 16-dic): cierre de R8 en el registro con el
   alcance del autor y diagnósticos posteriores sin letra.**
   - **Registro.** El autor aceptó el 16-dic la propuesta de `update_hypotheses.py`
