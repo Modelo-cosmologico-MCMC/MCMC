@@ -6,6 +6,26 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **ECV–MCV, opción C (17-dic): cuándo condensa y cuándo evapora la MCV, y qué cambio de signo
+  decide el cruce de w = −1. Derivación sin datos y sin ley Q elegida.**
+  `cosmology/ecv_mcv_direction.py` deriva la identidad de PR-A de nuevo y la estudia con una
+  plantilla de equilibrio detallado, Q = Γ_e·ρ_E·(K − r).
+  - **Flujo frente a conversión acumulada.** El cruce de w = −1 lo decide el signo de la conversión
+    acumulada (T3). El cambio de signo del flujo es necesario (T4), pero no suficiente (T5).
+  - **Sentido del flujo (T7).** En un cero del flujo, r se diluye como la materia. El flujo pasa a
+    condensación si d ln K/du < 3 y a evaporación si es mayor. Con K constante, el único cruce
+    posible es de fantasma a quintaesencia.
+  - **Dependencias (T8).** La tabla cubre K ∝ (1 + z)^p, H^p, R^p y ρ_m^p, y la activación en
+    halos. Una evaporación activada en halos solo invierte el flujo medio mientras los halos del
+    umbral son raros (ν ≳ 1.5).
+  - **Régimen lento (T10) y coste de la evaporación temprana (T11).** La región «el flujo cambia y
+    w no cruza» es r_0 < K < K_c. La ECV creada por evaporación crece como (1 + z_ini)^{3/2}.
+  - **Lo que no se deriva.** Si condensación y evaporación son un solo proceso y de qué depende K
+    quedan para el autor. Cualquier ley que saliera de aquí sería una ronda posterior a R8.
+
+  Documento en `docs/ecv_mcv_direccion_opcion_c_2026-12-17.md`; 11 tests con mutantes; tablas en
+  `results/2026-12-17_ecv_mcv_direction/tablas.json`.
+
 - **E8 de H-BRIDGE-001 (H-BRIDGE-001H, 17-dic): el tipo del operador de perturbaciones frente al
   cruce, con dos formalizaciones candidatas y sin cambiar ningún estado.** `core/signature_symbol.py`
   da la rigidez en S de los modos (n, n⊥).
