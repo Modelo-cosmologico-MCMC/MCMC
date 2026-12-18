@@ -6,6 +6,21 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **E6 y D-2 de H-BRIDGE-001E (18-dic, acta del autor, §3 y §4): soporte 0D y crecimiento relacional,
+  con la D-2 como interpretación propuesta.** Investigación candidata; no cambia el canon.
+  - **Método** (`core/relational_support.py`). El grafo de los registros de los colapsos, con una magnitud
+    para cada uno de los siete pasos del acta. Se mide sobre la sucesión de R6, el espacio de estados
+    internos, una ramificación declarada y las reglas simétricas, con toros de 2 y 3 dimensiones como
+    controles.
+  - **Con los mecanismos conocidos, la dimensión máxima es 1.** La sucesión da una cadena (d_s y d_v → 1).
+    La cascada V1D–V3D deja 4 configuraciones, sin dimensión medible.
+  - **La limitación, demostrada.** Si la incidencia es simétrica bajo las permutaciones de las unidades,
+    toda distancia es ≤ (n + 2)²/4 − 1 = O(log² N): los estados internos solos no dan extensión.
+  - **Lo que haría falta.** Una relación que distinga a las unidades, con grado acotado y crecimiento r^d,
+    d > 1. Ninguna regla del repositorio la genera; queda como pregunta abierta para el autor.
+
+  Documento en `docs/h_bridge_001e_e6_soporte_0d_2026-12-18.md`; 8 tests con mutantes.
+
 - **T-CONV-2, revisión del 18-dic (hallazgo del revisor): borrador `b866b736…`, sin congelar y
   sin correr ningún brazo.** Sustituye a `f068611b…`, que queda en su historia. El acta, con los
   pasajes literales del mensaje del 18-dic, está en `docs/decisiones_autor_2026-12-18.md`.
