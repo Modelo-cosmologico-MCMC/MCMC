@@ -1,0 +1,1081 @@
+{
+ "test_id": "T-CASC-1",
+ "what": "comprobación del instrumento previa a congelar: integrador independiente sobre las corridas públicas de la ronda 2 de R6 (λ del canon); ninguna ley de T-CASC-1",
+ "source": "acta del 18-dic, §2 (docs/decisiones_autor_2026-12-18.md)",
+ "r6_prereg_sha256": "629cf13a25d66f6187361e992d7e7f8d14a6a7742cfdd6da24023902610d5a24",
+ "agreement_thresholds": {
+  "S_rel": 0.0001,
+  "ratio_rel": 0.0001,
+  "constants_rel": 1e-09,
+  "y_min_abs": 1e-06,
+  "note": "S_rel y ratio_rel son la tolerancia de convergencia congelada de R6 (convergence_rel = 1e-4); los umbrales de las constantes miden la reescritura del modelo, no el integrador"
+ },
+ "methods": [
+  "DOP853",
+  "RK45"
+ ],
+ "rtol": 1e-10,
+ "cells": [
+  {
+   "delta0": 0.003,
+   "files": {
+    "base": {
+     "file": "results/2026-11-13_enabling_cascade_round2/runs/d0.003_base.json",
+     "sha256": "cc4890c0665c018e1616f291065307c9a08722d15b3b6e0bc2a8e6b9bd3196cd"
+    },
+    "convergencia": {
+     "file": "results/2026-11-13_enabling_cascade_round2/runs/d0.003_convergencia.json",
+     "sha256": "3009a4549b2d0031237f0ae1a91a4b633f99e7968929d6b12016c7c694a4fe37"
+    }
+   },
+   "constants": {
+    "T0_basal_hat": {
+     "independent": 0.9028257053784988,
+     "public": 0.9028257053785005,
+     "rel_diff": 1.8445803293112487e-15
+    },
+    "x_plus_hat": {
+     "independent": 2.6286664234860555,
+     "public": 2.6286664234861097,
+     "rel_diff": 2.0610786944147967e-14
+    },
+    "x_esc_hat": {
+     "independent": 0.7237569347587078,
+     "public": 0.7237569347587078,
+     "rel_diff": 0.0
+    },
+    "T_total_hat": {
+     "independent": 100.06850025029757,
+     "public": 100.06850025029773,
+     "rel_diff": 1.5621239598497625e-15
+    },
+    "W": {
+     "independent": [
+      36.113028215139956,
+      361.13028215139957,
+      0.40125586905711064
+     ],
+     "public": [
+      36.11302821514003,
+      361.1302821514002,
+      0.40125586905711136
+     ],
+     "rel_diff": 1.9675523512653315e-15
+    },
+    "shares": {
+     "independent": [
+      0.009,
+      0.09,
+      0.9,
+      0.001
+     ],
+     "public": [
+      0.009,
+      0.09,
+      0.9,
+      0.001
+     ],
+     "rel_diff": 0.0
+    },
+    "y_min": {
+     "independent": [
+      1.6933061372540557,
+      0.0,
+      1.0582777304660913,
+      1.000573990833863,
+      0.9826569817058596
+     ],
+     "public": [
+      1.6933061372540692,
+      0.0,
+      1.058277730466091,
+      1.000573990833863,
+      0.9826569817058597
+     ],
+     "abs_diff": 1.354472090042691e-14
+    },
+    "pass": true
+   },
+   "methods": {
+    "DOP853": {
+     "method": "DOP853",
+     "success": true,
+     "message": "The solver successfully reached the end of the integration interval.",
+     "nfev": 115462,
+     "njev": 0,
+     "nlu": 0,
+     "steps": 7347,
+     "rtol": 1e-10,
+     "atol": [
+      1e-12,
+      1e-10,
+      1e-10,
+      1e-10,
+      1e-12
+     ],
+     "sigma_end": 65.77038859822459,
+     "T_total_hat": 100.06850025029757,
+     "V_start": -0.0007517021190873322,
+     "y_min": [
+      1.6933061372540557,
+      0.0,
+      1.0582777304660913,
+      1.000573990833863,
+      0.9826569817058596
+     ],
+     "V_min": -100.06925195241666,
+     "sigma_triggers": [
+      0.5873274282317348,
+      1.6370056215098225,
+      3.38296456622395
+     ],
+     "sigma_half_enabling": [
+      1.6063263888949526,
+      3.3799136567387724,
+      42.67208311066656
+     ],
+     "S_triggers": [
+      0.008661821984164868,
+      0.09783686310741843,
+      0.9900636033679217
+     ],
+     "f_at_triggers": [
+      0.008661821984234559,
+      0.09783686310872566,
+      0.9900636033846038
+     ],
+     "S_half_enabling": [
+      0.07625075900085138,
+      0.7736531755609505,
+      0.9997830998960867
+     ],
+     "collapse_order_by_sigma": [
+      "colapso_1D",
+      "colapso_2D",
+      "colapso_3D"
+     ],
+     "n_collapses": 3,
+     "ln_q_min": [
+      -33.89311355786234,
+      -603.3688160676206,
+      -15.172765796775384
+     ],
+     "below_normal_float": [
+      false,
+      false,
+      false
+     ],
+     "S_final": 0.9999999999816772,
+     "f_final": 1.0000000000000002,
+     "dV_dphiE_min_over_T_total": 0.00038703321589911603,
+     "boundary_ok": true,
+     "vs_base": {
+      "S_triggers_rel_diff": 2.027949058728615e-06,
+      "S_half_enabling_rel_diff": 7.975588514038193e-07,
+      "ratios_rel_diff": 2.0074545529359466e-06,
+      "sigma_triggers_abs_diff": 1.4149952427544576e-06,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     },
+     "vs_convergencia": {
+      "S_triggers_rel_diff": 5.761358253977171e-07,
+      "S_half_enabling_rel_diff": 3.4091795419183533e-07,
+      "ratios_rel_diff": 5.348721180642398e-07,
+      "sigma_triggers_abs_diff": 4.4478331218122946e-07,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     }
+    },
+    "RK45": {
+     "method": "RK45",
+     "success": true,
+     "message": "The solver successfully reached the end of the integration interval.",
+     "nfev": 97843,
+     "njev": 0,
+     "nlu": 0,
+     "steps": 14480,
+     "rtol": 1e-10,
+     "atol": [
+      1e-12,
+      1e-10,
+      1e-10,
+      1e-10,
+      1e-12
+     ],
+     "sigma_end": 65.77038859822459,
+     "T_total_hat": 100.06850025029757,
+     "V_start": -0.0007517021190873322,
+     "y_min": [
+      1.6933061372540557,
+      0.0,
+      1.0582777304660913,
+      1.000573990833863,
+      0.9826569817058596
+     ],
+     "V_min": -100.06925195241666,
+     "sigma_triggers": [
+      0.5873274282088377,
+      1.637005621365414,
+      3.38296456592414
+     ],
+     "sigma_half_enabling": [
+      1.6063263887511439,
+      3.3799136564392884,
+      42.672083109949234
+     ],
+     "S_triggers": [
+      0.008661821983012888,
+      0.09783686310455607,
+      0.9900636033376062
+     ],
+     "f_at_triggers": [
+      0.008661821984234534,
+      0.09783686310873159,
+      0.9900636033846497
+     ],
+     "S_half_enabling": [
+      0.07625075900358748,
+      0.7736531754966167,
+      0.9997830998418957
+     ],
+     "collapse_order_by_sigma": [
+      "colapso_1D",
+      "colapso_2D",
+      "colapso_3D"
+     ],
+     "n_collapses": 3,
+     "ln_q_min": [
+      -33.897422980825084,
+      -603.3810111636557,
+      -15.172768088670418
+     ],
+     "below_normal_float": [
+      false,
+      false,
+      false
+     ],
+     "S_final": 0.9999999999274632,
+     "f_final": 1.0000000000000002,
+     "dV_dphiE_min_over_T_total": 0.00038703321589911603,
+     "boundary_ok": true,
+     "vs_base": {
+      "S_triggers_rel_diff": 2.027919802180131e-06,
+      "S_half_enabling_rel_diff": 7.975947343934299e-07,
+      "ratios_rel_diff": 2.0074559161565813e-06,
+      "sigma_triggers_abs_diff": 1.4151396512396275e-06,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     },
+     "vs_convergencia": {
+      "S_triggers_rel_diff": 5.761065688917081e-07,
+      "S_half_enabling_rel_diff": 3.4095383716506035e-07,
+      "ratios_rel_diff": 5.349758567806703e-07,
+      "sigma_triggers_abs_diff": 4.449277206663993e-07,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     }
+    }
+   },
+   "representations": {
+    "round1_file": "results/2026-11-13_enabling_cascade/runs/d0.003_base.json",
+    "round1_sha256": "c72b26e176fe7b6bf1eb979dcdab9a537d43bfc4f29f8e297bf8d253b2924f0f",
+    "round1_finished": true,
+    "round1_stop_reason": "descenso completado (velocidad proyectada ≈ 0 y ninguna dirección sembrada inestable)",
+    "round1_underflow_modes": [],
+    "independent_ln_q_min": [
+     -33.89311355786234,
+     -603.3688160676206,
+     -15.172765796775384
+    ],
+    "subnormal_in_linear": false,
+    "linear_usable": true,
+    "S_triggers_rel_diff": 1.0319877360036619e-09,
+    "ratios_rel_diff": 8.597281004918327e-10,
+    "same_reading": true,
+    "agree": true
+   },
+   "all_agree": true
+  },
+  {
+   "delta0": 0.01,
+   "files": {
+    "base": {
+     "file": "results/2026-11-13_enabling_cascade_round2/runs/d0.01_base.json",
+     "sha256": "1544ccc111bb4c9923438ed38d871b3910666a4bb1fbc641ba83a22fadae9251"
+    },
+    "convergencia": {
+     "file": "results/2026-11-13_enabling_cascade_round2/runs/d0.01_convergencia.json",
+     "sha256": "d041ebfa8f74608a8737df46e89e5b3dfad1a7d27e34f249138d6d48cf8790b9"
+    }
+   },
+   "constants": {
+    "T0_basal_hat": {
+     "independent": 0.9529519791456765,
+     "public": 0.952951979145676,
+     "rel_diff": 5.825178229969544e-16
+    },
+    "x_plus_hat": {
+     "independent": 2.6373395968014184,
+     "public": 2.637339596801418,
+     "rel_diff": 1.6838529645126353e-16
+    },
+    "x_esc_hat": {
+     "independent": 0.6480651988649215,
+     "public": 0.6480651988649292,
+     "rel_diff": 1.1820629904723834e-14
+    },
+    "T_total_hat": {
+     "independent": 105.62584774092453,
+     "public": 105.62584774092448,
+     "rel_diff": 4.0361866964773365e-16
+    },
+    "W": {
+     "independent": [
+      38.11807916582706,
+      381.18079165827066,
+      0.4235342129536341
+     ],
+     "public": [
+      38.11807916582704,
+      381.18079165827044,
+      0.4235342129536338
+     ],
+     "rel_diff": 6.553325508715736e-16
+    },
+    "shares": {
+     "independent": [
+      0.009,
+      0.09,
+      0.9,
+      0.001
+     ],
+     "public": [
+      0.009,
+      0.09,
+      0.9,
+      0.001
+     ],
+     "rel_diff": 0.0
+    },
+    "y_min": {
+     "independent": [
+      1.6966782912578726,
+      0.0,
+      1.058280042829993,
+      1.0005740188581547,
+      0.9826570202787429
+     ],
+     "public": [
+      1.6966782912578726,
+      0.0,
+      1.0582800428299945,
+      1.000574018858155,
+      0.982657020278743
+     ],
+     "abs_diff": 1.5543122344752192e-15
+    },
+    "pass": true
+   },
+   "methods": {
+    "DOP853": {
+     "method": "DOP853",
+     "success": true,
+     "message": "The solver successfully reached the end of the integration interval.",
+     "nfev": 116194,
+     "njev": 0,
+     "nlu": 0,
+     "steps": 7399,
+     "rtol": 1e-10,
+     "atol": [
+      1e-12,
+      1e-10,
+      1e-10,
+      1e-10,
+      1e-12
+     ],
+     "sigma_end": 63.156962692943225,
+     "T_total_hat": 105.62584774092453,
+     "V_start": -0.002519316212382302,
+     "y_min": [
+      1.6966782912578726,
+      0.0,
+      1.058280042829993,
+      1.0005740188581547,
+      0.9826570202787429
+     ],
+     "V_min": -105.62836705713691,
+     "sigma_triggers": [
+      0.6558863480966264,
+      1.7540948296860703,
+      3.619240252748739
+     ],
+     "sigma_half_enabling": [
+      1.7250330667441158,
+      3.6163498253994733,
+      41.27157796113196
+     ],
+     "S_triggers": [
+      0.00867499755130137,
+      0.09784712305432985,
+      0.9900637167547817
+     ],
+     "f_at_triggers": [
+      0.008674997551726299,
+      0.09784712305555657,
+      0.9900637167640051
+     ],
+     "S_half_enabling": [
+      0.07625714366883322,
+      0.773656066752912,
+      0.9997831026839973
+     ],
+     "collapse_order_by_sigma": [
+      "colapso_1D",
+      "colapso_2D",
+      "colapso_3D"
+     ],
+     "n_collapses": 3,
+     "ln_q_min": [
+      -37.637734255779655,
+      -680.8193092945628,
+      -15.348198446935431
+     ],
+     "below_normal_float": [
+      false,
+      false,
+      false
+     ],
+     "S_final": 0.9999999999872794,
+     "f_final": 1.0000000000000004,
+     "dV_dphiE_min_over_T_total": 0.0006694448341100323,
+     "boundary_ok": true,
+     "vs_base": {
+      "S_triggers_rel_diff": 1.3573655722855167e-07,
+      "S_half_enabling_rel_diff": 1.0233506650536209e-06,
+      "ratios_rel_diff": 1.2357753957456039e-07,
+      "sigma_triggers_abs_diff": 1.5812443598939296e-07,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     },
+     "vs_convergencia": {
+      "S_triggers_rel_diff": 4.748939240430419e-08,
+      "S_half_enabling_rel_diff": 2.1977611359757627e-07,
+      "ratios_rel_diff": 2.6248991474806158e-08,
+      "sigma_triggers_abs_diff": 5.6333825049215136e-08,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     }
+    },
+    "RK45": {
+     "method": "RK45",
+     "success": true,
+     "message": "The solver successfully reached the end of the integration interval.",
+     "nfev": 98587,
+     "njev": 0,
+     "nlu": 0,
+     "steps": 14590,
+     "rtol": 1e-10,
+     "atol": [
+      1e-12,
+      1e-10,
+      1e-10,
+      1e-10,
+      1e-12
+     ],
+     "sigma_end": 63.156962692943225,
+     "T_total_hat": 105.62584774092453,
+     "V_start": -0.002519316212382302,
+     "y_min": [
+      1.6966782912578726,
+      0.0,
+      1.058280042829993,
+      1.0005740188581547,
+      0.9826570202787429
+     ],
+     "V_min": -105.62836705713691,
+     "sigma_triggers": [
+      0.6558863480836868,
+      1.7540948295708494,
+      3.6192402524724887
+     ],
+     "sigma_half_enabling": [
+      1.7250330666280647,
+      3.616349825123174,
+      41.271577960580586
+     ],
+     "S_triggers": [
+      0.008674997550330202,
+      0.09784712305133487,
+      0.9900637167155718
+     ],
+     "f_at_triggers": [
+      0.008674997551726193,
+      0.09784712305556575,
+      0.9900637167640647
+     ],
+     "S_half_enabling": [
+      0.07625714366819984,
+      0.7736560666816928,
+      0.9997831026237602
+     ],
+     "collapse_order_by_sigma": [
+      "colapso_1D",
+      "colapso_2D",
+      "colapso_3D"
+     ],
+     "n_collapses": 3,
+     "ln_q_min": [
+      -37.642260472495316,
+      -680.8371378220163,
+      -15.34820582754802
+     ],
+     "below_normal_float": [
+      false,
+      false,
+      false
+     ],
+     "S_final": 0.9999999999270228,
+     "f_final": 1.0000000000000002,
+     "dV_dphiE_min_over_T_total": 0.0006694448341100323,
+     "boundary_ok": true,
+     "vs_base": {
+      "S_triggers_rel_diff": 1.3562460702719767e-07,
+      "S_half_enabling_rel_diff": 1.0233423591710077e-06,
+      "ratios_rel_diff": 1.2349619816491386e-07,
+      "sigma_triggers_abs_diff": 1.5813737552772267e-07,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     },
+     "vs_convergencia": {
+      "S_triggers_rel_diff": 4.737744221282946e-08,
+      "S_half_enabling_rel_diff": 2.197678077216376e-07,
+      "ratios_rel_diff": 2.6257986074865657e-08,
+      "sigma_triggers_abs_diff": 5.634676458754484e-08,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     }
+    }
+   },
+   "representations": {
+    "round1_file": "results/2026-11-13_enabling_cascade/runs/d0.01_base.json",
+    "round1_sha256": "043e5f1486434973a11eec38839b2ed19b13117dbcb2744e638e2b675ee0924b",
+    "round1_finished": true,
+    "round1_stop_reason": "descenso completado (velocidad proyectada ≈ 0 y ninguna dirección sembrada inestable)",
+    "round1_underflow_modes": [],
+    "independent_ln_q_min": [
+     -37.637734255779655,
+     -680.8193092945628,
+     -15.348198446935431
+    ],
+    "subnormal_in_linear": false,
+    "linear_usable": true,
+    "S_triggers_rel_diff": 2.4799224036725394e-08,
+    "ratios_rel_diff": 2.4603286776088052e-08,
+    "same_reading": true,
+    "agree": true
+   },
+   "all_agree": true
+  },
+  {
+   "delta0": 0.0554,
+   "files": {
+    "base": {
+     "file": "results/2026-11-13_enabling_cascade_round2/runs/d0.0554_base.json",
+     "sha256": "fbf0b9ba0f4dbadb46c755e964e42b3dbf07a2b40deacea6981930003f055fba"
+    },
+    "convergencia": {
+     "file": "results/2026-11-13_enabling_cascade_round2/runs/d0.0554_convergencia.json",
+     "sha256": "7b2418d7e774539849625924bd33731f2fd14bd9a9cb496c9ed7b7f19b6fdd41"
+    }
+   },
+   "constants": {
+    "T0_basal_hat": {
+     "independent": 1.0967498903969581,
+     "public": 1.0967498903969588,
+     "rel_diff": 6.073707602870083e-16
+    },
+    "x_plus_hat": {
+     "independent": 2.662752751974963,
+     "public": 2.662752751974963,
+     "rel_diff": 0.0
+    },
+    "x_esc_hat": {
+     "independent": 0.3997001225320538,
+     "public": 0.3997001225320624,
+     "rel_diff": 2.1526709539987107e-14
+    },
+    "T_total_hat": {
+     "independent": 121.56833389796755,
+     "public": 121.56833389796758,
+     "rel_diff": 2.337920453385367e-16
+    },
+    "W": {
+     "independent": [
+      43.86999561587833,
+      438.6999561587833,
+      0.48744439573198145
+     ],
+     "public": [
+      43.86999561587835,
+      438.69995615878355,
+      0.48744439573198173
+     ],
+     "rel_diff": 5.694100877690703e-16
+    },
+    "shares": {
+     "independent": [
+      0.009,
+      0.09,
+      0.9,
+      0.001
+     ],
+     "public": [
+      0.009,
+      0.09,
+      0.9,
+      0.001
+     ],
+     "rel_diff": 0.0
+    },
+    "y_min": {
+     "independent": [
+      1.7062885343567904,
+      0.0,
+      1.0582855203698212,
+      1.0005740852206177,
+      0.982657111620289
+     ],
+     "public": [
+      1.7062885343567904,
+      0.0,
+      1.0582855203698198,
+      1.0005740852206177,
+      0.9826571116202891
+     ],
+     "abs_diff": 1.3322676295501878e-15
+    },
+    "pass": true
+   },
+   "methods": {
+    "DOP853": {
+     "method": "DOP853",
+     "success": true,
+     "message": "The solver successfully reached the end of the integration interval.",
+     "nfev": 121366,
+     "njev": 0,
+     "nlu": 0,
+     "steps": 7747,
+     "rtol": 1e-10,
+     "atol": [
+      1e-12,
+      1e-10,
+      1e-10,
+      1e-10,
+      1e-12
+     ],
+     "sigma_end": 59.50171568030278,
+     "T_total_hat": 121.56833389796755,
+     "V_start": -0.014549499574401551,
+     "y_min": [
+      1.7062885343567904,
+      0.0,
+      1.0582855203698212,
+      1.0005740852206177,
+      0.982657111620289
+     ],
+     "V_min": -121.58288339754195,
+     "sigma_triggers": [
+      1.1151294458127614,
+      2.636304879071102,
+      5.412066161730039
+     ],
+     "sigma_half_enabling": [
+      2.611060816390032,
+      5.409554708563167,
+      40.480703176084454
+     ],
+     "S_triggers": [
+      0.008705538746869647,
+      0.09787152104757522,
+      0.9900639895829546
+     ],
+     "f_at_triggers": [
+      0.008705538747653915,
+      0.09787152105035114,
+      0.9900639895909732
+     ],
+     "S_half_enabling": [
+      0.07627205114929388,
+      0.7736629858303881,
+      0.9997831093423456
+     ],
+     "collapse_order_by_sigma": [
+      "colapso_1D",
+      "colapso_2D",
+      "colapso_3D"
+     ],
+     "n_collapses": 3,
+     "ln_q_min": [
+      -61.431116281100344,
+      -1168.5754591812445,
+      -16.453404938947475
+     ],
+     "below_normal_float": [
+      false,
+      true,
+      false
+     ],
+     "S_final": 0.9999999999883327,
+     "f_final": 1.0,
+     "dV_dphiE_min_over_T_total": 0.0013690503475240511,
+     "boundary_ok": true,
+     "vs_base": {
+      "S_triggers_rel_diff": 2.2306666202321215e-06,
+      "S_half_enabling_rel_diff": 1.3837780698949294e-06,
+      "ratios_rel_diff": 2.0869689544235393e-06,
+      "sigma_triggers_abs_diff": 1.1877336225651902e-06,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     },
+     "vs_convergencia": {
+      "S_triggers_rel_diff": 8.098897073007254e-07,
+      "S_half_enabling_rel_diff": 3.516452456937005e-07,
+      "ratios_rel_diff": 7.983905940778895e-07,
+      "sigma_triggers_abs_diff": 4.881573798520833e-07,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     }
+    },
+    "RK45": {
+     "method": "RK45",
+     "success": true,
+     "message": "The solver successfully reached the end of the integration interval.",
+     "nfev": 103429,
+     "njev": 0,
+     "nlu": 0,
+     "steps": 15267,
+     "rtol": 1e-10,
+     "atol": [
+      1e-12,
+      1e-10,
+      1e-10,
+      1e-10,
+      1e-12
+     ],
+     "sigma_end": 59.50171568030278,
+     "T_total_hat": 121.56833389796755,
+     "V_start": -0.014549499574401551,
+     "y_min": [
+      1.7062885343567904,
+      0.0,
+      1.0582855203698212,
+      1.0005740852206177,
+      0.982657111620289
+     ],
+     "V_min": -121.58288339754195,
+     "sigma_triggers": [
+      1.115129445749362,
+      2.6363048788413384,
+      5.412066162696494
+     ],
+     "sigma_half_enabling": [
+      2.6110608161583815,
+      5.409554709530108,
+      40.480703178102786
+     ],
+     "S_triggers": [
+      0.008705538746040992,
+      0.09787152104482122,
+      0.9900639895747542
+     ],
+     "f_at_triggers": [
+      0.008705538747653894,
+      0.09787152105035431,
+      0.9900639895909772
+     ],
+     "S_half_enabling": [
+      0.0762720511465414,
+      0.7736629858583957,
+      0.999783109285065
+     ],
+     "collapse_order_by_sigma": [
+      "colapso_1D",
+      "colapso_2D",
+      "colapso_3D"
+     ],
+     "n_collapses": 3,
+     "ln_q_min": [
+      -61.434450214365505,
+      -1168.7542712866757,
+      -16.45341431868647
+     ],
+     "below_normal_float": [
+      false,
+      true,
+      false
+     ],
+     "S_final": 0.9999999999310322,
+     "f_final": 1.0000000000000004,
+     "dV_dphiE_min_over_T_total": 0.0013690503475240511,
+     "boundary_ok": true,
+     "vs_base": {
+      "S_triggers_rel_diff": 2.230638481183388e-06,
+      "S_half_enabling_rel_diff": 1.3837419821987447e-06,
+      "ratios_rel_diff": 2.0870360026780503e-06,
+      "sigma_triggers_abs_diff": 1.1879633863287609e-06,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     },
+     "vs_convergencia": {
+      "S_triggers_rel_diff": 8.098615682919713e-07,
+      "S_half_enabling_rel_diff": 3.5160915803476305e-07,
+      "ratios_rel_diff": 7.983707378285948e-07,
+      "sigma_triggers_abs_diff": 4.883871436156539e-07,
+      "collapse_order_public": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "collapse_order_independent": [
+       "colapso_1D",
+       "colapso_2D",
+       "colapso_3D"
+      ],
+      "reading_public": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "reading_independent": {
+       "letter": "A",
+       "n_in_interval": 2
+      },
+      "agree": true
+     }
+    }
+   },
+   "representations": {
+    "round1_file": "results/2026-11-13_enabling_cascade/runs/d0.0554_base.json",
+    "round1_sha256": "e0f72346dbb5d904cb60122a217ad9b53ca8b38898213d97defd3d76bff98357",
+    "round1_finished": false,
+    "round1_stop_reason": "max_sigma_hat o max_steps agotado",
+    "round1_underflow_modes": [],
+    "independent_ln_q_min": [
+     -61.431116281100344,
+     -1168.5754591812445,
+     -16.453404938947475
+    ],
+    "subnormal_in_linear": true,
+    "linear_usable": false,
+    "agree": null,
+    "note": "no aplicable: la representación lineal no es numéricamente utilizable en este δ₀"
+   },
+   "all_agree": true
+  }
+ ],
+ "all_constants_pass": true,
+ "all_agree": true,
+ "representations_all_agree_where_usable": true,
+ "representations_usable_at": [
+  0.003,
+  0.01
+ ],
+ "all_pass": true,
+ "limitations": [
+  "las constantes de la configuración (δ0, m̄, b̄, ē, C0, G, θ_g, Δ_g, semillas, λ) se leen de las corridas públicas: lo independiente es el modelo escrito desde las formas, sus derivadas, el mínimo y el integrador",
+  "la definición del gatillo (autovalor del hessiano reducido con mayor componente en q_k) es la declarada; un error en esa definición no lo detecta esta comprobación",
+  "el S de un evento se lee de S integrado; el f = (V_inicio − V)/T_total en el mismo punto se publica al lado",
+  "solo dos métodos explícitos: Radau y LSODA fallan en la apertura rápida de V2D (Radau: paso mínimo agotado en la apertura de V2D (σ̂ ≈ 1.75); LSODA: desbordamiento en una iteración)",
+  "se reducen las ecuaciones a φ̂_E = 0 tras comprobar que la proyección lo mantiene en la frontera; una trayectoria que saliera de ella la marcaría `boundary_ok = False`"
+ ],
+ "tried_and_failed": {
+  "Radau": "paso mínimo agotado en la apertura de V2D (σ̂ ≈ 1.75)",
+  "LSODA": "desbordamiento en una iteración"
+ }
+}
