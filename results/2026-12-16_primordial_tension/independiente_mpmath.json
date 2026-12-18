@@ -1,0 +1,30 @@
+{
+  "method": "findroot de los dos mínimos y derivación numérica en precisión arbitraria (mpmath.taylor); sin la fórmula de la envolvente",
+  "dps": 60,
+  "forms": {
+    "m_bar": 1,
+    "b_bar": 3,
+    "C0": 1,
+    "e_bar": 1,
+    "theta": 0
+  },
+  "c_bar": 0.8408474953124562,
+  "kappa_plus": 2.618033988749895,
+  "kappa": {
+    "kappa1": 1.3606781396312733,
+    "kappa2": -0.2719249948634184,
+    "kappa3": -0.002427532615386434,
+    "kappa4": -0.2225588647389347
+  },
+  "ratio_at_zero": 1.0,
+  "residue_coefficients": [
+    1.5,
+    6.5,
+    37.5
+  ],
+  "ratio_on_grid": {
+    "0.003": 1.0737092164887907,
+    "0.01": 1.1333232060013003,
+    "0.0554": 1.304338654168685
+  }
+}
