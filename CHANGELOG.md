@@ -6,6 +6,25 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **El equilibrio ECV–MCV (18-dic, acta del autor, §6): un mismo proceso en dos sentidos, como
+  interpretación propuesta.** Investigación posterior al conocimiento de R8: sin datos, sin elegir K y sin
+  contraste; no cambia el canon ni R8.
+  - **Una misma dinámica** (`cosmology/ecv_mcv_equilibrium.py`). La relajación de un potencial da los dos
+    sentidos con tasas distintas, K = (n_M/n_E)·e^ψ, y la estabilidad es la convexidad. Pero toda K sale de
+    algún potencial: las condiciones del acta fijan la estructura, no K.
+  - **El conjunto mínimo.** Sin escala nueva, K solo depende de x = ρ_m/ρ_E: curvatura y expansión se
+    reducen a x, y las variables locales traen escalas nuevas.
+  - **T12–T16.**
+    - Tras un cero, el flujo condensa si la elasticidad ε < 1 y evapora si ε > 1.
+    - El equilibrio es estable si 1 − ε_r − ε_b·K/(1 + K) > 0.
+    - En el régimen rápido, el flujo no depende de Γ_e.
+    - Sin época preferida, se invierte una vez como mucho.
+    - El orden del acta con equilibrio estable exige que K dependa de la materia que no se convierte.
+  - **Resultados adversos.** K no se deriva. Con ε > 1, la condensación puede agotar la ECV antes de hoy.
+
+  Documento en `docs/ecv_mcv_equilibrio_2026-12-18.md`; tablas en
+  `results/2026-12-18_ecv_mcv_equilibrio/tablas.json`; 7 tests con mutantes.
+
 - **T-CONV-2, revisión del 18-dic (hallazgo del revisor): borrador `b866b736…`, sin congelar y
   sin correr ningún brazo.** Sustituye a `f068611b…`, que queda en su historia. El acta, con los
   pasajes literales del mensaje del 18-dic, está en `docs/decisiones_autor_2026-12-18.md`.

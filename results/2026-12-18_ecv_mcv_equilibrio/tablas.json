@@ -1,0 +1,444 @@
+{
+ "fuente": "cosmology/ecv_mcv_equilibrium.py",
+ "datos": "ninguno (fondo fiducial Ω_m = 0.31, h = 0.68; conversión desde z_ini = 6, como en R8)",
+ "estatuto": "posterior al conocimiento de R8; las familias de K ilustran los teoremas, no se proponen",
+ "leyes_de_potencia": [
+  {
+   "familia": "potencia",
+   "p": 0.5,
+   "kappa": 0.1,
+   "gamma": 0.03,
+   "admisible": true,
+   "ceros_del_flujo": [],
+   "cruces_de_w": [],
+   "fases": [
+    {
+     "fase": "evaporación",
+     "z_desde": 6.0,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": -0.0232,
+   "w_hoy": -1.0073
+  },
+  {
+   "familia": "potencia",
+   "p": 0.5,
+   "kappa": 0.1,
+   "gamma": 0.3,
+   "admisible": true,
+   "ceros_del_flujo": [],
+   "cruces_de_w": [],
+   "fases": [
+    {
+     "fase": "evaporación",
+     "z_desde": 6.0,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": -0.1696,
+   "w_hoy": -1.0215
+  },
+  {
+   "familia": "potencia",
+   "p": 0.5,
+   "kappa": 1.0,
+   "gamma": 0.03,
+   "admisible": true,
+   "ceros_del_flujo": [
+    {
+     "z": 0.543,
+     "sentido": "evaporación → condensación",
+     "epsilon": 0.5,
+     "T12_acierta": true,
+     "margen_T13": 0.536
+    }
+   ],
+   "cruces_de_w": [],
+   "fases": [
+    {
+     "fase": "evaporación",
+     "z_desde": 6.0,
+     "z_hasta": 0.76
+    },
+    {
+     "fase": "equilibrio",
+     "z_desde": 0.76,
+     "z_hasta": 0.35
+    },
+    {
+     "fase": "condensación",
+     "z_desde": 0.35,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": -0.0024,
+   "w_hoy": -1.0008
+  },
+  {
+   "familia": "potencia",
+   "p": 0.5,
+   "kappa": 1.0,
+   "gamma": 0.3,
+   "admisible": true,
+   "ceros_del_flujo": [
+    {
+     "z": 1.001,
+     "sentido": "evaporación → condensación",
+     "epsilon": 0.5,
+     "T12_acierta": true,
+     "margen_T13": 0.537
+    }
+   ],
+   "cruces_de_w": [
+    {
+     "z": 0.21,
+     "sentido": "fantasma → quintaesencia"
+    }
+   ],
+   "fases": [
+    {
+     "fase": "evaporación",
+     "z_desde": 6.0,
+     "z_hasta": 1.28
+    },
+    {
+     "fase": "equilibrio",
+     "z_desde": 1.28,
+     "z_hasta": 0.75
+    },
+    {
+     "fase": "condensación",
+     "z_desde": 0.75,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": 0.0547,
+   "w_hoy": -0.9913
+  },
+  {
+   "familia": "potencia",
+   "p": 0.5,
+   "kappa": 10.0,
+   "gamma": 0.03,
+   "admisible": true,
+   "ceros_del_flujo": [
+    {
+     "z": 5.788,
+     "sentido": "evaporación → condensación",
+     "epsilon": 0.5,
+     "T12_acierta": true,
+     "margen_T13": 0.501
+    }
+   ],
+   "cruces_de_w": [
+    {
+     "z": 5.59,
+     "sentido": "fantasma → quintaesencia"
+    }
+   ],
+   "fases": [
+    {
+     "fase": "equilibrio",
+     "z_desde": 6.0,
+     "z_hasta": 4.93
+    },
+    {
+     "fase": "condensación",
+     "z_desde": 4.93,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": 0.1804,
+   "w_hoy": -0.9035
+  },
+  {
+   "familia": "potencia",
+   "p": 0.5,
+   "kappa": 10.0,
+   "gamma": 0.3,
+   "admisible": true,
+   "ceros_del_flujo": [
+    {
+     "z": 5.793,
+     "sentido": "evaporación → condensación",
+     "epsilon": 0.5,
+     "T12_acierta": true,
+     "margen_T13": 0.501
+    }
+   ],
+   "cruces_de_w": [
+    {
+     "z": 5.597,
+     "sentido": "fantasma → quintaesencia"
+    }
+   ],
+   "fases": [
+    {
+     "fase": "equilibrio",
+     "z_desde": 6.0,
+     "z_hasta": 4.84
+    },
+    {
+     "fase": "condensación",
+     "z_desde": 4.83,
+     "z_hasta": 0.61
+    },
+    {
+     "fase": "equilibrio",
+     "z_desde": 0.61,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": 0.1051,
+   "w_hoy": -0.0918
+  },
+  {
+   "familia": "potencia",
+   "p": 1.5,
+   "kappa": 0.1,
+   "gamma": 0.03,
+   "admisible": true,
+   "ceros_del_flujo": [
+    {
+     "z": 4.375,
+     "sentido": "condensación → evaporación",
+     "epsilon": 1.5,
+     "T12_acierta": true,
+     "margen_T13": -0.496
+    }
+   ],
+   "cruces_de_w": [
+    {
+     "z": 3.265,
+     "sentido": "quintaesencia → fantasma"
+    }
+   ],
+   "fases": [
+    {
+     "fase": "condensación",
+     "z_desde": 6.0,
+     "z_hasta": 5.16
+    },
+    {
+     "fase": "equilibrio",
+     "z_desde": 5.15,
+     "z_hasta": 3.71
+    },
+    {
+     "fase": "evaporación",
+     "z_desde": 3.71,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": -0.0191,
+   "w_hoy": -1.007
+  },
+  {
+   "familia": "potencia",
+   "p": 1.5,
+   "kappa": 0.1,
+   "gamma": 0.3,
+   "admisible": true,
+   "ceros_del_flujo": [
+    {
+     "z": 3.793,
+     "sentido": "condensación → evaporación",
+     "epsilon": 1.5,
+     "T12_acierta": true,
+     "margen_T13": -0.496
+    }
+   ],
+   "cruces_de_w": [
+    {
+     "z": 2.661,
+     "sentido": "quintaesencia → fantasma"
+    }
+   ],
+   "fases": [
+    {
+     "fase": "condensación",
+     "z_desde": 6.0,
+     "z_hasta": 4.6
+    },
+    {
+     "fase": "equilibrio",
+     "z_desde": 4.59,
+     "z_hasta": 3.24
+    },
+    {
+     "fase": "evaporación",
+     "z_desde": 3.23,
+     "z_hasta": -0.0
+    }
+   ],
+   "Delta_hoy_sobre_M": -0.1711,
+   "w_hoy": -1.0552
+  },
+  {
+   "familia": "potencia",
+   "p": 1.5,
+   "kappa": 1.0,
+   "gamma": 0.03,
+   "llega_a_hoy": false,
+   "z_de_parada": 4.966,
+   "ECV_sobre_inicial_al_parar": 8.61e-10,
+   "lectura": "la ECV se agota antes de hoy (condensación desbocada)"
+  },
+  {
+   "familia": "potencia",
+   "p": 1.5,
+   "kappa": 1.0,
+   "gamma": 0.3,
+   "llega_a_hoy": false,
+   "z_de_parada": 5.91,
+   "ECV_sobre_inicial_al_parar": 6.23e-09,
+   "lectura": "la ECV se agota antes de hoy (condensación desbocada)"
+  },
+  {
+   "familia": "potencia",
+   "p": 1.5,
+   "kappa": 10.0,
+   "gamma": 0.03,
+   "llega_a_hoy": false,
+   "z_de_parada": 5.915,
+   "ECV_sobre_inicial_al_parar": 7.48e-09,
+   "lectura": "la ECV se agota antes de hoy (condensación desbocada)"
+  },
+  {
+   "familia": "potencia",
+   "p": 1.5,
+   "kappa": 10.0,
+   "gamma": 0.3,
+   "llega_a_hoy": false,
+   "z_de_parada": 5.992,
+   "ECV_sobre_inicial_al_parar": 4.22e-08,
+   "lectura": "la ECV se agota antes de hoy (condensación desbocada)"
+  }
+ ],
+ "saturante": {
+  "familia": "saturante",
+  "K_max": 5.0,
+  "p": 3.0,
+  "x_s": 2.0,
+  "gamma": 1.0,
+  "admisible": true,
+  "ceros_del_flujo": [
+   {
+    "z": 2.829,
+    "sentido": "evaporación → condensación",
+    "epsilon": 0.122,
+    "T12_acierta": true,
+    "margen_T13": 0.881
+   },
+   {
+    "z": 1.197,
+    "sentido": "condensación → evaporación",
+    "epsilon": 2.33,
+    "T12_acierta": true,
+    "margen_T13": -1.16
+   }
+  ],
+  "cruces_de_w": [
+   {
+    "z": 1.558,
+    "sentido": "fantasma → quintaesencia"
+   },
+   {
+    "z": 0.919,
+    "sentido": "quintaesencia → fantasma"
+   }
+  ],
+  "fases": [
+   {
+    "fase": "evaporación",
+    "z_desde": 6.0,
+    "z_hasta": 3.11
+   },
+   {
+    "fase": "equilibrio",
+    "z_desde": 3.11,
+    "z_hasta": 2.52
+   },
+   {
+    "fase": "condensación",
+    "z_desde": 2.52,
+    "z_hasta": 1.33
+   },
+   {
+    "fase": "equilibrio",
+    "z_desde": 1.33,
+    "z_hasta": 1.1
+   },
+   {
+    "fase": "evaporación",
+    "z_desde": 1.1,
+    "z_hasta": -0.0
+   }
+  ],
+  "Delta_hoy_sobre_M": -0.2661,
+  "w_hoy": -1.0259
+ },
+ "regimen_de_equilibrio": [
+  {
+   "gamma": 30.0,
+   "error_relativo_q_frente_a_q_eq": 0.11007,
+   "error_relativo_formula_K_constante": 0.1651,
+   "max_r_sobre_K_menos_1": 0.2119
+  },
+  {
+   "gamma": 100.0,
+   "error_relativo_q_frente_a_q_eq": 0.00553,
+   "error_relativo_formula_K_constante": 0.0539,
+   "max_r_sobre_K_menos_1": 0.0683
+  },
+  {
+   "gamma": 300.0,
+   "error_relativo_q_frente_a_q_eq": 0.00095,
+   "error_relativo_formula_K_constante": 0.0469,
+   "max_r_sobre_K_menos_1": 0.0224
+  }
+ ],
+ "estabilidad": [
+  {
+   "K": "r^0.5",
+   "K_eq": 1.0,
+   "eps_b": 0.0,
+   "eps_r": 0.5,
+   "margen_T13": 0.5,
+   "tasa_lineal": -1.0,
+   "perturbacion_final_sobre_inicial": 0.0183,
+   "criterio_mutante_1_menos_eps_r": 0.5
+  },
+  {
+   "K": "r^1.5",
+   "K_eq": 1.0,
+   "eps_b": 0.0,
+   "eps_r": 1.5,
+   "margen_T13": -0.5,
+   "tasa_lineal": 1.0,
+   "perturbacion_final_sobre_inicial": 55.0415,
+   "criterio_mutante_1_menos_eps_r": -0.5
+  },
+  {
+   "K": "2·x_b^2",
+   "K_eq": 2.0,
+   "eps_b": 2.0,
+   "eps_r": 0.0,
+   "margen_T13": -0.3333,
+   "tasa_lineal": 1.0,
+   "perturbacion_final_sobre_inicial": 55.8013,
+   "criterio_mutante_1_menos_eps_r": 1.0
+  },
+  {
+   "K": "0.5·x_b^2",
+   "K_eq": 0.5,
+   "eps_b": 2.0,
+   "eps_r": 0.0,
+   "margen_T13": 0.3333,
+   "tasa_lineal": -0.5,
+   "perturbacion_final_sobre_inicial": 0.1353,
+   "criterio_mutante_1_menos_eps_r": 1.0
+  }
+ ]
+}
