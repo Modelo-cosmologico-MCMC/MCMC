@@ -6,6 +6,54 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **T-CONV-2, revisión del 18-dic (hallazgo del revisor): borrador `b866b736…`, sin congelar y
+  sin correr ningún brazo.** Sustituye a `f068611b…`, que queda en su historia. El acta, con los
+  pasajes literales del mensaje del 18-dic, está en `docs/decisiones_autor_2026-12-18.md`.
+  - **Hallazgo.** El control de cruces entre muestras omitía el tramo inmediatamente anterior al
+    primer cruce detectado. Con el ejemplo del revisor (0.9510 con h, 0.9504 con h/2, 0.94875 con
+    h/4), la regla del 17-dic daba `estable_h2` dentro de la ventana sin pedir h/4.
+  - **Corrección.** El tramo cuenta en el riesgo de h/2. En h/4, la última resolución, su riesgo
+    residual bloquea solo si un borde de la ventana cae en su rango. Exigirlo siempre dejaría
+    INDETERMINADO a la mitad de las celdas lisas que llegan a h/4.
+  - **Sensibilidad sin letra.** «Mismo lado, cerca del borde», la limitación que señala la
+    revisión de ChatGPT, se publica por celda y no es puerta.
+  - **Congelación.** La aprobación transmitida para `f068611b…` no se usa: exige que el borrador
+    regenerado coincida con esa huella y el corregido es otro. Congelar espera la aprobación del
+    autor citando `b866b736…`.
+  - **Documentación y tests.** `docs/t_conv_2_revision_2026-12-18.md` y
+    `tests/test_crossing_pre_crossing.py`, con mutantes.
+
+- **T-CONV-2, revisión final del 17-dic (decisión del autor): borrador `f068611b…`, sin congelar
+  y sin correr ningún brazo.** Sustituye a `0b1a79b2…`, que queda en su historia; el acta está
+  en `docs/decisiones_autor_2026-12-17.md`.
+  - **Puertas.** Las dos del 16-dic son vinculantes y se aplican a todas las configuraciones, que
+    se repiten con h/2 también si no cruzan.
+  - **Clasificación.** Si el primer cruce cambia de clase respecto de la ventana por cualquiera
+    de los dos extremos, decide h/4, que debe quedar separado del borde según el error estimado.
+  - **Cruces entre muestras.** El reloj registra cada cinco pasos; h/4 se corre cuando h/2 tiene
+    riesgo. Las apariciones y desapariciones se registran aparte.
+  - **Validez.** Cada corrida refinada pasa sus propias comprobaciones.
+  - **Siete niveles de resultado.** Se publican sin letra; tres no son medibles en este
+    instrumento.
+  - **Integradores independientes.** RK45, DOP853, Radau y BDF reproducen el reloj por defecto por
+    debajo de 1e-6, sin rigidez (`scripts/check_crossing_integrators.py`).
+  - **Limitación declarada.** Una excursión sintética más estrecha que el muestreo la ve la
+    detección de eventos y no el detector por muestras.
+  - **Documentación y tests.** `docs/t_conv_2_revision_final_2026-12-17.md` y
+    `tests/test_crossing_resolution.py`, con mutantes.
+
+- **PR-C del bloque P0 (H-GLOBAL-001, 16-dic): revisión del borrador de T-CONV-2,
+  sin congelar y sin correr ningún brazo.** Borrador nuevo `0b1a79b2…` (sustituye a
+  `540f624a…`, que queda registrado en él). Añade seis diagnósticos sin letra por corrida
+  (existencia con un detector independiente por el signo de χ, monotonía angular y del
+  reloj, persistencia del lado de Ep, tensiones completa, cúbica, de trabajo y residual,
+  y clasificación de Florencia), dos puertas numéricas que solo llevan a INDETERMINADO
+  (acuerdo de detectores y refinamiento del paso) y oráculos previos a congelar en el
+  reloj por defecto (sin cruce en los tres δ₀; J = 0 y κ̂ = 0 idénticos al reloj por
+  defecto; paso/2 mueve el S final 5.7e-6 como mucho). Pregunta, brazos, mallas,
+  ventana y letras no cambian. Congelar exige la aprobación del autor citando el sha256
+  nuevo (`docs/t_conv_2_revision_2026-12-16.md`).
+
 - **T-CASC-1, borrador nuevo del 18-dic (opción C ampliada del acta del autor, §2): sha256
   `1fe02631…`, sin congelar y sin correr ninguna ley.** El anterior, `5a277fe0…`, no llegó a aprobarse.
   - **La regla.** La de R6 se copia byte a byte.

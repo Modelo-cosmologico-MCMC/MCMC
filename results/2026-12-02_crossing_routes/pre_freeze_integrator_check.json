@@ -1,0 +1,459 @@
+{
+  "what": "comprobación previa a congelar T-CONV-2 con integradores adaptativos independientes (acta del 17-dic, §1.5); ningún brazo corrido",
+  "agreement_thresholds": {
+    "rho_rel": 1e-06,
+    "theta_abs": 1e-09,
+    "chi_rel": 1e-06,
+    "S_abs": 1e-06,
+    "T_rel": 1e-06,
+    "V_rel": 1e-06
+  },
+  "methods": [
+    "RK45",
+    "DOP853",
+    "Radau",
+    "BDF"
+  ],
+  "rtol": 1e-10,
+  "default_clock": [
+    {
+      "delta0": 0.003,
+      "setup": {
+        "T0_rel_diff": 8.144115206538522e-16,
+        "V_fv_abs_diff": 3.2311742677852644e-27,
+        "rho_esc_rel_diff": 1.601263840541874e-12,
+        "params_equal": true
+      },
+      "repo": {
+        "method": "RK4 de paso fijo",
+        "d_sigma_hat": 0.0005,
+        "steps": 1525,
+        "rhs_evaluations": 6100,
+        "recorded_points": 306,
+        "record_every_steps": 5
+      },
+      "methods": {
+        "RK45": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 470,
+          "njev": 0,
+          "nlu": 0,
+          "rtol": 1e-10,
+          "atol": [
+            5.477225575051662e-15,
+            5.477225575051662e-15,
+            1e-12
+          ],
+          "sigma_stop": 84692.79382765848,
+          "sigma_stop_repo": 84722.22222222363,
+          "S_end": 0.9989475905375954,
+          "S_end_repo": 0.9990060382138428,
+          "n_compared": 305,
+          "max_diff": {
+            "rho_rel": 1.9257338643279547e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 1.9257336342628543e-10,
+            "S_abs": 1.0089898916376683e-09,
+            "T_rel": 5.871131064448358e-09,
+            "V_rel": 1.0963803357778232e-09
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "DOP853": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 449,
+          "njev": 0,
+          "nlu": 0,
+          "rtol": 1e-10,
+          "atol": [
+            5.477225575051662e-15,
+            5.477225575051662e-15,
+            1e-12
+          ],
+          "sigma_stop": 84692.79379683753,
+          "sigma_stop_repo": 84722.22222222363,
+          "S_end": 0.9989475906131273,
+          "S_end_repo": 0.9990060382138428,
+          "n_compared": 305,
+          "max_diff": {
+            "rho_rel": 1.2951488583932695e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 1.2951489967807628e-10,
+            "S_abs": 7.058698070494529e-11,
+            "T_rel": 2.7893482775509695e-08,
+            "V_rel": 1.068324722832443e-09
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "Radau": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 3056,
+          "njev": 4,
+          "nlu": 52,
+          "rtol": 1e-10,
+          "atol": [
+            5.477225575051662e-15,
+            5.477225575051662e-15,
+            1e-12
+          ],
+          "sigma_stop": 84692.79380768572,
+          "sigma_stop_repo": 84722.22222222363,
+          "S_end": 0.9989475906008525,
+          "S_end_repo": 0.9990060382138428,
+          "n_compared": 305,
+          "max_diff": {
+            "rho_rel": 1.154363759873784e-11,
+            "theta_abs": 0.0,
+            "chi_rel": 1.1543703185006308e-11,
+            "S_abs": 4.0894843067462716e-11,
+            "T_rel": 1.3571732921989421e-09,
+            "V_rel": 1.068324722832443e-09
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "BDF": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 653,
+          "njev": 1,
+          "nlu": 53,
+          "rtol": 1e-10,
+          "atol": [
+            5.477225575051662e-15,
+            5.477225575051662e-15,
+            1e-12
+          ],
+          "sigma_stop": 84692.79361333283,
+          "sigma_stop_repo": 84722.22222222363,
+          "S_end": 0.9989475909734652,
+          "S_end_repo": 0.9990060382138428,
+          "n_compared": 305,
+          "max_diff": {
+            "rho_rel": 2.09184263688201e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 2.091842887680787e-10,
+            "S_abs": 1.11504816491248e-09,
+            "T_rel": 3.9261815761574954e-08,
+            "V_rel": 1.1580108998816657e-09
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        }
+      },
+      "all_agree": true
+    },
+    {
+      "delta0": 0.01,
+      "setup": {
+        "T0_rel_diff": 4.444258293128619e-16,
+        "V_fv_abs_diff": 1.2407709188295415e-24,
+        "rho_esc_rel_diff": 6.274978992917246e-14,
+        "params_equal": true
+      },
+      "repo": {
+        "method": "RK4 de paso fijo",
+        "d_sigma_hat": 0.0005,
+        "steps": 1654,
+        "rhs_evaluations": 6616,
+        "recorded_points": 332,
+        "record_every_steps": 5
+      },
+      "methods": {
+        "RK45": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 500,
+          "njev": 0,
+          "nlu": 0,
+          "rtol": 1e-10,
+          "atol": [
+            1.0000000000000002e-14,
+            1.0000000000000002e-14,
+            1e-12
+          ],
+          "sigma_stop": 8268.946813197797,
+          "sigma_stop_repo": 8270.0,
+          "S_end": 0.9989552000197987,
+          "S_end_repo": 0.999002434282135,
+          "n_compared": 331,
+          "max_diff": {
+            "rho_rel": 2.821368109170279e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 2.8213680574605126e-10,
+            "S_abs": 1.4811217807775279e-09,
+            "T_rel": 5.656030217212301e-09,
+            "V_rel": 8.68790155316152e-10
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "DOP853": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 446,
+          "njev": 0,
+          "nlu": 0,
+          "rtol": 1e-10,
+          "atol": [
+            1.0000000000000002e-14,
+            1.0000000000000002e-14,
+            1e-12
+          ],
+          "sigma_stop": 8268.946812967144,
+          "sigma_stop_repo": 8270.0,
+          "S_end": 0.9989552000782967,
+          "S_end_repo": 0.999002434282135,
+          "n_compared": 331,
+          "max_diff": {
+            "rho_rel": 1.4708135791371934e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 1.470813466260335e-10,
+            "S_abs": 7.147382685701587e-11,
+            "T_rel": 3.302867969867463e-08,
+            "V_rel": 1.526519697960805e-10
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "Radau": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 3373,
+          "njev": 4,
+          "nlu": 52,
+          "rtol": 1e-10,
+          "atol": [
+            1.0000000000000002e-14,
+            1.0000000000000002e-14,
+            1e-12
+          ],
+          "sigma_stop": 8268.946812948125,
+          "sigma_stop_repo": 8270.0,
+          "S_end": 0.9989552001122702,
+          "S_end_repo": 0.999002434282135,
+          "n_compared": 331,
+          "max_diff": {
+            "rho_rel": 1.787046002624762e-11,
+            "theta_abs": 0.0,
+            "chi_rel": 1.7870530597087573e-11,
+            "S_abs": 3.567557360639739e-11,
+            "T_rel": 8.347441487280033e-10,
+            "V_rel": 8.579798588797598e-11
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "BDF": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 684,
+          "njev": 1,
+          "nlu": 55,
+          "rtol": 1e-10,
+          "atol": [
+            1.0000000000000002e-14,
+            1.0000000000000002e-14,
+            1e-12
+          ],
+          "sigma_stop": 8268.946794551803,
+          "sigma_stop_repo": 8270.0,
+          "S_end": 0.9989551997755048,
+          "S_end_repo": 0.999002434282135,
+          "n_compared": 331,
+          "max_diff": {
+            "rho_rel": 3.139843621438216e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 3.1398432924420894e-10,
+            "S_abs": 1.6869453611789709e-09,
+            "T_rel": 4.278046364975377e-08,
+            "V_rel": 1.579003987209324e-09
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        }
+      },
+      "all_agree": true
+    },
+    {
+      "delta0": 0.0554,
+      "setup": {
+        "T0_rel_diff": 1.453494484048311e-16,
+        "V_fv_abs_diff": 8.470329472543003e-22,
+        "rho_esc_rel_diff": 3.4133380744043375e-14,
+        "params_equal": true
+      },
+      "repo": {
+        "method": "RK4 de paso fijo",
+        "d_sigma_hat": 0.0005,
+        "steps": 2552,
+        "rhs_evaluations": 10208,
+        "recorded_points": 512,
+        "record_every_steps": 5
+      },
+      "methods": {
+        "RK45": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 614,
+          "njev": 0,
+          "nlu": 0,
+          "rtol": 1e-10,
+          "atol": [
+            2.353720459187964e-14,
+            2.353720459187964e-14,
+            1e-12
+          ],
+          "sigma_stop": 415.7221235819712,
+          "sigma_stop_repo": 415.7489345619113,
+          "S_end": 0.9989777722371402,
+          "S_end_repo": 0.9990019697852153,
+          "n_compared": 511,
+          "max_diff": {
+            "rho_rel": 5.564005787061527e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 5.564006373042238e-10,
+            "S_abs": 2.4372072138234557e-09,
+            "T_rel": 5.817999482674404e-09,
+            "V_rel": 1.3924577822654972e-09
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "DOP853": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 506,
+          "njev": 0,
+          "nlu": 0,
+          "rtol": 1e-10,
+          "atol": [
+            2.353720459187964e-14,
+            2.353720459187964e-14,
+            1e-12
+          ],
+          "sigma_stop": 415.7221239044555,
+          "sigma_stop_repo": 415.7489345619113,
+          "S_end": 0.9989777722746176,
+          "S_end_repo": 0.9990019697852153,
+          "n_compared": 511,
+          "max_diff": {
+            "rho_rel": 7.796595360783622e-11,
+            "theta_abs": 0.0,
+            "chi_rel": 7.796593581988389e-11,
+            "S_abs": 8.433068132696064e-11,
+            "T_rel": 1.84398249631074e-08,
+            "V_rel": 2.913600109897181e-10
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "Radau": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 4204,
+          "njev": 5,
+          "nlu": 50,
+          "rtol": 1e-10,
+          "atol": [
+            2.353720459187964e-14,
+            2.353720459187964e-14,
+            1e-12
+          ],
+          "sigma_stop": 415.7221235635906,
+          "sigma_stop_repo": 415.7489345619113,
+          "S_end": 0.9989777722966247,
+          "S_end_repo": 0.9990019697852153,
+          "n_compared": 511,
+          "max_diff": {
+            "rho_rel": 1.3163827096191688e-11,
+            "theta_abs": 0.0,
+            "chi_rel": 1.3163900792787193e-11,
+            "S_abs": 3.0470737044652196e-11,
+            "T_rel": 1.1175783658804505e-09,
+            "V_rel": 6.093382870942791e-11
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        },
+        "BDF": {
+          "success": true,
+          "message": "A termination event occurred.",
+          "nfev": 866,
+          "njev": 1,
+          "nlu": 69,
+          "rtol": 1e-10,
+          "atol": [
+            2.353720459187964e-14,
+            2.353720459187964e-14,
+            1e-12
+          ],
+          "sigma_stop": 415.72212299772536,
+          "sigma_stop_repo": 415.7489345619113,
+          "S_end": 0.9989777725618083,
+          "S_end_repo": 0.9990019697852153,
+          "n_compared": 511,
+          "max_diff": {
+            "rho_rel": 4.114367208544206e-10,
+            "theta_abs": 0.0,
+            "chi_rel": 4.11436629714884e-10,
+            "S_abs": 1.1035082847499211e-09,
+            "T_rel": 4.284452012175462e-08,
+            "V_rel": 1.6438420665169952e-09
+          },
+          "agree": true,
+          "crossings_by_event": 0,
+          "theta_max": 0.0
+        }
+      },
+      "all_agree": true
+    }
+  ],
+  "null_controls_identical": {
+    "0.003": true,
+    "0.01": true,
+    "0.0554": true
+  },
+  "synthetic": {
+    "rotation": {
+      "event_sigma": 1.1219973762820694,
+      "exact_sigma": 1.121997376282069,
+      "abs_error": 4.440892098500626e-16,
+      "ok": true
+    },
+    "narrow_excursion": {
+      "width": 0.002,
+      "sample_spacing": 0.005,
+      "event_crossings": [
+        0.6020532463550403,
+        0.6029467536449619
+      ],
+      "exact_crossings": [
+        0.6020532463550375,
+        0.6029467536449625
+      ],
+      "events_ok": true,
+      "sampled_detector_sees_it": false,
+      "subsample_risk_flag": false,
+      "reading": "una excursión más estrecha que el muestreo y sin rastro en las muestras vecinas no se detecta desde la trayectoria registrada; la detección de eventos sí. Es la limitación declarada de las puertas de resolución"
+    }
+  },
+  "all_pass": true,
+  "stiffness": "Radau y BDF se corren siempre; compara sus evaluaciones con las de RK45 y DOP853 para ver si hay rigidez"
+}
