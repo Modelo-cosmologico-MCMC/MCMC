@@ -25,6 +25,23 @@ estado en que afirme exactamente lo que hace»).
   Documento en `docs/ecv_mcv_equilibrio_2026-12-18.md`; tablas en
   `results/2026-12-18_ecv_mcv_equilibrio/tablas.json`; 7 tests con mutantes.
 
+- **E8-A y E8-B de H-BRIDGE-001H (18-dic, acta del autor, §5): origen de la rigidez B y régimen
+  degenerado, con B como hipótesis de trabajo.** Investigación candidata; no cambia el canon.
+  - **E8-A** (`core/florencia_rigidity.py`). Con Z2 × Z2 y la imparidad bajo la reflexión dual, B es la
+    única rigidez admisible de grado ≤ 4. Desde grado 6 hay una familia, cos 2θ·(1 + β sin² 2θ), que
+    cambia de tipo una sola vez si β ≥ −1, y su pendiente en el cruce, −2(1 + β), la distingue.
+  - **Las fuentes del acta.** Ninguna de las que el repositorio define deriva B. El término cinético
+    del repositorio es isótropo. El hessiano del Basal no depende de θ. La inclinación da otra forma,
+    cos θ − sin θ, con el mismo cero. No hay término en S del Campo de Adrián.
+  - **E8-B** (`core/degenerate_transition.py`). En el cruce, el operador de la acción es de tipo
+    Keldysh. El modo de acción finita es único, entero en z (I₀ | J₀) y estable bajo continuación. Sin
+    la forma de divergencia, el empalme es ambiguo.
+  - **Advertencias.** Con acoplos de coeficiente fijo, el acoplo canónico diverge como |K|^{−n/2}. En
+    ρ = 0, toda extensión continua e impar de B vale 0.
+  - **Pendientes.** E8-C y E8-D quedan sin hacer; E8-D depende de T-CONV-2.
+
+  Documento en `docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md`; 11 tests con mutantes.
+
 - **T-CONV-2, revisión del 18-dic (hallazgo del revisor): borrador `b866b736…`, sin congelar y
   sin correr ningún brazo.** Sustituye a `f068611b…`, que queda en su historia. El acta, con los
   pasajes literales del mensaje del 18-dic, está en `docs/decisiones_autor_2026-12-18.md`.
