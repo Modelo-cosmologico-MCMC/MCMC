@@ -6,6 +6,23 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **T-CONV-2, revisión del 18-dic (hallazgo del revisor): borrador `b866b736…`, sin congelar y
+  sin correr ningún brazo.** Sustituye a `f068611b…`, que queda en su historia. El acta, con los
+  pasajes literales del mensaje del 18-dic, está en `docs/decisiones_autor_2026-12-18.md`.
+  - **Hallazgo.** El control de cruces entre muestras omitía el tramo inmediatamente anterior al
+    primer cruce detectado. Con el ejemplo del revisor (0.9510 con h, 0.9504 con h/2, 0.94875 con
+    h/4), la regla del 17-dic daba `estable_h2` dentro de la ventana sin pedir h/4.
+  - **Corrección.** El tramo cuenta en el riesgo de h/2. En h/4, la última resolución, su riesgo
+    residual bloquea solo si un borde de la ventana cae en su rango. Exigirlo siempre dejaría
+    INDETERMINADO a la mitad de las celdas lisas que llegan a h/4.
+  - **Sensibilidad sin letra.** «Mismo lado, cerca del borde», la limitación que señala la
+    revisión de ChatGPT, se publica por celda y no es puerta.
+  - **Congelación.** La aprobación transmitida para `f068611b…` no se usa: exige que el borrador
+    regenerado coincida con esa huella y el corregido es otro. Congelar espera la aprobación del
+    autor citando `b866b736…`.
+  - **Documentación y tests.** `docs/t_conv_2_revision_2026-12-18.md` y
+    `tests/test_crossing_pre_crossing.py`, con mutantes.
+
 - **T-CONV-2, revisión final del 17-dic (decisión del autor): borrador `f068611b…`, sin congelar
   y sin correr ningún brazo.** Sustituye a `0b1a79b2…`, que queda en su historia; el acta está
   en `docs/decisiones_autor_2026-12-17.md`.

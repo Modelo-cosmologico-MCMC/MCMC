@@ -3508,8 +3508,19 @@ claims:
       4e-8). No hay rigidez. Una excursión sintética más estrecha que el
       muestreo la ve la detección de eventos y no el detector por muestras:
       es la limitación declarada. Sin congelar y sin ningún brazo corrido.
+      Revisión del 18-dic (acta docs/decisiones_autor_2026-12-18.md). Un
+      revisor halló que el control de cruces entre muestras omitía el tramo
+      inmediatamente anterior al primer cruce detectado. Con su ejemplo
+      sintético (0.9510 con h, 0.9504 con h/2, 0.94875 con h/4), la regla del
+      17-dic daba estable_h2 dentro de la ventana sin pedir h/4. El tramo
+      cuenta ahora en el riesgo de h/2; en h/4 su riesgo residual bloquea
+      solo si un borde de la ventana cae en su rango. La limitación «mismo
+      lado, cerca del borde» que señala la revisión de ChatGPT se publica como
+      sensibilidad sin letra. Borrador nuevo b866b736…, que sustituye a
+      f068611b…; la aprobación de f068611b… no se usa para congelarlo. Sin
+      congelar y sin ningún brazo corrido.
     implementation: core/crossing_routes.py + scripts/run_crossing_routes.py + scripts/check_crossing_integrators.py
-    test: tests/test_crossing_routes.py + tests/test_crossing_diagnostics.py + tests/test_crossing_resolution.py + tests/test_checks_can_fail.py
+    test: tests/test_crossing_routes.py + tests/test_crossing_diagnostics.py + tests/test_crossing_resolution.py + tests/test_crossing_pre_crossing.py + tests/test_checks_can_fail.py
     observable: "—"
     dataset: "—"
     falsifier: >-

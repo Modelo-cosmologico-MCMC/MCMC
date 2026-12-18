@@ -100,7 +100,7 @@ def test_subsample_risk_flags_a_near_approach_but_not_the_approach_to_a_real_cro
     assert not X.subsample_crossing_risk(S, far)["risk"]
     ramp = X.THETA_DIAGONAL * S / 0.6                                            # cruza en S = 0.6 sin excursiones previas
     r = X.subsample_crossing_risk(S, ramp)
-    assert not r["risk"], r                                                      # la aproximación al cruce no cuenta
+    assert not r["risk"], r              # la cota no alcanza el nivel en la aproximación (desde el 18-dic, cuenta si lo alcanza)
 
 
 def test_refined_runs_must_be_valid_mutant_identical_crossing_with_bad_trajectory():

@@ -1,6 +1,6 @@
 # Borrador de preinscripción — Las cuatro salidas del lema de no-cruce: rutas de cruce de la diagonal en el reloj S (T-CONV-2)
 
-**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `f068611b4d8dd6154a91df29196986f60c09d50cbd54180332b9974b95cee738`. La aprobación del autor debe citar este sha256.
+**BORRADOR, sin congelar y sin corridas.** sha256 de `preregistration_draft.json`: `b866b73632fb3dfd6def005449c18126c16ebbcb3b1c17a69ee52825752671fe`. La aprobación del autor debe citar este sha256.
 
 **Pregunta**: ¿Cruza alguno de los brazos a–c la diagonal θ = π/4 en S ∈ [0.95, 1.05] con una sola escala, la misma en los tres δ₀, cumpliendo la Monotonía con trabajo, la salida hacia Mp y la tolerancia de T₀?
 
@@ -27,7 +27,7 @@
 - **clock**: reloj por defecto (core/s_clock.py): rayo θ_nuc = 0, punto de escape, acoplos fijos, con la inclinación (ē = 1), G = 1, d_sigma_hat = 5e-4; cada brazo añade sus opciones
 - **T₀/c̄δ₀³ del reloj por defecto (medido antes de congelar)**: {'0.003': 1.073709, '0.01': 1.133323, '0.0554': 1.304339}
 - **referencia de T₀ para el criterio**: default_clock (la desviación respecto de c̄δ₀³ se publica aparte)
-- **presupuesto**: 76 valores × 3 δ₀ = 228 configuraciones, cada una con h y h/2 (más h/4 cuando la regla lo pide): unas tres veces el coste de correrlas solo con h
+- **presupuesto**: 76 valores × 3 δ₀ = 228 configuraciones, cada una con h y h/2 (más h/4 cuando la regla lo pide): unas tres veces el coste de correrlas solo con h. Desde el 18-dic, con aproximaciones lisas, cerca de la mitad de las que cruzan piden h/4 por el tramo anterior al cruce: unas siete veces el coste de h en esas
 
 **Instrucción del autor del 3-dic** (`docs/instruccion_autor_2026-12-03.md`, sha256 `a91d6759d91ff4ec067b4308f80521ad4006fbca4a6fdb08de601020d12edf2a`):
 
@@ -71,6 +71,15 @@
     - refined_validity: cada corrida refinada pasa sus propias comprobaciones (finalización, sin divergencia, balance de trabajo, valores finitos, acuerdo de detectores y dominio C4); si no, INDETERMINADO
     - limitation: una excursión más estrecha que el muestreo de h/2 y sin rastro en las muestras vecinas no se detecta desde la trayectoria registrada; el control sintético con detección de eventos lo muestra (pre_freeze_integrator_check)
     - effect: llevan a INDETERMINADO; en el caso recuperado la fila usa el primer cruce de h/4, nunca el de h cuando h discrepa de h/2 y h/4. No cambian la regla de letras
+- **numeric_gates_2026_12_18**:
+    - source: hallazgo del revisor sobre el borrador f068611b… (docs/decisiones_autor_2026-12-18.md, §1): el control de cruces entre muestras omitía el tramo inmediatamente anterior al primer cruce detectado, aunque su propia cota lo marcara
+    - pre_crossing_interval: el riesgo de cruce entre muestras de h/2 incluye ese tramo, con la misma cota (max(θ_i, θ_{i+1}) + ½·v_loc ≥ π/4); si lo marca, se corre h/4. Solo queda fuera el tramo del propio cruce, que no tiene sus dos muestras por debajo
+    - earlier_crossing_h4: si h/4 adelanta el primer cruce más de 0.001 respecto de h/2, el fallo se etiqueta cruce_anterior_en_h4 (había un cruce entre muestras); sigue siendo INDETERMINADO, como con la regla del 17-dic
+    - residual_at_h4: h/4 es la última resolución: sus tramos anteriores al de su aproximación no pueden tener riesgo (17-dic). El tramo anterior a su primer cruce, si la cota lo marca, lleva a INDETERMINADO cuando un borde de la ventana cae entre su comienzo y el cruce detectado (cruce_previo_posible_en_el_borde); si no, se publica como riesgo residual (rango en S y margen). Exigirlo sin condición haría INDETERMINADO, por construcción, a la mitad de las celdas que llegan a h/4 por ese tramo
+    - effect: solo pueden pedir h/4 o llevar a INDETERMINADO; no cambian la regla de letras, la ventana, la tolerancia, las mallas ni los brazos. Las demás puertas del 16-dic y del 17-dic siguen como estaban
+- **sensitivity_without_letter_2026_12_18**:
+    - same_side_near_edge: por celda: h y h/2 cumplen la tolerancia y tienen la misma clase, pero S(h/2) dista del borde más cercano menos de 2·|S(h) − S(h/2)|. Es la limitación que señala la revisión de ChatGPT del 18-dic, que recomienda estudiarla como sensibilidad adicional conservando el protocolo: no pide h/4, no es puerta y no cambia ninguna letra
+    - levels_resolved_only: el resumen de los niveles de resultado se publica también contando solo las celdas cuya puerta de resolución pasa, con el número de celdas sin resolver
 - **result_levels_2026_12_17**:
     - levels: ['1_existencia_de_cruce', '2_cruce_en_la_ventana', '3_conversion_persistente', '4_conversion_monotona', '5_irreversibilidad', '6_disparador_fisico_de_florencia', '7_emergencia_del_regimen_temporal']
     - rule: se publican por separado y sin letra: que uno se cumpla no implica los siguientes; la letra sigue siendo la de la existencia del cruce en la ventana con el criterio común
@@ -113,6 +122,7 @@ Qué alimenta. A en b o c da a H-CONV-1 un mecanismo y fija κ, la entrada que f
 8. Revisión del 16-dic: las dos puertas nuevas (detector independiente y refinamiento del paso) son vinculantes por decisión del autor del 17-dic: un fallo de convergencia o de detección es una insuficiencia computacional (INDETERMINADO), no una conclusión física.
 9. Revisión del 17-dic: la protección frente a cruces entre muestras es heurística (cota con la velocidad local) y se apoya en h/2 para todas las configuraciones y h/4 cuando hace falta; una excursión más estrecha que el muestreo de h/2 sin rastro en las muestras vecinas no se puede excluir sin cambiar el registro del reloj, que fijan otras preinscripciones. Correr h/4 en todas costaría unas siete veces el presupuesto de h.
 10. Revisión del 16-dic: la clasificación de Florencia es una comprobación de coherencia (con ρ > 0 en C4 el cambio de signo de ⟨γ_S⟩ y el cruce de θ = π/4 son el mismo suceso); no decide si el cruce ES el disparador (H4 del Ap. J).
+11. Revisión del 18-dic: el tramo anterior al primer cruce cuenta en el riesgo de h/2. En h/4, la última resolución, su riesgo residual solo bloquea si un borde cae en su rango: exigirlo siempre haría INDETERMINADO a la mitad de las celdas que llegan a h/4 por ese tramo (con pendiente constante la cota lo marca cuando la última muestra queda a menos de medio paso del nivel). El precio es que una celda lisa con el cruce muy cerca de un borde (a menos de unos dos pasos de muestreo de h/4) queda INDETERMINADO (muestras_rampa_junto_al_borde). La sensibilidad «mismo lado, cerca del borde» se publica sin letra y no es puerta, como recomienda la revisión de ChatGPT del 18-dic.
 
 ## Para congelar
 
@@ -136,6 +146,29 @@ No cambia:
 - la agregación (la mejor de b y c) y la marca «pendiente de D-4» del brazo a
 
 **este borrador no está aprobado: congelarlo exige la aprobación del autor citando su sha256 (acta, §12).**
+
+## Revisión del 18-dic (hallazgo del revisor)
+
+Acta: `docs/decisiones_autor_2026-12-18.md` (sha256 `c588f463a5d3f04dc53a423a114f3dda48447337c77612300372f14c0df256cd`). Sustituye al borrador `f068611b4d8dd6154a91df29196986f60c09d50cbd54180332b9974b95cee738`; historia: `540f624a…` → `0b1a79b2…` → `f068611b…`.
+
+Hallazgo: el control de cruces entre muestras omitía el tramo inmediatamente anterior al primer cruce detectado, aunque su cota lo marcara (el revisor, acta del 18-dic, §1). Con la regla del 17-dic, el ejemplo del revisor (0.9510 con h, 0.9504 con h/2) queda estable_h2 dentro de la ventana sin correr h/4, que muestra 0.94875 (muestras_revisor_borde).
+
+Cambia:
+- el riesgo de cruce entre muestras de h/2 incluye el tramo inmediatamente anterior a su primer cruce (rules.numeric_gates_2026_12_18)
+- en h/4, la última resolución, el riesgo de ese tramo lleva a INDETERMINADO solo si un borde de la ventana cae en su rango de S; si no, se publica como riesgo residual
+- etiqueta propia (cruce_anterior_en_h4) cuando h/4 adelanta el primer cruce más que la tolerancia; con la regla del 17-dic era clasificacion_ambigua, también INDETERMINADO
+- sensibilidad sin letra «mismo lado, cerca del borde» por celda y resumen de los niveles también solo sobre las celdas resueltas (rules.sensitivity_without_letter_2026_12_18)
+- los casos sintéticos del 18-dic, con desenlace conocido, entre los oráculos previos (pre_freeze_oracles.resolution_rule_2026_12_18), cuatro de ellos con el detector real
+
+No cambia:
+- la pregunta, la ventana S ∈ [0.95, 1.05], la rejilla de δ₀, los brazos a–d, sus mallas y la regla de letras
+- las puertas del 16-dic y del 17-dic, vinculantes, con la tolerancia de 1e-3 en S
+- los 13 casos del 17-dic dan el mismo desenlace con la regla del 18-dic
+- el reloj por defecto y la comprobación con integradores adaptativos (el mismo fichero, con el mismo sha256)
+
+La aprobación transmitida el 18-dic cita f068611b…; no se usa para congelar este borrador, que es otro (acta del 18-dic, «Qué se hace con estas decisiones»).
+
+**Congelar y correr esperan la aprobación del autor citando el sha256 de este borrador.**
 
 ## Revisión final del 17-dic (decisión del autor)
 
@@ -191,6 +224,23 @@ Regla de resolución del 17-dic sobre 13 casos sintéticos (los dos extremos de 
 | riesgo_confirmado | sin_cruce_confirmado_h4 | sin_cruce_confirmado_h4 |
 | riesgo_aparece | cruce_aparece_en_h4 | cruce_aparece_en_h4 |
 | refinada_invalida | corrida_refinada_invalida | corrida_refinada_invalida |
+
+Revisión del 18-dic, 10 casos sintéticos más (los «muestras_…» pasan por el detector y el control de riesgo reales): coinciden todos **sí**.
+
+| caso | desenlace esperado | obtenido | primer cruce con h, h/2, h/4 |
+|---|---|---|---|
+| revisor_sin_h4 | falta_h4 | falta_h4 | marcas fijadas |
+| revisor_h4_adelanta | cruce_anterior_en_h4 | cruce_anterior_en_h4 | marcas fijadas |
+| residuo_h4_lejos_del_borde | estable_h4 | estable_h4 | marcas fijadas |
+| residuo_h4_en_el_borde | cruce_previo_posible_en_el_borde | cruce_previo_posible_en_el_borde | marcas fijadas |
+| riesgo_anterior_en_h4 | cercania_no_resuelta | cercania_no_resuelta | marcas fijadas |
+| mismo_lado_cerca_del_borde | estable_h2 | estable_h2 | marcas fijadas |
+| muestras_revisor_borde | cruce_anterior_en_h4 | cruce_anterior_en_h4 | 0.951, 0.9504, 0.94875 |
+| muestras_revisor_centro | cruce_anterior_en_h4 | cruce_anterior_en_h4 | 1.001, 1.0004, 0.99875 |
+| muestras_rampa_lisa | estable_h4 | estable_h4 | 1.0003, 1.0003, 1.0003 |
+| muestras_rampa_junto_al_borde | cruce_previo_posible_en_el_borde | cruce_previo_posible_en_el_borde | 0.9502, 0.9502, 0.9502 |
+
+Sensibilidad sin letra «mismo lado, cerca del borde»: residuo_h4_lejos_del_borde = False, mismo_lado_cerca_del_borde = True.
 
 Reloj por defecto con h, h/2 y, si hace falta, h/4: δ₀ = 0.003: sin_cruce_estable (h/4 corrida: False, riesgo en h/2: False); δ₀ = 0.01: sin_cruce_estable (h/4 corrida: False, riesgo en h/2: False); δ₀ = 0.0554: sin_cruce_estable (h/4 corrida: False, riesgo en h/2: False).
 

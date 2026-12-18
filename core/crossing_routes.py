@@ -32,6 +32,11 @@ tolerancia 1e-3 en S. Se añaden cuatro cosas:
 Las apariciones y desapariciones de cruces se registran aparte. La letra sigue siendo la del 3-dic. Los siete niveles de
 resultado se publican sin letra (result_levels).
 
+REVISIÓN DEL 18-DIC (docs/decisiones_autor_2026-12-18.md, §1: hallazgo del revisor sobre el borrador f068611b…). El
+control de cruces entre muestras cuenta también el tramo inmediatamente anterior al primer cruce detectado. En h/4, la
+última resolución, el riesgo de ese tramo bloquea solo si un borde de la ventana cae en su rango de S. Sin letra, cada
+celda publica la sensibilidad «mismo lado, cerca del borde» (same_side_near_edge). La letra sigue siendo la del 3-dic.
+
 Estatuto: comprobación interna (E8).
 """
 
@@ -223,23 +228,38 @@ def subsample_crossing_risk(S, theta, level: float = THETA_DIAGONAL) -> dict:
     """¿Puede θ haber tocado `level` entre dos muestras registradas sin que el detector lo vea? El reloj registra la
     trayectoria cada cinco pasos; un tramo con las dos muestras por debajo del nivel es de riesgo si max(θ_i, θ_{i+1}) +
     ½·v_loc ≥ nivel, con v_loc el mayor |Δθ| del tramo y de sus dos vecinos (cota heurística declarada de la subida
-    posible entre muestras). No cuentan el tramo del primer cruce detectado ni el anterior, que es su aproximación.
-    Devuelve si hay riesgo antes del primer cruce (o en todo el recorrido si no lo hay) y el menor margen."""
+    posible entre muestras). No cuenta el tramo del primer cruce detectado: no tiene sus dos muestras por debajo.
+
+    Revisión del 18-dic (hallazgo del revisor sobre el borrador f068611b…): cuenta también el tramo inmediatamente
+    anterior al del primer cruce, que hasta el 17-dic se excluía como «su aproximación». Una excursión oculta en él
+    adelantaría el primer cruce hasta el comienzo del tramo. Se publica además por separado (pre_crossing: si la cota lo
+    marca, el rango de S en que caería ese cruce anterior y el margen), porque la regla de resolución lo trata aparte en
+    su última resolución (resolution_stability). Devuelve si hay riesgo hasta el primer cruce, incluido ese tramo (o en
+    todo el recorrido si no hay cruce), el riesgo de los tramos anteriores a él por separado y el menor margen."""
     S, th = np.asarray(S, dtype=float), np.asarray(theta, dtype=float)
     if len(th) < 3:
-        return {"risk": False, "n_intervals": 0, "first_interval_S": None, "margin": None}
+        return {"risk": False, "n_intervals": 0, "first_interval_S": None, "margin": None,
+                "risk_before_pre_crossing": False, "pre_crossing": None}
     d = np.abs(np.diff(th))
     pad = np.concatenate([[d[0]], d, [d[-1]]])
     vloc = np.maximum(np.maximum(pad[:-2], pad[1:-1]), pad[2:])
     top = np.maximum(th[:-1], th[1:]) + 0.5 * vloc
     below = (th[:-1] < level) & (th[1:] < level)
     k = next((i for i in range(len(th) - 1) if th[i] < level <= th[i + 1]), None)    # tramo del primer cruce hacia arriba
-    scope = np.ones(len(below), dtype=bool) if k is None else np.arange(len(below)) < max(k - 1, 0)
+    n = np.arange(len(below))
+    scope = np.ones(len(below), dtype=bool) if k is None else n < k                  # 18-dic: incluye el tramo k − 1
+    earlier = np.ones(len(below), dtype=bool) if k is None else n < max(k - 1, 0)    # los anteriores a él (regla del 17-dic)
     risky = below & scope & (top >= level)
     idx = np.flatnonzero(risky)
     margin = float(np.min(level - top[below & scope])) if np.any(below & scope) else None
+    pre = None
+    if k is not None and k >= 1:
+        j = k - 1
+        s_cross = float(S[k] + (S[k + 1] - S[k]) * (level - th[k]) / (th[k + 1] - th[k]))
+        pre = {"risk": bool(risky[j]), "S_range": [float(S[j]), s_cross],
+               "margin": float(level - top[j]) if below[j] else None}
     return {"risk": bool(idx.size), "n_intervals": int(idx.size), "first_interval_S": float(S[idx[0]]) if idx.size else None,
-            "margin": margin}
+            "margin": margin, "risk_before_pre_crossing": bool(np.any(below & earlier & (top >= level))), "pre_crossing": pre}
 
 
 def run_validity(r: dict, rules: dict) -> dict:
@@ -258,10 +278,27 @@ def _step_summary(r: dict, rules: dict) -> dict:
             "subsample": r.get("subsample", {"risk": False}), "validity": run_validity(r, rules)}
 
 
+def edge_separation(S_val: float, window) -> float:
+    """Distancia del primer cruce al borde más cercano de la ventana."""
+    return min(abs(S_val - window[0]), abs(S_val - window[1]))
+
+
+def same_side_near_edge(S1, S2, window) -> bool:
+    """Sensibilidad sin letra (revisión del 18-dic): h y h/2 cumplen la tolerancia y tienen la misma clase, pero S(h/2)
+    dista del borde más cercano menos de EDGE_SEPARATION_K·|S(h) − S(h/2)|. Es la limitación que señala la revisión de
+    ChatGPT del 18-dic, que recomienda estudiarla como sensibilidad adicional conservando el protocolo: no pide h/4, no es
+    puerta y no cambia ninguna letra; se publica por celda."""
+    if S1 is None or S2 is None or abs(S1 - S2) > REFINE_TOL_S or window_class(S1, window) != window_class(S2, window):
+        return False
+    sep = edge_separation(S2, window)
+    return bool(sep < EDGE_SEPARATION_K * abs(S1 - S2) or sep == 0.0)
+
+
 def needs_quarter_step(r_h: dict, r_h2: dict, rules: dict) -> bool:
     """¿Hace falta h/4? Sí si el primer cruce no se mueve más de la tolerancia pero cambia de clase respecto de la ventana
-    (por cualquiera de los dos extremos), o si la corrida con h/2 tiene un tramo de riesgo de cruce entre muestras antes
-    de su primer cruce (o en todo el recorrido si no cruza)."""
+    (por cualquiera de los dos extremos), o si la corrida con h/2 tiene un tramo de riesgo de cruce entre muestras hasta
+    su primer cruce (o en todo el recorrido si no cruza). Desde la revisión del 18-dic, ese riesgo incluye el tramo
+    inmediatamente anterior al primer cruce de h/2 (subsample_crossing_risk)."""
     S1, S2 = r_h["S_first_up"], r_h2["S_first_up"]
     w = rules["S_window"]
     if S1 is not None and S2 is not None and abs(S1 - S2) <= REFINE_TOL_S and window_class(S1, w) != window_class(S2, w):
@@ -279,8 +316,18 @@ def resolution_stability(runs: dict, rules: dict) -> dict:
       - falsos negativos: si h/2 tiene riesgo de cruce entre muestras, h/4 no puede mostrar un cruce nuevo ni seguir con
         riesgo;
       - validez de cada corrida refinada (run_validity).
-    Devuelve ok, el resultado («estable_h2», «recuperada_h4», «sin_cruce_estable», «sin_cruce_confirmado_h4» o la causa
-    del fallo), el paso adoptado, las apariciones y desapariciones de cruces y el resumen por paso."""
+    Revisión del 18-dic (hallazgo del revisor sobre el borrador f068611b…): el riesgo de h/2 incluye el tramo
+    inmediatamente anterior a su primer cruce (needs_quarter_step). Cuando corre h/4 con cruce: si adelanta el primer
+    cruce más que la tolerancia, el fallo se etiqueta «cruce_anterior_en_h4» (había un cruce entre muestras; antes caía en
+    «clasificacion_ambigua», y sigue siendo INDETERMINADO); los tramos de h/4 anteriores al de su aproximación no pueden
+    tener riesgo, como el 17-dic; y el tramo anterior a su primer cruce, que la regla ya no refina, lleva a INDETERMINADO
+    solo si su cota lo marca y un borde de la ventana cae entre su comienzo y el cruce detectado («cruce_previo_posible_
+    en_el_borde»); si no, se publica como riesgo residual. Exigirlo sin condición haría INDETERMINADO, por construcción,
+    a la mitad de las celdas que llegan a h/4 por ese tramo: con pendiente constante, la cota alcanza el nivel cuando la
+    última muestra queda a menos de medio paso de él. Sin letra, cada celda publica la sensibilidad «mismo lado, cerca
+    del borde» (same_side_near_edge), que no es puerta.
+    Devuelve ok, el resultado («estable_h2», «estable_h4», «recuperada_h4», «sin_cruce_estable», «sin_cruce_confirmado_
+    h4» o la causa del fallo), el paso adoptado, las apariciones y desapariciones de cruces y el resumen por paso."""
     tol, w = REFINE_TOL_S, rules["S_window"]
     r1, r2, r4 = runs[1.0], runs[STEP_REFINE_FACTOR], runs.get(QUARTER_STEP_FACTOR)
     S1, S2 = r1["S_first_up"], r2["S_first_up"]
@@ -290,7 +337,8 @@ def resolution_stability(runs: dict, rules: dict) -> dict:
         events.append({"from": "h", "to": "h/2", "event": "aparece" if S1 is None else "desaparece"})
     if r4 is not None and (S2 is None) != (r4["S_first_up"] is None):
         events.append({"from": "h/2", "to": "h/4", "event": "aparece" if S2 is None else "desaparece"})
-    out = {"by_step": by_step, "appearance": events, "quarter_step_run": r4 is not None, "adopted": "h"}
+    out = {"by_step": by_step, "appearance": events, "quarter_step_run": r4 is not None, "adopted": "h",
+           "sensitivity_same_side_near_edge": same_side_near_edge(S1, S2, w)}          # sin letra (18-dic)
 
     def fail(outcome, reason):
         return {**out, "ok": False, "outcome": outcome, "reason": reason}
@@ -314,12 +362,22 @@ def resolution_stability(runs: dict, rules: dict) -> dict:
         if S4 is None:
             return fail("cruce_desaparece_en_h4", "el primer cruce desaparece con h/4")
         err = abs(S2 - S4)
-        sep = min(abs(S4 - w[0]), abs(S4 - w[1]))
+        sep = edge_separation(S4, w)
         out.update({"err_est": float(err), "edge_separation": float(sep)})
+        if S4 < S2 - tol:
+            return fail("cruce_anterior_en_h4", f"h/4 adelanta el primer cruce {S2 - S4:.3g} (> {tol}): había un cruce entre "
+                                                "muestras que h y h/2 no veían")
         if window_class(S4, w) != window_class(S2, w) or err > tol:
             return fail("clasificacion_ambigua", "h/2 y h/4 no coinciden en la clase o en la tolerancia")
-        if r4.get("subsample", {"risk": False})["risk"]:
+        sub4 = r4.get("subsample", {"risk": False})
+        if sub4.get("risk_before_pre_crossing", sub4["risk"]):       # sin desglose, todo el riesgo cuenta
             return fail("cercania_no_resuelta", "h/4 sigue con riesgo de un cruce anterior entre muestras")
+        pc4 = sub4.get("pre_crossing")
+        if pc4 and pc4["risk"]:
+            out["residual_pre_crossing_h4"] = pc4
+            if any(pc4["S_range"][0] <= e <= pc4["S_range"][1] for e in w):
+                return fail("cruce_previo_posible_en_el_borde", "la cota marca el tramo anterior al primer cruce de h/4 y un "
+                                                                "borde de la ventana cae en su rango de S")
         if window_class(S1, w) != window_class(S2, w):
             if sep < EDGE_SEPARATION_K * err or sep == 0.0:
                 return fail("demasiado_cerca_del_borde", f"S(h/4) a {sep:.3g} del borde con error estimado {err:.3g}")
