@@ -29,6 +29,18 @@ estado en que afirme exactamente lo que hace»).
     resultado y sigue «incompleto». `update_hypotheses.py` propone solo historia para H-CONV-1 y H-FLOR-1.
 
   Documento en `docs/t_conv_2_resultados_2026-12-19.md`; 16 tests nuevos, con mutantes.
+- **H-GEN-001 abierto (acta del autor del 19-dic, §6): génesis energética del soporte dimensional.** Es un expediente
+  complementario a H-BRIDGE-001.
+  - **Mapa.** Los diez subexpedientes del acta, A–J, con sus hipótesis del registro, eslabones de H-BRIDGE-001,
+    decisiones pendientes, mecanismos y fuentes históricas del repositorio, lo que hay, lo que falta y el primer paso.
+    Está en `docs/h_gen_001_mapa.yaml`; lo valida `scripts/check_h_gen_001.py` y su vista es `docs/h_gen_001_mapa.md`.
+  - **Estados del expediente.** Mecanismo parcial: A, C, E, G e I. Solo cronología: B, F y H. Sin formular: D y J.
+  - **El expediente** (`docs/h_gen_001_expediente.md`). Recoge la cronología del repositorio (`S_SEALS` y las frases del
+    storyboard original) y las discrepancias sobre PP y AP que pide el §5. Ningún fichero del repositorio las pone en
+    los extremos, y el storyboard es ambiguo sobre el giro de V2D.
+  - **Tests.** 16 en `tests/test_h_gen_001.py`, con un mutante por comprobación.
+  - **Lo que no hace.** No propone ni implementa ningún mecanismo, ni cambia estados, pruebas o el canon. El acta del
+    19-dic va en `docs/decisiones_autor_2026-12-19.md`, idéntica en las PR de ese día.
 - **E8-B, el empalme en el cruce degenerado, revisado (acta del autor del 19-dic, §10): la acción finita no fija el
   empalme.** Corrige una conclusión de #92 (`docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`,
   `core/degenerate_matching.py`).
