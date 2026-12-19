@@ -4,7 +4,7 @@
 
 Supuestos, derivaciones completadas, calibraciones, falsadores y huecos, en una página. Cada celda se genera desde el registro canónico (`docs/claims_registry.yaml`) y la tabla de puentes del diccionario (`docs/diccionario_puentes.md`): lo que se muestra es el registro, no una narrativa. Los estatutos siguen la fe de erratas epistemológica FE-08-2026: «interno» es una comprobación interna superada (E8), nunca demostración física.
 
-Fuente: `docs/claims_registry.yaml`, sha256 `fa72a38f9752a7aca2f194fdbe053c1c45b1d49a92ca673c2b12fb290dd4aa9e`; 98 filas.
+Fuente: `docs/claims_registry.yaml`, sha256 `c9727824498049c0e6df9d045c0ac50d5497020b7e3acb1282e3a629c5105363`; 98 filas.
 
 ## 1. Matriz por categoría
 
@@ -159,4 +159,4 @@ Lo que refutaría o acotaría cada claim, tal como lo declara el registro, agrup
 | `diccionario-unidad-S-post-florencia` | hueco-declarado | — (no hay afirmación contrastable hasta que Σ̇_post y T_sellada se deriven) | results/2026-09-21_s_clock |
 | `sculptor-perfil-sigma-los` | experimento-no-ejecutado | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | hueco-declarado | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
-| `lambda-ciega-t-casc-1` | experimento-no-ejecutado | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration_draft.json |
+| `lambda-ciega-t-casc-1` | experimento-no-ejecutado | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration.json + results/2026-12-02_blind_lambda/preregistration_draft.json |

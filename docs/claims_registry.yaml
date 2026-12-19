@@ -3459,7 +3459,7 @@ claims:
     artifact: "—"
 
   - claim_id: lambda-ciega-t-casc-1
-    entity: Prueba ciega de λ (T-CASC-1 de H-CASC-1) — la cascada de habilitación de R6 con pesos de leyes que no contienen el 10, con la misma regla de letras; BORRADOR de preinscripción para la revisión del autor, sin congelar y sin corridas (PR-4 del Plan de pruebas del 29-nov; 2-dic-2026; versión del 18-dic, opción C ampliada, sha256 1fe02631…)
+    entity: Prueba ciega de λ (T-CASC-1 de H-CASC-1) — la cascada de habilitación de R6 con pesos de leyes que no contienen el 10, con la misma regla de letras; preinscripción congelada el 19-dic (3b3c7460…, acta del autor del 19-dic, §2), sin corridas (las leyes esperan otra autorización del autor; PR-4 del Plan de pruebas del 29-nov; 2-dic-2026; borrador del 18-dic, opción C ampliada, sha256 1fe02631…)
     law: "Prop. 8.1 (Ley de la Década, λ = 10 calibrado); decisión 7 del autor del 13-nov (docs/decisiones_autor_2026-11-13.md); caps. 5-6 (Cadena de Álgebras, C(d+1, 0)); Prop. H.1 (marginalidad del séxtico, [C0] = 6 − 2d); preinscripción de la ronda 2 de R6 (629cf13a…)"
     derivation: >-
       core/cascade_weight_laws.py da los repartos (V0D, V1D, V2D, V3D) de las
@@ -3508,9 +3508,9 @@ claims:
       derivación candidata de λ dentro del modelo efectivo de R6; con C en
       todas, la Década queda como postulado del Axioma 5 y la decisión 7 como
       hipótesis sin derivar
-    evidence_level: experimento sin ejecutar; borrador de preinscripción con candados y expectativa escrita antes (E13); comprobación interna (E8) de las leyes, de la regla y del instrumento (integrador independiente sobre R6)
+    evidence_level: experimento sin ejecutar; preinscripción congelada el 19-dic (3b3c7460…) con candados y expectativa escrita antes (E13); comprobación interna (E8) de las leyes, de la regla y del instrumento (integrador independiente sobre R6)
     status: experimento-no-ejecutado
-    artifact: results/2026-12-02_blind_lambda/preregistration_draft.json
+    artifact: results/2026-12-02_blind_lambda/preregistration.json + results/2026-12-02_blind_lambda/preregistration_draft.json
 
   - claim_id: rutas-de-cruce-t-conv-2
     entity: Las cuatro salidas del lema de no-cruce como brazos de una preinscripción (T-CONV-2 de H-CONV-1 y H-FLOR-1) — signo de la parte orientada que depende de S con ½μ²χ², cruce transitorio con J∇C, corriente no gradiente κΣ̇ê_E y θ_imp como control; congelada (06467813…) con la aprobación del autor del 19-dic y corrida ese día, con letra INDETERMINADO (a C «pendiente de D-4», b y c INDETERMINADO por puertas numéricas) y ningún primer cruce en la ventana (PR-2 del Plan de pruebas del 29-nov; 2-dic-2026)

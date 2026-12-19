@@ -13,6 +13,8 @@ from pathlib import Path
 
 import pytest
 
+from tests import freeze_state
+
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = REPO / "scripts" / "check_t_casc_1_readiness.py"
 ACT = REPO / "docs" / "decisiones_autor_2026-12-18.md"
@@ -44,12 +46,17 @@ def _r6_records(M, d0=0.01):
             json.loads((runs / f"d{d0}_convergencia.json").read_text(encoding="utf-8")))
 
 
-def test_still_blind_and_only_the_author_approval_is_missing_mutant_a_run(C, M, tmp_path, monkeypatch):
-    """El borrador es el de sha256 1fe02631… (18-dic), no hay corridas ni preinscripción y la ronda 2 de R6 es la congelada.
+def test_frozen_only_as_approved_and_nothing_run_mutant_a_run(C, M, tmp_path, monkeypatch):
+    """El borrador es el de sha256 1fe02631… (18-dic) y la ronda 2 de R6 es la congelada. Desde el acta del 19-dic (§2), la
+    aprobación del autor está registrada y la preinscripción puede estar congelada, pero sin ninguna corrida ni análisis.
     Mutante: una corrida en el directorio de T-CASC-1 rompe la ceguera y añade un bloqueo."""
     b = C.blindness(M)
-    assert b["draft_sha_is_expected"] and b["blind"] and b["r6_round2_prereg_ok"]
-    assert b["ready_except_author_approval"] and b["runs"] == [] and not b["prereg_frozen"]
+    assert b["draft_sha_is_expected"] and b["r6_round2_prereg_ok"] and b["runs"] == []
+    assert freeze_state.repository_problems("T-CASC-1") == []
+    if b["prereg_frozen"]:
+        assert any("ya está congelada" in x for x in b["freeze_blockers"])
+    else:
+        assert b["blind"] and b["freeze_blockers"] == []                  # aprobada: solo falta congelar
     runs = tmp_path / "runs" / "cadena"
     runs.mkdir(parents=True)
     (runs / "d0.01_base.json").write_text("{}", encoding="utf-8")
