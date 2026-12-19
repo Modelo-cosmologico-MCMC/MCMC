@@ -6,6 +6,17 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **ECV–MCV: margen, relajación y regímenes (acta del autor del 19-dic, §11).** Es posterior a R8, sin datos y sin la
+  R9. Está en `cosmology/ecv_mcv_regimes.py` y `docs/ecv_mcv_regimenes_2026-12-19.md`.
+  - **El margen de la revisión es T13.** Con K = κ·x^p, M = 1 − p + p·f_b/(1 + K) es exactamente el margen de T13
+    (ε_b = p·f_b, ε_r = p(1 − f_b)). Con p > 1, M > 0 si y solo si f_b > (p − 1)(1 + K)/p.
+  - **El ritmo.** Γ_rel/H = (Γ_e/H)(1 + K)·M coincide con la derivada del intercambio de #94 en los equilibrios.
+  - **Una transición que fija el estado.** Con K = 0.01·x^1.2, el margen cambia de signo donde f_b cruza la cota: en
+    z ≈ 2.4 con Γ_e = H₀ y en z ≈ 5.0 con 10·H₀. Es la misma condición sobre el estado, en épocas distintas.
+  - **Los tres regímenes aparecen según Γ_e/H₀.** Lento, intermedio y rápido, y con 10·H₀ cambia de régimen a lo largo
+    de la historia; no se elige ninguno.
+  - **El reservorio sellado.** Queda como candidato: su valor inicial y la interacción que fija K siguen sin derivar.
+  - **Tests.** 7 en `tests/test_ecv_mcv_regimes.py`, con mutantes.
 - **E8-B, el empalme en el cruce degenerado, revisado (acta del autor del 19-dic, §10): la acción finita no fija el
   empalme.** Corrige una conclusión de #92 (`docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`,
   `core/degenerate_matching.py`).
