@@ -6,6 +6,20 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-GEN-001G, la apertura dimensional por saturación (acta del autor del 19-dic, §8): una realización auxiliar.**
+  Está en `core/saturation_opening.py` y `docs/h_gen_001g_saturacion_2026-12-19.md`, separada de T-CASC-1.
+  - **La apertura.** La masa central reparte su energía entre crear extensión, sellar y propagarse; lo que no cabe queda
+    como tensión residual T, y la libertad nueva tiene μ² = μ₀² − g·T. Se abre con las cuatro condiciones del acta a la
+    vez: L y c_eff saturadas, dL/dS y dc/dS al 0.2 % de su ritmo inicial, J > 0 y T > umbral.
+  - **Los seis controles del acta.**
+    - Acumulación con g = 0, reabsorción, sellado del exceso y colisiones que se apagan: la libertad no se abre.
+    - El retorno: si las colisiones paran y la tensión se reabsorbe, la libertad vuelve a cerrarse, la subcrítica más
+      tarde (histéresis). Ninguna variante es irreversible sin un sello.
+  - **Frente a R6.** Si las colisiones paran cerca de la saturación, la saturación no abre y una compuerta de tipo R6 sí:
+    la saturación exige una fuente central persistente.
+  - **Resultado adverso sobre la Década.** Sale (cocientes 10.99 y 10.09) solo si las capacidades crecen un factor 10
+    por dimensión. El mecanismo traslada el diez a las capacidades; no lo deriva.
+  - **Tests.** 10 en `tests/test_saturation_opening.py`, con mutantes.
 - **E8-B, el empalme en el cruce degenerado, revisado (acta del autor del 19-dic, §10): la acción finita no fija el
   empalme.** Corrige una conclusión de #92 (`docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`,
   `core/degenerate_matching.py`).
