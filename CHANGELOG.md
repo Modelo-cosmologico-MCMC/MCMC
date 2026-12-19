@@ -24,6 +24,25 @@ estado en que afirme exactamente lo que hace»).
     queda clasificada como posterior a R8.
   - **Sin cambios.** La prioridad del autor sigue siendo E4, E6 y E7, y los tres siguen como «incompleto».
 
+- **El equilibrio ECV–MCV (18-dic, acta del autor, §6): un mismo proceso en dos sentidos, como
+  interpretación propuesta.** Investigación posterior al conocimiento de R8: sin datos, sin elegir K y sin
+  contraste; no cambia el canon ni R8.
+  - **Una misma dinámica** (`cosmology/ecv_mcv_equilibrium.py`). La relajación de un potencial da los dos
+    sentidos con tasas distintas, K = (n_M/n_E)·e^ψ, y la estabilidad es la convexidad. Pero toda K sale de
+    algún potencial: las condiciones del acta fijan la estructura, no K.
+  - **El conjunto mínimo.** Sin escala nueva, K solo depende de x = ρ_m/ρ_E: curvatura y expansión se
+    reducen a x, y las variables locales traen escalas nuevas.
+  - **T12–T16.**
+    - Tras un cero, el flujo condensa si la elasticidad ε < 1 y evapora si ε > 1.
+    - El equilibrio es estable si 1 − ε_r − ε_b·K/(1 + K) > 0.
+    - En el régimen rápido, el flujo no depende de Γ_e.
+    - Sin época preferida, se invierte una vez como mucho.
+    - El orden del acta con equilibrio estable exige que K dependa de la materia que no se convierte.
+  - **Resultados adversos.** K no se deriva. Con ε > 1, la condensación puede agotar la ECV antes de hoy.
+
+  Documento en `docs/ecv_mcv_equilibrio_2026-12-18.md`; tablas en
+  `results/2026-12-18_ecv_mcv_equilibrio/tablas.json`; 7 tests con mutantes.
+
 - **E6 y D-2 de H-BRIDGE-001E (18-dic, acta del autor, §3 y §4): soporte 0D y crecimiento relacional,
   con la D-2 como interpretación propuesta.** Investigación candidata; no cambia el canon.
   - **Método** (`core/relational_support.py`). El grafo de los registros de los colapsos, con una magnitud
