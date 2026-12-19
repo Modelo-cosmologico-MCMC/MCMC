@@ -12,6 +12,7 @@ from core import cascade_weight_laws as W
 from core.enabling_cascade import CascadeConfig, scale_law_shares
 from core.s_clock import ClockConfig
 from mcmc_ontology import constants as C
+from tests import freeze_state
 
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = REPO / "scripts" / "run_blind_lambda.py"
@@ -124,9 +125,10 @@ def test_scope_note_of_law_iii_is_in_the_document_and_not_in_the_json(M):
     assert W.laws()["marginalidad"]["weights"] == [6.0, 4.0, 2.0, 0.0] and M.ZERO_WEIGHT_READING == "C"
 
 
-def test_still_blind_nothing_frozen_nothing_run():
-    assert not (OUT / "preregistration.json").exists() and not (OUT / "runs").exists()
-    assert not (OUT / "analysis.json").exists()
+def test_frozen_only_as_approved_and_nothing_run():
+    """Acta del 19-dic, §2: congelada con la aprobación del autor y sin correr ninguna ley ciega."""
+    assert freeze_state.repository_problems("T-CASC-1") == []
+    assert not (OUT / "runs").exists() and not (OUT / "analysis.json").exists()
 
 
 def _sandbox(M, tmp_path, monkeypatch):
@@ -142,6 +144,8 @@ def _sandbox(M, tmp_path, monkeypatch):
 def test_prereg_fails_closed_and_freezes_only_the_approved_draft(M, tmp_path, monkeypatch):
     """En un directorio aparte: sin aprobación no congela; con el protocolo cambiado tampoco; una ley pendiente no se
     congela; con la aprobación del sha vigente congela una vez y no sobrescribe."""
+    repo_pre = OUT / "preregistration.json"
+    before = M._sha(repo_pre) if repo_pre.exists() else None
     out = _sandbox(M, tmp_path, monkeypatch)
     assert M.LAWS_TO_FREEZE == ("cadena", "marginalidad") and M.ZERO_WEIGHT_READING == "C"     # instrucción del 3-dic
     with pytest.raises(SystemExit, match="aprobación del autor"):
@@ -160,7 +164,7 @@ def test_prereg_fails_closed_and_freezes_only_the_approved_draft(M, tmp_path, mo
     assert frozen["approval"]["sha256"] == M._sha(M.APPROVAL) and frozen["declared"]["laws_to_freeze"] == ["cadena", "marginalidad"]
     with pytest.raises(SystemExit, match="ya está congelada"):
         M.cmd_prereg()
-    assert not (OUT / "preregistration.json").exists()                  # el del repositorio sigue sin congelar
+    assert (M._sha(repo_pre) if repo_pre.exists() else None) == before   # el del repositorio no cambia
 
 
 def test_run_and_analyze_fail_closed_without_prereg(M, tmp_path, monkeypatch):
