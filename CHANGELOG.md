@@ -6,6 +6,21 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-GEN-001H, continuación (acta de continuación del autor del 19-dic, §6): giro colectivo con movimiento interno y
+  colisiones dentro y entre poblaciones.** Comprobación interna sin datos; no entra en el canon.
+  - **El modelo** (`core/rotation_internal.py`). Cada población tiene una dispersión de velocidades, con colisiones entre
+    poblaciones con la velocidad relativa total, colisiones inelásticas dentro de cada una y calentamiento por compresión.
+    La energía total se conserva a 10⁻¹⁰.
+  - **Control.** Con ε_tr = 1 y sin dispersión es exactamente el modelo de #101: 1.23649 en la contrarrotación y 0.111783
+    en el caso mixto.
+  - **La corrotación colisiona si hay movimiento interno.** Con dispersión transforma 0.0386 y el anillo sigue ligado.
+    Que la corrotación de #101 no colisione era una consecuencia de su frecuencia de colisión.
+  - **La presión de la dispersión retrasa el colapso** de la contrarrotación (de t = 1.40 a 4.90), pero no lo evita, y lo
+    transformado al caer depende del corte.
+  - **El giro colectivo con una parte relativa** transforma por los dos canales y queda ligado.
+
+  Documento en `docs/h_gen_001h_movimiento_interno_2026-12-19.md`; 4 tests con mutantes.
+
 - **ECV–MCV: margen, relajación y regímenes (acta del autor del 19-dic, §11).** Es posterior a R8, sin datos y sin la
   R9. Está en `cosmology/ecv_mcv_regimes.py` y `docs/ecv_mcv_regimenes_2026-12-19.md`.
   - **El margen de la revisión es T13.** Con K = κ·x^p, M = 1 − p + p·f_b/(1 + K) es exactamente el margen de T13
