@@ -17,7 +17,7 @@
 
 schema_version: 1
 expediente: H-GEN-001
-base_commit: 0a734af72585feb67ca9df96b39b89f832e41af9
+base_commit: 0e9224af66bcb773ff545e3a84c20bf38233608f
 question: "¿Puede la autoatracción de la masa primordial, mediante su polarización, sus colisiones y la transformación energética con creación y sellado simultáneos, generar las condiciones necesarias para la constitución, expansión y saturación de las dimensiones?"
 
 subexpedientes:
@@ -105,12 +105,12 @@ subexpedientes:
     bridge_links: [E5]
     hypotheses: [H-CASC-1]
     author_decisions: [D-5]
-    mechanisms: [core/enabling_cascade.py, core/cascade_weight_laws.py, core/decade.py, core/nucleation.py]
+    mechanisms: [core/enabling_cascade.py, core/cascade_weight_laws.py, core/decade.py, core/nucleation.py, core/saturation_opening.py]
     history: [mcmc_ontology/constants.py]
     status: mecanismo-parcial
-    exists: "la cascada de R6 abre V1D, V2D y V3D por umbrales con pesos, con cocientes de Década; las leyes de pesos sin el 10 están en T-CASC-1, ya congelada"
-    missing: "que la apertura proceda de la saturación del régimen anterior (dL/dS → 0, dc_eff/dS → 0, J_col > 0, T_res > 0), con los controles alternativos del acta y sin tocar T-CASC-1"
-    first_step: "la realización auxiliar del acta, μ²_{d+1}(S) = μ²_{d+1,0} − g_d·T_res(S), con sus controles y frente a R6"
+    exists: "la cascada de R6 abre V1D, V2D y V3D por umbrales con pesos, con cocientes de Década; las leyes de pesos sin el 10 están en T-CASC-1, ya congelada. La realización auxiliar del acta (#99) abre una libertad nueva con μ² = μ₀² − g·T_res cuando la extensión y la propagación se saturan con la fuente activa, y pasa los seis controles; frente a R6, necesita que la fuente siga activa después de saturar. Da la Década solo si el diez está en las capacidades"
+    missing: "una derivación de μ₀², g, las capacidades y el reparto de la energía; qué hace irreversible la apertura (el modelo tiene histéresis, no irreversibilidad); y la Década sin introducir el diez"
+    first_step: "las decisiones del autor de #99: la fuente central persistente, el sello que haría irreversible la apertura y la escala de capacidad"
 
   - id: H-GEN-001H
     name: "Giro, rotación y evolución de V2D"
@@ -118,12 +118,12 @@ subexpedientes:
     bridge_links: [E5, E6]
     hypotheses: [H-CASC-1, H-DIM-1]
     author_decisions: []
-    mechanisms: [core/enabling_cascade.py]
+    mechanisms: [core/enabling_cascade.py, core/rotation_collisions.py]
     history: [mcmc_ontology/constants.py, viewer/legacy_v3_storyboard.html]
-    status: solo-cronologia
-    exists: "V2D en S₀,₁₀₀ («giro y rotación» en la cronología); el storyboard abre el plano por barrido y escribe que PP y AP «giran en sentidos opuestos», mientras su dibujo gira el par como un sólido"
-    missing: "una dinámica de rotación de la masa central y su efecto sobre la frecuencia y la intensidad de las colisiones; las seis comparaciones del acta, §9"
-    first_step: "un modelo mínimo con momento angular y colisiones que compare ausencia de rotación, corrotación y contrarrotación, sin presuponer el resultado"
+    status: mecanismo-parcial
+    exists: "V2D en S₀,₁₀₀ («giro y rotación» en la cronología); el storyboard abre el plano por barrido y escribe que PP y AP «giran en sentidos opuestos», mientras su dibujo gira el par como un sólido. Un modelo mínimo (#101) compara los casos del acta: la corrotación estabiliza y no colisiona; solo la rotación relativa transforma, y de forma transitoria; con autoatracción y sin momento angular neto, la contrarrotación colapsa"
+    missing: "una rotación relativa sostenida por la masa central (una fuente persistente), un reparto derivado de la energía transformada y la representación de PP y AP (D-2)"
+    first_step: "las decisiones del autor de #101: corrotación o contrarrotación, y la fuente que mantendría la rotación relativa"
 
   - id: H-GEN-001I
     name: "Emergencia de V3D"
