@@ -20,6 +20,20 @@ estado en que afirme exactamente lo que hace»).
     transformado, pero no evitan el colapso.
   - **Conclusión.** Una transformación sostenida exige una fuente persistente, como en la saturación (H-GEN-001G).
   - **Tests.** 8 en `tests/test_rotation_collisions.py`, con mutantes.
+- **E8-B, el empalme en el cruce degenerado, revisado (acta del autor del 19-dic, §10): la acción finita no fija el
+  empalme.** Corrige una conclusión de #92 (`docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`,
+  `core/degenerate_matching.py`).
+  - **Solo de la acción.** Queda un modo regular en cada lado, con flujo K f' → 0. El cruce tiene capacidad nula para el
+    peso |K|: la escalera logarítmica tiene energía 1/ln(1/ε) → 0. Un salto de amplitudes, A₋ ≠ A₊, es solución débil
+    de acción finita.
+  - **Con una condición adicional, A₋ = A₊.** Basta continuidad del campo, analiticidad en S o una regularización
+    neutra (z ± iε, o |K| ≥ ε con cambio de signo). Una interfaz muy aislante deja un salto finito que depende del modo,
+    A₋ = A₊·(1 + rλ²/6).
+  - **β = −1 (cos³ 2θ).** El cruce es singular irregular y, con acción finita, ningún modo lo atraviesa.
+  - **Acoplamiento fuerte.** El análisis lineal no vale en |z| < g^{2/n}/κ.
+  - **Corregido.** El documento de E8-A y E8-B y el docstring de `core/degenerate_transition.py` decían que el modo «se
+    empalma sin ambigüedad». El mapa, en E8, también se corrige.
+  - **Tests.** 10 en `tests/test_degenerate_matching.py`, con mutantes. Los de #92 no cambian: son correctos.
 - **T-CASC-1, congelada sin correr ninguna ley (acta del autor del 19-dic, §2): preinscripción `3b3c7460…`.**
   - **Congelación.** `python scripts/run_blind_lambda.py prereg` congela el borrador `1fe02631…`, regenerado idéntico,
     con la aprobación literal del autor (`docs/aprobacion_autor_t_casc_1.md`). El acta del 19-dic está en
