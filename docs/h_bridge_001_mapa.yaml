@@ -15,7 +15,7 @@
 
 schema_version: 1
 expediente: H-BRIDGE-001
-base_commit: 61e1388f931bf1fb8b67bfd42e9c120b739a8c8c
+base_commit: 1a3d1dee09c27371c93f5b17dd08ebf5165739d8
 
 nodes:
   - {id: N0, name: "unidad dual imperfecta (Mp/Ep con δ₀)"}
@@ -184,8 +184,8 @@ links:
     tests: [T-DARK-1, dia-de-bytes]
     claims: {ley-q-catalogo-r8: resultado-negativo, mcv-equilibrio-c: condicional}
     author_decisions: []
-    evidence: [results/2026-11-14_ecv_mcv_conversion/analysis.json, cosmology/ecv_mcv_direction.py, results/2026-12-17_ecv_mcv_direction/tablas.json]
-    open_prs: ["#94 (equilibrio ECV–MCV del 18-dic, posterior a R8)"]
+    evidence: [results/2026-11-14_ecv_mcv_conversion/analysis.json, cosmology/ecv_mcv_direction.py, results/2026-12-17_ecv_mcv_direction/tablas.json, cosmology/ecv_mcv_equilibrium.py, docs/ecv_mcv_equilibrio_2026-12-18.md, results/2026-12-18_ecv_mcv_equilibrio/tablas.json]
+    open_prs: []
     established: "R8: la realización Tc+E2 con ξ ∈ [0, 1] da la letra C (p = 0.0537 con 20 000 réplicas, proyección fuera de la región del 95 %); SPARC y Sculptor siguen pendientes de sus bytes"
     missing: "una realización de la conversión ECV–MCV justificada desde los principios (la forma de K no se deriva: las condiciones de equilibrio, estabilidad, potencial y balance fijan su estructura; sin escala nueva, su variable mínima es x = ρ_m/ρ_E, #94), y los contrastes galácticos (H-DARK-2, H-CRON-1)"
     next: "PR-I (SPARC y Sculptor con datos reales) como línea independiente; una ronda nueva de conversión solo tras derivar K, y clasificada como posterior a R8"

@@ -9,9 +9,9 @@ estado en que afirme exactamente lo que hace»).
 - **H-BRIDGE-001, el mapa tras el acta del 18-dic (§8, punto 8).** Cambian solo el mapa
   (`docs/h_bridge_001_mapa.yaml`) y su vista regenerada (`docs/h_bridge_001_mapa.md`). Ningún eslabón cambia de
   estado y el registro de hipótesis no se toca.
-  - **Commit de referencia.** `61e1388f…`, main tras la fusión de #93 (19-dic), con #84–#93.
-  - **PR abiertas.** Salen las ya fusionadas, #84–#93; queda #94 (E10). Los ficheros de #92 (E8) y de #93 (E4 y E6)
-    pasan a la evidencia.
+  - **Commit de referencia.** `1a3d1dee…`, main tras la fusión de #94 (19-dic), con #84–#94.
+  - **PR abiertas.** Salen las ya fusionadas, #84–#94: el mapa no cita ninguna PR abierta. Los ficheros de #92 (E8),
+    #93 (E4 y E6) y #94 (E10) pasan a la evidencia.
   - **E1.** PR-B (#83), fusionada en main el 18-dic, sale de las PR abiertas; la serie completa de T₀ pasa a lo
     establecido.
   - **E4 y E6.** Los resultados de #87 y #93 con la D-2 como interpretación propuesta: con los mecanismos conocidos,

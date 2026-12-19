@@ -4,7 +4,7 @@ Vista generada de `docs/h_bridge_001_mapa.yaml` por `scripts/check_h_bridge_001.
 exige que coincida con la regenerada y que el mapa sea válido frente a los registros. Los estados son de este
 expediente y no cambian ninguno del registro de hipótesis.
 
-Commit de referencia: `61e1388f931bf1fb8b67bfd42e9c120b739a8c8c`.
+Commit de referencia: `1a3d1dee09c27371c93f5b17dd08ebf5165739d8`.
 
 | eslabón | de → a | estado | hipótesis | pruebas | decisiones pendientes | PR abiertas |
 |---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Commit de referencia: `61e1388f931bf1fb8b67bfd42e9c120b739a8c8c`.
 | E7 | libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep) | incompleto | H-CONV-1 | T-CONV-1, T-CONV-2 | D-3, D-4 | — |
 | E8 | cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana) | condicional | H-FLOR-1 | T-CONV-2 | D-3 | — |
 | E9 | Florencia (S₁,₀₀₁ y signatura lorentziana) → tiempo físico y Ley de Cronos | condicional | H-FLOR-1, H-CRON-1 | — | — | — |
-| E10 | tiempo físico y Ley de Cronos → cosmología y estructura observables | contrastado | H-DARK-1, H-DARK-2, H-CRON-1 | T-DARK-1, dia-de-bytes | — | #94 (equilibrio ECV–MCV del 18-dic, posterior a R8) |
+| E10 | tiempo físico y Ley de Cronos → cosmología y estructura observables | contrastado | H-DARK-1, H-DARK-2, H-CRON-1 | T-DARK-1, dia-de-bytes | — | — |
 | E11 | cosmología y estructura observables → unidad dual imperfecta (Mp/Ep con δ₀) | condicional | H-VIC-1 | — | opcion-C | — |
 
 **Por estado:** derivado-bajo-hipotesis: E1, E2; condicional: E3, E5, E8, E9, E11; incompleto: E4, E6, E7; contrastado: E10.
@@ -150,7 +150,7 @@ Nombres literales del acta del 17-dic (§2); la correspondencia es de este exped
 - **Paso siguiente.** PR-I (SPARC y Sculptor con datos reales) como línea independiente; una ronda nueva de conversión solo tras derivar K, y clasificada como posterior a R8.
 - **Refutación.** Una C en SPARC con el instrumento congelado, o una ronda nueva de conversión que también dé C.
 - **Filas de claims.** `ley-q-catalogo-r8` (resultado-negativo), `mcv-equilibrio-c` (condicional).
-- **Evidencia.** `results/2026-11-14_ecv_mcv_conversion/analysis.json`, `cosmology/ecv_mcv_direction.py`, `results/2026-12-17_ecv_mcv_direction/tablas.json`.
+- **Evidencia.** `results/2026-11-14_ecv_mcv_conversion/analysis.json`, `cosmology/ecv_mcv_direction.py`, `results/2026-12-17_ecv_mcv_direction/tablas.json`, `cosmology/ecv_mcv_equilibrium.py`, `docs/ecv_mcv_equilibrio_2026-12-18.md`, `results/2026-12-18_ecv_mcv_equilibrio/tablas.json`.
 
 ## E11 · cosmología y estructura observables → unidad dual imperfecta (Mp/Ep con δ₀)
 
