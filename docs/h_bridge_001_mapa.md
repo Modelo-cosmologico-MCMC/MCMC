@@ -4,16 +4,16 @@ Vista generada de `docs/h_bridge_001_mapa.yaml` por `scripts/check_h_bridge_001.
 exige que coincida con la regenerada y que el mapa sea válido frente a los registros. Los estados son de este
 expediente y no cambian ninguno del registro de hipótesis.
 
-Commit de referencia: `625b8f1e31da7b96b5232685d549220013118b4b`.
+Commit de referencia: `61e1388f931bf1fb8b67bfd42e9c120b739a8c8c`.
 
 | eslabón | de → a | estado | hipótesis | pruebas | decisiones pendientes | PR abiertas |
 |---|---|---|---|---|---|---|
 | E1 | unidad dual imperfecta (Mp/Ep con δ₀) → Tensión Primordial T₀ | derivado-bajo-hipotesis | H-ORIG-0, H-ORIG-INT-002, H-ORIG-C4-001 | — | D-6 | — |
 | E2 | Tensión Primordial T₀ → salida de S₀ orientada hacia Mp | derivado-bajo-hipotesis | H-ORIG-1, H-ORIG-2 | T-ORIG-1 | D-1, opcion-C, D-4 | — |
 | E3 | salida de S₀ orientada hacia Mp → descarga irreversible | condicional | H-ORIG-1, H-ORIG-T3-001 | T-ORIG-3a-control-nulo | D-6 | — |
-| E4 | descarga irreversible → soporte 0D (V0D) | incompleto | H-ORIG-1, H-ORIG-3, H-ORIG-T3-001 | T-ORIG-3, T-ORIG-3a | D-2 | #93 (E6 y D-2 del 18-dic: soporte 0D y crecimiento relacional) |
+| E4 | descarga irreversible → soporte 0D (V0D) | incompleto | H-ORIG-1, H-ORIG-3, H-ORIG-T3-001 | T-ORIG-3, T-ORIG-3a | D-2 | — |
 | E5 | soporte 0D (V0D) → cascada de habilitaciones V1D–V3D | condicional | H-CASC-1 | R6-ronda-1, R6-ronda-2, T-CASC-1 | D-5 | — |
-| E6 | cascada de habilitaciones V1D–V3D → libertades dimensionales (dimensión operativa) | incompleto | H-DIM-1 | T-DIM-1 | D-2 | #93 (E6 y D-2 del 18-dic: soporte 0D y crecimiento relacional) |
+| E6 | cascada de habilitaciones V1D–V3D → libertades dimensionales (dimensión operativa) | incompleto | H-DIM-1 | T-DIM-1 | D-2 | — |
 | E7 | libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep) | incompleto | H-CONV-1 | T-CONV-1, T-CONV-2 | D-3, D-4 | — |
 | E8 | cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana) | condicional | H-FLOR-1 | T-CONV-2 | D-3 | — |
 | E9 | Florencia (S₁,₀₀₁ y signatura lorentziana) → tiempo físico y Ley de Cronos | condicional | H-FLOR-1, H-CRON-1 | — | — | — |
@@ -79,12 +79,12 @@ Nombres literales del acta del 17-dic (§2); la correspondencia es de este exped
 
 **Pregunta.** ¿Cómo se constituye el primer soporte 0D?
 
-- **Establecido.** C1c separado de C1a y C1b en el registro; ninguna realización produce incidencia sin escribirla en su definición. Con la D-2 como interpretación propuesta (acta del 18-dic, §3: PP y AP, dos estados internos de una misma unidad), el primer colapso deja dos configuraciones incidentes y la sucesión de R6, un soporte conexo (#93, sin fusionar).
+- **Establecido.** C1c separado de C1a y C1b en el registro; ninguna realización produce incidencia sin escribirla en su definición. Con la D-2 como interpretación propuesta (acta del 18-dic, §3: PP y AP, dos estados internos de una misma unidad), el primer colapso deja dos configuraciones incidentes y la sucesión de R6, un soporte conexo (#93, en main desde el 19-dic).
 - **Falta.** Que el autor confirme o corrija la D-2 (hoy, interpretación propuesta), un registro persistente de cada colapso (la individualidad depende de E3) y una incidencia que no se escriba en la definición del soporte.
 - **Paso siguiente.** La decisión del autor sobre la D-2 a la vista de #93; después, una realización de C1c con registro intrínseco.
 - **Refutación.** Que la incidencia solo aparezca cuando se escribe en la definición del soporte.
 - **Filas de claims.** —.
-- **Evidencia.** `docs/hypotheses_registry.yaml`.
+- **Evidencia.** `docs/hypotheses_registry.yaml`, `core/relational_support.py`, `docs/h_bridge_001e_e6_soporte_0d_2026-12-18.md`.
 
 ## E5 · soporte 0D (V0D) → cascada de habilitaciones V1D–V3D
 
@@ -101,12 +101,12 @@ Nombres literales del acta del 17-dic (§2); la correspondencia es de este exped
 
 **Pregunta.** ¿Qué hace que una habilitación sea una libertad dimensional y no solo una amplitud nueva?
 
-- **Establecido.** Un criterio operativo candidato, la meseta extensiva de la dimensión espectral d_s = 2σ⟨λ⟩_σ (#87): las redes lo cumplen y los espacios finitos de modos y de estados internos no. Con la D-2 como interpretación propuesta, los mecanismos conocidos dan como mucho una dimensión (la sucesión) y ninguna regla simétrica entre unidades da extensión: toda distancia es O(log² N) (#93, sin fusionar).
+- **Establecido.** Un criterio operativo candidato, la meseta extensiva de la dimensión espectral d_s = 2σ⟨λ⟩_σ (#87): las redes lo cumplen y los espacios finitos de modos y de estados internos no. Con la D-2 como interpretación propuesta, los mecanismos conocidos dan como mucho una dimensión (la sucesión) y ninguna regla simétrica entre unidades da extensión: toda distancia es O(log² N) (#93, en main desde el 19-dic).
 - **Falta.** Una regla del MCMC que genere, sin darla de entrada, una relación entre unidades con grado acotado y crecimiento r^d con d > 1.
 - **Paso siguiente.** La decisión del autor sobre el origen de esa relación (#93): el orden de los colapsos, una regla local nueva u otra.
 - **Refutación.** Que toda regla admisible del MCMC sea simétrica entre unidades o solo produzca la cadena, o una d_s que solo cambie con un operador elegido a mano.
 - **Filas de claims.** —.
-- **Evidencia.** `docs/hypotheses_registry.yaml`, `core/operational_dimension.py`, `docs/h_bridge_001e_dimension_operativa_2026-12-17.md`.
+- **Evidencia.** `docs/hypotheses_registry.yaml`, `core/operational_dimension.py`, `docs/h_bridge_001e_dimension_operativa_2026-12-17.md`, `core/relational_support.py`, `docs/h_bridge_001e_e6_soporte_0d_2026-12-18.md`.
 
 ## E7 · libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep)
 

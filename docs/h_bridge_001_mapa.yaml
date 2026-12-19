@@ -15,7 +15,7 @@
 
 schema_version: 1
 expediente: H-BRIDGE-001
-base_commit: 625b8f1e31da7b96b5232685d549220013118b4b
+base_commit: 61e1388f931bf1fb8b67bfd42e9c120b739a8c8c
 
 nodes:
   - {id: N0, name: "unidad dual imperfecta (Mp/Ep con δ₀)"}
@@ -88,9 +88,9 @@ links:
     tests: [T-ORIG-3, T-ORIG-3a]
     claims: {}
     author_decisions: [D-2]
-    evidence: [docs/hypotheses_registry.yaml]
-    open_prs: ["#93 (E6 y D-2 del 18-dic: soporte 0D y crecimiento relacional)"]
-    established: "C1c separado de C1a y C1b en el registro; ninguna realización produce incidencia sin escribirla en su definición. Con la D-2 como interpretación propuesta (acta del 18-dic, §3: PP y AP, dos estados internos de una misma unidad), el primer colapso deja dos configuraciones incidentes y la sucesión de R6, un soporte conexo (#93, sin fusionar)"
+    evidence: [docs/hypotheses_registry.yaml, core/relational_support.py, docs/h_bridge_001e_e6_soporte_0d_2026-12-18.md]
+    open_prs: []
+    established: "C1c separado de C1a y C1b en el registro; ninguna realización produce incidencia sin escribirla en su definición. Con la D-2 como interpretación propuesta (acta del 18-dic, §3: PP y AP, dos estados internos de una misma unidad), el primer colapso deja dos configuraciones incidentes y la sucesión de R6, un soporte conexo (#93, en main desde el 19-dic)"
     missing: "que el autor confirme o corrija la D-2 (hoy, interpretación propuesta), un registro persistente de cada colapso (la individualidad depende de E3) y una incidencia que no se escriba en la definición del soporte"
     next: "la decisión del autor sobre la D-2 a la vista de #93; después, una realización de C1c con registro intrínseco"
     refutation: "que la incidencia solo aparezca cuando se escribe en la definición del soporte"
@@ -120,9 +120,9 @@ links:
     tests: [T-DIM-1]
     claims: {}
     author_decisions: [D-2]
-    evidence: [docs/hypotheses_registry.yaml, core/operational_dimension.py, docs/h_bridge_001e_dimension_operativa_2026-12-17.md]
-    open_prs: ["#93 (E6 y D-2 del 18-dic: soporte 0D y crecimiento relacional)"]
-    established: "un criterio operativo candidato, la meseta extensiva de la dimensión espectral d_s = 2σ⟨λ⟩_σ (#87): las redes lo cumplen y los espacios finitos de modos y de estados internos no. Con la D-2 como interpretación propuesta, los mecanismos conocidos dan como mucho una dimensión (la sucesión) y ninguna regla simétrica entre unidades da extensión: toda distancia es O(log² N) (#93, sin fusionar)"
+    evidence: [docs/hypotheses_registry.yaml, core/operational_dimension.py, docs/h_bridge_001e_dimension_operativa_2026-12-17.md, core/relational_support.py, docs/h_bridge_001e_e6_soporte_0d_2026-12-18.md]
+    open_prs: []
+    established: "un criterio operativo candidato, la meseta extensiva de la dimensión espectral d_s = 2σ⟨λ⟩_σ (#87): las redes lo cumplen y los espacios finitos de modos y de estados internos no. Con la D-2 como interpretación propuesta, los mecanismos conocidos dan como mucho una dimensión (la sucesión) y ninguna regla simétrica entre unidades da extensión: toda distancia es O(log² N) (#93, en main desde el 19-dic)"
     missing: "una regla del MCMC que genere, sin darla de entrada, una relación entre unidades con grado acotado y crecimiento r^d con d > 1"
     next: "la decisión del autor sobre el origen de esa relación (#93): el orden de los colapsos, una regla local nueva u otra"
     refutation: "que toda regla admisible del MCMC sea simétrica entre unidades o solo produzca la cadena, o una d_s que solo cambie con un operador elegido a mano"
