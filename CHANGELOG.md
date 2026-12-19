@@ -16,8 +16,12 @@ estado en que afirme exactamente lo que hace»).
     - el `max_steps` agotado de b es una circulación estacionaria (S se queda en 0.998873 y el trabajo crece con los
       pasos);
     - la divergencia de c es de la dinámica (el mismo σ con h, h/2, h/8 y h/16).
-  - **El plan de la ronda completa** y lo que falta (integradores independientes para los términos no gradientes) está en
-    el documento.
+  - **La ronda completa, con las 73 configuraciones:**
+    - 46 de b son circulaciones estacionarias y 22 de c, divergencias de la dinámica;
+    - 4 quedan resueltas y 1 a falta de un paso más fino;
+    - ningún primer cruce cae en la ventana.
+    - Solo 5 de las 73 tenían un problema numérico. Lo que falta, los integradores independientes para los términos no
+      gradientes, está en el documento.
 
   Documento en `docs/t_conv_2_r2_plan_2026-12-19.md`; guion en `scripts/t_conv_2_r2_pilot.py`; 3 tests con mutantes.
 

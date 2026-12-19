@@ -71,7 +71,7 @@ def run_one(arm: str, delta0: float, scale: float, step_factor: float, max_steps
             "work_over_T0": float(ex["tension"]["work_over_T0"])}
 
 
-def reading(case: dict) -> dict:
+def reading(case: dict, unresolved_label: str = "sin resolver en el piloto") -> dict:
     """Lectura sin letra de la escalera de una configuración."""
     rows = case["runs"]
     valid = [r for r in rows if r["finished"] and not r["diverged"] and r["identity_passes"]]
@@ -92,7 +92,7 @@ def reading(case: dict) -> dict:
         verdict = ("no termina con ningún presupuesto: S se queda en el mismo valor por debajo de la parada y el trabajo "
                    "crece con los pasos (circulación estacionaria)")
     else:
-        verdict = "sin resolver en el piloto"
+        verdict = unresolved_label
     return {"verdict": verdict, "valid_runs": len(valid), "S_first_up_converged": converged, "stalled": stalled,
             "S_first_up_last": ups[-1] if ups else None,
             "in_window": (ups[-1] is not None and 0.95 <= ups[-1] <= 1.05) if ups else False}
