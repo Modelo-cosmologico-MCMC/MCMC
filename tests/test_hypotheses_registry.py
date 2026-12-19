@@ -3,6 +3,7 @@ autor, reglas de actualización y vista sin divergencia. Cada regla se comprueba
 fallar."""
 
 import copy
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -43,7 +44,9 @@ def test_starting_states_are_those_of_the_29nov_report(reg):
                              "computacion": "implementada", "empiria": "sin contrastar"}
     assert s["H-CASC-1"]["matematica"] == "condicional" and _row(reg, "H-CASC-1")["status"]["matematica"]["detalle"] == "Condicional: λ = 10 calibrado"
     assert s["H-DARK-2"]["fisica"] == "equivalente" and s["H-CRON-1"]["ontologia"] == "condicional"
-    assert all(v["empiria"] == "sin contrastar" for v in s.values())                 # nada propio contrastado aún
+    # nada propio contrastado aún, salvo la predicción de R8 que el autor aceptó como incumplida el 16-dic
+    assert all(v["empiria"] == "sin contrastar" for k, v in s.items() if k != "H-DARK-1")
+    assert s["H-DARK-1"]["empiria"] == "excluida"
 
 
 def test_author_texts_are_literal_or_declared_pending(reg):
@@ -160,20 +163,34 @@ def test_r6_letters_are_proposed_as_history_only(reg):
     assert r2["history_entry"]["effect"] == "sin cambio de estado"
 
 
-def test_r8_letter_is_proposed_and_not_applied(reg):
-    """La letra de R8 (corrida del 6-dic) solo se propone: el estado de H-DARK-1 y su history no cambian hasta que el
-    autor acepte la propuesta en un commit aparte."""
+def test_r8_letter_is_accepted_with_limited_scope(reg):
+    """La letra C de R8 la aceptó el autor el 16-dic con alcance limitado (docs/decisiones_autor_2026-12-16.md, §2.2):
+    «excluida» vale solo para la predicción conjunta de R8 en su dominio; la fila se divide en 1a–1d y la evidencia se
+    cuenta una vez (1d). Mutantes: un detalle sin el límite, un acta con otro sha256 o un 1a excluido."""
     f = REPO / "results" / "2026-11-14_ecv_mcv_conversion" / "analysis.json"
     if not f.exists():
         pytest.skip("R8 sin análisis")
     letter = json.loads(f.read_text(encoding="utf-8"))["letter"]
-    props = [p for p in U.propose(reg) if p["test_id"] == "T-DARK-1"]
-    assert len(props) == 1 and props[0]["hypothesis_id"] == "H-DARK-1" and props[0]["letter"] == letter
-    want = {"A": {"empiria": {"de": "sin contrastar", "a": "favorecida"}},
-            "C": {"empiria": {"de": "sin contrastar", "a": "excluida"}}}.get(letter, {})
-    assert props[0]["changes"] == want
+    assert letter == "C"
+    assert [p for p in U.propose(reg) if p["test_id"] == "T-DARK-1"] == []          # ya registrada en history
     h = _row(reg, "H-DARK-1")
-    assert h["status"]["empiria"]["estado"] == "sin contrastar" and h["history"] == []
+    assert h["status"]["empiria"]["estado"] == "excluida"
+    det = h["status"]["empiria"]["detalle"]
+    assert "Excluida solo la predicción conjunta" in det and "No es una exclusión estadística general" in det
+    (e,) = h["history"]
+    assert (e["test_id"], e["letter"], e["effect"]) == ("T-DARK-1", "C", "cambia empiria")
+    assert e["prereg_sha256"] == h["tests"][0]["prereg_sha256"]
+    acta = REPO / e["acta"]
+    assert hashlib.sha256(acta.read_bytes()).hexdigest() == e["acta_sha256"]
+    literal = ("La predicción específica de que el mecanismo de contacto Tc+E2, con ξ ∈ [0,1], mejora significativamente al "
+               "control Q = 0 y alcanza la región de compatibilidad cosmológica exigida ha quedado incumplida bajo las "
+               "condiciones preinscritas de R8. La hipótesis ontológica general de conversión ECV–MCV permanece abierta.")
+    assert literal in acta.read_text(encoding="utf-8")
+    c = h["components"]
+    assert set(c) == {"1a", "1b", "1c", "1d"}
+    emp = {k: v["status"]["empiria"]["estado"] for k, v in c.items()}
+    assert emp == {"1a": "sin contrastar", "1b": "sin contrastar", "1c": "sin contrastar", "1d": "excluida"}
+    assert sum(v == "excluida" for v in emp.values()) == 1                          # la evidencia de R8, una sola vez
 
 
 def test_update_rules_on_a_synthetic_result(reg, tmp_path):
@@ -185,7 +202,9 @@ def test_update_rules_on_a_synthetic_result(reg, tmp_path):
     rd.mkdir(parents=True)
     (rd / "preregistration.json").write_text("{}", encoding="utf-8")
     r = copy.deepcopy(reg)
-    t = _row(r, "H-DARK-1")["tests"][0]
+    h = _row(r, "H-DARK-1")
+    h["status"]["empiria"]["estado"], h["history"] = "sin contrastar", []         # las reglas, no el estado aceptado
+    t = h["tests"][0]
     t["results_dir"] = "results/x"
     for letter, want in (("A", {"empiria": {"de": "sin contrastar", "a": "favorecida"}}),
                          ("C", {"empiria": {"de": "sin contrastar", "a": "excluida"}}), ("B", {}), ("INDETERMINADO", {})):

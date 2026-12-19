@@ -4,7 +4,7 @@
 
 Supuestos, derivaciones completadas, calibraciones, falsadores y huecos, en una página. Cada celda se genera desde el registro canónico (`docs/claims_registry.yaml`) y la tabla de puentes del diccionario (`docs/diccionario_puentes.md`): lo que se muestra es el registro, no una narrativa. Los estatutos siguen la fe de erratas epistemológica FE-08-2026: «interno» es una comprobación interna superada (E8), nunca demostración física.
 
-Fuente: `docs/claims_registry.yaml`, sha256 `78ee1bbc01e1c648cb926161cd894d58111bda21aa0bf642d75addad8b6211c0`; 98 filas.
+Fuente: `docs/claims_registry.yaml`, sha256 `de09797883278f70f08d0de73aadd354d1f7c7e17eb65663b9501d8c8a90b096`; 98 filas.
 
 ## 1. Matriz por categoría
 
@@ -159,4 +159,4 @@ Lo que refutaría o acotaría cada claim, tal como lo declara el registro, agrup
 | `sculptor-perfil-sigma-los` | experimento-no-ejecutado | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | hueco-declarado | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
 | `lambda-ciega-t-casc-1` | experimento-no-ejecutado | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration_draft.json |
-| `rutas-de-cruce-t-conv-2` | experimento-no-ejecutado | la propia prueba, tras congelar. A en b o c daría a H-CONV-1 un mecanismo y fijaría κ; C o B en ambos deja la Prop. 3.5 para la D-3 («se acerca con residuo» o definición) | results/2026-12-02_crossing_routes/preregistration_draft.json |
+| `rutas-de-cruce-t-conv-2` | experimento-no-ejecutado | la propia prueba, tras congelar. A en b o c daría a H-CONV-1 un mecanismo y fijaría κ; C o B en ambos deja la Prop. 3.5 para la D-3 («se acerca con residuo» o definición) | results/2026-12-02_crossing_routes/preregistration_draft.json + results/2026-12-02_crossing_routes/pre_freeze_integrator_check.json |

@@ -10,6 +10,8 @@ el tercer gatillo (oráculo: 0.9916) y 0.7737 para la media habilitación de V2D
 """
 
 import dataclasses
+import math
+import sys
 
 import numpy as np
 import pytest
@@ -256,6 +258,30 @@ def test_log_representation_carries_a_seed_the_float_cannot():
     assert _events(log)["gatillo_2"]["S"] == pytest.approx(_events(lin)["gatillo_2"]["S"], abs=1e-6)
     with pytest.raises(ValueError):
         CascadeClock(CascadeConfig(amplitude_representation="cuadrática"))
+
+
+def test_amplitude_floor_records_the_minimum_of_ln_q_in_both_representations():
+    """Control de subdesbordamiento (acta del autor del 18-dic, §2): el núcleo registra el mínimo de ln q̂_k de cada
+    dirección sembrada. En el juguete del modo de fallo de la ronda 1, la representación lineal se queda en el suelo de
+    los subnormales (ln ≈ −743.7, junto a ln 4.9e-324 = −744.4) sin llegar a cero, y la logarítmica registra el suelo
+    verdadero (ln ≈ −810.7); las dos lo marcan por debajo del menor flotante normal (ln ≈ −708.4). Una dirección sin
+    sembrar no tiene suelo. Mutante: con la semilla de q_2 en 1e-6 ninguna dirección baja del menor normal."""
+    kw = {"clock_kwargs": RADIAL, "shares": (0.009, 0.09, 1.174, 0.001), "seeds": (1e-6, 1e-60, 1e-6), "max_sigma_hat": 6.0}
+    lin, log = run_cascade(0.01, **kw), run_cascade(0.01, amplitude_representation="log", **kw)
+    ln_normal_min = math.log(sys.float_info.min)
+    for r in (lin, log):
+        fl = r["amplitude_floor"]
+        assert [f["mode"] for f in fl] == [1, 2, 3] and all(f["seeded"] and not f["reached_zero"] for f in fl)
+        assert [f["below_normal_float"] for f in fl] == [False, True, False]
+        assert fl[1]["ln_q_min"] < ln_normal_min
+    assert lin["amplitude_floor"][1]["ln_q_min"] == pytest.approx(-743.75, abs=0.05)
+    assert log["amplitude_floor"][1]["ln_q_min"] == pytest.approx(-810.69, abs=0.05)
+    assert log["amplitude_floor"][0]["ln_q_min"] == pytest.approx(lin["amplitude_floor"][0]["ln_q_min"], abs=1e-6)
+    mutant = run_cascade(0.01, amplitude_representation="log", **{**kw, "seeds": (1e-6, 1e-6, 1e-6)})
+    assert not any(f["below_normal_float"] for f in mutant["amplitude_floor"])
+    broken = run_cascade(0.01, clock_kwargs=RADIAL, amplitude_representation="log", seeds=(0.0, 1e-6, 1e-6), max_sigma_hat=2.0)
+    assert broken["amplitude_floor"][0] == {"mode": 1, "seeded": False, "ln_q_min": None, "reached_zero": False,
+                                            "below_normal_float": False}
 
 
 def test_letter_rule():

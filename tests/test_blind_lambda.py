@@ -118,7 +118,9 @@ def test_scope_note_of_law_iii_is_in_the_document_and_not_in_the_json(M):
     assert f"añadir nota matemática: {note}" in M.ORDER_5DIC.read_text(encoding="utf-8")
     assert note in (OUT / "preregistration_draft.md").read_text(encoding="utf-8")
     assert "NO C0=0" not in (OUT / "preregistration_draft.json").read_text(encoding="utf-8")
-    assert M._sha(OUT / "preregistration_draft.json") == "5a277fe0c0fd3b77f025f83f6aeca414c4ea8dbd06cc9e290a74273a64df785e"
+    # el borrador del 18-dic (opción C ampliada); el anterior, 5a277fe0…, queda en el historial del borrador
+    assert M._sha(OUT / "preregistration_draft.json") == "1fe02631e4fe315f6f21f6c22332795937dc24026987bdee819590c72e023303"
+    assert "5a277fe0c0fd3b77f025f83f6aeca414c4ea8dbd06cc9e290a74273a64df785e" in [h["sha256"] for h in M.DRAFT_HISTORY]
     assert W.laws()["marginalidad"]["weights"] == [6.0, 4.0, 2.0, 0.0] and M.ZERO_WEIGHT_READING == "C"
 
 

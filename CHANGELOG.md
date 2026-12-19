@@ -6,6 +6,213 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **E8-A y E8-B de H-BRIDGE-001H (18-dic, acta del autor, §5): origen de la rigidez B y régimen
+  degenerado, con B como hipótesis de trabajo.** Investigación candidata; no cambia el canon.
+  - **E8-A** (`core/florencia_rigidity.py`). Con Z2 × Z2 y la imparidad bajo la reflexión dual, B es la
+    única rigidez admisible de grado ≤ 4. Desde grado 6 hay una familia, cos 2θ·(1 + β sin² 2θ), que
+    cambia de tipo una sola vez si β ≥ −1, y su pendiente en el cruce, −2(1 + β), la distingue.
+  - **Las fuentes del acta.** Ninguna de las que el repositorio define deriva B. El término cinético
+    del repositorio es isótropo. El hessiano del Basal no depende de θ. La inclinación da otra forma,
+    cos θ − sin θ, con el mismo cero. No hay término en S del Campo de Adrián.
+  - **E8-B** (`core/degenerate_transition.py`). En el cruce, el operador de la acción es de tipo
+    Keldysh. El modo de acción finita es único, entero en z (I₀ | J₀) y estable bajo continuación. Sin
+    la forma de divergencia, el empalme es ambiguo.
+  - **Advertencias.** Con acoplos de coeficiente fijo, el acoplo canónico diverge como |K|^{−n/2}. En
+    ρ = 0, toda extensión continua e impar de B vale 0.
+  - **Pendientes.** E8-C y E8-D quedan sin hacer; E8-D depende de T-CONV-2.
+
+  Documento en `docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md`; 11 tests con mutantes.
+
+- **T-CONV-2, revisión del 18-dic (hallazgo del revisor): borrador `b866b736…`, sin congelar y
+  sin correr ningún brazo.** Sustituye a `f068611b…`, que queda en su historia. El acta, con los
+  pasajes literales del mensaje del 18-dic, está en `docs/decisiones_autor_2026-12-18.md`.
+  - **Hallazgo.** El control de cruces entre muestras omitía el tramo inmediatamente anterior al
+    primer cruce detectado. Con el ejemplo del revisor (0.9510 con h, 0.9504 con h/2, 0.94875 con
+    h/4), la regla del 17-dic daba `estable_h2` dentro de la ventana sin pedir h/4.
+  - **Corrección.** El tramo cuenta en el riesgo de h/2. En h/4, la última resolución, su riesgo
+    residual bloquea solo si un borde de la ventana cae en su rango. Exigirlo siempre dejaría
+    INDETERMINADO a la mitad de las celdas lisas que llegan a h/4.
+  - **Sensibilidad sin letra.** «Mismo lado, cerca del borde», la limitación que señala la
+    revisión de ChatGPT, se publica por celda y no es puerta.
+  - **Congelación.** La aprobación transmitida para `f068611b…` no se usa: exige que el borrador
+    regenerado coincida con esa huella y el corregido es otro. Congelar espera la aprobación del
+    autor citando `b866b736…`.
+  - **Documentación y tests.** `docs/t_conv_2_revision_2026-12-18.md` y
+    `tests/test_crossing_pre_crossing.py`, con mutantes.
+
+- **T-CONV-2, revisión final del 17-dic (decisión del autor): borrador `f068611b…`, sin congelar
+  y sin correr ningún brazo.** Sustituye a `0b1a79b2…`, que queda en su historia; el acta está
+  en `docs/decisiones_autor_2026-12-17.md`.
+  - **Puertas.** Las dos del 16-dic son vinculantes y se aplican a todas las configuraciones, que
+    se repiten con h/2 también si no cruzan.
+  - **Clasificación.** Si el primer cruce cambia de clase respecto de la ventana por cualquiera
+    de los dos extremos, decide h/4, que debe quedar separado del borde según el error estimado.
+  - **Cruces entre muestras.** El reloj registra cada cinco pasos; h/4 se corre cuando h/2 tiene
+    riesgo. Las apariciones y desapariciones se registran aparte.
+  - **Validez.** Cada corrida refinada pasa sus propias comprobaciones.
+  - **Siete niveles de resultado.** Se publican sin letra; tres no son medibles en este
+    instrumento.
+  - **Integradores independientes.** RK45, DOP853, Radau y BDF reproducen el reloj por defecto por
+    debajo de 1e-6, sin rigidez (`scripts/check_crossing_integrators.py`).
+  - **Limitación declarada.** Una excursión sintética más estrecha que el muestreo la ve la
+    detección de eventos y no el detector por muestras.
+  - **Documentación y tests.** `docs/t_conv_2_revision_final_2026-12-17.md` y
+    `tests/test_crossing_resolution.py`, con mutantes.
+
+- **PR-C del bloque P0 (H-GLOBAL-001, 16-dic): revisión del borrador de T-CONV-2,
+  sin congelar y sin correr ningún brazo.** Borrador nuevo `0b1a79b2…` (sustituye a
+  `540f624a…`, que queda registrado en él). Añade seis diagnósticos sin letra por corrida
+  (existencia con un detector independiente por el signo de χ, monotonía angular y del
+  reloj, persistencia del lado de Ep, tensiones completa, cúbica, de trabajo y residual,
+  y clasificación de Florencia), dos puertas numéricas que solo llevan a INDETERMINADO
+  (acuerdo de detectores y refinamiento del paso) y oráculos previos a congelar en el
+  reloj por defecto (sin cruce en los tres δ₀; J = 0 y κ̂ = 0 idénticos al reloj por
+  defecto; paso/2 mueve el S final 5.7e-6 como mucho). Pregunta, brazos, mallas,
+  ventana y letras no cambian. Congelar exige la aprobación del autor citando el sha256
+  nuevo (`docs/t_conv_2_revision_2026-12-16.md`).
+
+- **T-CASC-1, borrador nuevo del 18-dic (opción C ampliada del acta del autor, §2): sha256
+  `1fe02631…`, sin congelar y sin correr ninguna ley.** El anterior, `5a277fe0…`, no llegó a aprobarse.
+  - **La regla.** La de R6 se copia byte a byte.
+  - **Las puertas nuevas.** Solo pueden dar INDETERMINADO. Comprueban la validez de la refinada,
+    los mismos colapsos y eventos en el mismo orden, la misma clasificación, los cocientes estables
+    a 10⁻⁴ y a dos errores de los bordes de [7, 14], el suelo de ln q̂_k, y la corrida en
+    amplitudes frente a la logarítmica donde aquella es utilizable.
+  - **Los brazos nuevos.** `amplitudes_lineales` siempre; `convergencia_h4` solo si hay ambigüedad.
+    Un cambio de clase da INDETERMINADO.
+  - **Requisito para congelar.** El integrador independiente sobre las corridas públicas de R6
+    (`scripts/check_t_casc_1_integrator.py`; DOP853 y RK45; sha256 `d1255cfe…`). Reproduce sus S de
+    gatillo a ≤ 2.3·10⁻⁶ y su lectura.
+  - **El núcleo.** Solo registra `amplitude_floor`. Su salida es idéntica bit a bit a la del núcleo
+    de la ronda 2.
+  - **R6 rehecha con el λ del canon.** Cinco corridas son idénticas bit a bit; las otras cuatro
+    difieren a lo sumo 1.42 ulp, por el entorno de aritmética. Con las puertas nuevas, las letras de
+    R6 siguen siendo A, A, A.
+
+  Diferencias y cobertura de los ocho puntos del acta en `docs/t_casc_1_revision_2026-12-18.md`;
+  25 tests nuevos con mutantes.
+
+- **T-CASC-1, preparación para congelar sin alterar su carácter ciego (17-dic).** Solo lectura: el
+  borrador sigue en sha256 `5a277fe0…` y ninguna ley se ha corrido.
+  - **Ceguera.** `scripts/check_t_casc_1_readiness.py` comprueba que no hay corridas ni preinscripción,
+    que el borrador se regenera igual y que la ronda 2 de R6 es la congelada. Lo único que falta
+    para congelar es la aprobación del autor.
+  - **Frente a la revisión del 17-dic de T-CONV-2.** La regla de R6, que T-CASC-1 hereda sin tocar,
+    no comprueba la estabilidad de la clasificación en los bordes de [7, 14] ni la validez de la
+    corrida refinada, y no hay integrador independiente. Los tests muestran las dos primeras lagunas
+    con ejemplos.
+  - **Auditoría de R6 (pública).** Las corridas refinadas pasan sus propias puertas, clasifican igual
+    y los cocientes quedan a ≥ 19 % de los bordes, con errores ≤ 1.5·10⁻⁶.
+  - **Opciones para el autor.** (a) Congelar tal cual; (b) añadir dos puertas que solo dan
+    INDETERMINADO, con un sha256 nuevo; (c) un integrador independiente sobre los brazos de R6.
+
+  Documento en `docs/t_casc_1_preparacion_2026-12-17.md`; 5 tests con mutantes.
+
+- **ECV–MCV, opción C (17-dic): cuándo condensa y cuándo evapora la MCV, y qué cambio de signo
+  decide el cruce de w = −1. Derivación sin datos y sin ley Q elegida.**
+  `cosmology/ecv_mcv_direction.py` deriva la identidad de PR-A de nuevo y la estudia con una
+  plantilla de equilibrio detallado, Q = Γ_e·ρ_E·(K − r).
+  - **Flujo frente a conversión acumulada.** El cruce de w = −1 lo decide el signo de la conversión
+    acumulada (T3). El cambio de signo del flujo es necesario (T4), pero no suficiente (T5).
+  - **Sentido del flujo (T7).** En un cero del flujo, r se diluye como la materia. El flujo pasa a
+    condensación si d ln K/du < 3 y a evaporación si es mayor. Con K constante, el único cruce
+    posible es de fantasma a quintaesencia.
+  - **Dependencias (T8).** La tabla cubre K ∝ (1 + z)^p, H^p, R^p y ρ_m^p, y la activación en
+    halos. Una evaporación activada en halos solo invierte el flujo medio mientras los halos del
+    umbral son raros (ν ≳ 1.5).
+  - **Régimen lento (T10) y coste de la evaporación temprana (T11).** La región «el flujo cambia y
+    w no cruza» es r_0 < K < K_c. La ECV creada por evaporación crece como (1 + z_ini)^{3/2}.
+  - **Lo que no se deriva.** Si condensación y evaporación son un solo proceso y de qué depende K
+    quedan para el autor. Cualquier ley que saliera de aquí sería una ronda posterior a R8.
+
+  Documento en `docs/ecv_mcv_direccion_opcion_c_2026-12-17.md`; 11 tests con mutantes; tablas en
+  `results/2026-12-17_ecv_mcv_direction/tablas.json`.
+
+- **E8 de H-BRIDGE-001 (H-BRIDGE-001H, 17-dic): el tipo del operador de perturbaciones frente al
+  cruce, con dos formalizaciones candidatas y sin cambiar ningún estado.** `core/signature_symbol.py`
+  da la rigidez en S de los modos (n, n⊥).
+  - **El coeficiente escalar ⟨γ_S⟩/ρ² (B).** Cambia de tipo exactamente en θ = π/4: elíptico,
+    degenerado, hiperbólico. Después del cruce tiene una sola dirección temporal, la firma de
+    `florencia_rotation`, y cumple el Lema 5.2.
+  - **La métrica dual η = diag(+1, −1) en el espacio de campos (A).** Es mixta para todo θ ≠ π/4 y
+    viola el Lema 5.2: el repositorio la descarta.
+  - **Trayectorias.** Un cruce transitorio abre una ventana hiperbólica que se cierra; uno
+    persistente la deja abierta.
+  - **Lo que no se deriva.** B queda como identificación candidata, reservada al autor porque toca
+    el significado de S y del tiempo.
+
+  Documento en `docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md`; 4 tests con mutantes.
+
+- **E6 de H-BRIDGE-001 (H-BRIDGE-001E, 17-dic): un criterio operativo de dimensión, candidato
+  y sin cambiar ningún estado.** `core/operational_dimension.py` calcula la dimensión espectral
+  d_s(σ) = 2σ⟨λ⟩_σ de forma exacta. Una estructura tiene d dimensiones si da una meseta
+  d_s ≈ d que se ensancha con el número de sitios.
+  - **Redes.** Las de 1, 2 y 3 dimensiones lo cumplen; en 3D, hasta 1.5 décadas con 262 144
+    sitios.
+  - **Espacios finitos de modos.** No lo cumplen. Es el caso de la cascada, que habilita
+    amplitudes.
+  - **Estados internos binarios.** Dan un pico 0.557·d: cuentan direcciones internas, pero no
+    escalan.
+
+  Consecuencia: una dimensión espacial exige un soporte que crezca en número de sitios, lo que
+  vincula E6 con E4 y con la D-2. Documento en `docs/h_bridge_001e_dimension_operativa_2026-12-17.md`;
+  7 tests con mutantes.
+
+- **H-BRIDGE-001 con la guía del autor (17-dic): subexpedientes A–J y prioridad de E4, E6 y E7.**
+  El acta es `docs/decisiones_autor_2026-12-17.md`, sha256 `6e3b1c00…`, con copia idéntica a la
+  de la rama de T-CONV-2.
+  - **El mapa.** Lleva los diez subexpedientes con sus nombres literales y su correspondencia
+    con los eslabones (A→E1, B→E2, C→E3, D→E4, E→E6, F→E5, G→E7, H→E8, I→E9, J→E11). E10 se
+    declara fuera: lo cubren la línea observacional y la derivación ECV–MCV de la opción C.
+  - **El validador.** Comprueba que A–J son los del acta, que cada eslabón queda cubierto o
+    declarado fuera y que las prioridades del autor son eslabones incompletos. Lo prueban cinco
+    mutantes nuevos.
+  - **El expediente.** Recoge la tabla y el orden de trabajo autorizado: T-CONV-2, integrador,
+    este expediente, E6, E8, ECV–MCV y T-CASC-1.
+
+- **H-BRIDGE-001 abierto (17-dic): la cadena de la unidad dual a la
+  cosmología como once eslabones comprobables, sin congelar nada ni
+  cambiar ningún estado.** Lo autorizó el autor el 16-dic
+  (`docs/decisiones_autor_2026-12-16.md`, sha256 `fbc320b4…`; copia
+  idéntica a la de las ramas del bloque P0).
+  - **El expediente.** `docs/h_bridge_001_expediente.md` recoge la pregunta
+    central en la formulación del estudio H-GLOBAL-001, que no se atribuye
+    al autor. Propone un criterio candidato de eslabón derivado y el estado
+    de cada eslabón. Incluye un programa de trabajo con refutaciones, las
+    decisiones D-1 a D-6 y la opción C (literales del registro) con los
+    eslabones que condicionan, y los 12 puntos de la revisión cruzada.
+  - **El mapa.** `docs/h_bridge_001_mapa.yaml` y su vista generada
+    `docs/h_bridge_001_mapa.md` describen once eslabones: dos derivados bajo
+    hipótesis (E1 y E2), cinco condicionales, tres incompletos (E4, E6 y
+    E7) y uno contrastado (E10, R8).
+  - **El candado.** `scripts/check_h_bridge_001.py` valida el mapa frente
+    a los registros de hipótesis y de claims y frente al árbol.
+    `tests/test_h_bridge_001.py` comprueba que es válido, que la vista no
+    diverge y que el validador falla con ocho mutantes. Si una decisión se
+    resuelve o una fila cambia de estado, el validador falla hasta que se
+    actualice el mapa.
+
+- **PR-A del bloque P0 (H-GLOBAL-001, 16-dic): cierre de R8 en el registro con el
+  alcance del autor y diagnósticos posteriores sin letra.**
+  - **Registro.** El autor aceptó el 16-dic la propuesta de `update_hypotheses.py`
+    para H-DARK-1 con un alcance limitado (`docs/decisiones_autor_2026-12-16.md`,
+    §2.2): «excluida» vale solo para la predicción conjunta de R8 y su dominio. La
+    fila se divide en 1a (hipótesis ontológica), 1b (mecanismo de contacto), 1c
+    (realización Tc+E2) y 1d (predicción de R8); la evidencia se cuenta una vez, en
+    1d. La hipótesis general sigue abierta.
+  - **Diagnósticos** (`cosmology/r8_diagnostics.py`, `scripts/run_r8_post_hoc.py`,
+    `results/2026-12-16_r8_post_hoc/`): T por bloques (el contacto gana en las
+    supernovas, +2.64, y pierde en el CMB, −1.32); perfil en ξ (máximo +2.61 en
+    ξ ≈ 1.45; distancia nunca menor que 8.70); identidad exacta
+    1 + w_ef = (M − M_early)e^{3u}/ρ_DE,ef, de modo que el cruce de w = −1 exige que
+    la MCV neta desde z_ini cambie de signo, y el contacto por defecto no lo hace;
+    «afueras: entorno» multiplica E2 por 94 y, fuera del dominio (ξ ≈ 4.3), daría
+    T = +11.4 dentro de la región, lectura a posteriori sin valor de evidencia;
+    potencia 0.22 con ξ = 1 y 0.47 con ξ ≈ 1.45, y una distancia como la de los datos
+    en solo el 0.5 % de las réplicas si el contacto fuera la verdad. Hallazgo menor:
+    los χ² sin CMB de `07_sensitivity.json` llevan una constante de 1.1387e7 (las
+    diferencias no cambian). Nada de esto cambia la letra C.
+
 - **PR-B de H-GLOBAL-001 (16-dic): la Tensión Primordial completa en serie
   de √δ₀, con coeficientes cerrados.** Sin datos y sin letra; ninguna cifra
   publicada cambia.
