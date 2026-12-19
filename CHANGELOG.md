@@ -20,6 +20,15 @@ estado en que afirme exactamente lo que hace»).
     transformado, pero no evitan el colapso.
   - **Conclusión.** Una transformación sostenida exige una fuente persistente, como en la saturación (H-GEN-001G).
   - **Tests.** 8 en `tests/test_rotation_collisions.py`, con mutantes.
+- **T-CASC-1, congelada sin correr ninguna ley (acta del autor del 19-dic, §2): preinscripción `3b3c7460…`.**
+  - **Congelación.** `python scripts/run_blind_lambda.py prereg` congela el borrador `1fe02631…`, regenerado idéntico,
+    con la aprobación literal del autor (`docs/aprobacion_autor_t_casc_1.md`). El acta del 19-dic está en
+    `docs/decisiones_autor_2026-12-19.md`.
+  - **Antes de congelar.** `freeze_blockers` vacío. La comprobación con integrador independiente se regenera idéntica
+    (`d1255cfe…`). Los 86 tests de T-CASC-1 y de R6, con sus mutantes, pasan, y los resultados de R6 no cambian.
+  - **Tests.** El estado aprobado (`tests/freeze_state.py`) sustituye a las comprobaciones «sin congelar». En T-CASC-1,
+    cualquier corrida o análisis es un fallo.
+  - **Lo que no se hace.** Correr las leyes ciegas: el acta lo reserva a una autorización posterior.
 
 - **H-BRIDGE-001, el mapa tras el acta del 18-dic (§8, punto 8).** Cambian solo el mapa
   (`docs/h_bridge_001_mapa.yaml`) y su vista regenerada (`docs/h_bridge_001_mapa.md`). Ningún eslabón cambia de
