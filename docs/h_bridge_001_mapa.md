@@ -123,12 +123,12 @@ Nombres literales del acta del 17-dic (§2); la correspondencia es de este exped
 
 **Pregunta.** ¿Por qué el cambio de signo de ⟨γ_S⟩ = ρ² cos 2θ produce el cambio de signatura física?
 
-- **Establecido.** Con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: el modo de acción finita es único y regular en el cruce (#92, en main desde el 19-dic).
-- **Falta.** Una derivación de la rigidez en S (B o un miembro de la familia de grado mayor) desde una acción del Campo de Adrián; E8-C (régimen hiperbólico) y E8-D (S = 1 frente a S = 1.001).
+- **Establecido.** Con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: la acción finita deja un modo regular en cada lado, pero no fija el empalme; la continuidad exige una condición adicional (#92, corregida el 19-dic).
+- **Falta.** Una derivación de la rigidez en S (B o un miembro de la familia de grado mayor) desde una acción del Campo de Adrián; la condición de empalme en el cruce, que la acción no fija; E8-C (régimen hiperbólico) y E8-D (S = 1 frente a S = 1.001).
 - **Paso siguiente.** E8-C; E8-D cuando se corra T-CONV-2.
 - **Refutación.** Un operador de perturbaciones cuyo tipo no cambie al cruzar θ = π/4.
 - **Filas de claims.** `florencia` (interno), `diccionario-unidad-S-post-florencia` (hueco-declarado).
-- **Evidencia.** `core/florencia.py`, `core/reflection_positivity.py`, `core/s_post_unit.py`, `core/signature_symbol.py`, `docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md`, `core/florencia_rigidity.py`, `core/degenerate_transition.py`, `docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md`.
+- **Evidencia.** `core/florencia.py`, `core/reflection_positivity.py`, `core/s_post_unit.py`, `core/signature_symbol.py`, `docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md`, `core/florencia_rigidity.py`, `core/degenerate_transition.py`, `docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md`, `core/degenerate_matching.py`, `docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`.
 
 ## E9 · Florencia (S₁,₀₀₁ y signatura lorentziana) → tiempo físico y Ley de Cronos
 
