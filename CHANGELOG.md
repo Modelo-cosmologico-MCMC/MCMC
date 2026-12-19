@@ -6,6 +6,22 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-GEN-001G, continuación (acta de continuación del autor del 19-dic, §5 y §8): memoria, reloj S, límites y
+  sello.** Realización auxiliar sin datos, aparte de T-CASC-1; no cambia la definición de S.
+  - **La fuente puede apagarse antes de la apertura.** Se reproducen las cifras de la revisión: con τ_off = 5.5, 6 y 7 la
+    libertad se abre en τ = 14.18, 10.30 y 8.45. Lo que la abre es la tensión guardada (la memoria). Con reabsorción
+    r = 0.1 solo se abre con τ_off = 7, y con r = 0.5 no se abre con ninguno. Se corrige la frase de #99 sobre la
+    fuente persistente.
+  - **El reloj S se detiene** mientras q evoluciona. El diagnóstico ya no divide por dS = 0 (daba nan con un aviso):
+    dL/dS queda sin definir y se publica dL/dτ. Las salidas que cambiarían S quedan para el autor.
+  - **Los límites no emergen sin una escala.** Sin L_max ni c_max, con un coste de crecer que aumenta con lo creado, la
+    libertad se abre en un S que fija la escala ℓ: el máximo se sustituye por otra escala.
+  - **El sello.** Un mecanismo postulado de sellado distingue, con un protocolo de retirada de la fuente, inversión y
+    perturbación, la apertura transitoria, la estable y la sellada. El presupuesto cierra a 10⁻¹³ en todos los casos.
+
+  Documento en `docs/h_gen_001g_memoria_y_sello_2026-12-19.md`; código en `core/saturation_memory.py`; 6 tests con
+  mutantes.
+
 - **ECV–MCV: margen, relajación y regímenes (acta del autor del 19-dic, §11).** Es posterior a R8, sin datos y sin la
   R9. Está en `cosmology/ecv_mcv_regimes.py` y `docs/ecv_mcv_regimenes_2026-12-19.md`.
   - **El margen de la revisión es T13.** Con K = κ·x^p, M = 1 − p + p·f_b/(1 + K) es exactamente el margen de T13

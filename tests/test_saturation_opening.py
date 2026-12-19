@@ -63,8 +63,10 @@ def test_the_freedom_returns_in_both_variants_the_subcritical_later_mutant_no_re
 
 
 def test_a_r6_type_gate_opens_without_a_persistent_source_and_saturation_does_not_mutant_persistent_source():
-    """Si las colisiones paran cerca de la saturación, la apertura por saturación no ocurre y la compuerta de tipo R6, que
-    solo mira el avance L/L_max, sí. Mutante: con la fuente activa, las dos se abren."""
+    """Si las colisiones paran cerca de la saturación (τ_off = 4.5), antes de que la tensión residual pase el umbral, la
+    apertura por saturación no ocurre y la compuerta de tipo R6, que solo mira el avance L/L_max, sí. Mutante: con la
+    fuente activa, las dos se abren. Si la fuente para después de que la tensión pase el umbral, la saturación también se
+    abre tras el apagado (tests/test_saturation_memory.py)."""
     c = M.compare_with_r6()
     assert not c["residual"]["opened"] and c["r6"]["opened"]
     assert c["residual"]["L_over_Lmax_at_stop"] > 0.9
