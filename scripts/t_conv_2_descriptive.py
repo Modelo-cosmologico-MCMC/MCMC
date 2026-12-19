@@ -60,6 +60,15 @@ def _rel(p: Path) -> str:
     return str(Path(p).resolve().relative_to(ROOT))
 
 
+def _np_default(o):
+    """Escalares de numpy a los tipos de Python, con el mismo valor (o.item()). Corrección del 19-dic, tras la primera
+    ejecución: la clasificación de Florencia deja un np.int64 en `coincide` y la normalización de `reproduces` fallaba con
+    él, como el `run` congelado (docs/t_conv_2_resultados_2026-12-19.md, §2). No cambia ninguna definición."""
+    if isinstance(o, np.generic):
+        return o.item()
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+
+
 def _git_head() -> str:
     return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
@@ -156,7 +165,7 @@ def _same(a, b) -> bool:
 def reproduces(row: dict, ex: dict) -> bool:
     """La corrida rehecha reproduce la fila: todos los campos de la extracción (cruces, θ, tensiones, identidad,
     diagnósticos) iguales a los guardados, bit a bit."""
-    ex = json.loads(json.dumps(ex, ensure_ascii=False))
+    ex = json.loads(json.dumps(ex, ensure_ascii=False, default=_np_default))
     return all(k in row and _same(ex[k], row[k]) for k in ex)
 
 
@@ -329,7 +338,7 @@ def main() -> int:
            "written_utc": datetime.now(timezone.utc).isoformat(), "S_refs": list(S_REFS),
            "rigidity_forms": {name: FR.crossing_slope(fun) for name, fun in FORMS.items()},
            "by_arm": by_arm, "configurations": configs}
-    OUT_JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT_JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1, default=_np_default) + "\n", encoding="utf-8")
     OUT_JSON.with_suffix(".md").write_text(render(doc), encoding="utf-8")
     nrep = sum(r.get("reproduces") is False for rs in configs.values() for r in rs)
     print(f"salidas sin letra: {_rel(OUT_JSON)}; configuraciones que no se reproducen: {nrep}")

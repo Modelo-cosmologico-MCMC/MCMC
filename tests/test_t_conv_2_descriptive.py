@@ -137,3 +137,16 @@ def test_load_fails_closed(D, tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="falta la corrida b/"):
         D.load()
     assert FR.form_B(math.pi / 4) == pytest.approx(0.0, abs=1e-15)
+
+
+def test_reproduces_normalizes_numpy_integers_like_the_json_of_the_runs_mutant_plain_dumps(D):
+    """La clasificación de Florencia deja np.int64 cuando ⟨γ_S⟩ cambia de signo. reproduces() compara tras normalizar como
+    el JSON de las corridas, con los escalares de numpy convertidos a su valor. Mutante: json.dumps sin el convertidor falla."""
+    S = np.linspace(0.9, 1.1, 201)
+    f = X.florencia_classification(S, np.ones_like(S), math.pi / 4 + 0.5 * (S - 1.0))
+    assert isinstance(f["coincide"], np.integer)
+    ex = {"florencia": f, "S_first_up": 1.0}
+    row = json.loads(json.dumps(ex, default=D._np_default))
+    assert D.reproduces(row, ex) and not D.reproduces(dict(row, S_first_up=1.0 + 1e-15), ex)
+    with pytest.raises(TypeError, match="int64"):
+        json.dumps(ex)
