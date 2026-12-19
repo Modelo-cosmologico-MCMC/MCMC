@@ -6,6 +6,21 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-BRIDGE-001 y H-GEN-001, al día tras el acta del 19-dic (§13, paso 10).** Cambian los dos mapas, sus vistas y el
+  expediente de H-GEN-001. Ningún eslabón cambia de estado y el registro de hipótesis no se toca.
+  - **Commit de referencia.** `0e9224a…`, la integración de main (`0a734af`, tras #95) con #96–#102. Pasará al commit
+    de main cuando estén fusionadas.
+  - **E4.** El acta (§5) conserva la D-2 como interpretación de trabajo. La representación microfísica de PP y AP sigue
+    pendiente (H-GEN-001B, #98).
+  - **E5.** T-CASC-1, congelada sin correr ninguna ley (#96). La apertura por saturación (#99) solo da la Década con el
+    diez en las capacidades. El siguiente paso es la autorización del autor para las leyes ciegas.
+  - **E7.** Lo actualiza #102 (INDETERMINADO); esta PR no lo toca.
+  - **E8.** La E8-D con T-CONV-2 (#102): S = 1 y S = 1.001 quedan fuera de todas las trayectorias. La E8-B, corregida en
+    #97.
+  - **E10.** El margen, la relajación y los regímenes ECV–MCV (#100), posteriores a R8 y sin datos. La R9 no se ejecuta.
+  - **H-GEN-001.** G y H tienen su primer modelo (#99 y #101), y H pasa de «solo-cronologia» a «mecanismo-parcial».
+  - **Sin cambios.** La prioridad del autor sigue siendo E4, E6 y E7, y los tres siguen como «incompleto».
+
 - **T-CONV-2, congelada y corrida (19-dic, acta del autor, §1): INDETERMINADO.** Comprobación interna con reglas
   congeladas, sin datos. No cambia ningún estado del registro de hipótesis ni el canon.
   - **Congelación.** El borrador aprobado `b866b736…`, regenerado idéntico, se congela en la preinscripción

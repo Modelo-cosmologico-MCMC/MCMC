@@ -4,7 +4,7 @@ Vista generada de `docs/h_gen_001_mapa.yaml` por `scripts/check_h_gen_001.py`; n
 que coincida con la regenerada y que el mapa sea válido frente a los registros. Los estados son de este expediente
 y no cambian ninguno del registro de hipótesis.
 
-Commit de referencia: `0a734af72585feb67ca9df96b39b89f832e41af9`.
+Commit de referencia: `0e9224af66bcb773ff545e3a84c20bf38233608f`.
 
 **Pregunta (acta del 19-dic, §6).** ¿Puede la autoatracción de la masa primordial, mediante su polarización, sus colisiones y la transformación energética con creación y sellado simultáneos, generar las condiciones necesarias para la constitución, expansión y saturación de las dimensiones?
 
@@ -17,11 +17,11 @@ Commit de referencia: `0a734af72585feb67ca9df96b39b89f832e41af9`.
 | H-GEN-001E | Extensión de V1D | mecanismo-parcial | §7 | E5, E6 | H-CASC-1, H-DIM-1 | D-2 |
 | H-GEN-001F | Propagación y sello de c | solo-cronologia | §8, §12 | E5 | — | — |
 | H-GEN-001G | Saturación y apertura dimensional | mecanismo-parcial | §8 | E5 | H-CASC-1 | D-5 |
-| H-GEN-001H | Giro, rotación y evolución de V2D | solo-cronologia | §9 | E5, E6 | H-CASC-1, H-DIM-1 | — |
+| H-GEN-001H | Giro, rotación y evolución de V2D | mecanismo-parcial | §9 | E5, E6 | H-CASC-1, H-DIM-1 | — |
 | H-GEN-001I | Emergencia de V3D | mecanismo-parcial | §7, §12 | E5, E6 | H-CASC-1, H-DIM-1 | D-2 |
 | H-GEN-001J | Condiciones iniciales del Big Bang | sin-formular | §11, §12 | E8, E9, E10 | H-FLOR-1, H-CRON-1, H-DARK-1, H-ORIG-INT-002 | — |
 
-**Por estado:** mecanismo-parcial: A, C, E, G, I; solo-cronologia: B, F, H; sin-formular: D, J.
+**Por estado:** mecanismo-parcial: A, C, E, G, H, I; solo-cronologia: B, F; sin-formular: D, J.
 
 ## H-GEN-001A · Autoatracción y concentración central
 
@@ -73,18 +73,18 @@ Commit de referencia: `0a734af72585feb67ca9df96b39b89f832e41af9`.
 
 ## H-GEN-001G · Saturación y apertura dimensional
 
-- **Lo que hay.** La cascada de R6 abre V1D, V2D y V3D por umbrales con pesos, con cocientes de Década; las leyes de pesos sin el 10 están en T-CASC-1, ya congelada.
-- **Lo que falta.** Que la apertura proceda de la saturación del régimen anterior (dL/dS → 0, dc_eff/dS → 0, J_col > 0, T_res > 0), con los controles alternativos del acta y sin tocar T-CASC-1.
-- **Primer paso.** La realización auxiliar del acta, μ²_{d+1}(S) = μ²_{d+1,0} − g_d·T_res(S), con sus controles y frente a R6.
-- **Mecanismos.** `core/enabling_cascade.py`, `core/cascade_weight_laws.py`, `core/decade.py`, `core/nucleation.py`.
+- **Lo que hay.** La cascada de R6 abre V1D, V2D y V3D por umbrales con pesos, con cocientes de Década; las leyes de pesos sin el 10 están en T-CASC-1, ya congelada. La realización auxiliar del acta (#99) abre una libertad nueva con μ² = μ₀² − g·T_res cuando la extensión y la propagación se saturan con la fuente activa, y pasa los seis controles; frente a R6, necesita que la fuente siga activa después de saturar. Da la Década solo si el diez está en las capacidades.
+- **Lo que falta.** Una derivación de μ₀², g, las capacidades y el reparto de la energía; qué hace irreversible la apertura (el modelo tiene histéresis, no irreversibilidad); y la Década sin introducir el diez.
+- **Primer paso.** Las decisiones del autor de #99: la fuente central persistente, el sello que haría irreversible la apertura y la escala de capacidad.
+- **Mecanismos.** `core/enabling_cascade.py`, `core/cascade_weight_laws.py`, `core/decade.py`, `core/nucleation.py`, `core/saturation_opening.py`.
 - **Fuentes históricas.** `mcmc_ontology/constants.py`.
 
 ## H-GEN-001H · Giro, rotación y evolución de V2D
 
-- **Lo que hay.** V2D en S₀,₁₀₀ («giro y rotación» en la cronología); el storyboard abre el plano por barrido y escribe que PP y AP «giran en sentidos opuestos», mientras su dibujo gira el par como un sólido.
-- **Lo que falta.** Una dinámica de rotación de la masa central y su efecto sobre la frecuencia y la intensidad de las colisiones; las seis comparaciones del acta, §9.
-- **Primer paso.** Un modelo mínimo con momento angular y colisiones que compare ausencia de rotación, corrotación y contrarrotación, sin presuponer el resultado.
-- **Mecanismos.** `core/enabling_cascade.py`.
+- **Lo que hay.** V2D en S₀,₁₀₀ («giro y rotación» en la cronología); el storyboard abre el plano por barrido y escribe que PP y AP «giran en sentidos opuestos», mientras su dibujo gira el par como un sólido. Un modelo mínimo (#101) compara los casos del acta: la corrotación estabiliza y no colisiona; solo la rotación relativa transforma, y de forma transitoria; con autoatracción y sin momento angular neto, la contrarrotación colapsa.
+- **Lo que falta.** Una rotación relativa sostenida por la masa central (una fuente persistente), un reparto derivado de la energía transformada y la representación de PP y AP (D-2).
+- **Primer paso.** Las decisiones del autor de #101: corrotación o contrarrotación, y la fuente que mantendría la rotación relativa.
+- **Mecanismos.** `core/enabling_cascade.py`, `core/rotation_collisions.py`.
 - **Fuentes históricas.** `mcmc_ontology/constants.py`, `viewer/legacy_v3_storyboard.html`.
 
 ## H-GEN-001I · Emergencia de V3D
