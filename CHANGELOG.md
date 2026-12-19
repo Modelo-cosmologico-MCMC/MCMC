@@ -6,6 +6,24 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **ECV–MCV, corrección de #100 (acta de continuación del autor del 19-dic, §7): equilibrio frente a trayectoria.**
+  Posterior a R8, sin datos, sin elegir K y sin la R9.
+  - **Lo que se mantiene.** El margen M = 1 − p + p·f_b/(1 + K), la cota y el ritmo de relajación son identidades en un
+    equilibrio (r = K).
+  - **Lo que se rectifica.** Los ceros del margen a lo largo de la trayectoria (z ≈ 2.43 y 5.01) no son transiciones de
+    estabilidad.
+    - En esos puntos la trayectoria está lejos del equilibrio, con r/K ≈ 67.8 y 59.1.
+    - La derivada instantánea del intercambio vale −0.9787 y −0.9689, las cifras de la revisión.
+    - La rama estable de ese instante sigue estable, con margen 0.99.
+  - **Las ramas** (`cosmology/ecv_mcv_branches.py`). Con p > 1, la rama baja es estable y la alta, inestable, en todo
+    z ∈ [0, 6]. La trayectoria queda a r/r* ≥ 69 de la rama estable; en el régimen rápido sí la sigue.
+  - **El jacobiano acoplado** tiene rango uno. Su autovalor no nulo, −0.248 y −1.156 por unidad de ln(1 + z), es la
+    relajación a lo largo del intercambio. No es rápido frente a la expansión, así que la lectura cuasiestática no vale.
+  - **Los regímenes con la tasa instantánea** cambian respecto de #100 y siguen abiertos. Con K = x^0.5 y Γ_e = H₀, la
+    tasa cambia de signo en z < 0.12 aunque el equilibrio sea estable.
+
+  Documento: `docs/ecv_mcv_regimenes_2026-12-19.md`, §2b; 6 tests con mutantes.
+
 - **ECV–MCV: margen, relajación y regímenes (acta del autor del 19-dic, §11).** Es posterior a R8, sin datos y sin la
   R9. Está en `cosmology/ecv_mcv_regimes.py` y `docs/ecv_mcv_regimenes_2026-12-19.md`.
   - **El margen de la revisión es T13.** Con K = κ·x^p, M = 1 − p + p·f_b/(1 + K) es exactamente el margen de T13
