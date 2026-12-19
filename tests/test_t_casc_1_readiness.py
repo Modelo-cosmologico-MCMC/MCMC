@@ -46,13 +46,18 @@ def _r6_records(M, d0=0.01):
             json.loads((runs / f"d{d0}_convergencia.json").read_text(encoding="utf-8")))
 
 
-def test_frozen_only_as_approved_and_nothing_run_mutant_a_run(C, M, tmp_path, monkeypatch):
-    """El borrador es el de sha256 1fe02631… (18-dic) y la ronda 2 de R6 es la congelada. Desde el acta del 19-dic (§2), la
-    aprobación del autor está registrada y la preinscripción puede estar congelada, pero sin ninguna corrida ni análisis.
-    Mutante: una corrida en el directorio de T-CASC-1 rompe la ceguera y añade un bloqueo."""
+def test_frozen_only_as_approved_and_run_only_with_the_execution_approval_mutant_a_run(C, M, tmp_path, monkeypatch):
+    """El borrador es el de sha256 1fe02631… (18-dic) y la ronda 2 de R6 es la congelada. El acta del 19-dic (§2) aprobó la
+    congelación, y el acta de continuación de la tarde (§2), la ejecución: las corridas solo valen si su aprobación cita la
+    preinscripción congelada (tests/freeze_state.py). Mutante: una corrida en un directorio sin preinscripción rompe la
+    ceguera y añade un bloqueo."""
     b = C.blindness(M)
-    assert b["draft_sha_is_expected"] and b["r6_round2_prereg_ok"] and b["runs"] == []
+    assert b["draft_sha_is_expected"] and b["r6_round2_prereg_ok"]
     assert freeze_state.repository_problems("T-CASC-1") == []
+    if b["runs"]:
+        a = freeze_state.APPROVED["T-CASC-1"]
+        frozen = freeze_state.sha256(freeze_state.REPO / a["out"] / "preregistration.json")
+        assert frozen in (freeze_state.REPO / a["run_approval"]).read_text(encoding="utf-8")
     if b["prereg_frozen"]:
         assert any("ya está congelada" in x for x in b["freeze_blockers"])
     else:
