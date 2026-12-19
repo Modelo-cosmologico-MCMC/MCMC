@@ -15,9 +15,10 @@ El coeficiente que se anula multiplica la derivada en la dirección que lo hace 
     elíptico (z > 0) y J_0(2√(λ|z|)) del hiperbólico, con todas sus derivadas continuas en el cruce. La otra solución
     diverge como ln|z| a los dos lados (K_0 e Y_0).
   - Existencia y unicidad. La energía cerca del cruce, ∫K(f')²dz, es finita solo para la solución regular; la
-    logarítmica la hace divergir como ln(1/ε). Exigir acción finita deja una sola solución por modo (salvo la amplitud),
-    y el empalme queda fijado: f continua y flujo K·f' → 0 a los dos lados. Mutante: en la forma sin divergencia
-    (z f'' = λ f), las dos soluciones tienen energía finita y el empalme no queda determinado.
+    logarítmica la hace divergir como ln(1/ε). Exigir acción finita deja una sola solución por modo en cada lado (salvo
+    la amplitud), con flujo K·f' → 0 a los dos lados. Corrección del 19-dic: no fija el empalme; A₋ y A₊ son
+    independientes y la continuidad exige una condición adicional (core/degenerate_matching.py). Mutante: en la forma sin
+    divergencia (z f'' = λ f), las dos soluciones tienen energía finita y ni siquiera la de cada lado queda determinada.
   - Estabilidad del límite. Continuada por el plano complejo alrededor de z = 0 (semicírculo superior o inferior), la
     solución regular llega al mismo valor J_0; la logarítmica difiere entre las dos orientaciones en iπ·F. El límite es
     estable solo para la regular.
