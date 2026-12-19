@@ -86,24 +86,32 @@ El coeficiente que se anula multiplica la derivada en la misma dirección en que
 | Pregunta del acta | Resultado | Test |
 |---|---|---|
 | Regularidad del operador | El símbolo pierde rango en el cruce (tipo Keldysh). La solución acotada F(λz) = Σ(λz)ⁿ/(n!)² es entera en z: I₀ del lado elíptico, J₀ del hiperbólico, con derivadas λⁿ/n! iguales desde los dos lados. La otra solución diverge como ln\|z\| (K₀, Y₀). | `test_regular_mode…` |
-| Existencia y unicidad | Cerca del cruce, ∫K(f')² converge para la regular y diverge como ¼·ln(1/ε) para la logarítmica. Exigir acción finita deja una sola solución por modo, salvo la amplitud. | `test_finite_action…` |
-| Condiciones de empalme | Las fija la acción finita: f continua y flujo K·f' → 0 a los dos lados. **Mutante:** en la forma sin divergencia (z f'' = λf) las dos soluciones tienen energía finita y el empalme no queda determinado. **La forma que sale de una acción es necesaria.** | idem |
-| Continuidad de los campos | La solución regular es continua con todas sus derivadas | `test_regular_mode…` |
-| Estabilidad del límite | Continuada por el plano complejo alrededor del cruce, la regular llega al mismo J₀ por arriba y por abajo. Las dos continuaciones de la logarítmica difieren en iπ·F. | `test_the_regular_continuation…` |
+| Existencia y unicidad | Cerca del cruce, ∫K(f')² converge para la regular y diverge como ¼·ln(1/ε) para la logarítmica. Exigir acción finita deja una sola solución por modo en cada lado, salvo la amplitud. | `test_finite_action…` |
+| Condiciones de empalme | **Corregido el 19-dic** (`docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`). La acción finita da flujo K·f' → 0 a los dos lados, pero no fija el empalme. El cruce tiene capacidad nula para el peso \|K\|: A₋·F a un lado y A₊·F al otro, con A₋ ≠ A₊, es solución débil de acción finita. La continuidad, A₋ = A₊, exige una condición adicional: continuidad del campo, analiticidad en S o una regularización sin término de interfaz singular. **Mutante** (se mantiene): en la forma sin divergencia (z f'' = λf) las dos soluciones tienen energía finita y ni siquiera la de cada lado queda determinada. **La forma que sale de una acción es necesaria para elegir la solución de cada lado.** | idem; `tests/test_degenerate_matching.py` |
+| Continuidad de los campos | La solución regular es continua con todas sus derivadas dentro de cada lado y, si las amplitudes coinciden, a través del cruce. La acción sola no impone que coincidan (corrección del 19-dic). | `test_regular_mode…` |
+| Estabilidad del límite | Continuada por el plano complejo alrededor del cruce, la regular llega al mismo J₀ por arriba y por abajo. Las dos continuaciones de la logarítmica difieren en iπ·F. La continuación presupone analiticidad a través del cruce. | `test_the_regular_continuation…` |
 | Perturbaciones y singularidades | Del lado hiperbólico, las características tienen pendiente √\|K\|/c → 0: se hacen tangentes al cruce. La velocidad local, c/√\|K\|, diverge en el cruce y tiende a c cuando \|K\| → 1. La regular está acotada, así que no forma singularidades lineales. | `test_characteristics…` |
 | Acoplamiento fuerte | Con un acoplo no derivativo de coeficiente fijo, g·uⁿ/n!, el acoplo canónico crece como \|K\|^{−n/2}. Es un argumento dimensional con esa hipótesis. | idem |
 | ρ → 0 | B no tiene límite en el origen: vale 1 en el eje de Mp y −1 en el de Ep. El origen es fijo bajo R, así que toda extensión continua e impar vale 0 allí, y el origen queda degenerado en todas las direcciones. ⟨γ_S⟩/(ρ² + ε²) es continua, impar y del signo de B, con error ≤ ε²/(r₀² + ε²) en ρ ≥ r₀. | `test_rho_to_zero…` |
 
-**Conclusión de E8-B.** Con la forma de divergencia, el paso del régimen elíptico al hiperbólico es regular para el modo
-de acción finita. Ese modo es único, se empalma sin ambigüedad y es estable bajo regularización.
+**Conclusión de E8-B.** Con la forma de divergencia, la acción finita deja en cada lado un solo modo, el regular, con
+flujo nulo en el cruce.
+
+**Corrección del 19-dic** (`docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`). La versión del 18-dic decía además que ese modo «se empalma sin ambigüedad». La acción
+no fija el empalme: A₋ y A₊ son independientes. El modo es único y regular a través del cruce solo si se añade una
+condición: continuidad del campo, analiticidad en S, o el límite de una regularización neutra (desplazamiento complejo, o
+\|K\| ≥ ε con cambio de signo). Una interfaz muy aislante deja en el límite un salto finito que depende del modo.
 
 Hay tres advertencias:
-- la unicidad depende de que el operador salga de una acción; sin la forma de divergencia, el empalme es ambiguo;
+- la selección del modo de cada lado depende de que el operador salga de una acción; sin la forma de divergencia, ni
+  siquiera esa selección se hace. El empalme entre lados exige, además, una condición que la acción no da;
 - cerca del cruce la normalización canónica lleva a acoplamiento fuerte si hay acoplos de coeficiente fijo;
 - el origen ρ = 0 es necesariamente degenerado.
 
 ## 4. Resultados adversos
 
+- **El empalme no lo fija la acción** (corrección del 19-dic, `docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md`). La conclusión del 18-dic, «se empalma sin
+  ambigüedad», exigía una condición de continuidad o analiticidad que no se había declarado.
 - **B no se deriva** de ninguna de las fuentes que el repositorio define hoy (§2, tabla).
 - **B no es única** fuera de grado ≤ 4: hay una familia infinita con el mismo cruce.
 - **El Basal da otra forma** con el mismo cero, (cos θ − sin θ), incompatible con Z2 × Z2.
@@ -138,4 +146,5 @@ Hay tres advertencias:
   mayor. Es lo que decide la unicidad de B.
 - **El candidato del Basal.** Si la proyección de la inclinación, que sí sale del Basal, merece un brazo propio.
 - **La acción en S.** Si el operador de las perturbaciones debe salir de una acción (forma de divergencia). Es lo que
-  hace único el empalme en el cruce.
+  deja un solo modo en cada lado. El empalme entre lados exige además una condición de continuidad, de analiticidad o de
+  regularización (corrección del 19-dic).
