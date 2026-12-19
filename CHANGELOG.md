@@ -9,17 +9,24 @@ estado en que afirme exactamente lo que hace»).
 - **H-GEN-001H, giro y colisiones en V2D (acta del autor del 19-dic, §9): un modelo mínimo, sin presuponer el
   resultado.** Está en `core/rotation_collisions.py` y `docs/h_gen_001h_giro_2026-12-19.md`.
   - **El modelo.** PP y AP son dos poblaciones en un anillo alrededor de la masa central, con autoatracción y colisiones
-    proporcionales a su velocidad relativa. La energía transformada va a los tres destinos. El balance de energía
-    mecánica cierra a 10⁻⁹.
+    proporcionales a su velocidad relativa. La energía transformada va a los tres destinos. El balance de energía cierra
+    a 10⁻⁶ con el trabajo del crecimiento.
+  - **Corregido el 19-dic por la tarde (acta de continuación, §6).**
+    - El estado final es el del evento de parada. Las energías de los casos 4, 5 y 6 pasan a 1.23649, 2.38743 y
+      1.96050, sin depender del muestreo ni del integrador.
+    - La energía al colapsar depende del corte R_min.
+    - El trabajo del crecimiento en el caso 6 vale 107, cien veces la energía destinada a crear: el empuje no es
+      coherente con el presupuesto energético.
+    - El control 7n del caso mixto se hace con la misma energía inicial.
   - **La corrotación estabiliza y no transforma.** Es un anillo ligado sin colisiones.
   - **La rotación relativa transforma de forma transitoria.** Las colisiones la disipan y el caso genérico relaja hacia
     la corrotación.
   - **Contrarrotación con autoatracción.** Sin momento angular neto, el anillo cae al centro en t ≈ 1.4. El exceso de
     energía transformada sale de la caída, no del giro.
-  - **Transferencia y crecimiento.** La transferencia desde la masa central y el crecimiento del plano aumentan lo
-    transformado, pero no evitan el colapso.
+  - **Transferencia y crecimiento.** La transferencia desde la masa central aumenta lo transformado con todos los cortes
+    estudiados. El crecimiento retrasa el colapso con una energía que el modelo no tiene, y ninguno de los dos lo evita.
   - **Conclusión.** Una transformación sostenida exige una fuente persistente, como en la saturación (H-GEN-001G).
-  - **Tests.** 8 en `tests/test_rotation_collisions.py`, con mutantes.
+  - **Tests.** 11 en `tests/test_rotation_collisions.py`, con mutantes.
 - **ECV–MCV: margen, relajación y regímenes (acta del autor del 19-dic, §11).** Es posterior a R8, sin datos y sin la
   R9. Está en `cosmology/ecv_mcv_regimes.py` y `docs/ecv_mcv_regimenes_2026-12-19.md`.
   - **El margen de la revisión es T13.** Con K = κ·x^p, M = 1 − p + p·f_b/(1 + K) es exactamente el margen de T13
