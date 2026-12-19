@@ -44,7 +44,7 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-CONV-1` | T-CONV-2 | preinscrito-en-borrador | PR-2 theory/crossing-routes (borrador) | matematica, computacion |
 | `H-CASC-1` | R6-ronda-1 | preinscrito | #71 (fusionado) | ninguna |
 | `H-CASC-1` | R6-ronda-2 | preinscrito-no-ciego | #71 (fusionado) | ninguna |
-| `H-CASC-1` | T-CASC-1 | preinscrito | #96 (fusionada; congelada el 19-dic) y results/t-casc-1-run (leyes corridas el 19-dic, letra C) | matematica |
+| `H-CASC-1` | T-CASC-1 | preinscrito | #96 (fusionada; congelada el 19-dic) y #104 (leyes corridas el 19-dic, letra C) | matematica |
 | `H-DIM-1` | T-DIM-1 | planificado | PR-6 pregeometry/dimensional-growth (espera la D-2) | matematica |
 | `H-FLOR-1` | T-CONV-2 | preinscrito-en-borrador | PR-2 theory/crossing-routes (borrador) | ninguna |
 | `H-DARK-1` | T-DARK-1 | preinscrito | #72 y #79 (R8 con R8-B), congelada (#81) y corrida el 6-dic | empiria |
