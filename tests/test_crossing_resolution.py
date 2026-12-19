@@ -13,6 +13,7 @@ import numpy as np
 import pytest
 
 from core import crossing_routes as X
+from tests import freeze_state
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "results" / "2026-12-02_crossing_routes"
@@ -135,7 +136,7 @@ def test_the_draft_is_the_final_revision_and_cites_its_history(M):
     orc = doc["pre_freeze_oracles"]
     assert orc["all_pass"] and orc["resolution_rule_2026_12_17"]["all_match"]
     assert all(v["ok"] for v in orc["default_clock_resolution_2026_12_17"].values())
-    assert not (OUT / "preregistration.json").exists() and not (OUT / "runs").exists()   # sin congelar y sin corridas
+    assert freeze_state.repository_problems("T-CONV-2") == []   # congelada solo con la aprobación del 19-dic
 
 
 def test_freezing_needs_the_integrator_check(M, monkeypatch, tmp_path):

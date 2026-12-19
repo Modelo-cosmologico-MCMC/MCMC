@@ -745,6 +745,16 @@ def cmd_prereg(_args=None) -> int:
     return 0
 
 
+def _json_default(o):
+    """Escalares de numpy a los tipos de Python, con el mismo valor (o.item()). Corrección del 19-dic, después de
+    congelar: el `run` congelado fallaba al escribir el np.int64 que florencia_classification deja en `coincide` cuando
+    ⟨γ_S⟩ cambia de signo. Solo afecta a la escritura; no cambia ningún cálculo, regla ni criterio
+    (docs/t_conv_2_resultados_2026-12-19.md, §2)."""
+    if isinstance(o, np.generic):
+        return o.item()
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+
+
 def _load_prereg() -> tuple:
     if not PREREG.exists():
         raise SystemExit("FALLO CERRADO: falta la preinscripción congelada de las rutas de cruce")
@@ -772,7 +782,7 @@ def cmd_run(_args=None) -> int:
                 rows.append({"delta0": d0, "scale": s, **r})
             path.write_text(json.dumps({"preregistration_sha256": psha, "arm": arm, "delta0": d0, "rows": rows,
                                         "wall_s": round(time.time() - t0, 1), "code_commit": _git_head()},
-                                       ensure_ascii=False) + "\n", encoding="utf-8")
+                                       ensure_ascii=False, default=_json_default) + "\n", encoding="utf-8")
             print(f"  {arm}/{path.name}: cruzan {sum(r['crossed'] for r in rows)}/{len(rows)}", flush=True)
     return 0
 
@@ -874,7 +884,8 @@ def cmd_analyze(_args=None) -> int:
            "arm_a_mark": "pendiente de D-4", "control_d_S_crossing": control_d, "detail": detail,
            "reading": "comprobación interna (E8): A en b o c daría a H-CONV-1 un mecanismo y fijaría κ; C o B en ambos deja la "
                       "Prop. 3.5 para la D-3"}
-    (OUTDIR / "analysis.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUTDIR / "analysis.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2, default=_json_default) + "\n",
+                                          encoding="utf-8")
     print(f"T-CONV-2: {letter}; por brazo: {letters} (a: pendiente de D-4); control d: S = {control_d}")
     return 0
 
