@@ -112,12 +112,12 @@ Nombres literales del acta del 17-dic (§2); la correspondencia es de este exped
 
 **Pregunta.** ¿Cruza la trayectoria la diagonal dual hacia Ep cerca de S ≃ 1?
 
-- **Establecido.** El lema de no-cruce estático: si la parte impar conserva el signo en el lado de Ep, el mínimo global no pasa a Ep; la misma inclinación que orienta hacia Mp dificulta el cruce.
-- **Falta.** Un mecanismo dinámico (inclinación con cambio de signo, circulación J∇C o corriente de conversión) que cruce en la ventana con una escala común para los tres δ₀.
-- **Paso siguiente.** Que el autor apruebe el borrador b866b736… de T-CONV-2 (la huella aprobada el 18-dic, f068611b…, ya no coincide); después, congelarlo y correrlo.
+- **Establecido.** El lema de no-cruce estático: si la parte impar conserva el signo en el lado de Ep, el mínimo global no pasa a Ep; la misma inclinación que orienta hacia Mp dificulta el cruce. T-CONV-2, congelada (06467813…) y corrida el 19-dic, da INDETERMINADO: a C («pendiente de D-4»); b y c INDETERMINADO por puertas numéricas en los acoplos fuertes. Ningún primer cruce cae en la ventana. En las configuraciones resueltas, todo cruce hacia arriba ocurre entre S = 0.35 y 0.89 y vuelve a Mp antes de S = 0.931.
+- **Falta.** Un mecanismo dinámico (inclinación con cambio de signo, circulación J∇C o corriente de conversión) que cruce en la ventana con una escala común para los tres δ₀. Los acoplos fuertes de b y c no se resolvieron con el instrumento congelado, y el reloj se detiene en S = 0.999.
+- **Paso siguiente.** La decisión del autor sobre el INDETERMINADO de T-CONV-2 (dejarlo, o una ronda nueva y no ciega para los acoplos fuertes); después, la D-3 y la D-4.
 - **Refutación.** Ningún brazo de T-CONV-2 cruza en la ventana, lo que pasa la decisión a la D-3.
-- **Filas de claims.** `no-cruce-y-orientacion-dual` (interno), `diagonal-j-requerido` (interno), `cuarta-ecuacion-collado` (interno), `rutas-de-cruce-t-conv-2` (experimento-no-ejecutado).
-- **Evidencia.** `core/dual_reflection.py`, `core/path_flow.py`, `core/angular_term.py`, `core/crossing_routes.py`, `results/2026-12-02_crossing_routes/preregistration_draft.json`.
+- **Filas de claims.** `no-cruce-y-orientacion-dual` (interno), `diagonal-j-requerido` (interno), `cuarta-ecuacion-collado` (interno), `rutas-de-cruce-t-conv-2` (interno).
+- **Evidencia.** `core/dual_reflection.py`, `core/path_flow.py`, `core/angular_term.py`, `core/crossing_routes.py`, `results/2026-12-02_crossing_routes/preregistration_draft.json`, `results/2026-12-02_crossing_routes/preregistration.json`, `results/2026-12-02_crossing_routes/analysis.json`, `results/2026-12-02_crossing_routes/descriptive_2026_12_19.json`, `docs/t_conv_2_resultados_2026-12-19.md`.
 
 ## E8 · cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana)
 

@@ -5,6 +5,7 @@ Las definiciones están en docs/t_conv_2_salidas_sin_letra_2026-12-19.md. Se esc
 correr ningún brazo.
 
     python scripts/t_conv_2_descriptive.py   # escribe descriptive_2026_12_19.json y .md; falla cerrado sin corridas
+    python scripts/t_conv_2_descriptive.py --render-only   # reescribe solo la vista .md desde el JSON
 
 No da letra ni cambia ninguna puerta: la letra sale solo de `python scripts/run_crossing_routes.py analyze`.
 
@@ -321,7 +322,24 @@ def render(doc: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def main() -> int:
+def normalized(doc: dict) -> dict:
+    """El documento con los escalares de numpy convertidos a su valor, como queda en el JSON."""
+    return json.loads(json.dumps(doc, ensure_ascii=False, default=_np_default))
+
+
+def render_only() -> int:
+    """Reescribe la vista .md desde el JSON ya escrito, sin rehacer ninguna corrida (19-dic: la primera vista mostraba
+    los flotantes de numpy como «np.float64(…)»; los valores del JSON no cambian)."""
+    if not OUT_JSON.exists():
+        raise SystemExit(f"FALLO CERRADO: falta {_rel(OUT_JSON)}")
+    OUT_JSON.with_suffix(".md").write_text(render(json.loads(OUT_JSON.read_text(encoding="utf-8"))), encoding="utf-8")
+    print(f"vista reescrita desde {_rel(OUT_JSON)}, sin rehacer corridas")
+    return 0
+
+
+def main(argv=None) -> int:
+    if "--render-only" in (sys.argv[1:] if argv is None else argv):
+        return render_only()
     pre, psha, rows = load()
     by_arm, configs = {}, {}
     for arm, rs in rows.items():
@@ -338,7 +356,8 @@ def main() -> int:
            "written_utc": datetime.now(timezone.utc).isoformat(), "S_refs": list(S_REFS),
            "rigidity_forms": {name: FR.crossing_slope(fun) for name, fun in FORMS.items()},
            "by_arm": by_arm, "configurations": configs}
-    OUT_JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1, default=_np_default) + "\n", encoding="utf-8")
+    doc = normalized(doc)
+    OUT_JSON.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     OUT_JSON.with_suffix(".md").write_text(render(doc), encoding="utf-8")
     nrep = sum(r.get("reproduces") is False for rs in configs.values() for r in rs)
     print(f"salidas sin letra: {_rel(OUT_JSON)}; configuraciones que no se reproducen: {nrep}")

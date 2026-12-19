@@ -134,13 +134,13 @@ links:
     status: incompleto
     hypotheses: [H-CONV-1]
     tests: [T-CONV-1, T-CONV-2]
-    claims: {no-cruce-y-orientacion-dual: interno, diagonal-j-requerido: interno, cuarta-ecuacion-collado: interno, rutas-de-cruce-t-conv-2: experimento-no-ejecutado}
+    claims: {no-cruce-y-orientacion-dual: interno, diagonal-j-requerido: interno, cuarta-ecuacion-collado: interno, rutas-de-cruce-t-conv-2: interno}
     author_decisions: [D-3, D-4]
-    evidence: [core/dual_reflection.py, core/path_flow.py, core/angular_term.py, core/crossing_routes.py, results/2026-12-02_crossing_routes/preregistration_draft.json]
+    evidence: [core/dual_reflection.py, core/path_flow.py, core/angular_term.py, core/crossing_routes.py, results/2026-12-02_crossing_routes/preregistration_draft.json, results/2026-12-02_crossing_routes/preregistration.json, results/2026-12-02_crossing_routes/analysis.json, results/2026-12-02_crossing_routes/descriptive_2026_12_19.json, docs/t_conv_2_resultados_2026-12-19.md]
     open_prs: []
-    established: "el lema de no-cruce estático: si la parte impar conserva el signo en el lado de Ep, el mínimo global no pasa a Ep; la misma inclinación que orienta hacia Mp dificulta el cruce"
-    missing: "un mecanismo dinámico (inclinación con cambio de signo, circulación J∇C o corriente de conversión) que cruce en la ventana con una escala común para los tres δ₀"
-    next: "que el autor apruebe el borrador b866b736… de T-CONV-2 (la huella aprobada el 18-dic, f068611b…, ya no coincide); después, congelarlo y correrlo"
+    established: "el lema de no-cruce estático: si la parte impar conserva el signo en el lado de Ep, el mínimo global no pasa a Ep; la misma inclinación que orienta hacia Mp dificulta el cruce. T-CONV-2, congelada (06467813…) y corrida el 19-dic, da INDETERMINADO: a C («pendiente de D-4»); b y c INDETERMINADO por puertas numéricas en los acoplos fuertes. Ningún primer cruce cae en la ventana. En las configuraciones resueltas, todo cruce hacia arriba ocurre entre S = 0.35 y 0.89 y vuelve a Mp antes de S = 0.931"
+    missing: "un mecanismo dinámico (inclinación con cambio de signo, circulación J∇C o corriente de conversión) que cruce en la ventana con una escala común para los tres δ₀. Los acoplos fuertes de b y c no se resolvieron con el instrumento congelado, y el reloj se detiene en S = 0.999"
+    next: "la decisión del autor sobre el INDETERMINADO de T-CONV-2 (dejarlo, o una ronda nueva y no ciega para los acoplos fuertes); después, la D-3 y la D-4"
     refutation: "ningún brazo de T-CONV-2 cruza en la ventana, lo que pasa la decisión a la D-3"
 
   - id: E8

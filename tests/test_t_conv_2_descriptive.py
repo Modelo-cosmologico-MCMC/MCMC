@@ -150,3 +150,26 @@ def test_reproduces_normalizes_numpy_integers_like_the_json_of_the_runs_mutant_p
     assert D.reproduces(row, ex) and not D.reproduces(dict(row, S_first_up=1.0 + 1e-15), ex)
     with pytest.raises(TypeError, match="int64"):
         json.dumps(ex)
+
+
+def test_view_shows_the_json_values_and_render_only_reruns_nothing_mutant_numpy_repr(D, tmp_path, monkeypatch):
+    """La vista .md muestra los números como el JSON, y --render-only la reescribe desde el JSON sin rehacer corridas.
+    Mutante: renderizar el documento sin normalizar deja «np.float64(…)» en la vista (con la repr de numpy ≥ 2)."""
+    out = SClock(ClockConfig(delta0=0.01)).run()
+    row = {**X.extract(out), "delta0": 0.01, "scale": 1.0,
+           "resolution": {"adopted": "h", "ok": True, "outcome": "sin_cruce_estable"}}
+    rec = D.describe("b", row, None)
+    doc = {"preregistration_sha256": "0" * 64, "declaration": {"file": "x.md", "sha256": "0" * 64},
+           "by_arm": {"b": D.summarize([rec])}}
+    raw = D.render(doc)
+    assert "np." not in D.render(D.normalized(doc))
+    if "np." in repr(np.float64(1.0)):
+        assert "np.float64(" in raw
+    monkeypatch.setattr(D, "OUT_JSON", tmp_path / "descriptive.json")
+    monkeypatch.setattr(D, "ROOT", tmp_path)
+    with pytest.raises(SystemExit, match="falta"):
+        D.main(["--render-only"])
+    D.OUT_JSON.write_text(json.dumps(D.normalized(doc)), encoding="utf-8")
+    monkeypatch.setattr(D, "load", lambda: pytest.fail("--render-only no debe leer ni rehacer corridas"))
+    assert D.main(["--render-only"]) == 0
+    assert D.OUT_JSON.with_suffix(".md").read_text(encoding="utf-8") == D.render(D.normalized(doc))
