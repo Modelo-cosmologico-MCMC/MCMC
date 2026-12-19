@@ -6,6 +6,20 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-GEN-001H, giro y colisiones en V2D (acta del autor del 19-dic, §9): un modelo mínimo, sin presuponer el
+  resultado.** Está en `core/rotation_collisions.py` y `docs/h_gen_001h_giro_2026-12-19.md`.
+  - **El modelo.** PP y AP son dos poblaciones en un anillo alrededor de la masa central, con autoatracción y colisiones
+    proporcionales a su velocidad relativa. La energía transformada va a los tres destinos. El balance de energía
+    mecánica cierra a 10⁻⁹.
+  - **La corrotación estabiliza y no transforma.** Es un anillo ligado sin colisiones.
+  - **La rotación relativa transforma de forma transitoria.** Las colisiones la disipan y el caso genérico relaja hacia
+    la corrotación.
+  - **Contrarrotación con autoatracción.** Sin momento angular neto, el anillo cae al centro en t ≈ 1.4. El exceso de
+    energía transformada sale de la caída, no del giro.
+  - **Transferencia y crecimiento.** La transferencia desde la masa central y el crecimiento del plano aumentan lo
+    transformado, pero no evitan el colapso.
+  - **Conclusión.** Una transformación sostenida exige una fuente persistente, como en la saturación (H-GEN-001G).
+  - **Tests.** 8 en `tests/test_rotation_collisions.py`, con mutantes.
 - **ECV–MCV: margen, relajación y regímenes (acta del autor del 19-dic, §11).** Es posterior a R8, sin datos y sin la
   R9. Está en `cosmology/ecv_mcv_regimes.py` y `docs/ecv_mcv_regimenes_2026-12-19.md`.
   - **El margen de la revisión es T13.** Con K = κ·x^p, M = 1 − p + p·f_b/(1 + K) es exactamente el margen de T13
