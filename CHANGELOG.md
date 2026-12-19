@@ -18,6 +18,9 @@ estado en que afirme exactamente lo que hace»).
     libertad se abre en un S que fija la escala ℓ: el máximo se sustituye por otra escala.
   - **El sello.** Un mecanismo postulado de sellado distingue, con un protocolo de retirada de la fuente, inversión y
     perturbación, la apertura transitoria, la estable y la sellada. El presupuesto cierra a 10⁻¹³ en todos los casos.
+  - **El reservorio (§8).** La fracción sellada del presupuesto es del 3.3 % en la referencia, y sellar el exceso impide
+    abrir. Para dar una condición inicial cosmológica faltan la unidad física, el volumen del empalme y la fracción que
+    se conserva.
 
   Documento en `docs/h_gen_001g_memoria_y_sello_2026-12-19.md`; código en `core/saturation_memory.py`; 6 tests con
   mutantes.

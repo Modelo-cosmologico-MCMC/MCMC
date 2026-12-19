@@ -118,6 +118,36 @@ fuente y conservación energética.»
 **Lo que no se deduce.** El sello es un mecanismo postulado, con dos números elegidos (g_s y c_s). Muestra qué hace falta
 para que una apertura sea irreversible, pero no deriva ese sello de la dinámica.
 
+## 4b. El reservorio (acta, §8)
+
+**Lo que pide el acta.** «Investiga si la energía sellada durante la constitución dimensional puede proporcionar las
+condiciones iniciales del reservorio cosmológico posterior. No identifiques automáticamente los destinos energéticos
+primordiales con las componentes cosmológicas actuales.»
+
+**Lo que da el modelo.** El reparto del presupuesto al final (τ = 30, presupuesto entregado 30):
+
+| Caso | Extensión κ·L | Sellada E_s | Propagación ε_c·c | Tensión T | Sello | Fracción sellada |
+|---|---|---|---|---|---|---|
+| Referencia (se abre) | 2.0 | 1.0 | 1.0 | 26.0 | — | 3.3 % |
+| Con sello (se abre y se sella) | 2.0 | 1.0 | 1.0 | 25.5 | 0.5 | 5.0 % |
+| Sellado del exceso, σ_s = 2 (no se abre) | 2.0 | 26.5 | 1.0 | 0.5 | — | 88 % |
+
+**Lectura, sin identificar componentes.**
+- **El mayor depósito no es el sellado.** Con estos parámetros es la tensión residual: la libertad nueva no toma energía
+  (γ = 0).
+- **Sellar y abrir compiten.** Un reservorio sellado grande (σ_s = 2) impide la apertura: es el control 3 de #99. Para que
+  el reservorio y la apertura convivan, el sellado del exceso no puede llevarse la tensión que abre la libertad.
+- **Las fracciones dependen de parámetros ilustrativos** (ρ_s, σ_s, c_s).
+
+**Lo que faltaría para una condición inicial cosmológica**, ρ_res(S_BB) = η_res·E_sell/V_BB, con ρ_res = ρ_E + ρ_M:
+- **E_sell en unidades físicas.** El modelo es adimensional, y la unidad después de Florencia es un hueco declarado
+  (`diccionario-unidad-S-post-florencia`).
+- **El volumen del empalme, V_BB.** El régimen pregeométrico no lo define.
+- **La fracción que se conserva, η_res,** y el mecanismo del paso.
+
+Sin esos tres datos, el modelo no fija ninguna condición inicial: solo da fracciones del presupuesto. Es la misma
+conclusión que el §3 de `docs/ecv_mcv_regimenes_2026-12-19.md`.
+
 ## 5. Lo que no se hace y limitaciones
 
 - **Sin cambio de S.** El reloj S de #99 no se redefine (§2).
