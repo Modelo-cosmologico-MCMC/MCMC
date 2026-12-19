@@ -24,7 +24,9 @@ estado en que afirme exactamente lo que hace»).
     escribir un `np.int64`. Las correcciones (`3a9570e`, `0acc1fb`) solo convierten los escalares de numpy. No cambian
     ningún cálculo ni regla, y el brazo a no se rehízo.
   - **Limitaciones.** El reloj se detiene en S = 0.999, así que S = 1 y S = 1.001 quedan fuera de todas las
-    trayectorias. La revisión no es independiente.
+    trayectorias. El reloj es la fracción descargada y no pasa de 1 por construcción. Resolver las configuraciones
+    pendientes no lo cambia: convergencia y cobertura son dos problemas distintos (acta de continuación, §1). La
+    revisión no es independiente.
   - **Registros.** La fila de claims `rutas-de-cruce-t-conv-2` pasa a «interno». E7 del mapa de H-BRIDGE-001 recoge el
     resultado y sigue «incompleto». `update_hypotheses.py` propone solo historia para H-CONV-1 y H-FLOR-1.
 
