@@ -285,7 +285,7 @@ hypotheses:
     tests:
       - {test_id: T-CONV-1, kind: teorema, pr: "PR-1 theory/no-crossing-lemma (#74)", dimensions: [], letter_effects: {},
          on_merge: "lema «demostrado bajo hipótesis»; las cuatro familias estáticas, «refutadas en su formulación», con una sola causa"}
-      - {test_id: T-CONV-2, kind: preinscrito, pr: "results/t-conv-2-freeze-run (borrador; congelada y corrida el 19-dic)",
+      - {test_id: T-CONV-2, kind: preinscrito, pr: "#102 (borrador; congelada y corrida el 19-dic)",
          results_dir: results/2026-12-02_crossing_routes, prereg_sha256: 064678130b505e2f18a7e0b2c38f50c0433460724ebc9868e712a638e7724f89,
          dimensions: [matematica, computacion], letter_effects: {A: {matematica: condicional, computacion: verificada}}}
     claims: [cuarta-ecuacion-termino-angular, cuarta-ecuacion-collado, diagonal-j-requerido, vacio-2d-conversion-y-rotacion,
@@ -360,7 +360,7 @@ hypotheses:
       computacion: {estado: verificada, detalle: "Verificada en el sector escalar"}
       empiria: {estado: sin contrastar, detalle: "Sin contrastar"}
     tests:
-      - {test_id: T-CONV-2, kind: preinscrito, pr: "results/t-conv-2-freeze-run (borrador; congelada y corrida el 19-dic)",
+      - {test_id: T-CONV-2, kind: preinscrito, pr: "#102 (borrador; congelada y corrida el 19-dic)",
          results_dir: results/2026-12-02_crossing_routes, prereg_sha256: 064678130b505e2f18a7e0b2c38f50c0433460724ebc9868e712a638e7724f89, dimensions: [], letter_effects: {}}
     claims: [florencia, diccionario-unidad-S-post-florencia, mapa-s-z-convencion, rutas-de-cruce-t-conv-2]
     pending_author_decisions: [D-3]
