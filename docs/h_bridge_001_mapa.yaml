@@ -153,7 +153,7 @@ links:
     claims: {florencia: interno, diccionario-unidad-S-post-florencia: hueco-declarado}
     author_decisions: [D-3]
     evidence: [core/florencia.py, core/reflection_positivity.py, core/s_post_unit.py, core/signature_symbol.py, docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md, core/florencia_rigidity.py, core/degenerate_transition.py, docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md, core/degenerate_matching.py, docs/h_bridge_001h_e8b_empalme_revision_2026-12-19.md]
-    open_prs: []
+    open_prs: ["#97 (revisión del empalme de E8-B, 19-dic: la acción finita no fija la continuidad)"]
     established: "con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: la acción finita deja un modo regular en cada lado, pero no fija el empalme; la continuidad exige una condición adicional (#92, corregida el 19-dic)"
     missing: "una derivación de la rigidez en S (B o un miembro de la familia de grado mayor) desde una acción del Campo de Adrián; la condición de empalme en el cruce, que la acción no fija; E8-C (régimen hiperbólico) y E8-D (S = 1 frente a S = 1.001)"
     next: "E8-C; E8-D cuando se corra T-CONV-2"
