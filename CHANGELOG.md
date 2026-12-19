@@ -6,6 +6,21 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **T-CONV-2-R2, plan y piloto (acta de continuación del autor del 19-dic, §1): ronda posterior y no ciega, sin
+  letra.** El INDETERMINADO, la preinscripción congelada y sus corridas no cambian.
+  - **Dos preguntas separadas.** La convergencia numérica de las 73 configuraciones sin resolver y la cobertura del reloj,
+    que no llega a S = 1.001 por construcción (#102, §5b).
+  - **El piloto**, con una configuración por causa de fallo:
+    - el fallo de la identidad de b es un error de discretización de primer orden, que se resuelve con h/16 y h/32 (el
+      cruce converge en S = 0.279366, antes de la ventana);
+    - el `max_steps` agotado de b es una circulación estacionaria (S se queda en 0.998873 y el trabajo crece con los
+      pasos);
+    - la divergencia de c es de la dinámica (el mismo σ con h, h/2, h/8 y h/16).
+  - **El plan de la ronda completa** y lo que falta (integradores independientes para los términos no gradientes) está en
+    el documento.
+
+  Documento en `docs/t_conv_2_r2_plan_2026-12-19.md`; guion en `scripts/t_conv_2_r2_pilot.py`; 3 tests con mutantes.
+
 - **T-CONV-2, congelada y corrida (19-dic, acta del autor, §1): INDETERMINADO.** Comprobación interna con reglas
   congeladas, sin datos. No cambia ningún estado del registro de hipótesis ni el canon.
   - **Congelación.** El borrador aprobado `b866b736…`, regenerado idéntico, se congela en la preinscripción
