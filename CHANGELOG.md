@@ -6,10 +6,11 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
-- **H-BRIDGE-001, el mapa al 18-dic (acta del 18-dic, §8, punto 8).** Cambian solo el mapa
+- **H-BRIDGE-001, el mapa tras el acta del 18-dic (§8, punto 8).** Cambian solo el mapa
   (`docs/h_bridge_001_mapa.yaml`) y su vista regenerada (`docs/h_bridge_001_mapa.md`). Ningún eslabón cambia de
   estado y el registro de hipótesis no se toca.
-  - **Commit de referencia.** `a84aedd7…`, la cabeza de la rama de integración (#91), que contiene #84–#90 y #92.
+  - **Commit de referencia.** `625b8f1e…`, main tras la fusión de #91 (19-dic), con #84–#90 y #92.
+  - **PR abiertas.** Salen las ya fusionadas, #84–#90 y #92; quedan #93 (E4 y E6) y #94 (E10).
   - **E1.** PR-B (#83), fusionada en main el 18-dic, sale de las PR abiertas; la serie completa de T₀ pasa a lo
     establecido.
   - **E4 y E6.** Los resultados de #87 y #93 con la D-2 como interpretación propuesta: con los mecanismos conocidos,
@@ -17,7 +18,7 @@ estado en que afirme exactamente lo que hace»).
   - **E5 y E7.** Los borradores vigentes, sin congelar: T-CASC-1 `1fe02631…` (#90) y T-CONV-2 `b866b736…` (#84).
     La huella aprobada `f068611b…` ya no coincide.
   - **E8.** El cambio de tipo de #88, la rigidez B como hipótesis de trabajo (acta del 18-dic, §5) y E8-A y E8-B
-    (#92, fusionada en la rama de integración el 18-dic).
+    (#92, en main desde el 19-dic).
   - **E10.** La opción C (#89) y el equilibrio de #94, posterior a R8: K no se deriva, y una ronda nueva de conversión
     queda clasificada como posterior a R8.
   - **Sin cambios.** La prioridad del autor sigue siendo E4, E6 y E7, y los tres siguen como «incompleto».

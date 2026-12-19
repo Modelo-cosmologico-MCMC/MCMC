@@ -15,7 +15,7 @@
 
 schema_version: 1
 expediente: H-BRIDGE-001
-base_commit: a84aedd7a5dc1b23913db842d63a37dc3ac2c083
+base_commit: 625b8f1e31da7b96b5232685d549220013118b4b
 
 nodes:
   - {id: N0, name: "unidad dual imperfecta (Mp/Ep con δ₀)"}
@@ -105,7 +105,7 @@ links:
     claims: {cascada-habilitacion-latente: interno, decada-discriminante: claim-no-derivado, lambda-ciega-t-casc-1: experimento-no-ejecutado}
     author_decisions: [D-5]
     evidence: [core/enabling_cascade.py, results/2026-11-13_enabling_cascade_round2, core/cascade_weight_laws.py, results/2026-12-02_blind_lambda/preregistration_draft.json, results/2026-12-18_t_casc_1_revision/readiness.json]
-    open_prs: ["#90 (T-CASC-1: borrador nuevo del 18-dic, sha256 1fe02631…, opción C ampliada)"]
+    open_prs: []
     established: "R6 ronda 2, A no ciega en los tres δ₀ (cocientes 11.2–11.3 y 10.1), con pesos que contienen la Década: consistencia interna, no derivación del 10"
     missing: "una ley de pesos sin el 10 que dé A ciega, y si los colapsos son nucleados o espinodales (D-5)"
     next: "T-CASC-1: el borrador 1fe02631… del 18-dic, a falta de la aprobación del autor para congelarlo"
@@ -121,7 +121,7 @@ links:
     claims: {}
     author_decisions: [D-2]
     evidence: [docs/hypotheses_registry.yaml, core/operational_dimension.py, docs/h_bridge_001e_dimension_operativa_2026-12-17.md]
-    open_prs: ["#87 (criterio operativo candidato de dimensión: meseta extensiva de d_s)", "#93 (E6 y D-2 del 18-dic: soporte 0D y crecimiento relacional)"]
+    open_prs: ["#93 (E6 y D-2 del 18-dic: soporte 0D y crecimiento relacional)"]
     established: "un criterio operativo candidato, la meseta extensiva de la dimensión espectral d_s = 2σ⟨λ⟩_σ (#87): las redes lo cumplen y los espacios finitos de modos y de estados internos no. Con la D-2 como interpretación propuesta, los mecanismos conocidos dan como mucho una dimensión (la sucesión) y ninguna regla simétrica entre unidades da extensión: toda distancia es O(log² N) (#93, sin fusionar)"
     missing: "una regla del MCMC que genere, sin darla de entrada, una relación entre unidades con grado acotado y crecimiento r^d con d > 1"
     next: "la decisión del autor sobre el origen de esa relación (#93): el orden de los colapsos, una regla local nueva u otra"
@@ -137,10 +137,10 @@ links:
     claims: {no-cruce-y-orientacion-dual: interno, diagonal-j-requerido: interno, cuarta-ecuacion-collado: interno, rutas-de-cruce-t-conv-2: experimento-no-ejecutado}
     author_decisions: [D-3, D-4]
     evidence: [core/dual_reflection.py, core/path_flow.py, core/angular_term.py, core/crossing_routes.py, results/2026-12-02_crossing_routes/preregistration_draft.json]
-    open_prs: ["#84 (T-CONV-2: borrador b866b736… del 18-dic; la huella aprobada f068611b… ya no coincide, y la congelación espera una nueva aprobación)"]
+    open_prs: []
     established: "el lema de no-cruce estático: si la parte impar conserva el signo en el lado de Ep, el mínimo global no pasa a Ep; la misma inclinación que orienta hacia Mp dificulta el cruce"
     missing: "un mecanismo dinámico (inclinación con cambio de signo, circulación J∇C o corriente de conversión) que cruce en la ventana con una escala común para los tres δ₀"
-    next: "que el autor apruebe el borrador b866b736… de T-CONV-2; después, congelarlo y correrlo"
+    next: "que el autor apruebe el borrador b866b736… de T-CONV-2 (la huella aprobada el 18-dic, f068611b…, ya no coincide); después, congelarlo y correrlo"
     refutation: "ningún brazo de T-CONV-2 cruza en la ventana, lo que pasa la decisión a la D-3"
 
   - id: E8
@@ -153,8 +153,8 @@ links:
     claims: {florencia: interno, diccionario-unidad-S-post-florencia: hueco-declarado}
     author_decisions: [D-3]
     evidence: [core/florencia.py, core/reflection_positivity.py, core/s_post_unit.py, core/signature_symbol.py, docs/h_bridge_001h_cambio_de_tipo_2026-12-17.md, core/florencia_rigidity.py, core/degenerate_transition.py, docs/h_bridge_001h_e8ab_rigidez_y_degenerado_2026-12-18.md]
-    open_prs: ["#88 (tipo del operador en el cruce con la rigidez B)"]
-    established: "con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: el modo de acción finita es único y regular en el cruce (#92, fusionada en la rama de integración el 18-dic)"
+    open_prs: []
+    established: "con ρ > 0, el cruce de θ = π/4 y el cambio de signo de ⟨γ_S⟩ son el mismo suceso (disparador); positividad por reflexión en el sector escalar estudiado (PR #69). Con la rigidez B, K_S = cos 2θ, el operador cambia de tipo exactamente en el cruce, con una sola dirección temporal después (#88); el autor acepta B como hipótesis de trabajo (acta del 18-dic, §5). E8-A: B no se deriva de lo que el repositorio define y es única solo hasta grado 4. E8-B: el modo de acción finita es único y regular en el cruce (#92, en main desde el 19-dic)"
     missing: "una derivación de la rigidez en S (B o un miembro de la familia de grado mayor) desde una acción del Campo de Adrián; E8-C (régimen hiperbólico) y E8-D (S = 1 frente a S = 1.001)"
     next: "E8-C; E8-D cuando se corra T-CONV-2"
     refutation: "un operador de perturbaciones cuyo tipo no cambie al cruzar θ = π/4"
@@ -185,7 +185,7 @@ links:
     claims: {ley-q-catalogo-r8: resultado-negativo, mcv-equilibrio-c: condicional}
     author_decisions: []
     evidence: [results/2026-11-14_ecv_mcv_conversion/analysis.json, cosmology/ecv_mcv_direction.py, results/2026-12-17_ecv_mcv_direction/tablas.json]
-    open_prs: ["#85 (PR-A: cierre científico de R8)", "#89 (ECV–MCV opción C: dirección de la conversión y cruce de w = −1)", "#94 (equilibrio ECV–MCV del 18-dic, posterior a R8)"]
+    open_prs: ["#94 (equilibrio ECV–MCV del 18-dic, posterior a R8)"]
     established: "R8: la realización Tc+E2 con ξ ∈ [0, 1] da la letra C (p = 0.0537 con 20 000 réplicas, proyección fuera de la región del 95 %); SPARC y Sculptor siguen pendientes de sus bytes"
     missing: "una realización de la conversión ECV–MCV justificada desde los principios (la forma de K no se deriva: las condiciones de equilibrio, estabilidad, potencial y balance fijan su estructura; sin escala nueva, su variable mínima es x = ρ_m/ρ_E, #94), y los contrastes galácticos (H-DARK-2, H-CRON-1)"
     next: "PR-I (SPARC y Sculptor con datos reales) como línea independiente; una ronda nueva de conversión solo tras derivar K, y clasificada como posterior a R8"
