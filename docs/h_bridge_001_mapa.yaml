@@ -102,14 +102,14 @@ links:
     status: condicional
     hypotheses: [H-CASC-1]
     tests: [R6-ronda-1, R6-ronda-2, T-CASC-1]
-    claims: {cascada-habilitacion-latente: interno, decada-discriminante: claim-no-derivado, lambda-ciega-t-casc-1: experimento-no-ejecutado}
+    claims: {cascada-habilitacion-latente: interno, decada-discriminante: claim-no-derivado, lambda-ciega-t-casc-1: resultado-negativo}
     author_decisions: [D-5]
-    evidence: [core/enabling_cascade.py, results/2026-11-13_enabling_cascade_round2, core/cascade_weight_laws.py, results/2026-12-02_blind_lambda/preregistration_draft.json, results/2026-12-18_t_casc_1_revision/readiness.json]
+    evidence: [core/enabling_cascade.py, results/2026-11-13_enabling_cascade_round2, core/cascade_weight_laws.py, results/2026-12-02_blind_lambda/preregistration_draft.json, results/2026-12-18_t_casc_1_revision/readiness.json, results/2026-12-02_blind_lambda/preregistration.json, results/2026-12-02_blind_lambda/analysis.json, docs/t_casc_1_resultados_2026-12-19.md]
     open_prs: []
-    established: "R6 ronda 2, A no ciega en los tres δ₀ (cocientes 11.2–11.3 y 10.1), con pesos que contienen la Década: consistencia interna, no derivación del 10"
+    established: "R6 ronda 2, A no ciega en los tres δ₀ (cocientes 11.2–11.3 y 10.1), con pesos que contienen la Década: consistencia interna, no derivación del 10. T-CASC-1, congelada (3b3c7460…) y corrida el 19-dic con la aprobación del autor, da C: la ley cadena tiene cocientes 3.07 y 2.34 con todas las puertas y controles superados, y la ley marginalidad es C por construcción"
     missing: "una ley de pesos sin el 10 que dé A ciega, y si los colapsos son nucleados o espinodales (D-5)"
-    next: "T-CASC-1: el borrador 1fe02631… del 18-dic, a falta de la aprobación del autor para congelarlo"
-    refutation: "una C ciega de T-CASC-1 con las leyes que no contienen el 10"
+    next: "la decisión del autor tras la C de T-CASC-1: la Década como postulado del Axioma 5, que es la lectura congelada, u otra ley sin el 10 en una prueba nueva; la D-5"
+    refutation: "una C ciega de T-CASC-1 con las leyes que no contienen el 10; se cumplió el 19-dic con las dos leyes congeladas"
 
   - id: E6
     from: N5

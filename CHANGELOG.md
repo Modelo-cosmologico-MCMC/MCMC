@@ -6,6 +6,23 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **T-CASC-1, corrida con la aprobación del autor (acta de continuación del 19-dic, §2): C.** Comprobación interna con
+  reglas congeladas, sin datos. No cambia ningún estado del registro de hipótesis ni el canon.
+  - **Aprobación.** El acta de continuación se registra literalmente, con las comprobaciones que afirma la revisión de
+    ChatGPT separadas del acta (`docs/decisiones_autor_2026-12-19_continuacion.md`).
+  - **Control del estado.** La aprobación de la ejecución está en un fichero aparte que cita la preinscripción congelada
+    `3b3c7460…`, y `tests/freeze_state.py` exige que exista y la cite antes de aceptar ninguna corrida.
+  - **Código congelado.** El código del cálculo es el del `code_commit` congelado.
+  - **Ley «cadena».** Tres colapsos completos y en orden en los tres δ₀, con cocientes 3.06–3.08 y 2.34, ninguno en
+    [7, 14]. Todas las puertas y controles se superan: letra C.
+  - **Ley «marginalidad».** C por la lectura fijada antes de congelar (peso cero en V3D).
+  - **Lectura congelada.** La Década queda como postulado del Axioma 5, y la decisión 7 como hipótesis sin derivar. Es un
+    resultado negativo para estas leyes, no para toda ley sin el 10.
+  - **Registros.** La fila de claims `lambda-ciega-t-casc-1` pasa a «resultado-negativo». E5 del mapa de H-BRIDGE-001
+    recoge la C y sigue «condicional». `update_hypotheses.py` propone solo historia para H-CASC-1.
+
+  Documento en `docs/t_casc_1_resultados_2026-12-19.md`; 2 tests nuevos con mutantes y 2 adaptados.
+
 - **ECV–MCV: margen, relajación y regímenes (acta del autor del 19-dic, §11).** Es posterior a R8, sin datos y sin la
   R9. Está en `cosmology/ecv_mcv_regimes.py` y `docs/ecv_mcv_regimenes_2026-12-19.md`.
   - **El margen de la revisión es T13.** Con K = κ·x^p, M = 1 − p + p·f_b/(1 + K) es exactamente el margen de T13
