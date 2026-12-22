@@ -10,15 +10,15 @@ estado en que afirme exactamente lo que hace»).
   Cambian los dos mapas, sus vistas y el expediente de H-GEN-001. Ningún eslabón cambia de estado y el registro de
   hipótesis no se toca. En H-GEN-001, H pasa de «solo-cronologia» a «mecanismo-parcial», porque el modelo de giro
   (`core/rotation_collisions.py`, #101) está ya en main; G y H citan sus módulos (#99 y #101).
-  - **Commit de referencia.** `c1cf1ba`, main tras #101 y #102. Las PR abiertas (#104–#108) se citan como abiertas y no
+  - **Commit de referencia.** `c1cf1ba`, main tras #101 y #102. Las PR abiertas (#104–#109) se citan como abiertas y no
     como evidencia: sus archivos no están en main.
   - **E4.** La D-2 como interpretación de trabajo (acta, §5), con PP y AP como configuraciones diferenciadas de la masa
     primordial y su representación sin distancia espacial previa pendiente (acta de continuación, §4).
   - **E5.** Lo actualiza #104 (T-CASC-1 = C); esta PR lo deja como en main.
-  - **E7.** T-CONV-2 en main (#102): INDETERMINADO, con la cobertura del reloj (§5b). La ronda R2 (#107), abierta. La
-    D-3 no se activa y la D-4 sigue pendiente.
+  - **E7.** T-CONV-2 en main (#102): INDETERMINADO, con la cobertura del reloj (§5b). La ronda R2 (#107),
+    abierta. La D-3 no se activa y la D-4 sigue pendiente.
   - **E8.** El acta de continuación (§3) acepta #97: la continuidad de las amplitudes es una hipótesis auxiliar, y
-    β = −1 un caso excepcional. El siguiente paso es la E8-C con una regularización microscópica.
+    β = −1 un caso excepcional. La E8-C está en #109, abierta.
   - **E10.** El margen de #100 vale en el equilibrio; los ceros publicados no son transiciones demostradas (corrección en
     #105, abierta). La R9 no se ejecuta.
   - **H-GEN-001.**
