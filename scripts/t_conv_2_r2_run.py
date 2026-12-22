@@ -7,11 +7,12 @@ del repositorio con la misma llamada que `run` y la lectura de `scripts/t_conv_2
 
     python scripts/t_conv_2_r2_run.py --shard 0/2    # una parte de las 73 (para correr en paralelo)
     python scripts/t_conv_2_r2_run.py --merge 2      # junta las partes en run.json y su vista
+    python scripts/t_conv_2_r2_run.py --relabel      # rehace solo las lecturas y la vista de run.json, sin correr nada
 
 La causa de cada configuración sale de su fila congelada, y cada causa tiene su escalera:
 - diverge con h: h, h/2, h/8 y h/16 (si diverge en el mismo σ, la divergencia es de la dinámica);
-- agota max_steps con h: 400 000 y 1 600 000 pasos con h (si S se queda igual y el trabajo crece, es una circulación
-  estacionaria);
+- agota max_steps con h: 400 000 y 1 600 000 pasos con h (si S se queda igual y el trabajo crece, se compara con el
+  punto fijo de la frontera θ = 0; hasta el 22-dic se leía, mal, como «circulación estacionaria»);
 - termina con h pero falla la identidad o la validez de un paso refinado: escalera de h a h/32. Se para en cuanto dos
   pasos válidos dan el mismo primer cruce.
 """
@@ -76,16 +77,19 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--shard", default=None)
     ap.add_argument("--merge", type=int, default=None)
+    ap.add_argument("--relabel", action="store_true")
     a = ap.parse_args(argv)
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    if a.merge:
-        cases = []
-        for i in range(a.merge):
+    if a.merge or a.relabel:
+        old = json.loads((OUTDIR / "run.json").read_text(encoding="utf-8")) if a.relabel else None
+        cases = old["cases"] if a.relabel else []
+        for i in range(a.merge or 0):
             cases += json.loads((OUTDIR / f"shard_{i}.json").read_text(encoding="utf-8"))["cases"]
         cases.sort(key=lambda c: (c["arm"], c["delta0"], c["scale"]))
         for c in cases:                     # la lectura es pura: se rehace con la etiqueta de la ronda completa
             c["reading"] = P.reading(c, unresolved_label=UNRESOLVED)
-        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        head = (old["code_commit"] if a.relabel else          # el commit de las corridas, que no cambian
+                subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip())
         tally = {}
         for c in cases:
             key = (c["arm"], c["reading"]["verdict"].split(":")[0])
@@ -94,11 +98,15 @@ def main(argv=None) -> int:
         doc = {"what": "T-CONV-2-R2, ronda completa, posterior y no ciega; sin letra", "code_commit": head,
                "n_cases": len(cases), "tally": {f"{k[0]}: {k[1]}": v for k, v in sorted(tally.items())},
                "resolved_first_crossings_in_window": in_window, "cases": cases}
+        if a.relabel:
+            doc["relabelled"] = "2026-12-22: solo las lecturas (docs/t_conv_2_r2_plan_2026-12-19.md, §3c)"
         (OUTDIR / "run.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         L = ["# T-CONV-2-R2 — ronda completa (sin letra)", "", f"Commit `{head[:7]}`; {len(cases)} configuraciones.", "",
              "| Brazo | Lectura | Configuraciones |", "|---|---|---|"]
         L += [f"| {k[0]} | {k[1]} | {v} |" for k, v in sorted(tally.items())]
         L += ["", f"Primeros cruces resueltos dentro de la ventana: {in_window}.", ""]
+        if a.relabel:
+            L += ["Las lecturas se rehicieron el 22-dic; las corridas no cambian.", ""]
         (OUTDIR / "run.md").write_text("\n".join(L) + "\n", encoding="utf-8")
         print(json.dumps(doc["tally"], ensure_ascii=False), "en ventana:", in_window)
         return 0

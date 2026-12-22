@@ -2,6 +2,8 @@
 
 Commit `9c18c63`.
 
+Las lecturas se rehicieron el 22-dic; las corridas no cambian.
+
 ## Brazo b, δ₀ = 0.003, escala 3.16228 (identidad de la Monotonía)
 
 | Paso | max_steps | Termina | Diverge | Identidad | S del primer cruce | S final | s |
@@ -22,7 +24,7 @@ Commit `9c18c63`.
 | h×1 | 400000 | False | False | 1.27e-05 | None | 0.998873 | 37.1 |
 | h×1 | 1600000 | False | False | 1.27e-05 | None | 0.998873 | 135.95 |
 
-**Lectura.** no termina con ningún presupuesto: S se queda en el mismo valor por debajo de la parada y el trabajo crece con los pasos (circulación estacionaria).
+**Lectura.** acaba en un punto fijo de la frontera θ = 0, por debajo de la parada: S se queda en el f* de la forma cerrada y el trabajo crece con los pasos.
 
 ## Brazo c, δ₀ = 0.003, escala 7.36806 (divergencia numérica)
 

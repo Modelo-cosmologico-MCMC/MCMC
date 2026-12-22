@@ -42,13 +42,18 @@ def test_divergence_at_the_same_point_with_every_step_is_dynamical_mutant_moving
     assert P.reading(moving)["verdict"] == "diverge con todos los pasos"
 
 
-def test_a_stall_below_the_stop_with_growing_work_is_a_stationary_circulation_mutant_moving_S(P):
-    """Con más presupuesto, S se queda igual por debajo de la parada y el trabajo crece: circulación estacionaria. Mutante:
-    si S sigue avanzando con el presupuesto, no es una parada."""
-    stall = {"runs": [_row(1.0, ms=m, fin=False, up=None, S_end=0.998873, W=w)
-                      for m, w in ((400_000, 5.8), (1_600_000, 23.4), (3_200_000, 46.8))]}
-    r = P.reading(stall)
-    assert r["stalled"] and "circulación estacionaria" in r["verdict"]
+def test_a_stall_is_read_as_a_boundary_fixed_point_only_with_its_closed_form_mutants_other_value_and_moving_S(P):
+    """Con más presupuesto, S se queda igual por debajo de la parada y el trabajo crece. Si es el f* de la forma cerrada, la
+    trayectoria acaba en el punto fijo de θ = 0. Mutantes: con otro valor, la parada queda sin identificar; si S sigue
+    avanzando con el presupuesto, no es una parada."""
+    def stall(S_end):
+        return {"arm": "b", "delta0": 0.0554, "scale": 1.07828,
+                "runs": [_row(1.0, ms=m, fin=False, up=None, S_end=S_end, W=w)
+                         for m, w in ((400_000, 5.8), (1_600_000, 23.4), (3_200_000, 46.8))]}
+    r = P.reading(stall(0.9988730545584703))
+    assert r["stalled"] and r["verdict"].startswith("acaba en un punto fijo de la frontera θ = 0")
+    other = P.reading(stall(0.9980))
+    assert other["stalled"] and other["verdict"].startswith("no termina con ningún presupuesto")
     moving = {"runs": [_row(1.0, ms=m, fin=False, up=None, S_end=s, W=w)
                        for m, s, w in ((400_000, 0.990, 5.8), (1_600_000, 0.995, 23.4))]}
     assert not P.reading(moving)["stalled"]

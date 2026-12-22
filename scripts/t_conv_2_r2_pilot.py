@@ -7,14 +7,14 @@ congelada (06467813…), sus corridas ni su análisis, y no cambia ninguna regla
 (core/s_clock.py) con la misma llamada que `run` (scripts/run_crossing_routes.py), cambiando solo el paso y el
 presupuesto de pasos.
 
-    python scripts/t_conv_2_r2_pilot.py    # escribe results/2026-12-19_t_conv_2_r2_pilot/pilot.json y .md
+    python scripts/t_conv_2_r2_pilot.py              # escribe results/2026-12-19_t_conv_2_r2_pilot/pilot.json y .md
+    python scripts/t_conv_2_r2_pilot.py --relabel    # rehace solo las lecturas y la vista, sin correr nada
 
 Las tres configuraciones son una por cada causa de fallo de T-CONV-2:
 - b, δ₀ = 0.003, |J| = 3.16228: termina, pero la identidad de la Monotonía falla la puerta de 1e-6. Se prueba una
   escalera de pasos, de h a h/16.
 - b, δ₀ = 0.0554, |J| = 1.07828: agota max_steps (400 000). Se prueban presupuestos de pasos mayores con h. Si S se
-  queda en el mismo valor y el trabajo crece con los pasos, la trayectoria no está a falta de pasos: gira sin llegar a la
-  parada (circulación estacionaria).
+  queda en el mismo valor y el trabajo crece con los pasos, la trayectoria no está a falta de pasos.
 - c, δ₀ = 0.003, κ̂ = 7.36806: diverge numéricamente con h y h/2. Se prueban h/8 y h/16: si diverge en el mismo σ de la
   trayectoria, la divergencia es de la dinámica y no del paso.
 
@@ -22,6 +22,11 @@ Dos cambios después de la primera ejecución del piloto, que es no ciego: el es
 (solo h/16 pasaba la puerta, y la convergencia necesita dos pasos válidos), y medir el «mismo punto» de la divergencia
 en σ y no en el S del primer cruce. El presupuesto mayor de la segunda configuración baja de 3 200 000 a 1 600 000
 pasos, que basta para ver la parada.
+
+CORRECCIÓN DEL 22-DIC. La primera versión llamaba «circulación estacionaria» a la parada de la segunda configuración y
+decía que la trayectoria gira. Es falso: J∇V ⊥ ∇V y V baja siempre en el interior, así que no puede haber un giro
+sostenido. La trayectoria acaba en un punto fijo de la frontera θ = 0 (core/crossing_independent.py), y la lectura lo
+comprueba ahora con su forma cerrada. Las corridas no cambian; solo la lectura.
 """
 
 from __future__ import annotations
@@ -38,12 +43,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from core import crossing_routes as X  # noqa: E402
+from core.crossing_independent import boundary_fixed_point  # noqa: E402
 from core.s_clock import ClockConfig, SClock  # noqa: E402
 
 OUTDIR = ROOT / "results" / "2026-12-19_t_conv_2_r2_pilot"
 TOL_IDENTITY = 1e-6        # la puerta de la preinscripción congelada (rules.tol_identity)
 CONVERGED_REL = 1e-4       # el S del primer cruce cambia menos que esto entre los dos pasos más finos (declarado)
 SAME_POINT_REL = 1e-2      # la divergencia ocurre en el mismo σ con todos los pasos (declarado tras el primer piloto)
+FIXED_POINT_ABS = 1e-6     # S parado frente al f* de la forma cerrada del punto fijo en θ = 0 (declarado el 22-dic)
 
 PLAN = [
     {"cause": "identidad de la Monotonía", "arm": "b", "delta0": 0.003, "scale": 3.16228,
@@ -84,13 +91,18 @@ def reading(case: dict, unresolved_label: str = "sin resolver en el piloto") -> 
     stalled = (len(budgets) >= 2 and len({r["step_factor"] for r in budgets}) == 1
                and max(r["S_end"] for r in budgets) - min(r["S_end"] for r in budgets) < 1e-9
                and all(b["work_over_T0"] > a["work_over_T0"] for a, b in pairwise(budgets)))
+    f_star = (boundary_fixed_point(case["delta0"], case["scale"])["f"] if stalled and case.get("arm") == "b" else None)
+    fixed = f_star is not None and abs(budgets[-1]["S_end"] - f_star) <= FIXED_POINT_ABS
     if valid and (converged or not ups):
         verdict = "resuelta en R2"
     elif diverged_all:
         verdict = "diverge con todos los pasos" + (" en el mismo punto: divergencia de la dinámica" if same_point else "")
+    elif fixed:
+        verdict = ("acaba en un punto fijo de la frontera θ = 0, por debajo de la parada: S se queda en el f* de la forma "
+                   "cerrada y el trabajo crece con los pasos")
     elif stalled:
         verdict = ("no termina con ningún presupuesto: S se queda en el mismo valor por debajo de la parada y el trabajo "
-                   "crece con los pasos (circulación estacionaria)")
+                   "crece con los pasos")
     else:
         verdict = unresolved_label
     return {"verdict": verdict, "valid_runs": len(valid), "S_first_up_converged": converged, "stalled": stalled,
@@ -98,7 +110,20 @@ def reading(case: dict, unresolved_label: str = "sin resolver en el piloto") -> 
             "in_window": (ups[-1] is not None and 0.95 <= ups[-1] <= 1.05) if ups else False}
 
 
-def main() -> int:
+def relabel() -> int:
+    """Rehace las lecturas y la vista de pilot.json sin correr nada: las corridas no cambian."""
+    path = OUTDIR / "pilot.json"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    for c in doc["cases"]:
+        c["reading"] = reading(c)
+    doc["relabelled"] = "2026-12-22: solo las lecturas (docs/t_conv_2_r2_plan_2026-12-19.md, §3c)"
+    write(doc)
+    return 0
+
+
+def main(argv=None) -> int:
+    if "--relabel" in (sys.argv[1:] if argv is None else argv):
+        return relabel()
     cases = []
     for c in PLAN:
         runs = [run_one(c["arm"], c["delta0"], c["scale"], **step) for step in c["ladder"]]
@@ -110,9 +135,17 @@ def main() -> int:
     doc = {"what": "T-CONV-2-R2, piloto de convergencia, posterior y no ciego; sin letra", "code_commit": head,
            "written_utc": datetime.now(timezone.utc).isoformat(), "tol_identity": TOL_IDENTITY,
            "converged_rel": CONVERGED_REL, "cases": cases}
+    write(doc)
+    return 0
+
+
+def write(doc: dict) -> None:
+    cases = doc["cases"]
     OUTDIR.mkdir(parents=True, exist_ok=True)
     (OUTDIR / "pilot.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    L = ["# T-CONV-2-R2 — piloto de convergencia (sin letra)", "", f"Commit `{head[:7]}`.", ""]
+    L = ["# T-CONV-2-R2 — piloto de convergencia (sin letra)", "", f"Commit `{doc['code_commit'][:7]}`.", ""]
+    if "relabelled" in doc:
+        L += ["Las lecturas se rehicieron el 22-dic; las corridas no cambian.", ""]
     for c in cases:
         L += [f"## Brazo {c['arm']}, δ₀ = {c['delta0']}, escala {c['scale']} ({c['cause']})", "",
               "| Paso | max_steps | Termina | Diverge | Identidad | S del primer cruce | S final | s |", "|---|---|---|---|---|---|---|---|"]
@@ -121,7 +154,6 @@ def main() -> int:
                      f"{r['identity_max_abs_diff']:.2e} | {r['S_first_up']} | {r['S_end']:.6f} | {r['seconds']} |")
         L += ["", f"**Lectura.** {c['reading']['verdict']}.", ""]
     (OUTDIR / "pilot.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    return 0
 
 
 if __name__ == "__main__":

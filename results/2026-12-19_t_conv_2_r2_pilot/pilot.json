@@ -157,7 +157,7 @@
     }
    ],
    "reading": {
-    "verdict": "no termina con ningún presupuesto: S se queda en el mismo valor por debajo de la parada y el trabajo crece con los pasos (circulación estacionaria)",
+    "verdict": "acaba en un punto fijo de la frontera θ = 0, por debajo de la parada: S se queda en el f* de la forma cerrada y el trabajo crece con los pasos",
     "valid_runs": 0,
     "S_first_up_converged": false,
     "stalled": true,
@@ -245,5 +245,6 @@
     "in_window": false
    }
   }
- ]
+ ],
+ "relabelled": "2026-12-22: solo las lecturas (docs/t_conv_2_r2_plan_2026-12-19.md, §3c)"
 }
