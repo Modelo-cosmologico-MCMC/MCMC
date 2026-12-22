@@ -3527,7 +3527,7 @@ claims:
     artifact: results/2026-12-02_blind_lambda/preregistration.json + results/2026-12-02_blind_lambda/analysis.json + docs/t_casc_1_resultados_2026-12-19.md
 
   - claim_id: rutas-de-cruce-t-conv-2
-    entity: Las cuatro salidas del lema de no-cruce como brazos de una preinscripción (T-CONV-2 de H-CONV-1 y H-FLOR-1) — signo de la parte orientada que depende de S con ½μ²χ², cruce transitorio con J∇C, corriente no gradiente κΣ̇ê_E y θ_imp como control; BORRADOR para la revisión del autor, sin congelar y sin corridas (PR-2 del Plan de pruebas del 29-nov; 2-dic-2026)
+    entity: Las cuatro salidas del lema de no-cruce como brazos de una preinscripción (T-CONV-2 de H-CONV-1 y H-FLOR-1) — signo de la parte orientada que depende de S con ½μ²χ², cruce transitorio con J∇C, corriente no gradiente κΣ̇ê_E y θ_imp como control; congelada (06467813…) con la aprobación del autor del 19-dic y corrida ese día, con letra INDETERMINADO (a C «pendiente de D-4», b y c INDETERMINADO por puertas numéricas) y ningún primer cruce en la ventana (PR-2 del Plan de pruebas del 29-nov; 2-dic-2026)
     law: "Prop. 3.5 (cruce de la diagonal en S ≃ 1); Def. 2.2 (reflexión dual) y el lema de no-cruce (PR-1); Teo. 4.5 (Monotonía); Def. 3.3 y Prop. 3.4 (Tensión Primordial, T₀ = c̄δ₀³); H4 del Ap. J (disparador de Florencia)"
     derivation: >-
       core/crossing_routes.py da el detector de cruces de θ = π/4 (primer
@@ -3586,14 +3586,39 @@ claims:
       sensibilidad sin letra. Borrador nuevo b866b736…, que sustituye a
       f068611b…; la aprobación de f068611b… no se usa para congelarlo. Sin
       congelar y sin ningún brazo corrido.
-    implementation: core/crossing_routes.py + scripts/run_crossing_routes.py + scripts/check_crossing_integrators.py
-    test: tests/test_crossing_routes.py + tests/test_crossing_diagnostics.py + tests/test_crossing_resolution.py + tests/test_crossing_pre_crossing.py + tests/test_checks_can_fail.py
+      Congelación y ejecución del 19-dic (acta docs/decisiones_autor_2026-12-19.md,
+      §1, que aprueba congelar y ejecutar el borrador b866b736…). El
+      borrador, regenerado idéntico, se congela en la preinscripción
+      064678130b50… (code_commit 7ecc28c). Las once salidas que el acta pide
+      publicar aparte se declaran antes de correr
+      (docs/t_conv_2_salidas_sin_letra_2026-12-19.md). El run congelado se
+      detuvo al escribir el brazo b, porque la clasificación de Florencia
+      deja un entero de numpy que el módulo json no escribe; falló cerrado y
+      sin ficheros parciales. La corrección (3a9570e) solo convierte los
+      escalares de numpy al escribir. No cambia ningún cálculo ni regla, y el
+      brazo a no se rehízo. Letra con las reglas congeladas, INDETERMINADO.
+      Brazo a, C («pendiente de D-4»), sin cruce en ninguna de las 78
+      configuraciones. Brazo b, INDETERMINADO; cruzan hacia arriba 54 de 75,
+      y 48 tienen puertas fallidas (46 agotan max_steps con h). Brazo c,
+      INDETERMINADO; cruzan 31 de 75, y 25 tienen puertas fallidas (22
+      divergencias numéricas). Ningún primer cruce cae en S ∈ [0.95, 1.05].
+      De las configuraciones resueltas cruzan 8 de 27 (b) y 8 de 50 (c), con
+      el primer cruce entre S = 0.35 y 0.89, y todas vuelven a Mp antes de S
+      = 0.931. El control d cruza en S = 1.0000. El reloj se detiene en S =
+      0.999, así que S = 1 y S = 1.001 quedan fuera de todas las
+      trayectorias. Las salidas sin letra están en
+      results/2026-12-02_crossing_routes/descriptive_2026_12_19.json, y el
+      documento en docs/t_conv_2_resultados_2026-12-19.md.
+    implementation: core/crossing_routes.py + scripts/run_crossing_routes.py + scripts/check_crossing_integrators.py + scripts/t_conv_2_descriptive.py
+    test: tests/test_crossing_routes.py + tests/test_crossing_diagnostics.py + tests/test_crossing_resolution.py + tests/test_crossing_pre_crossing.py + tests/test_checks_can_fail.py + tests/test_freeze_state.py + tests/test_t_conv_2_serialization.py + tests/test_t_conv_2_descriptive.py
     observable: "—"
     dataset: "—"
     falsifier: >-
       la propia prueba, tras congelar. A en b o c daría a H-CONV-1 un
       mecanismo y fijaría κ; C o B en ambos deja la Prop. 3.5 para la D-3 («se
-      acerca con residuo» o definición)
-    evidence_level: experimento sin ejecutar; borrador de preinscripción con candados y expectativa escrita antes (E13); comprobación interna (E8) del detector y de la regla
-    status: experimento-no-ejecutado
-    artifact: results/2026-12-02_crossing_routes/preregistration_draft.json + results/2026-12-02_crossing_routes/pre_freeze_integrator_check.json
+      acerca con residuo» o definición). Corrida el 19-dic, el INDETERMINADO
+      no da ni lo uno ni lo otro. Una ronda que resolviera los acoplos
+      fuertes sería posterior a estos resultados, y por tanto no ciega
+    evidence_level: comprobación interna (E8) bajo preinscripción congelada (06467813…), corrida el 19-dic; letra INDETERMINADO por puertas numéricas en los acoplos fuertes de b y c; ningún primer cruce en la ventana; sin datos y sin valor de contraste (E13)
+    status: interno
+    artifact: results/2026-12-02_crossing_routes/preregistration.json + results/2026-12-02_crossing_routes/analysis.json + results/2026-12-02_crossing_routes/descriptive_2026_12_19.json

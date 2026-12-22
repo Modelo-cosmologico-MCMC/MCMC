@@ -41,12 +41,12 @@ Un test exige que coincida con la regenerada. «Texto del autor» indica si hay 
 | `H-ORIG-2` | T-ORIG-1 | planificado | PR-3 origin/s0-bench | matematica, computacion |
 | `H-ORIG-3` | T-ORIG-3 | exploratorio | PR-7 origin/support-0d-exploratory (espera la D-2) | ninguna |
 | `H-CONV-1` | T-CONV-1 | teorema | PR-1 theory/no-crossing-lemma (#74) | ninguna |
-| `H-CONV-1` | T-CONV-2 | preinscrito-en-borrador | PR-2 theory/crossing-routes (borrador) | matematica, computacion |
+| `H-CONV-1` | T-CONV-2 | preinscrito | #102 (borrador; congelada y corrida el 19-dic) | matematica, computacion |
 | `H-CASC-1` | R6-ronda-1 | preinscrito | #71 (fusionado) | ninguna |
 | `H-CASC-1` | R6-ronda-2 | preinscrito-no-ciego | #71 (fusionado) | ninguna |
 | `H-CASC-1` | T-CASC-1 | preinscrito | #96 (fusionada; congelada el 19-dic) y #104 (leyes corridas el 19-dic, letra C) | matematica |
 | `H-DIM-1` | T-DIM-1 | planificado | PR-6 pregeometry/dimensional-growth (espera la D-2) | matematica |
-| `H-FLOR-1` | T-CONV-2 | preinscrito-en-borrador | PR-2 theory/crossing-routes (borrador) | ninguna |
+| `H-FLOR-1` | T-CONV-2 | preinscrito | #102 (borrador; congelada y corrida el 19-dic) | ninguna |
 | `H-DARK-1` | T-DARK-1 | preinscrito | #72 y #79 (R8 con R8-B), congelada (#81) y corrida el 6-dic | empiria |
 | `H-DARK-2` | dia-de-bytes | planificado | PR-S (rama mcv/pr-s-sparc-instrument) y Sculptor | empiria |
 | `H-CRON-1` | dia-de-bytes | planificado | PR-S (letras del escalón) | empiria |
