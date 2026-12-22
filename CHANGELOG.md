@@ -25,6 +25,31 @@ estado en que afirme exactamente lo que hace»).
   Documento en `docs/h_gen_001g_memoria_y_sello_2026-12-19.md`; código en `core/saturation_memory.py`; 6 tests con
   mutantes.
 
+- **T-CONV-2, congelada y corrida (19-dic, acta del autor, §1): INDETERMINADO.** Comprobación interna con reglas
+  congeladas, sin datos. No cambia ningún estado del registro de hipótesis ni el canon.
+  - **Congelación.** El borrador aprobado `b866b736…`, regenerado idéntico, se congela en la preinscripción
+    `06467813…` (`code_commit` `7ecc28c`). `tests/freeze_state.py` comprueba, con mutantes, que cada preinscripción
+    está en el estado que el autor aprobó.
+  - **Las once salidas sin letra** del acta se declaran antes de correr
+    (`docs/t_conv_2_salidas_sin_letra_2026-12-19.md`) y se publican en
+    `results/2026-12-02_crossing_routes/descriptive_2026_12_19.json`.
+  - **Letra.**
+    - a: C («pendiente de D-4»), sin cruce en ninguna configuración.
+    - b: INDETERMINADO, con 48 de 75 configuraciones con puertas fallidas (46 agotan `max_steps`).
+    - c: INDETERMINADO, con 25 de 75 (22 divergencias numéricas).
+    - Ningún primer cruce cae en la ventana. Las configuraciones resueltas que cruzan (8 en b y 8 en c) lo hacen
+      entre S = 0.35 y 0.89, y vuelven a Mp antes de S = 0.931.
+  - **Dos correcciones de escritura después de congelar.** El `run` congelado y el guion de las salidas fallaban al
+    escribir un `np.int64`. Las correcciones (`3a9570e`, `0acc1fb`) solo convierten los escalares de numpy. No cambian
+    ningún cálculo ni regla, y el brazo a no se rehízo.
+  - **Limitaciones.** El reloj se detiene en S = 0.999, así que S = 1 y S = 1.001 quedan fuera de todas las
+    trayectorias. El reloj es la fracción descargada y no pasa de 1 por construcción. Resolver las configuraciones
+    pendientes no lo cambia: convergencia y cobertura son dos problemas distintos (acta de continuación, §1). La
+    revisión no es independiente.
+  - **Registros.** La fila de claims `rutas-de-cruce-t-conv-2` pasa a «interno». E7 del mapa de H-BRIDGE-001 recoge el
+    resultado y sigue «incompleto». `update_hypotheses.py` propone solo historia para H-CONV-1 y H-FLOR-1.
+
+  Documento en `docs/t_conv_2_resultados_2026-12-19.md`; 16 tests nuevos, con mutantes.
 - **H-GEN-001H, giro y colisiones en V2D (acta del autor del 19-dic, §9): un modelo mínimo, sin presuponer el
   resultado.** Está en `core/rotation_collisions.py` y `docs/h_gen_001h_giro_2026-12-19.md`.
   - **El modelo.** PP y AP son dos poblaciones en un anillo alrededor de la masa central, con autoatracción y colisiones

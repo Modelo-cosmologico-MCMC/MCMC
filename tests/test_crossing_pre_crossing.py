@@ -186,4 +186,9 @@ def test_the_draft_carries_the_18dic_revision_and_is_not_f068611b(M):
     orc = doc["pre_freeze_oracles"]
     assert orc["all_pass"] and orc["resolution_rule_2026_12_17"]["all_match"] and orc["resolution_rule_2026_12_18"]["all_match"]
     assert hashlib.sha256((OUT / "preregistration_draft.json").read_bytes()).hexdigest() != F068611B
-    assert all("aprobación del autor" in b for b in M.freeze_blockers())        # solo falta la aprobación
+    blockers = M.freeze_blockers()
+    if (OUT / "preregistration.json").exists():           # congelada con la aprobación del 19-dic
+        assert any("ya está congelada" in b for b in blockers)
+        assert not any("protocolo cambió" in b or "integradores adaptativos" in b for b in blockers)
+    else:
+        assert all("aprobación del autor" in b for b in blockers)        # solo falta la aprobación
