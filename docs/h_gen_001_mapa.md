@@ -4,7 +4,7 @@ Vista generada de `docs/h_gen_001_mapa.yaml` por `scripts/check_h_gen_001.py`; n
 que coincida con la regenerada y que el mapa sea válido frente a los registros. Los estados son de este expediente
 y no cambian ninguno del registro de hipótesis.
 
-Commit de referencia: `0e9224af66bcb773ff545e3a84c20bf38233608f`.
+Commit de referencia: `c1cf1ba1d13f8158acb0962055801172e8a692b4`.
 
 **Pregunta (acta del 19-dic, §6).** ¿Puede la autoatracción de la masa primordial, mediante su polarización, sus colisiones y la transformación energética con creación y sellado simultáneos, generar las condiciones necesarias para la constitución, expansión y saturación de las dimensiones?
 
@@ -33,9 +33,9 @@ Commit de referencia: `0e9224af66bcb773ff545e3a84c20bf38233608f`.
 
 ## H-GEN-001B · Polarización y colisiones PP/AP
 
-- **Lo que hay.** Con la D-2 como interpretación propuesta, #93 trata PP y AP como estados internos de una unidad; el storyboard las pone «fundidas en el centro» y la cronología llama a V1D «partícula/antipartícula».
-- **Lo que falta.** La representación microfísica de PP y AP, que el acta deja pendiente (dos excitaciones, dos poblaciones, dos modos de un campo o una configuración polarizada), y una tasa de colisión J_col.
-- **Primer paso.** Registrar las formulaciones históricas del centro y de los extremos (docs/h_gen_001_expediente.md, §4); después, J_col como función del estado.
+- **Lo que hay.** Con la D-2 como interpretación propuesta, #93 trata PP y AP como estados internos de una unidad; el storyboard las pone «fundidas en el centro» y la cronología llama a V1D «partícula/antipartícula». El acta de continuación (§4) las mantiene como configuraciones diferenciadas de la masa primordial dentro de la unidad generadora, con la masa concentrada mientras continúa su transformación.
+- **Lo que falta.** La representación microfísica de PP y AP sin presuponer una distancia espacial anterior a la constitución de la geometría (acta de continuación, §4), entre las candidatas del acta (dos excitaciones, dos poblaciones, dos modos de un campo o una configuración polarizada), y una tasa de colisión J_col.
+- **Primer paso.** Una representación de PP y AP sin distancia espacial previa y J_col como función del estado; las formulaciones históricas del centro y de los extremos ya están en docs/h_gen_001_expediente.md, §4.
 - **Mecanismos.** `core/relational_support.py`, `core/operational_dimension.py`.
 - **Fuentes históricas.** `viewer/legacy_v3_storyboard.html`, `mcmc_ontology/constants.py`.
 
@@ -73,17 +73,17 @@ Commit de referencia: `0e9224af66bcb773ff545e3a84c20bf38233608f`.
 
 ## H-GEN-001G · Saturación y apertura dimensional
 
-- **Lo que hay.** La cascada de R6 abre V1D, V2D y V3D por umbrales con pesos, con cocientes de Década; las leyes de pesos sin el 10 están en T-CASC-1, ya congelada. La realización auxiliar del acta (#99) abre una libertad nueva con μ² = μ₀² − g·T_res cuando la extensión y la propagación se saturan con la fuente activa, y pasa los seis controles; frente a R6, necesita que la fuente siga activa después de saturar. Da la Década solo si el diez está en las capacidades.
-- **Lo que falta.** Una derivación de μ₀², g, las capacidades y el reparto de la energía; qué hace irreversible la apertura (el modelo tiene histéresis, no irreversibilidad); y la Década sin introducir el diez.
-- **Primer paso.** Las decisiones del autor de #99: la fuente central persistente, el sello que haría irreversible la apertura y la escala de capacidad.
+- **Lo que hay.** La cascada de R6 abre V1D, V2D y V3D por umbrales con pesos, con cocientes de Década; las leyes de pesos sin el 10 están en T-CASC-1, congelada. La realización auxiliar del acta (#99) abre una libertad nueva con μ² = μ₀² − g·T_res cuando la extensión y la propagación se saturan, y pasa los seis controles; da la Década solo si el diez está en las capacidades. La revisión del acta de continuación (§5) encontró que, en ese modelo, la apertura puede ocurrir después de apagar la fuente (τ_off = 5.5, 6 y 7 → 14.18, 10.30 y 8.45).
+- **Lo que falta.** Una derivación de μ₀², g, las capacidades y el reparto de la energía; un mecanismo de irreversibilidad que distinga apertura transitoria, estable y sellada (acta de continuación, §8); límites de extensión y propagación que emerjan sin fijar sus máximos (§5); y la Década sin introducir el diez.
+- **Primer paso.** #106 (abierta): separa fuente activa, presupuesto, tensión residual y memoria, quita las divisiones por dS = 0, añade un sello postulado, con dos números elegidos, y sus pruebas de inversión, perturbación, retirada de la fuente y energía, y unos límites con escala de coste. Después, las decisiones del autor sobre la fuente, el sello y la escala.
 - **Mecanismos.** `core/enabling_cascade.py`, `core/cascade_weight_laws.py`, `core/decade.py`, `core/nucleation.py`, `core/saturation_opening.py`.
 - **Fuentes históricas.** `mcmc_ontology/constants.py`.
 
 ## H-GEN-001H · Giro, rotación y evolución de V2D
 
-- **Lo que hay.** V2D en S₀,₁₀₀ («giro y rotación» en la cronología); el storyboard abre el plano por barrido y escribe que PP y AP «giran en sentidos opuestos», mientras su dibujo gira el par como un sólido. Un modelo mínimo (#101) compara los casos del acta: la corrotación estabiliza y no colisiona; solo la rotación relativa transforma, y de forma transitoria; con autoatracción y sin momento angular neto, la contrarrotación colapsa.
-- **Lo que falta.** Una rotación relativa sostenida por la masa central (una fuente persistente), un reparto derivado de la energía transformada y la representación de PP y AP (D-2).
-- **Primer paso.** Las decisiones del autor de #101: corrotación o contrarrotación, y la fuente que mantendría la rotación relativa.
+- **Lo que hay.** V2D en S₀,₁₀₀ («giro y rotación» en la cronología); el storyboard abre el plano por barrido y escribe que PP y AP «giran en sentidos opuestos», mientras su dibujo gira el par como un sólido. Un modelo mínimo (#101, corregido antes de fusionarse) compara los casos del acta: la corrotación es un anillo ligado sin colisiones, por cómo se define la frecuencia de colisión; solo la rotación relativa transforma, y de forma transitoria; con autoatracción y sin momento angular neto, la contrarrotación colapsa, y la energía transformada al caer depende del corte R_min (con 0.05: 1.23649, 2.38743 y 1.96050 en los casos 4, 5 y 6). El balance cierra con el trabajo del crecimiento, que ninguna fuente del modelo paga.
+- **Lo que falta.** Una rotación relativa sostenida por la masa central (una fuente persistente), un estado final físico del colapso, colisiones que no vengan solo del giro relativo, un reparto derivado de la energía transformada y la representación de PP y AP (D-2).
+- **Primer paso.** #108 (abierta): giro colectivo con movimiento interno, dispersión, compresión y colisiones dentro de PP, dentro de AP y entre ambas; en ese modelo, la corrotación con dispersión sigue colisionando. Después, las decisiones del autor de #101: corrotación o contrarrotación, y la fuente de la rotación relativa.
 - **Mecanismos.** `core/enabling_cascade.py`, `core/rotation_collisions.py`.
 - **Fuentes históricas.** `mcmc_ontology/constants.py`, `viewer/legacy_v3_storyboard.html`.
 
@@ -99,6 +99,6 @@ Commit de referencia: `0e9224af66bcb773ff545e3a84c20bf38233608f`.
 
 - **Lo que hay.** El storyboard dice que la energía sellada entre S₀ y S₁,₀₀₁ «se libera como el depósito del Big Bang»; el repositorio tiene Florencia (S₁,₀₀₁), el diccionario tras la unidad y el fondo ECV–MCV, por separado.
 - **Lo que falta.** Qué cantidades pasan del régimen pregeométrico al cosmológico sin introducirse después como condiciones arbitrarias: presupuesto, masa residual, energía sellada y propagante, inhomogeneidades, grados de libertad, escalas, constantes selladas y condiciones de emergencia temporal (acta, §12).
-- **Primer paso.** Una tabla de esas cantidades con su origen actual en el repositorio: postulado, mecanismo, derivación o resultado computacional.
+- **Primer paso.** Una tabla de esas cantidades con su origen actual en el repositorio: postulado, mecanismo, derivación o resultado computacional. El reservorio de #106 (§4b, abierta) solo da fracciones adimensionales del presupuesto: le faltan la unidad física de la energía sellada, el volumen del empalme V_BB y la fracción conservada η_res.
 - **Mecanismos.** `core/florencia.py`, `core/s_post_unit.py`, `cosmology/ecv_mcv_direction.py`, `cosmology/ecv_mcv_equilibrium.py`.
 - **Fuentes históricas.** `viewer/legacy_v3_storyboard.html`.
