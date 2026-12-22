@@ -6,6 +6,28 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **E8-C: el régimen hiperbólico y la regularización del empalme (acta de continuación del autor del 19-dic, §3; acta
+  del 18-dic, §5).** Comprobación interna, sin datos. No cambia el canon, ninguna prueba ni ningún estado.
+  - **La pregunta del acta.** ¿Selecciona una regularización microscópica la condición de empalme sin imponerla? Está en
+    `core/matching_regularization.py`.
+  - **Con el cero simple, sí.** Dan la continuidad, A_− = A_+:
+    - toda zona microscópica local sin modos nuevos cuya resistencia crezca menos que 1/ε (demostrado);
+    - la red en S con desfase genérico;
+    - el desplazamiento complejo de #97.
+  - **Un salto finito** exige una escala crítica elegida a mano, o un enlace de la red justo en el cruce.
+  - **Con modos nuevos.** Una rigidez de orden superior, resuelta de forma exacta, deja el salto libre. Lo cierra que la
+    energía de los modos rápidos quede acotada.
+  - **Con β = −1 no hay un resultado único.** Las regularizaciones reales mantienen la pared. El desplazamiento complejo
+    deja pasar el modo entero, con una acción que diverge como ε^(−1/3).
+  - **La hipótesis no desaparece.** Pasa de la continuidad a la microfísica del cruce, que tampoco se deriva del MCMC.
+  - **El régimen hiperbólico** (`core/hyperbolic_regime.py`), en el modelo lineal y lejos del cruce:
+    - hay una dirección temporal, valores iniciales bien puestos, horizonte finito y estabilidad si |K| crece;
+    - no hay fantasmas si todos los sectores ven el mismo K, una condición que no se deriva;
+    - la compatibilidad dinámica con la Rotación de Florencia pide un cruce que persista, y ninguna trayectoria válida de
+      T-CONV-2 termina del lado de Ep;
+    - de la Métrica Dual Relativa solo coincide el fondo.
+  - **Documento.** `docs/h_bridge_001h_e8c_regimen_hiperbolico_2026-12-22.md`; 19 tests con mutantes.
+
 - **T-CONV-2, congelada y corrida (19-dic, acta del autor, §1): INDETERMINADO.** Comprobación interna con reglas
   congeladas, sin datos. No cambia ningún estado del registro de hipótesis ni el canon.
   - **Congelación.** El borrador aprobado `b866b736…`, regenerado idéntico, se congela en la preinscripción
