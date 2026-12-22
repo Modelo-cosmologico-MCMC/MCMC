@@ -119,6 +119,10 @@ Hay tres advertencias:
 
 ## 5. E8-C y E8-D: no se han hecho
 
+**Al 22-dic.** La E8-C y la regularización del empalme están en
+`docs/h_bridge_001h_e8c_regimen_hiperbolico_2026-12-22.md`. La E8-D, con las trayectorias de T-CONV-2, está en
+`docs/t_conv_2_resultados_2026-12-19.md`, §5 y §5b: el reloj no llega a S = 1 ni a S = 1.001.
+
 - **E8-C (régimen hiperbólico).** De la E8 del 17-dic y de esta: una sola dirección temporal por modo (#88) y
   características reales con S como tiempo. Lejos del cruce (K ≤ −k₀ < 0) el problema de valores iniciales en S es el de
   una ecuación de ondas. Falta lo demás que pide el acta:
