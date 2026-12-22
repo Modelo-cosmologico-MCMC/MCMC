@@ -6,24 +6,24 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
-- **T-CONV-2-R2, plan y piloto (acta de continuación del autor del 19-dic, §1): ronda posterior y no ciega, sin
-  letra.** El INDETERMINADO, la preinscripción congelada y sus corridas no cambian.
+- **T-CONV-2-R2 (acta de continuación del autor del 19-dic, §1): ronda posterior y no ciega, sin letra.** El
+  INDETERMINADO, la preinscripción congelada y sus corridas no cambian.
   - **Dos preguntas separadas.** La convergencia numérica de las 73 configuraciones sin resolver y la cobertura del reloj,
     que no llega a S = 1.001 por construcción (#102, §5b).
-  - **El piloto**, con una configuración por causa de fallo:
-    - el fallo de la identidad de b es un error de discretización de primer orden, que se resuelve con h/16 y h/32 (el
-      cruce converge en S = 0.279366, antes de la ventana);
-    - el `max_steps` agotado de b es una circulación estacionaria (S se queda en 0.998873 y el trabajo crece con los
-      pasos);
-    - la divergencia de c es de la dinámica (el mismo σ con h, h/2, h/8 y h/16).
-  - **La ronda completa, con las 73 configuraciones:**
-    - 46 de b son circulaciones estacionarias y 22 de c, divergencias de la dinámica;
-    - 4 quedan resueltas y 1 a falta de un paso más fino;
-    - ningún primer cruce cae en la ventana.
-    - Solo 5 de las 73 tenían un problema numérico. Lo que falta, los integradores independientes para los términos no
-      gradientes, está en el documento.
-
-  Documento en `docs/t_conv_2_r2_plan_2026-12-19.md`; guion en `scripts/t_conv_2_r2_pilot.py`; 3 tests con mutantes.
+  - **Integradores independientes** (`core/crossing_independent.py`). DOP853, LSODA, Radau y BDF, con las ligaduras como
+    estados y detección de eventos. Coinciden entre sí en las 150 configuraciones de b y c, y con el reloj en si cruzan.
+  - **Las 73, clasificadas:**
+    - 46 de b acaban en un punto fijo de la frontera θ = 0, por debajo de la parada;
+    - 22 de c divergen en un σ finito;
+    - 5 terminan la descarga: solo ellas tenían un problema numérico.
+  - **Una corrección (22-dic).** El piloto y la ronda completa llamaban «circulación estacionaria» a las 46 de b. Es falso:
+    en el interior V baja siempre y no puede haber un giro sostenido. La forma cerrada del punto fijo da el S en que se
+    queda el reloj. Se rehacen las lecturas; las corridas son idénticas.
+  - **La ventana.** Un barrido continuo de la escala no encuentra ningún primer cruce en S ∈ [0.95, 1.05]: el más tardío
+    es el tangente, en S = 0.930. Todo cruce que no diverge vuelve a Mp.
+  - **Exploratorio.** Ese techo sube al bajar δ₀, como 1 − S ≈ 1.3·√δ₀, y con δ₀ ≲ 0.0015, fuera de la malla congelada,
+    entraría en la ventana, sin persistir.
+  - **Documento.** `docs/t_conv_2_r2_plan_2026-12-19.md`; 14 tests con mutantes.
 
 - **T-CONV-2, congelada y corrida (19-dic, acta del autor, §1): INDETERMINADO.** Comprobación interna con reglas
   congeladas, sin datos. No cambia ningún estado del registro de hipótesis ni el canon.

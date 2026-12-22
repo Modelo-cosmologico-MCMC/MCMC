@@ -104,3 +104,16 @@ def test_no_scale_puts_the_first_crossing_in_the_window_mutant_smaller_delta0(ar
     ups = [C.integrate(arm, 0.003, th["scale"] * f)["S_ups"][0] for f in (1.0, 1.05, 1.5, 3.0, 10.0)]
     assert ups == sorted(ups, reverse=True) and ups[0] == th["S_first_up"]
     assert C.crossing_threshold(arm, 0.0005)["S_first_up"] > 0.96
+
+
+def test_the_published_comparison_matches_the_module():
+    """Los valores publicados en comparison.json son los del módulo, y ningún primer cruce cae en la ventana."""
+    doc = json.loads((REPO / "results/2026-12-22_t_conv_2_r2_integrators/comparison.json").read_text(encoding="utf-8"))
+    s = doc["summary"]
+    assert len(doc["configurations"]) == 150 and s["methods_agree"] and s["crossing_agrees_with_clock"]
+    assert s["first_crossings_in_window"] == 0 and s["n_boundary_fixed_points"] == 46
+    assert sum(r["outcome"] == "divergencia" for r in doc["configurations"]) == 22
+    for r in (doc["configurations"][0], doc["configurations"][40], doc["configurations"][149]):
+        o = C.integrate(r["arm"], r["delta0"], r["scale"])
+        assert o["outcome"] == r["outcome"] and [round(u, 8) for u in o["S_ups"][:1]] == (
+            [] if r["S_first_up_independent"] is None else [round(r["S_first_up_independent"], 8)])
