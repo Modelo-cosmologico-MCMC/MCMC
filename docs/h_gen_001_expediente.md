@@ -67,8 +67,8 @@ El acta pide registrarlas y usar como referencia prioritaria la aclaración del 
 
 | Estado | Subexpedientes |
 |---|---|
-| `mecanismo-parcial` | A (orientación hacia Mp), C (presupuesto T₀ y reparto del reloj), E y I (habilitación de R6, sin desarrollo), G (cascada de R6, sin saturación) |
-| `solo-cronologia` | B (PP y AP), F (sello de c), H (giro de V2D) |
+| `mecanismo-parcial` | A (orientación hacia Mp), C (presupuesto T₀ y reparto del reloj), E y I (habilitación de R6, sin desarrollo), G (cascada de R6 y apertura por saturación, #99; continuación en #106), H (modelo mínimo de giro, #101; movimiento interno en #108) |
+| `solo-cronologia` | B (PP y AP), F (sello de c) |
 | `sin-formular` | D (relación entre creación y sellado; χ∞_n de la v32 como candidata sin dinámica), J (transferencia al Big Bang) |
 
 El detalle de cada subexpediente (lo que hay, lo que falta, primer paso, mecanismos y fuentes) está en
@@ -76,15 +76,19 @@ El detalle de cada subexpediente (lo que hay, lo que falta, primer paso, mecanis
 
 ## 6. Orden de trabajo
 
-Sigue el §13 del acta, que permite avanzar en paralelo en las investigaciones independientes:
+Sigue el §13 del acta, que permite avanzar en paralelo en las investigaciones independientes. Al 22-dic, G y H tienen
+su primer modelo en main (#99 y #101). Sus continuaciones, que pide el acta de continuación (§5, §6 y §8), están en
+#106 y #108, abiertas. Los demás pasos siguen pendientes.
 
 1. **G, saturación y apertura.** La realización auxiliar del §8, con sus controles y frente a R6, separada de T-CASC-1.
+   Hecho en #99 (`docs/h_gen_001g_saturacion_2026-12-19.md`). La memoria, el sello y los límites, en #106.
 2. **C y D, balance y sellado.** La partición del §4 en el reloj S, y si χ∞_n es un caso de R_d.
-3. **H, giro de V2D.** Un modelo mínimo con las seis comparaciones del §9.
+3. **H, giro de V2D.** Un modelo mínimo con las seis comparaciones del §9. Hecho en #101
+   (`docs/h_gen_001h_giro_2026-12-19.md`), corregido antes de fusionarse. El movimiento interno, en #108.
 4. **E e I, habilitación frente a desarrollo.** El alcance de #93 (§7).
 5. **F, c_eff(S)** y su límite.
 6. **J, condiciones del Big Bang.** La tabla de cantidades del §12.
-7. **A y B.** Tras la decisión del autor sobre la representación de PP y AP.
+7. **A y B.** La representación de PP y AP sin una distancia espacial previa (acta de continuación, §4).
 
 ## 7. Lo que no hace esta apertura
 
