@@ -178,6 +178,39 @@ local es c/√(0.001·|κ_S|).
 - **Lo que no dice.** Esto no decide la E8-D: los cruces medidos están entre S = 0.35 y 0.89, no en S = 1, y no se impone
   ninguna interpretación de S = 1 ni de S = 1.001.
 
+## 5b. La cobertura efectiva del reloj (acta de continuación, §1)
+
+**Lo que pide el acta de continuación del autor** (`docs/decisiones_autor_2026-12-19_continuacion.md`, §1): «Separa los
+problemas de convergencia numérica del problema de cobertura del reloj. Comprueba que las trayectorias dinámicas puedan
+investigar realmente la región de $S=1$ y $S=1,001$.»
+
+**Qué es S en el reloj** (`core/s_clock.py`).
+- **La definición.** Con los acoplos fijos, que es el modo de T-CONV-2, el reloj es f = (V_fv − V)/T₀, la fracción
+  descargada (`clock_of`). Es el índice entrópico ∫Σ̇ dσ/T₀ de un descenso de gradiente, con la normalización declarada
+  S = 1 ⟺ descarga completa.
+- **El límite.** f ≤ 1 en todos los brazos, porque V no baja del vacío verdadero.
+- **La parada.** El descenso se detiene en f = 1 − ε_res, con ε_res = ΔS = 10⁻³.
+- **Más allá.** S = 1.000 (V3D) y S = 1.001 (Florencia) los coloca después el reloj con cuantos declarados
+  (`DECLARED_FORMS["confirmation_quanta"]`); la dinámica no llega a ellos. Tras Florencia, S deja de medir la descarga, y
+  su unidad posterior es un hueco declarado (`S_post_unit`).
+
+**La cobertura medida.**
+- **Las 160 trayectorias que terminan** se detienen entre S = 0.999000 y 0.999019. Es el máximo que da la revisión,
+  0.999019.
+- **Las que no terminan.** Las 46 que agotan los pasos se detienen antes, y las 22 divergentes no dan un S físico.
+- **La ventana.** De S ∈ [0.95, 1.05], las trayectorias recorren como mucho [0.95, 0.999], el 49 % de su anchura. Ninguna
+  trayectoria pasa por S = 1 ni por S = 1.001.
+
+**Dos problemas distintos.**
+- **Convergencia numérica.** Las 73 configuraciones sin resolver están en los acoplos fuertes. Las escalas sin resolver
+  en los tres δ₀ son 13 en el brazo b (|J| desde 3.16228) y 6 en el c (κ̂ desde 5.74029), las cifras de la revisión.
+- **Cobertura.** Aunque se resolvieran las 73, con este reloj ninguna trayectoria llegaría a S = 1.001, porque f ≤ 1.
+  Reducir ε_res acerca la parada a 1, pero no la lleva más allá.
+
+**Lo que no cambia.** La ventana y las reglas congeladas no cambian: el INDETERMINADO se mantiene. Cualquier reloj que
+continúe más allá de la descarga cambiaría el significado de S y es una decisión del autor. Es la segunda ronda
+T-CONV-2-R2, posterior y no ciega.
+
 ## 6. Robustez numérica
 
 **La puerta de resolución** (días 16, 17 y 18):
@@ -216,7 +249,8 @@ Ninguna configuración se «recupera con h/4», así que todas las filas son las
 - **Una ronda nueva** que resolviera esas celdas (más pasos, otro integrador) sería un protocolo distinto. Al haberse
   visto ya estos resultados, quedaría declarada como no ciega. No se hace sin el autor.
 - **El reloj del descenso se detiene en S = 1 − ΔS = 0.999** (`eps_res = C.DELTA_S`). La ventana [0.95, 1.05] solo se
-  recorre hasta 0.999, y S = 1 y S = 1.001 quedan fuera de todas las trayectorias (§5).
+  recorre hasta 0.999, y S = 1 y S = 1.001 quedan fuera de todas las trayectorias (§5 y §5b). El reloj, la fracción
+  descargada, no pasa de 1 por construcción.
 - **El brazo a** lleva su marca: su letra queda «pendiente de D-4».
 - **Revisión no independiente.** La revisión entre sesiones no es independiente de modelo (manual v0.7, §10).
 
