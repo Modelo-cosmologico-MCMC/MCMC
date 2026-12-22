@@ -12,7 +12,7 @@ Commit de referencia: `1a3d1dee09c27371c93f5b17dd08ebf5165739d8`.
 | E2 | Tensión Primordial T₀ → salida de S₀ orientada hacia Mp | derivado-bajo-hipotesis | H-ORIG-1, H-ORIG-2 | T-ORIG-1 | D-1, opcion-C, D-4 | — |
 | E3 | salida de S₀ orientada hacia Mp → descarga irreversible | condicional | H-ORIG-1, H-ORIG-T3-001 | T-ORIG-3a-control-nulo | D-6 | — |
 | E4 | descarga irreversible → soporte 0D (V0D) | incompleto | H-ORIG-1, H-ORIG-3, H-ORIG-T3-001 | T-ORIG-3, T-ORIG-3a | D-2 | — |
-| E5 | soporte 0D (V0D) → cascada de habilitaciones V1D–V3D | condicional | H-CASC-1 | R6-ronda-1, R6-ronda-2, T-CASC-1 | D-5 | — |
+| E5 | soporte 0D (V0D) → cascada de habilitaciones V1D–V3D | condicional | H-CASC-1 | R6-ronda-1, R6-ronda-2, T-CASC-1 | D-5 | #104 (T-CASC-1 corrida: C) |
 | E6 | cascada de habilitaciones V1D–V3D → libertades dimensionales (dimensión operativa) | incompleto | H-DIM-1 | T-DIM-1 | D-2 | — |
 | E7 | libertades dimensionales (dimensión operativa) → cruce de la diagonal (conversión Mp → Ep) | incompleto | H-CONV-1 | T-CONV-1, T-CONV-2 | D-3, D-4 | #102 (T-CONV-2, congelada y corrida) |
 | E8 | cruce de la diagonal (conversión Mp → Ep) → Florencia (S₁,₀₀₁ y signatura lorentziana) | condicional | H-FLOR-1 | T-CONV-2 | D-3 | #97 (revisión del empalme de E8-B, 19-dic: la acción finita no fija la continuidad) |
@@ -90,12 +90,12 @@ Nombres literales del acta del 17-dic (§2); la correspondencia es de este exped
 
 **Pregunta.** ¿Produce la dinámica una cascada ordenada de habilitaciones con la Década sin introducirla?
 
-- **Establecido.** R6 ronda 2, A no ciega en los tres δ₀ (cocientes 11.2–11.3 y 10.1), con pesos que contienen la Década: consistencia interna, no derivación del 10.
+- **Establecido.** R6 ronda 2, A no ciega en los tres δ₀ (cocientes 11.2–11.3 y 10.1), con pesos que contienen la Década: consistencia interna, no derivación del 10. T-CASC-1, congelada (3b3c7460…) y corrida el 19-dic con la aprobación del autor, da C: la ley cadena tiene cocientes 3.07 y 2.34 con todas las puertas y controles superados, y la ley marginalidad es C por construcción.
 - **Falta.** Una ley de pesos sin el 10 que dé A ciega, y si los colapsos son nucleados o espinodales (D-5).
-- **Paso siguiente.** T-CASC-1: el borrador 1fe02631… del 18-dic, a falta de la aprobación del autor para congelarlo.
-- **Refutación.** Una C ciega de T-CASC-1 con las leyes que no contienen el 10.
-- **Filas de claims.** `cascada-habilitacion-latente` (interno), `decada-discriminante` (claim-no-derivado), `lambda-ciega-t-casc-1` (experimento-no-ejecutado).
-- **Evidencia.** `core/enabling_cascade.py`, `results/2026-11-13_enabling_cascade_round2`, `core/cascade_weight_laws.py`, `results/2026-12-02_blind_lambda/preregistration_draft.json`, `results/2026-12-18_t_casc_1_revision/readiness.json`.
+- **Paso siguiente.** La decisión del autor tras la C de T-CASC-1: la Década como postulado del Axioma 5, que es la lectura congelada, u otra ley sin el 10 en una prueba nueva; la D-5.
+- **Refutación.** Una C ciega de T-CASC-1 con las leyes que no contienen el 10; se cumplió el 19-dic con las dos leyes congeladas.
+- **Filas de claims.** `cascada-habilitacion-latente` (interno), `decada-discriminante` (claim-no-derivado), `lambda-ciega-t-casc-1` (resultado-negativo).
+- **Evidencia.** `core/enabling_cascade.py`, `results/2026-11-13_enabling_cascade_round2`, `core/cascade_weight_laws.py`, `results/2026-12-02_blind_lambda/preregistration_draft.json`, `results/2026-12-18_t_casc_1_revision/readiness.json`, `results/2026-12-02_blind_lambda/preregistration.json`, `results/2026-12-02_blind_lambda/analysis.json`, `docs/t_casc_1_resultados_2026-12-19.md`.
 
 ## E6 · cascada de habilitaciones V1D–V3D → libertades dimensionales (dimensión operativa)
 

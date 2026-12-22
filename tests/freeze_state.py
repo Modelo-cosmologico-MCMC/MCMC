@@ -1,11 +1,14 @@
-"""Estado de las dos preinscripciones que el autor aprobó el 19-dic (docs/decisiones_autor_2026-12-19.md, §1 y §2).
+"""Estado de las dos preinscripciones que el autor aprobó el 19-dic (docs/decisiones_autor_2026-12-19.md, §1 y §2, y
+docs/decisiones_autor_2026-12-19_continuacion.md, §2).
 
 Sustituye a las comprobaciones «sin congelar y sin corridas» de los tests de los borradores.
 - **Antes de congelar.** No puede haber corridas ni análisis.
 - **Una vez congelada.** La preinscripción tiene que ser el borrador aprobado más los campos que añade `prereg`. La
   aprobación tiene que citar ese borrador y no cambiar después. Cada corrida y el análisis tienen que citar la
   preinscripción congelada.
-- **T-CASC-1.** Solo tiene aprobada la congelación: cualquier corrida o análisis es un fallo.
+- **T-CASC-1.** El acta de la mañana aprobó solo la congelación. El acta de continuación de la tarde aprueba la ejecución
+  en un fichero aparte (docs/aprobacion_autor_t_casc_1_ejecucion.md), que tiene que citar la preinscripción congelada; sin
+  él, cualquier corrida o análisis es un fallo.
 
 Los mutantes están en tests/test_freeze_state.py.
 """
@@ -27,7 +30,7 @@ APPROVED = {
                  "runs_authorized": True},
     "T-CASC-1": {"out": "results/2026-12-02_blind_lambda", "approval": "docs/aprobacion_autor_t_casc_1.md",
                  "draft_sha256": "1fe02631e4fe315f6f21f6c22332795937dc24026987bdee819590c72e023303",
-                 "runs_authorized": False},
+                 "runs_authorized": False, "run_approval": "docs/aprobacion_autor_t_casc_1_ejecucion.md"},
 }
 
 
@@ -43,8 +46,9 @@ def _without_freeze_fields(doc: dict) -> dict:
     return {k: v for k, v in doc.items() if k not in FREEZE_FIELDS}
 
 
-def problems(out, approval, draft_sha256: str, runs_authorized: bool) -> list:
-    """Lista de fallos del estado de una preinscripción; vacía si el estado es el aprobado."""
+def problems(out, approval, draft_sha256: str, runs_authorized: bool, run_approval=None) -> list:
+    """Lista de fallos del estado de una preinscripción; vacía si el estado es el aprobado. Con `run_approval`, las
+    corridas y el análisis valen solo si ese fichero existe y cita la preinscripción congelada."""
     out, approval = Path(out), Path(approval)
     draft, pre, analysis = out / "preregistration_draft.json", out / "preregistration.json", out / "analysis.json"
     runs = _json_files(out / "runs")
@@ -71,7 +75,13 @@ def problems(out, approval, draft_sha256: str, runs_authorized: bool) -> list:
     elif doc.get("approval", {}).get("sha256") != sha256(approval):
         errs.append("la aprobación cambió después de congelar")
     psha = sha256(pre)
-    if runs and not runs_authorized:
+    authorized = runs_authorized
+    if run_approval is not None and Path(run_approval).exists():
+        if psha in Path(run_approval).read_text(encoding="utf-8"):
+            authorized = True
+        else:
+            errs.append("la aprobación de la ejecución no cita la preinscripción congelada")
+    if runs and not authorized:
         errs.append("hay corridas y el autor solo aprobó la congelación")
     for p in runs:
         if json.loads(p.read_text(encoding="utf-8")).get("preregistration_sha256") != psha:
@@ -80,11 +90,12 @@ def problems(out, approval, draft_sha256: str, runs_authorized: bool) -> list:
         a = json.loads(analysis.read_text(encoding="utf-8"))
         if psha not in (a.get("prereg_sha256"), a.get("preregistration_sha256")):
             errs.append("el análisis cita otra preinscripción")
-        if not runs_authorized:
+        if not authorized:
             errs.append("hay análisis y el autor solo aprobó la congelación")
     return errs
 
 
 def repository_problems(test_id: str) -> list:
     a = APPROVED[test_id]
-    return problems(REPO / a["out"], REPO / a["approval"], a["draft_sha256"], a["runs_authorized"])
+    ra = REPO / a["run_approval"] if a.get("run_approval") else None
+    return problems(REPO / a["out"], REPO / a["approval"], a["draft_sha256"], a["runs_authorized"], ra)

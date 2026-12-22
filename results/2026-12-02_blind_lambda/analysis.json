@@ -1,0 +1,814 @@
+{
+  "test_id": "T-CASC-1",
+  "prereg_sha256": "3b3c7460089014bef5b97249c3d8b1346df72f8fe8dd2e0e867c2e83f3df0157",
+  "code_commit": "e41df6c9e6f7e43da530c14a68c78e899f2c4d94",
+  "analyzed_utc": "2026-12-19T17:36:15.739038+00:00",
+  "letter": "C",
+  "letters_by_law": {
+    "cadena": "C",
+    "marginalidad": "C"
+  },
+  "cells_by_law": {
+    "cadena": [
+      {
+        "delta0": 0.003,
+        "letter": "C",
+        "reason": "0 de 2 cocientes en [7, 14]",
+        "rule_reading": {
+          "letter": "C",
+          "ratios": [
+            3.0746204218586835,
+            2.339565050566115
+          ],
+          "n_in_interval": 0,
+          "reason": "0 de 2 cocientes en [7, 14]"
+        },
+        "S_triggers": [
+          0.06445128401409658,
+          0.19816323404475544,
+          0.46361577667826315
+        ],
+        "ratios": [
+          3.0746204218586835,
+          2.339565050566115
+        ],
+        "S_half_enabling": [
+          0.16640537247487666,
+          0.39948158851115984,
+          0.8664690042124155
+        ],
+        "sigma_hat_triggers": [
+          0.5873276295826793,
+          3.3449929960079694,
+          7.915628635052822
+        ],
+        "deviation_from_decade": [
+          6.161253779344064,
+          1.0016488287349032,
+          -0.5359201434652021
+        ],
+        "T0_basal_hat": 0.9028257053785005,
+        "T_total_hat": 13.448535525729184,
+        "T_total_nominal_hat": 13.542385580677507,
+        "max_dV_over_T_total": 3.9625656697009075e-16,
+        "identity_max_abs_diff": 4.606148795716081e-11,
+        "seals": {
+          "Y1_at_S_0.099": 0.12956371109096895,
+          "Y2_at_S_0.999": 1.0860444153215012,
+          "Y_final": [
+            1.0886342609018727,
+            1.0874428947401056,
+            0.9988919158867398
+          ],
+          "Y0_final": 1.0606567548614763,
+          "note": "c en S_0,099 y c² en S_0,999 aparecerían como asentamientos de q_1 y q_2; el asentamiento no es exacto (retroacción del tramo siguiente)",
+          "status": "publicado"
+        },
+        "gates": {
+          "finished": true,
+          "monotonia": true,
+          "identity": true,
+          "trigger_is_min_eigenvalue": true,
+          "hierarchy": true,
+          "final_state": true,
+          "convergence": true
+        },
+        "controls": {
+          "sin_semilla": true,
+          "semilla_1e-3": true,
+          "semilla_1e-9": true,
+          "suelo_1e-18": true,
+          "sin_compuerta": true,
+          "jerarquia_rota": true,
+          "pesos_iguales": true
+        },
+        "detail": {
+          "convergence_rel_change": 1.8743212420350094e-07,
+          "no_seed_f_final_over_basal_share": 0.999999999999999,
+          "semilla_1e-3_rel_change": 2.727817928781768e-05,
+          "semilla_1e-9_rel_change": 3.845254820347297e-08,
+          "suelo_1e-18_rel_change": 8.690508538740746e-09,
+          "pesos_iguales": {
+            "S_triggers": [
+              0.24248178206291454,
+              0.4975752661379518,
+              0.7474216187530631
+            ],
+            "letter": "C",
+            "ratios": [
+              2.0520109259542245,
+              1.5021277575839993
+            ],
+            "n_in_interval": 0,
+            "reason": "0 de 2 cocientes en [7, 14]"
+          }
+        },
+        "steps": 37422,
+        "sigma_hat_final": 17.062881478450592,
+        "letter_r6_rule": "C",
+        "additional_gates": {
+          "delta0": 0.003,
+          "gates": {
+            "refined_h2_valid": true,
+            "collapse_sequence_h2": true,
+            "underflow_log": true,
+            "representations": true,
+            "window_stability": true
+          },
+          "detail": {
+            "refined_h2_gates": {
+              "finished": true,
+              "monotonia": true,
+              "identity": true,
+              "trigger_is_min_eigenvalue": true,
+              "hierarchy": true,
+              "final_state": true
+            },
+            "collapses": {
+              "h": [
+                "colapso_1D",
+                "colapso_2D",
+                "colapso_3D"
+              ],
+              "h2": [
+                "colapso_1D",
+                "colapso_2D",
+                "colapso_3D"
+              ],
+              "appeared_h2": [],
+              "disappeared_h2": []
+            },
+            "amplitude_floor": {
+              "h": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -17.831937636300403,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -61.80738685309511,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -242.18101691246102,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ],
+              "h2": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -17.83193926062373,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -61.80738685311105,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -242.1810425734195,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ]
+            },
+            "representations": {
+              "applicable": true,
+              "linear_gates": {
+                "finished": true,
+                "monotonia": true,
+                "identity": true,
+                "trigger_is_min_eigenvalue": true,
+                "hierarchy": true,
+                "final_state": true
+              },
+              "linear_floor": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -17.83193763630171,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -61.80738685215271,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -242.1810168331565,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ],
+              "linear_stop_reason": "descenso completado (velocidad proyectada ≈ 0 y ninguna dirección sembrada inestable)",
+              "pass": true,
+              "S_rel_change": 2.6144191981966776e-12,
+              "ratio_rel_change": 1.8214838936365677e-12,
+              "same_collapses_and_reading": true
+            },
+            "h_vs_h2": {
+              "reading_h": [
+                "C",
+                0
+              ],
+              "reading_h2": [
+                "C",
+                0
+              ],
+              "ratio_rel_change": 1.8473610130072016e-07,
+              "edge": {
+                "ok": true,
+                "rows": [
+                  {
+                    "ratio": 3.0746204218586835,
+                    "error": 4.0569750625607526e-07,
+                    "separation": 3.9253795781413165,
+                    "ok": true
+                  },
+                  {
+                    "ratio": 2.339565050566115,
+                    "error": 4.322022060243569e-07,
+                    "separation": 4.660434949433885,
+                    "ok": true
+                  }
+                ]
+              },
+              "event_order_h": [
+                "gatillo_1",
+                "habilitacion_1",
+                "gatillo_2",
+                "habilitacion_2",
+                "gatillo_3",
+                "habilitacion_3"
+              ],
+              "event_order_h2": [
+                "gatillo_1",
+                "habilitacion_1",
+                "gatillo_2",
+                "habilitacion_2",
+                "gatillo_3",
+                "habilitacion_3"
+              ],
+              "event_order_same": true
+            }
+          },
+          "needs_h4": false,
+          "outcome": "estable_h2"
+        }
+      },
+      {
+        "delta0": 0.01,
+        "letter": "C",
+        "reason": "0 de 2 cocientes en [7, 14]",
+        "rule_reading": {
+          "letter": "C",
+          "ratios": [
+            3.07050037360432,
+            2.339330831022838
+          ],
+          "n_in_interval": 0,
+          "reason": "0 de 2 cocientes en [7, 14]"
+        },
+        "S_triggers": [
+          0.06454741479072644,
+          0.19819286123011853,
+          0.4636386707642472
+        ],
+        "ratios": [
+          3.07050037360432,
+          2.339330831022838
+        ],
+        "S_half_enabling": [
+          0.1664237652608593,
+          0.399506932787881,
+          0.8664746997469891
+        ],
+        "sigma_hat_triggers": [
+          0.6558865062210603,
+          3.372122750231678,
+          7.913467078297324
+        ],
+        "deviation_from_decade": [
+          6.171934976747381,
+          1.0019480932335205,
+          -0.535897226462215
+        ],
+        "T0_basal_hat": 0.952951979145676,
+        "T_total_hat": 14.195825641018653,
+        "T_total_nominal_hat": 14.294279687185139,
+        "max_dV_over_T_total": 3.753970112736854e-16,
+        "identity_max_abs_diff": 5.504519062782265e-11,
+        "seals": {
+          "Y1_at_S_0.099": 0.12954957617933646,
+          "Y2_at_S_0.999": 1.0860451855861548,
+          "Y_final": [
+            1.0886526468287072,
+            1.0874430660344552,
+            0.9988919234746517
+          ],
+          "Y0_final": 1.0613308261716319,
+          "note": "c en S_0,099 y c² en S_0,999 aparecerían como asentamientos de q_1 y q_2; el asentamiento no es exacto (retroacción del tramo siguiente)",
+          "status": "publicado"
+        },
+        "gates": {
+          "finished": true,
+          "monotonia": true,
+          "identity": true,
+          "trigger_is_min_eigenvalue": true,
+          "hierarchy": true,
+          "final_state": true,
+          "convergence": true
+        },
+        "controls": {
+          "sin_semilla": true,
+          "semilla_1e-3": true,
+          "semilla_1e-9": true,
+          "suelo_1e-18": true,
+          "sin_compuerta": true,
+          "jerarquia_rota": true,
+          "pesos_iguales": true
+        },
+        "detail": {
+          "convergence_rel_change": 8.824716519784812e-08,
+          "no_seed_f_final_over_basal_share": 0.9999999999999979,
+          "semilla_1e-3_rel_change": 2.723872249346806e-05,
+          "semilla_1e-9_rel_change": 7.352698977089499e-08,
+          "suelo_1e-18_rel_change": 1.2414589227419013e-07,
+          "pesos_iguales": {
+            "S_triggers": [
+              0.24282877708572417,
+              0.49761506491302127,
+              0.7474473951985491
+            ],
+            "letter": "C",
+            "ratios": [
+              2.049242560478537,
+              1.5020594188184322
+            ],
+            "n_in_interval": 0,
+            "reason": "0 de 2 cocientes en [7, 14]"
+          }
+        },
+        "steps": 37364,
+        "sigma_hat_final": 17.00983345578208,
+        "letter_r6_rule": "C",
+        "additional_gates": {
+          "delta0": 0.01,
+          "gates": {
+            "refined_h2_valid": true,
+            "collapse_sequence_h2": true,
+            "underflow_log": true,
+            "representations": true,
+            "window_stability": true
+          },
+          "detail": {
+            "refined_h2_gates": {
+              "finished": true,
+              "monotonia": true,
+              "identity": true,
+              "trigger_is_min_eigenvalue": true,
+              "hierarchy": true,
+              "final_state": true
+            },
+            "collapses": {
+              "h": [
+                "colapso_1D",
+                "colapso_2D",
+                "colapso_3D"
+              ],
+              "h2": [
+                "colapso_1D",
+                "colapso_2D",
+                "colapso_3D"
+              ],
+              "appeared_h2": [],
+              "disappeared_h2": []
+            },
+            "amplitude_floor": {
+              "h": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -18.580867554476413,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -64.90405171483154,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -254.81213128436997,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ],
+              "h2": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -18.58086755448053,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -64.90405171327546,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -254.81213137060732,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ]
+            },
+            "representations": {
+              "applicable": true,
+              "linear_gates": {
+                "finished": true,
+                "monotonia": true,
+                "identity": true,
+                "trigger_is_min_eigenvalue": true,
+                "hierarchy": true,
+                "final_state": true
+              },
+              "linear_floor": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -18.580867554476157,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -64.9040517135788,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -254.81213118013835,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ],
+              "linear_stop_reason": "descenso completado (velocidad proyectada ≈ 0 y ninguna dirección sembrada inestable)",
+              "pass": true,
+              "S_rel_change": 3.069381315020077e-12,
+              "ratio_rel_change": 2.1322379626206907e-12,
+              "same_collapses_and_reading": true
+            },
+            "h_vs_h2": {
+              "reading_h": [
+                "C",
+                0
+              ],
+              "reading_h2": [
+                "C",
+                0
+              ],
+              "ratio_rel_change": 6.566538842401342e-08,
+              "edge": {
+                "ok": true,
+                "rows": [
+                  {
+                    "ratio": 3.07050037360432,
+                    "error": 2.0162558644898354e-07,
+                    "separation": 3.92949962639568,
+                    "ok": true
+                  },
+                  {
+                    "ratio": 2.339330831022838,
+                    "error": 9.211954354881868e-08,
+                    "separation": 4.6606691689771615,
+                    "ok": true
+                  }
+                ]
+              },
+              "event_order_h": [
+                "gatillo_1",
+                "habilitacion_1",
+                "gatillo_2",
+                "habilitacion_2",
+                "gatillo_3",
+                "habilitacion_3"
+              ],
+              "event_order_h2": [
+                "gatillo_1",
+                "habilitacion_1",
+                "gatillo_2",
+                "habilitacion_2",
+                "gatillo_3",
+                "habilitacion_3"
+              ],
+              "event_order_same": true
+            }
+          },
+          "needs_h4": false,
+          "outcome": "estable_h2"
+        }
+      },
+      {
+        "delta0": 0.0554,
+        "letter": "C",
+        "reason": "0 de 2 cocientes en [7, 14]",
+        "rule_reading": {
+          "letter": "C",
+          "ratios": [
+            3.061054179883652,
+            2.3387633041747162
+          ],
+          "n_in_interval": 0,
+          "reason": "0 de 2 cocientes en [7, 14]"
+        },
+        "S_triggers": [
+          0.06477001459810419,
+          0.198264523916652,
+          0.46369379305593605
+        ],
+        "ratios": [
+          3.061054179883652,
+          2.3387633041747162
+        ],
+        "S_half_enabling": [
+          0.1664682559493382,
+          0.3995680280271463,
+          0.8664884593784467
+        ],
+        "sigma_hat_triggers": [
+          1.1151296296202584,
+          4.041945908726409,
+          9.145577664205145
+        ],
+        "deviation_from_decade": [
+          6.196668288678243,
+          1.0026719587540605,
+          -0.535842048993057
+        ],
+        "T0_basal_hat": 1.0967498903969588,
+        "T_total_hat": 16.339624059370124,
+        "T_total_nominal_hat": 16.451248355954384,
+        "max_dV_over_T_total": 4.348586804557674e-16,
+        "identity_max_abs_diff": 8.740563828268932e-11,
+        "seals": {
+          "Y1_at_S_0.099": 0.12951253373490085,
+          "Y2_at_S_0.999": 1.0860420696637576,
+          "Y_final": [
+            1.0886965250760725,
+            1.0874434743261379,
+            0.9988919415621156
+          ],
+          "Y0_final": 1.0630150408464611,
+          "note": "c en S_0,099 y c² en S_0,999 aparecerían como asentamientos de q_1 y q_2; el asentamiento no es exacto (retroacción del tramo siguiente)",
+          "status": "publicado"
+        },
+        "gates": {
+          "finished": true,
+          "monotonia": true,
+          "identity": true,
+          "trigger_is_min_eigenvalue": true,
+          "hierarchy": true,
+          "final_state": true,
+          "convergence": true
+        },
+        "controls": {
+          "sin_semilla": true,
+          "semilla_1e-3": true,
+          "semilla_1e-9": true,
+          "suelo_1e-18": true,
+          "sin_compuerta": true,
+          "jerarquia_rota": true,
+          "pesos_iguales": true
+        },
+        "detail": {
+          "convergence_rel_change": 9.661729249667718e-08,
+          "no_seed_f_final_over_basal_share": 0.9999999999999983,
+          "semilla_1e-3_rel_change": 2.7137320499213003e-05,
+          "semilla_1e-9_rel_change": 1.0414220795181809e-07,
+          "suelo_1e-18_rel_change": 1.4697274519836098e-07,
+          "pesos_iguales": {
+            "S_triggers": [
+              0.2436304278978122,
+              0.49771207744603524,
+              0.7475100121349475
+            ],
+            "letter": "C",
+            "ratios": [
+              2.0428978504064133,
+              1.5018924514967125
+            ],
+            "n_in_interval": 0,
+            "reason": "0 de 2 cocientes en [7, 14]"
+          }
+        },
+        "steps": 42281,
+        "sigma_hat_final": 19.408068005230753,
+        "letter_r6_rule": "C",
+        "additional_gates": {
+          "delta0": 0.0554,
+          "gates": {
+            "refined_h2_valid": true,
+            "collapse_sequence_h2": true,
+            "underflow_log": true,
+            "representations": true,
+            "window_stability": true
+          },
+          "detail": {
+            "refined_h2_gates": {
+              "finished": true,
+              "monotonia": true,
+              "identity": true,
+              "trigger_is_min_eigenvalue": true,
+              "hierarchy": true,
+              "final_state": true
+            },
+            "collapses": {
+              "h": [
+                "colapso_1D",
+                "colapso_2D",
+                "colapso_3D"
+              ],
+              "h2": [
+                "colapso_1D",
+                "colapso_2D",
+                "colapso_3D"
+              ],
+              "appeared_h2": [],
+              "disappeared_h2": []
+            },
+            "amplitude_floor": {
+              "h": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -23.3398830962378,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -84.4171953056198,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -334.46835903553114,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ],
+              "h2": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -23.33988329154669,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -84.41719529851939,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -334.46835875634287,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ]
+            },
+            "representations": {
+              "applicable": true,
+              "linear_gates": {
+                "finished": true,
+                "monotonia": true,
+                "identity": true,
+                "trigger_is_min_eigenvalue": true,
+                "hierarchy": true,
+                "final_state": true
+              },
+              "linear_floor": [
+                {
+                  "mode": 1,
+                  "seeded": true,
+                  "ln_q_min": -23.339883096220046,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 2,
+                  "seeded": true,
+                  "ln_q_min": -84.41719530246078,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                },
+                {
+                  "mode": 3,
+                  "seeded": true,
+                  "ln_q_min": -334.46835878899464,
+                  "reached_zero": false,
+                  "below_normal_float": false
+                }
+              ],
+              "linear_stop_reason": "descenso completado (velocidad proyectada ≈ 0 y ninguna dirección sembrada inestable)",
+              "pass": true,
+              "S_rel_change": 4.4404726832766394e-12,
+              "ratio_rel_change": 3.020264153822813e-12,
+              "same_collapses_and_reading": true
+            },
+            "h_vs_h2": {
+              "reading_h": [
+                "C",
+                0
+              ],
+              "reading_h2": [
+                "C",
+                0
+              ],
+              "ratio_rel_change": 6.562717192787715e-08,
+              "edge": {
+                "ok": true,
+                "rows": [
+                  {
+                    "ratio": 3.061054179883652,
+                    "error": 2.008883157600394e-07,
+                    "separation": 3.938945820116348,
+                    "ok": true
+                  },
+                  {
+                    "ratio": 2.3387633041747162,
+                    "error": 1.3252666963836646e-07,
+                    "separation": 4.661236695825284,
+                    "ok": true
+                  }
+                ]
+              },
+              "event_order_h": [
+                "gatillo_1",
+                "habilitacion_1",
+                "gatillo_2",
+                "habilitacion_2",
+                "gatillo_3",
+                "habilitacion_3"
+              ],
+              "event_order_h2": [
+                "gatillo_1",
+                "habilitacion_1",
+                "gatillo_2",
+                "habilitacion_2",
+                "gatillo_3",
+                "habilitacion_3"
+              ],
+              "event_order_same": true
+            }
+          },
+          "needs_h4": false,
+          "outcome": "estable_h2"
+        }
+      }
+    ],
+    "marginalidad": {
+      "note": "ley con un tramo de peso cero: no se corre; letra por la lectura fijada antes de congelar"
+    }
+  },
+  "reading": "comprobación interna (E8): una A sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado y la decisión 7 como hipótesis sin derivar"
+}

@@ -4,7 +4,7 @@
 
 Supuestos, derivaciones completadas, calibraciones, falsadores y huecos, en una página. Cada celda se genera desde el registro canónico (`docs/claims_registry.yaml`) y la tabla de puentes del diccionario (`docs/diccionario_puentes.md`): lo que se muestra es el registro, no una narrativa. Los estatutos siguen la fe de erratas epistemológica FE-08-2026: «interno» es una comprobación interna superada (E8), nunca demostración física.
 
-Fuente: `docs/claims_registry.yaml`, sha256 `c9727824498049c0e6df9d045c0ac50d5497020b7e3acb1282e3a629c5105363`; 98 filas.
+Fuente: `docs/claims_registry.yaml`, sha256 `567a1faffb92a9cac889513c40df267a78af3f616aba0a8257ebfcdbe06e6fce`; 98 filas.
 
 ## 1. Matriz por categoría
 
@@ -14,8 +14,8 @@ Fuente: `docs/claims_registry.yaml`, sha256 `c9727824498049c0e6df9d045c0ac50d549
 | Supuestos: resultados condicionales a hipótesis declaradas | 21 | `rp-no-estacionaria`, `kls-flujo`, `matriz-estabilidad`, `gea-newton-atlas`, `ciclo-victoria`, `circulo-delta0`, `fertilidad`, `cronos-v3`, `ciclo-pm`, `perfil-compuerta`, `jeans-dsph`, `5c-estructural`, `empalme-wkb`, `mu-eta-cronos`, `contenido-materia-lectura-operativa`, `mcv-equilibrio-c`, `radio-aceleracion-nula-ecv`, `gravotermico-fuerza-ecv-borde-libre`, `intercambio-masa-borde-ecv`, `brazo-dos-sentidos-todas-las-posibilidades`, `oort-kz-cota-cronos` |
 | Calibraciones: números ajustados o anclados fuera, con estatuto declarado | 4 | `funcional-masas`, `higgs-auditoria`, `wkb-calibrado`, `mapa-s-z-convencion` |
 | Preinscritos: protocolos congelados todavía sin desenlace | 1 | `sculptor-mcv-c` |
-| Resultados negativos: experimentos ejecutados con desenlace nulo o contrario, publicados como tales | 6 | `beta-extra-cribado`, `beta-candidato3-sentido-flujo`, `fp-beta-desenlace-a`, `desi-dr2-6a`, `ajustes-produccion`, `ley-q-catalogo-r8` |
-| Huecos: huecos declarados, afirmaciones sin derivación y experimentos sin ejecutar (datos ausentes, fallo cerrado) | 9 | `decada-discriminante`, `5e-falsacion-cruzada`, `ngen-3`, `c-lieb-robinson-identificacion`, `diccionario-primordial-cosmologico`, `diccionario-unidad-S-post-florencia`, `sculptor-perfil-sigma-los`, `umbrales-retraccion-maestro`, `lambda-ciega-t-casc-1` |
+| Resultados negativos: experimentos ejecutados con desenlace nulo o contrario, publicados como tales | 7 | `beta-extra-cribado`, `beta-candidato3-sentido-flujo`, `fp-beta-desenlace-a`, `desi-dr2-6a`, `ajustes-produccion`, `ley-q-catalogo-r8`, `lambda-ciega-t-casc-1` |
+| Huecos: huecos declarados, afirmaciones sin derivación y experimentos sin ejecutar (datos ausentes, fallo cerrado) | 8 | `decada-discriminante`, `5e-falsacion-cruzada`, `ngen-3`, `c-lieb-robinson-identificacion`, `diccionario-primordial-cosmologico`, `diccionario-unidad-S-post-florencia`, `sculptor-perfil-sigma-los`, `umbrales-retraccion-maestro` |
 
 ## 2. Puentes del diccionario primordial → cosmológico
 
@@ -146,6 +146,7 @@ Lo que refutaría o acotaría cada claim, tal como lo declara el registro, agrup
 | `desi-dr2-6a` | resultado-negativo | la señal exigiría ΔAIC/ΔBIC pro-MCMC con ε identificada; se observó lo contrario | results/2026-08-18_desi_dr2_background |
 | `ajustes-produccion` | resultado-negativo | la ventaja del corpus (A.6) exigía ΔBIC pro-MCMC; se midió lo contrario | results/2026-08-10_production_fit_v2 |
 | `ley-q-catalogo-r8` | resultado-negativo | tras la corrida con los datos, con la preinscripción ya congelada, la letra C del contacto con ξ en [0, 1] (sin mejora significativa frente a Q = 0 o con una condición física incumplida). La corrida del 6-dic dio esa C por la primera razón (p = 0.0537). Como instrumento lo invalidaría no reproducir la Δ de PR-65, que la cuadratura y el integrador independiente discrepen, o que el bootstrap no dé la mezcla de frontera en la ley anidada de juguete | results/2026-11-14_ecv_mcv_conversion/analysis.json + results/2026-11-14_ecv_mcv_conversion/preregistration.json |
+| `lambda-ciega-t-casc-1` | resultado-negativo | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration.json + results/2026-12-02_blind_lambda/analysis.json + docs/t_casc_1_resultados_2026-12-19.md |
 
 ### Huecos: huecos declarados, afirmaciones sin derivación y experimentos sin ejecutar (datos ausentes, fallo cerrado)
 
@@ -159,4 +160,3 @@ Lo que refutaría o acotaría cada claim, tal como lo declara el registro, agrup
 | `diccionario-unidad-S-post-florencia` | hueco-declarado | — (no hay afirmación contrastable hasta que Σ̇_post y T_sellada se deriven) | results/2026-09-21_s_clock |
 | `sculptor-perfil-sigma-los` | experimento-no-ejecutado | C si los dos bins internos del perfil binado excluyen el pico central predicho a > 3σ para todo β del brazo (la expectativa declarada, E13: el perfil observado es plano) | results/2026-09-21_sculptor_profile |
 | `umbrales-retraccion-maestro` | hueco-declarado | — (hueco de coherencia del texto, no afirmación contrastable; lo cierra una decisión del autor sobre (708) frente al Cuadro 19 y sobre los VEV) | — |
-| `lambda-ciega-t-casc-1` | experimento-no-ejecutado | la propia prueba, tras congelar. Una A en alguna ley sería la primera derivación candidata de λ dentro del modelo efectivo de R6; con C en todas, la Década queda como postulado del Axioma 5 y la decisión 7 como hipótesis sin derivar | results/2026-12-02_blind_lambda/preregistration.json + results/2026-12-02_blind_lambda/preregistration_draft.json |
