@@ -11,6 +11,7 @@ import numpy as np
 import pytest
 
 from core import crossing_routes as X
+from tests import freeze_state
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "results" / "2026-12-02_crossing_routes"
@@ -116,7 +117,7 @@ def test_draft_records_the_revision_and_its_oracles_pass():
     assert all(not c["crossed"] and c["null_controls_identical"] for c in orc["default_clock"].values())
     assert set(doc["rules"]) >= {"numeric_gates_2026_12_16", "diagnostics_without_letter_2026_12_16"}
     assert doc["declared"]["arms"]["a"]["scale_grid"][0] == 0.5 and len(doc["declared"]["arms"]["b"]["scale_grid"]) == 25
-    assert not (OUT / "preregistration.json").exists() and not (OUT / "runs").exists()   # sin congelar y sin corridas
+    assert freeze_state.repository_problems("T-CONV-2") == []   # congelada solo con la aprobación del 19-dic
 
 
 def test_analysis_summary_counts_the_new_diagnostics():

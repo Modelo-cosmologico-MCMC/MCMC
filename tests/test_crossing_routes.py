@@ -13,6 +13,7 @@ import pytest
 
 from core import crossing_routes as X
 from core.s_clock import ClockConfig, SClock
+from tests import freeze_state
 
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = REPO / "scripts" / "run_crossing_routes.py"
@@ -107,11 +108,11 @@ def test_default_clock_T0_against_the_law_is_measured_before_freezing(M):
 
 
 # ------------------------------------------------------------------ borrador y candados
-def test_draft_on_disk_is_the_generated_one_and_still_blind(M):
+def test_draft_on_disk_is_the_generated_one_and_the_freeze_is_the_approved_one(M):
     on_disk = (OUT / "preregistration_draft.json").read_text(encoding="utf-8")
     assert on_disk == json.dumps(M.build_draft(), ensure_ascii=False, indent=2) + "\n"
     assert M._sha(OUT / "preregistration_draft.json") in (OUT / "preregistration_draft.md").read_text(encoding="utf-8")
-    assert not (OUT / "preregistration.json").exists() and not (OUT / "runs").exists() and not (OUT / "analysis.json").exists()
+    assert freeze_state.repository_problems("T-CONV-2") == []   # congelada solo con la aprobación del 19-dic
 
 
 def _sandbox(M, tmp_path, monkeypatch):
@@ -127,6 +128,8 @@ def _sandbox(M, tmp_path, monkeypatch):
 def test_prereg_fails_closed_and_freezes_only_the_approved_draft(M, tmp_path, monkeypatch):
     """En un directorio aparte: sin aprobación no congela; cambiar la lectura de T₀ invalida el borrador aprobado; con la
     aprobación del sha vigente congela una vez y no sobrescribe."""
+    repo_pre = OUT / "preregistration.json"
+    before = M._sha(repo_pre) if repo_pre.exists() else None
     out = _sandbox(M, tmp_path, monkeypatch)
     assert M.T0_REFERENCE == "default_clock" and M.ANGULAR_A_ARM_A == 1.0                  # instrucción del autor del 3-dic
     with pytest.raises(SystemExit, match="aprobación del autor"):
@@ -143,7 +146,7 @@ def test_prereg_fails_closed_and_freezes_only_the_approved_draft(M, tmp_path, mo
     assert frozen["status"] == "congelada" and frozen["draft_sha256"] == sha and frozen["declared"]["T0_reference"] == "default_clock"
     with pytest.raises(SystemExit, match="ya está congelada"):
         M.cmd_prereg()
-    assert not (OUT / "preregistration.json").exists()                  # el del repositorio sigue sin congelar
+    assert (M._sha(repo_pre) if repo_pre.exists() else None) == before   # el del repositorio no cambia
 
 
 def test_T0_criterion_uses_the_declared_reference_and_the_law_deviation_is_kept_apart():
