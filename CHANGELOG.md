@@ -6,6 +6,27 @@ estado en que afirme exactamente lo que hace»).
 
 ## Sin publicar — diciembre de 2026
 
+- **H-BRIDGE-001 y H-GEN-001, al día tras las dos actas del 19-dic (acta, §13, paso 10; acta de continuación, §9).**
+  Cambian los dos mapas, sus vistas y el expediente de H-GEN-001. Ningún eslabón cambia de estado y el registro de
+  hipótesis no se toca. En H-GEN-001, H pasa de «solo-cronologia» a «mecanismo-parcial», porque el modelo de giro
+  (`core/rotation_collisions.py`, #101) está ya en main; G y H citan sus módulos (#99 y #101).
+  - **Commit de referencia.** `c1cf1ba`, main tras #101 y #102. Las PR abiertas (#104–#109) se citan como abiertas y no
+    como evidencia: sus archivos no están en main.
+  - **E4.** La D-2 como interpretación de trabajo (acta, §5), con PP y AP como configuraciones diferenciadas de la masa
+    primordial y su representación sin distancia espacial previa pendiente (acta de continuación, §4).
+  - **E5.** Lo actualiza #104 (T-CASC-1 = C); esta PR lo deja como en main.
+  - **E7.** T-CONV-2 en main (#102): INDETERMINADO, con la cobertura del reloj (§5b). La ronda R2 (#107),
+    abierta. La D-3 no se activa y la D-4 sigue pendiente.
+  - **E8.** El acta de continuación (§3) acepta #97: la continuidad de las amplitudes es una hipótesis auxiliar, y
+    β = −1 un caso excepcional. La E8-C está en #109, abierta.
+  - **E10.** El margen de #100 vale en el equilibrio; los ceros publicados no son transiciones demostradas (corrección en
+    #105, abierta). La R9 no se ejecuta.
+  - **H-GEN-001.**
+    - B: la D-2 del acta de continuación (§4).
+    - G: los contraejemplos del apagado de la fuente (§5) y la continuación de #106.
+    - H: el modelo corregido de #101, con su dependencia del corte, y la continuación de #108.
+    - J: lo que le falta al reservorio de #106 para dar una condición inicial.
+
 - **T-CONV-2, congelada y corrida (19-dic, acta del autor, §1): INDETERMINADO.** Comprobación interna con reglas
   congeladas, sin datos. No cambia ningún estado del registro de hipótesis ni el canon.
   - **Congelación.** El borrador aprobado `b866b736…`, regenerado idéntico, se congela en la preinscripción
