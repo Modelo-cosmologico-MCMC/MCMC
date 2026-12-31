@@ -88,3 +88,44 @@ def test_mutants_before_freezing_are_caught(test_id, tmp_path):
     assert "hay corridas sin preinscripción congelada" in F.problems(out, approval, a["draft_sha256"], a["runs_authorized"])
     # mutante: un borrador que no es el aprobado
     assert "el borrador del disco no es el aprobado" in F.problems(out, approval, "0" * 64, a["runs_authorized"])
+
+
+def test_t_casc_1_runs_need_the_execution_approval_citing_the_frozen_preregistration(tmp_path):
+    """Acta de continuación del 19-dic, §2: la ejecución la aprueba un fichero aparte que cita la preinscripción congelada.
+    Mutantes: sin ese fichero, o con uno que cita otra preinscripción, una corrida o un análisis es un fallo."""
+    out, approval, a = _copy("T-CASC-1", tmp_path)
+    _freeze_copy(out, approval, a)
+    pre = out / "preregistration.json"
+    run = out / "runs" / "cadena" / "d0.003_base.json"
+    run.parent.mkdir(parents=True)
+    run.write_text(json.dumps({"preregistration_sha256": F.sha256(pre)}), encoding="utf-8")
+    ra = tmp_path / "ejecucion.md"
+
+    def check():
+        return F.problems(out, approval, a["draft_sha256"], a["runs_authorized"], ra)
+
+    assert a["run_approval"] == "docs/aprobacion_autor_t_casc_1_ejecucion.md" and not a["runs_authorized"]
+    # mutante 1: sin la aprobación de la ejecución
+    assert "hay corridas y el autor solo aprobó la congelación" in check()
+    # mutante 2: una aprobación que cita otra preinscripción
+    ra.write_text("Apruebo ejecutar " + "0" * 64 + "\n", encoding="utf-8")
+    errs = check()
+    assert "la aprobación de la ejecución no cita la preinscripción congelada" in errs
+    assert "hay corridas y el autor solo aprobó la congelación" in errs
+    # control: con la aprobación citando la preinscripción congelada valen la corrida y el análisis
+    ra.write_text("Apruebo ejecutar " + F.sha256(pre) + "\n", encoding="utf-8")
+    (out / "analysis.json").write_text(json.dumps({"prereg_sha256": F.sha256(pre)}), encoding="utf-8")
+    assert check() == []
+    # mutante 3: con la aprobación, una corrida hecha con otra preinscripción sigue siendo un fallo
+    run.write_text(json.dumps({"preregistration_sha256": "0" * 64}), encoding="utf-8")
+    assert any("se corrió con otra preinscripción" in e for e in check())
+
+
+def test_the_repository_execution_approval_cites_the_frozen_t_casc_1():
+    """El fichero de la aprobación de la ejecución cita la huella congelada 3b3c7460… y no el borrador. El mutante (una
+    aprobación que cita otra huella) está en el test anterior."""
+    a = F.APPROVED["T-CASC-1"]
+    text = (F.REPO / a["run_approval"]).read_text(encoding="utf-8")
+    frozen = F.sha256(F.REPO / a["out"] / "preregistration.json")
+    assert frozen == "3b3c7460089014bef5b97249c3d8b1346df72f8fe8dd2e0e867c2e83f3df0157" and frozen in text
+    assert a["draft_sha256"] not in text.replace(frozen, "")
