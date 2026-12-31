@@ -46,8 +46,11 @@ LOS SEIS CONTROLES DEL ACTA (los marcos de `controls()`):
 FRENTE A R6. La cascada de R6 abre cada dirección con una compuerta postulada sobre el avance del tramo anterior,
 m_k² = −tanh((Y_{k−1} − θ_g)/Δ_g) (core/enabling_cascade.py). Su análogo aquí es gate = "r6":
 μ² = −tanh((L/L_max − θ_g)/Δ_g). Las dos tienen un umbral libre, θ_g o μ₀²/g. Se diferencian en tres cosas:
-- la apertura por saturación exige que la fuente central siga activa después de saturar (J_col > 0); la compuerta de
-  R6 se abre aunque las colisiones paren (`compare_with_r6`);
+- la apertura por saturación exige que la fuente central siga activa después de saturar hasta que la tensión residual
+  pase el umbral; la compuerta de R6 se abre aunque las colisiones paren justo al saturar (`compare_with_r6`, con
+  τ_off = 4.5). Corrección del 19-dic por la tarde (acta de continuación del autor, §5): si la tensión ya pasó el umbral
+  y nada la reabsorbe, la libertad se abre aunque la fuente se haya apagado. Con τ_off = 5.5, 6 y 7 se abre en τ =
+  14.18, 10.30 y 8.45, después del apagado (`core/saturation_memory.py`);
 - solo la saturación tiene un canal de tensión residual, así que solo ella distingue los controles 2 y 3: la
   reabsorción y el sellado del exceso impiden la apertura;
 - ninguna de las dos deriva el número diez.
@@ -163,9 +166,14 @@ def diagnose(run: dict, p: Params) -> dict:
         out["tau_open"] = float(tau[i])
         out["tau_close"] = float(tau[i + after[0]]) if after.size else None
         out["T_at_close"] = float(T[i + after[0]]) if after.size else None
-        dS = np.gradient(S)
+        dtau = np.gradient(tau)
+        dS_dtau, dL_dtau, dc_dtau = (float(np.gradient(v)[i] / dtau[i]) for v in (S, L, c))
+        frozen = dS_dtau <= 0.0          # la fuente ya se apagó: S no avanza y dL/dS no está definida
         out.update({"S_open": float(S[i]),
-                    "conditions_at_open": {"dL_dS": float(np.gradient(L)[i] / dS[i]), "dc_dS": float(np.gradient(c)[i] / dS[i]),
+                    "conditions_at_open": {"dL_dS": None if frozen else dL_dtau / dS_dtau,
+                                           "dc_dS": None if frozen else dc_dtau / dS_dtau,
+                                           "dL_dtau": dL_dtau, "dc_dtau": dc_dtau, "dS_dtau": dS_dtau,
+                                           "S_frozen": frozen, "source_active": bool(J[i] > 0.0),
                                            "J": float(J[i]), "T": float(T[i]), "L_over_Lmax": float(L[i] / p.L_max),
                                            "c_over_cmax": float(c[i] / p.c_max)},
                     "closed_again": bool(abs(q[-1]) < q_open)})
