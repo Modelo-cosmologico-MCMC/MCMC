@@ -6,6 +6,8 @@ del 19-dic, §6. El acta lo trata en su §8.
 - **Separación.** Va aparte del protocolo ciego T-CASC-1, que está congelado.
 - **Estatuto.** No entra en el canon ni cambia ningún estado.
 - **Código.** `core/saturation_opening.py`; tests en `tests/test_saturation_opening.py`, con mutantes.
+- **Corregido el 19-dic por la tarde** (acta de continuación del autor, §5). La fuente puede apagarse antes de la
+  apertura, y el diagnóstico dividía por dS = 0. La continuación está en `docs/h_gen_001g_memoria_y_sello_2026-12-19.md`.
 
 ## 1. Lo que pide el acta (literal)
 
@@ -86,8 +88,11 @@ m_k² = −tanh((Y_{k−1} − θ_g)/Δ_g) (`core/enabling_cascade.py`). Aquí s
 | Reabsorción o sellado del exceso | impiden la apertura | no tienen dónde actuar |
 
 **Lectura.**
-- La apertura por saturación es una condición dinámica: necesita que la fuente central siga activa después de saturar.
-  Es la «fuente central persistente» del §13 del acta.
+- ~~La apertura por saturación es una condición dinámica: necesita que la fuente central siga activa después de
+  saturar.~~ Corregido: necesita que la fuente siga activa después de saturar **hasta que la tensión residual pase el
+  umbral**. Después, si nada la reabsorbe, la libertad se abre aunque la fuente se haya apagado: con τ_off = 5.5, 6 y 7,
+  en τ = 14.18, 10.30 y 8.45. Lo que hace falta es una fuente que genere el presupuesto y una memoria que guarde la
+  tensión (`docs/h_gen_001g_memoria_y_sello_2026-12-19.md`).
 - La compuerta de R6 es una condición sobre el estado: se cumple aunque la fuente pare.
 - Ninguna de las dos deriva su umbral.
 
@@ -129,8 +134,9 @@ es la medida de una región de lado ℓ, eso es que la línea saturada mida diez
 
 ## 9. Decisiones pendientes del autor
 
-- **¿Exige la apertura una fuente central activa después de saturar?** Es lo que separa la saturación de la compuerta de
-  R6.
+- **¿Exige la apertura una fuente central activa después de saturar?** No hasta la apertura: basta con que haya
+  generado la tensión y que esta no se reabsorba (corrección del 19-dic por la tarde). Lo que separa la saturación de la
+  compuerta de R6 es el canal de tensión residual.
 - **¿Qué hace irreversible la apertura?** En el modelo no lo es: hace falta un sello.
 - **La escala de capacidad.** ¿Tiene sentido en el modelo que la línea saturada mida diez longitudes mínimas, que es lo
   que equivale a la Década en este mecanismo?
