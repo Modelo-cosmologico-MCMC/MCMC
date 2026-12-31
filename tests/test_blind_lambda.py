@@ -125,10 +125,15 @@ def test_scope_note_of_law_iii_is_in_the_document_and_not_in_the_json(M):
     assert W.laws()["marginalidad"]["weights"] == [6.0, 4.0, 2.0, 0.0] and M.ZERO_WEIGHT_READING == "C"
 
 
-def test_frozen_only_as_approved_and_nothing_run():
-    """Acta del 19-dic, §2: congelada con la aprobación del autor y sin correr ninguna ley ciega."""
+def test_frozen_as_approved_and_run_only_with_the_execution_approval():
+    """Acta del 19-dic, §2: congelada con la aprobación del autor. Acta de continuación de la tarde, §2: las leyes ciegas se
+    corren solo con la aprobación de la ejecución, que cita la preinscripción congelada (tests/freeze_state.py, con sus
+    mutantes); cada corrida y el análisis la citan también."""
     assert freeze_state.repository_problems("T-CASC-1") == []
-    assert not (OUT / "runs").exists() and not (OUT / "analysis.json").exists()
+    if (OUT / "runs").exists() or (OUT / "analysis.json").exists():
+        frozen = freeze_state.sha256(OUT / "preregistration.json")
+        approval = freeze_state.REPO / freeze_state.APPROVED["T-CASC-1"]["run_approval"]
+        assert frozen in approval.read_text(encoding="utf-8")
 
 
 def _sandbox(M, tmp_path, monkeypatch):
