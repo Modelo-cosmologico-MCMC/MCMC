@@ -25,6 +25,15 @@ LO QUE SE COMPRUEBA.
 5. Los regímenes, con umbrales declarados y sin elegir ninguno: lento si Γ_rel/H < ⅓, intermedio entre ⅓ y 3, rápido si
    pasa de 3. Con el margen negativo, el equilibrio es inestable y la relajación no está definida.
 
+CORRECCIÓN DEL 19-DIC, TARDE (acta de continuación del autor, §7; cosmology/ecv_mcv_branches.py). Los puntos 1–3 valen
+en un equilibrio, r = K. Los puntos 4 y 5 evalúan M y Γ_rel/H a lo largo de la trayectoria, que está lejos del
+equilibrio (en los cambios de signo, r/K ≈ 68 y 59). Por eso:
+- el cambio de signo de M a lo largo de la trayectoria no es una transición de estabilidad: la rama estable de cada
+  instante sigue estable, con margen 0.99, y la derivada instantánea del intercambio es negativa en todo el recorrido;
+- los regímenes de `along_history` usan la tasa de T13 fuera de su dominio; `ecv_mcv_branches.instantaneous_regimes` los
+  calcula con la tasa instantánea.
+Las funciones no cambian; cambia su lectura.
+
 Estatuto: comprobación interna (E8) sobre la plantilla de la opción C, posterior a R8, sin datos.
 """
 
