@@ -275,8 +275,15 @@ def test_new_gates_never_change_a_letter_other_than_to_indeterminate(M, ctx, pub
 
 def test_run_runs_h4_only_where_ambiguous_without_running_any_law(M, public, tmp_path, monkeypatch):
     """cmd_run con una preinscripción sintética en un directorio aparte y el instrumento sustituido por corridas de R6:
-    la lineal se corre en todos los δ₀ y h/4 solo donde h y h/2 son ambiguos. Ninguna ley se corre de verdad.
+    la lineal se corre en todos los δ₀ y h/4 solo donde h y h/2 son ambiguos. Ninguna ley se corre de verdad, y el
+    directorio real de corridas (con las del 19-dic, acta de continuación, §2) no cambia.
     Mutante: un cmd_run que corriera h/4 siempre dejaría el archivo también en los δ₀ sin ambigüedad."""
+    real_runs = M.ROOT / "results" / "2026-12-02_blind_lambda" / "runs"
+
+    def snapshot():
+        return sorted((str(p.relative_to(real_runs)), p.read_bytes()) for p in real_runs.rglob("*.json")) if real_runs.exists() else []
+
+    before = snapshot()
     draft = json.loads((M.DRAFT).read_text(encoding="utf-8"))
     out = tmp_path / "blind"
     out.mkdir()
@@ -299,7 +306,7 @@ def test_run_runs_h4_only_where_ambiguous_without_running_any_law(M, public, tmp
     files = sorted(p.name for p in (out / "runs" / "cadena").glob("*.json"))
     assert [f for f in files if "convergencia_h4" in f] == [f"d{ambiguous_d0}_convergencia_h4.json"]
     assert sum("amplitudes_lineales" in f for f in files) == 3
-    assert not (M.ROOT / "results" / "2026-12-02_blind_lambda" / "runs").exists()
+    assert snapshot() == before
 
 
 def test_freeze_requires_the_independent_integrator_check(M, tmp_path, monkeypatch):
